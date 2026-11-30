@@ -1,7 +1,4 @@
 <script lang="ts">
-  // /todo/: "What to run next" (spec 7). Every setup of a section whose scored tasks aren't all counted yet,
-  // sortable by how easy it is to bring to full coverage, and one recommendation. No Combined and no filters
-  // (OQ-08, deliberately kept): the state is suite, section, sort and "every setup" (TodoState).
   import { afterNavigate } from '$app/navigation';
   import { onMount, untrack } from 'svelte';
   import type { RowStats } from '$lib/core/scoring';
@@ -24,6 +21,7 @@
     type SortKey,
   } from '$lib/pages/todo/shape';
   import { TodoState } from '$lib/pages/todo/state.svelte';
+  import RunScript from '$lib/pages/todo/RunScript.svelte';
   import TaskList from '$lib/pages/todo/TaskList.svelte';
   import CoverageBar from '$lib/ui/tables/CoverageBar.svelte';
   import Empty from '$lib/ui/feedback/Empty.svelte';
@@ -51,7 +49,7 @@
 
   // Estimates come from the catalog's per-task typical times and setup_stats: nothing else to fetch
   const times = $derived(catalogTimes(st.index.catalog.tasks, st.index));
-  const built = $derived(section ? buildTodo(st.index, section.id, st.all, times) : null);
+  const built = $derived(section ? buildTodo(st.index, section.id, st.all, times, st.hardware) : null);
   const sorted = $derived(built ? sortEntries(built.entries, st.sort) : []);
   const pick = $derived(built ? recommend(built.entries) : null);
   const view = $derived(built?.view ?? null);
@@ -59,6 +57,12 @@
   const overallLabel = $derived(view?.info.overallLabel ?? 'Overall');
   const sub = $derived(
     built ? countsLine(built.entries.length, st.all, built.tasks.length, built.complete) : '',
+  );
+
+  const empty = $derived(
+    st.hardware && !built?.considered
+      ? 'No setups match this hardware.'
+      : 'Every setup here has a counted run of every scored task. Nothing left to run.',
   );
 
   const columns: Column<Entry<RowStats>>[] = $derived([
@@ -98,6 +102,22 @@
     />
   {/if}
 
+  {#if st.hardwareOptions.length}
+    <div class="field">
+      <label class="lbl" for="todo-hardware">Hardware</label>
+      <select
+        id="todo-hardware"
+        value={st.hardware ?? ''}
+        onchange={(e) => st.setHardware(e.currentTarget.value || null)}
+      >
+        <option value="">All hardware</option>
+        {#each st.hardwareOptions as option (option.id)}
+          <option value={option.id}>{option.label}</option>
+        {/each}
+      </select>
+    </div>
+  {/if}
+
   {#if !section}
     <Empty>{info.suite.name} has no sections with scored tasks yet.</Empty>
   {:else if !built}
@@ -106,7 +126,7 @@
     <h2>Recommended next</h2>
     <ErrorBoundary what="the recommendation">
       {#if !pick}
-        <Empty>Every setup here has a counted run of every scored task. Nothing left to run.</Empty>
+        <Empty>{empty}</Empty>
       {:else}
         {@const e = pick.entry}
         <div class="card pick">
@@ -121,6 +141,9 @@
           {#if pick.order.length}
             <p class="muted">Run these, quickest and never-failed first:</p>
             <TaskList items={pick.order} suite={suiteQ} />
+            {#key JSON.stringify([st.suite, section.id, e.key])}
+              <RunScript suite={st.suite} setup={e.stat.setup} tasks={pick.order} />
+            {/key}
           {/if}
           {#if pick.then.length}
             <p class="muted">
@@ -161,12 +184,17 @@
         {columns}
         rowKey={(e) => e.key}
         caption="Setups with tasks left, {section.label}, {info.suite.name}"
-        empty="Every setup here has a counted run of every scored task. Nothing left to run."
+        {empty}
       >
         {#snippet cell(e, col)}
           {#if col.id === 'setup'}
             <ModelRef stat={e.stat} label={e.label} suite={suiteQ} />
             <div class="setup muted">{setupLabel(e.stat)}</div>
+            {#if e.left.toRun}
+              {#key JSON.stringify([st.suite, section.id])}
+                <RunScript suite={st.suite} setup={e.stat.setup} tasks={e.left.tasks} />
+              {/key}
+            {/if}
           {:else if col.id === 'done'}
             <CoverageBar
               done={e.stat.progress.done}
@@ -216,6 +244,7 @@
   }
   .field {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 0.2rem;
     margin-bottom: var(--space-3);
   }
@@ -227,6 +256,7 @@
   }
   select {
     justify-self: start;
+    max-width: 100%;
     border: 1px solid var(--border-strong);
     border-radius: var(--radius);
     padding: 0.3rem 0.6rem;

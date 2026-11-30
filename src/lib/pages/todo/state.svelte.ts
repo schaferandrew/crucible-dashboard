@@ -1,7 +1,4 @@
-// The todo page's state: suite, section, sort and "every setup". It plays the part ContextState plays for the
-// other pages, but the todo page has no filters and no Combined (OQ-08) and its own parameters (`sort`, `all`),
-// which ContextState's codec would drop. Changes write the URL with `replaceState` (B-02); the shared
-// `chrome.suite` keeps the tab strip and breadcrumbs on the reader's suite.
+// The to-do page writes its suite, section, sort and filters to the URL.
 
 import { replaceState } from '$app/navigation';
 import type { Meta, SuiteId, SuiteIndex } from '$lib/core/types';
@@ -9,7 +6,7 @@ import { asSuiteId } from '$lib/core/types';
 import { loadIndex } from '$lib/data';
 import { suiteParam } from '$lib/paths';
 import { chrome } from '$lib/ui/layout/chrome.svelte';
-import { pickSection, sectionChoices } from './build';
+import { hardwareChoices, pickSection, sectionChoices } from './build';
 import type { SortKey } from './shape';
 import { parseTodoUrl, todoSearch } from './url';
 
@@ -21,6 +18,7 @@ export class TodoState {
   mode = $state<string | null>(null);
   sort = $state<SortKey>('easiest');
   all = $state(false);
+  requestedHardware = $state<string | null>(null);
   unknownSuite = $state<string | null>(null);
   failure = $state<string | null>(null);
   loading = $state(false);
@@ -41,10 +39,18 @@ export class TodoState {
     return pickSection(this.choices, this.mode);
   }
 
+  get hardwareOptions() {
+    return this.section ? hardwareChoices(this.index, this.section.id) : [];
+  }
+
+  get hardware() {
+    return this.hardwareOptions.find((option) => option.id === this.requestedHardware)?.id ?? null;
+  }
+
   #write() {
     if (!this.#mounted) return;
     const q = todoSearch(
-      { suite: this.suite, mode: this.mode, sort: this.sort, all: this.all },
+      { suite: this.suite, mode: this.mode, sort: this.sort, all: this.all, hardware: this.hardware },
       this.meta.current_suite,
     );
     replaceState(`${location.pathname}${q ? '?' + q : ''}`, {});
@@ -59,6 +65,7 @@ export class TodoState {
     await this.#setSuite(u.suite && known ? asSuiteId(u.suite) : this.meta.current_suite, false);
     // An unknown or empty section is dropped: the first section with tasks shows instead
     this.mode = u.mode && this.choices.some((c) => c.id === u.mode) ? u.mode : null;
+    this.requestedHardware = u.hardware;
     if (write) this.#write();
   }
 
@@ -77,7 +84,10 @@ export class TodoState {
     }
     this.suite = suite;
     chrome.suite = suiteParam(suite, this.meta.current_suite) ?? null;
-    if (write) this.#write();
+    if (write) {
+      this.requestedHardware = this.hardware;
+      this.#write();
+    }
   }
 
   /** Call from `onMount`: reads the URL, then rewrites it canonically. */
@@ -100,6 +110,11 @@ export class TodoState {
   }
   setMode(id: string) {
     this.mode = id;
+    this.requestedHardware = this.hardware;
+    this.#write();
+  }
+  setHardware(hardware: string | null) {
+    this.requestedHardware = hardware;
     this.#write();
   }
   setSort(sort: SortKey) {

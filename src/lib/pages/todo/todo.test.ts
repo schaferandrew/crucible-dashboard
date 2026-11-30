@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { syntheticIndex } from '../../../../tests/fixture';
 import type { Cell } from '$lib/core/types';
-import { buildTodo, pickSection, sectionChoices } from './build';
+import { buildTodo, hardwareChoices, pickSection, sectionChoices } from './build';
 import {
   catalogTimes,
   computeLeft,
@@ -15,6 +15,7 @@ import {
   type Left,
   type TaskLite,
 } from './shape';
+import { remainingCommand } from './command';
 import { parseTodoUrl, todoSearch } from './url';
 
 const tasks: TaskLite[] = ['t1', 't2', 't3', 't4'].map((id) => ({ id, name: id, tier: 'Tier' }));
@@ -35,11 +36,19 @@ const cell = (task: string, runs: number, counted?: ReturnType<typeof blk>) =>
 
 describe('url codec (TODO-URL-01..04)', () => {
   it('defaults and round trip', () => {
-    expect(parseTodoUrl('')).toEqual({ suite: null, mode: null, sort: 'easiest', all: false });
-    const u = parseTodoUrl('?suite=v3&mode=chat&sort=time&all=1');
-    expect(u).toEqual({ suite: 'v3', mode: 'chat', sort: 'time', all: true });
-    expect(todoSearch(u, 'v4')).toBe('suite=v3&mode=chat&sort=time&all=1');
-    expect(todoSearch({ ...u, suite: 'v4', sort: 'easiest', all: false, mode: null }, 'v4')).toBe('');
+    expect(parseTodoUrl('')).toEqual({
+      suite: null,
+      mode: null,
+      sort: 'easiest',
+      all: false,
+      hardware: null,
+    });
+    const u = parseTodoUrl('?suite=v3&mode=chat&sort=time&all=1&hw=m5%20pro');
+    expect(u).toEqual({ suite: 'v3', mode: 'chat', sort: 'time', all: true, hardware: 'm5 pro' });
+    expect(todoSearch(u, 'v4')).toBe('suite=v3&mode=chat&sort=time&all=1&hw=m5%20pro');
+    expect(
+      todoSearch({ ...u, suite: 'v4', sort: 'easiest', all: false, mode: null, hardware: null }, 'v4'),
+    ).toBe('');
   });
   it('unknown sort is easiest; all only for 1; garbage never throws', () => {
     expect(parseTodoUrl('sort=zzz&all=yes&suite=%E0%A4%A').sort).toBe('easiest');
@@ -215,4 +224,29 @@ describe('buildTodo on a suite', () => {
     expect(b.complete).toBe(b.considered - 1);
     expect(buildTodo(index, 'chat', false, NO_TIMES).entries).toEqual([]);
   });
+});
+
+it('chooses the best setup within the selected hardware in both list modes', () => {
+  const index = syntheticIndex();
+  const setup = index.entities.setups['s-other']!;
+  setup.hw = 'test-hardware';
+  setup.labels.hw = 'Test hardware';
+  setup.where = 'local';
+  setup.reasoning = 'default';
+
+  expect(hardwareChoices(index, 'agentic')).toEqual([{ id: 'test-hardware', label: 'Test hardware' }]);
+  expect(buildTodo(index, 'agentic', false, NO_TIMES).entries).toEqual([]);
+  for (const all of [false, true]) {
+    const result = buildTodo(index, 'agentic', all, NO_TIMES, 'test-hardware');
+    expect(result.entries.map((entry) => entry.stat.setup.id)).toEqual(['s-other']);
+    expect(result.complete).toBe(0);
+  }
+});
+
+it('uses the original model and skips tasks awaiting a score when building the command', () => {
+  const left = computeLeft('s', tasks.slice(0, 2), new Map([cell('t2', 1, blk({}))]), NO_TIMES)!;
+  expect(remainingCommand(left.tasks, 'lmstudio/actual-model', 'high', 'pi')).toBe(
+    'crucible run t1 --model lmstudio/actual-model --agent pi --reasoning high',
+  );
+  expect(remainingCommand(left.tasks.slice(1), 'lmstudio/actual-model', 'default', 'direct')).toBeNull();
 });
