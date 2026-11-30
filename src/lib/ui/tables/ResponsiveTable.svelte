@@ -9,6 +9,7 @@
   //  - Cell content: columns give plain `value()` text; for anything richer pass a `cell` snippet and switch on
   //    `col.id`. The snippet's third argument says which layout it is drawing.
   import { onMount, type Snippet } from 'svelte';
+  import SelectField from '$lib/ui/controls/SelectField.svelte';
   import Empty from '$lib/ui/feedback/Empty.svelte';
   import { CARD_QUERY, type Column, type SortState } from './table';
 
@@ -58,7 +59,7 @@
   const cardCols = $derived(columns.filter((c) => !c.cardHide));
   const title = $derived(columns.find((c) => c.rowHeader));
   const cardBody = $derived(cardCols.filter((c) => !c.rowHeader));
-  const sortCols = $derived(columns.filter((c) => c.sortable));
+  const sortOptions = $derived(columns.filter((c) => c.sortable).map((c) => ({ id: c.id, label: c.header })));
 
   const ariaSort = (c: Column<T>): 'ascending' | 'descending' | 'none' | undefined =>
     !c.sortable ? undefined : sort?.key !== c.id ? 'none' : sort.dir === 1 ? 'ascending' : 'descending';
@@ -126,14 +127,23 @@
 
   {#if wide !== true}
     <div class="cardwrap" class:pre={wide === null}>
-      {#if onsort && sortCols.length}
+      {#if onsort && sortOptions.length}
         <div class="cardsort">
-          <label>
-            Sort by
-            <select value={sort?.key} onchange={(e) => onsort(e.currentTarget.value)}>
-              {#each sortCols as c (c.id)}<option value={c.id}>{c.header}</option>{/each}
-            </select>
-          </label>
+          <SelectField label="Sort by" options={sortOptions} value={sort?.key} onchange={onsort}>
+            {#snippet leadingIcon()}
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 16 16"
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                focusable="false"
+              >
+                <path d="M2 4h12M2 8h9m-9 4h6" />
+              </svg>
+            {/snippet}
+          </SelectField>
           {#if sort}
             <button
               type="button"
@@ -227,13 +237,15 @@
 
   .cardsort {
     display: flex;
-    align-items: center;
+    align-items: end;
     gap: var(--space-2);
     margin-bottom: var(--space-2);
     font-size: var(--text-sm);
   }
-  .cardsort select,
   .cardsort button {
+    flex: none;
+    min-width: 2.5rem;
+    min-height: 2.5rem;
     border: 1px solid var(--border-strong);
     border-radius: var(--radius);
     background: var(--surface);

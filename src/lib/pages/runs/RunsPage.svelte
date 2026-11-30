@@ -23,6 +23,7 @@
   import { modelHref, runHref, suiteParam } from '$lib/paths';
   import { ContextState } from '$lib/ui/controls/contextState.svelte';
   import ControlPanel from '$lib/ui/controls/ControlPanel.svelte';
+  import SelectField from '$lib/ui/controls/SelectField.svelte';
   import Empty from '$lib/ui/feedback/Empty.svelte';
   import ErrorBoundary from '$lib/ui/feedback/ErrorBoundary.svelte';
   import { heatStyle } from '$lib/ui/heat';
@@ -78,6 +79,35 @@
         (r) => (r.state ?? 'none') === s && (filters.outcome === 'all' || r.outcome === filters.outcome),
       ).length,
   );
+  const outcomeOptions = $derived([
+    { id: 'all' as const, label: 'All outcomes' },
+    ...OUTCOME_CLASSES.map((id) => {
+      const count = outcomeN(id);
+      return {
+        id,
+        label: `${OUTCOME_LABEL[id]} (${count.toLocaleString('en')})`,
+        disabled: count === 0 && filters.outcome !== id,
+      };
+    }),
+  ]);
+  const stateOptions = $derived.by(() => {
+    const options = [
+      { id: 'all', label: 'All states' },
+      ...states.map(({ state: id }) => {
+        const count = stateN(id);
+        return {
+          id,
+          label: `${stateLabel(id)} (${count.toLocaleString('en')})`,
+          disabled: count === 0 && filters.state !== id,
+        };
+      }),
+    ];
+    if (!options.some((option) => option.id === filters.state)) {
+      options.splice(1, 0, { id: filters.state, label: `${stateLabel(filters.state)} (0)` });
+    }
+    return options;
+  });
+  const sortOptions = SORTS.map(({ key, label }) => ({ id: key, label }));
 
   const harnessLabel = (id: string) => cs.index.catalog.harnesses.find((h) => h.id === id)?.label ?? id;
   const setupText = (r: RunRow) => (r.setup ? formatSetup(r.setup) : (r.setupId ?? '—'));
@@ -200,55 +230,33 @@
 {/if}
 
 <div class="bar">
-  <label>
-    <span>Outcome</span>
-    <select
-      value={filters.outcome}
-      onchange={(e) => {
-        filters = { ...filters, outcome: e.currentTarget.value as RunFilters['outcome'] };
-        reset();
-      }}
-    >
-      <option value="all">All outcomes</option>
-      {#each OUTCOME_CLASSES as o (o)}
-        <option value={o} disabled={outcomeN(o) === 0 && filters.outcome !== o}
-          >{OUTCOME_LABEL[o]} ({outcomeN(o).toLocaleString('en')})</option
-        >
-      {/each}
-    </select>
-  </label>
-  <label>
-    <span>State in {cs.index.catalog.suite.name}</span>
-    <select
-      value={filters.state}
-      onchange={(e) => {
-        filters = { ...filters, state: e.currentTarget.value };
-        reset();
-      }}
-    >
-      <option value="all">All states</option>
-      {#if filters.state !== 'all' && !states.some((s) => s.state === filters.state)}
-        <option value={filters.state}>{stateLabel(filters.state)} (0)</option>
-      {/if}
-      {#each states as s (s.state)}
-        <option value={s.state} disabled={stateN(s.state) === 0 && filters.state !== s.state}
-          >{stateLabel(s.state)} ({stateN(s.state).toLocaleString('en')})</option
-        >
-      {/each}
-    </select>
-  </label>
-  <label>
-    <span>Sort by</span>
-    <select
-      value={sort}
-      onchange={(e) => {
-        sort = e.currentTarget.value as SortKey;
-        reset();
-      }}
-    >
-      {#each SORTS as s (s.key)}<option value={s.key}>{s.label}</option>{/each}
-    </select>
-  </label>
+  <SelectField
+    label="Outcome"
+    options={outcomeOptions}
+    value={filters.outcome}
+    onchange={(outcome) => {
+      filters = { ...filters, outcome };
+      reset();
+    }}
+  />
+  <SelectField
+    label="State in {cs.index.catalog.suite.name}"
+    options={stateOptions}
+    value={filters.state}
+    onchange={(state) => {
+      filters = { ...filters, state };
+      reset();
+    }}
+  />
+  <SelectField
+    label="Sort by"
+    options={sortOptions}
+    value={sort}
+    onchange={(key) => {
+      sort = key;
+      reset();
+    }}
+  />
 </div>
 
 <p class="count" role="status" aria-live="polite">
@@ -344,17 +352,6 @@
     gap: var(--space-3);
     margin: var(--space-4) 0 var(--space-2);
   }
-  .bar label {
-    display: grid;
-    gap: 0.2rem;
-  }
-  .bar span {
-    font-size: var(--text-xs);
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    color: var(--muted);
-  }
-  select,
   button {
     border: 1px solid var(--border-strong);
     border-radius: var(--radius);
