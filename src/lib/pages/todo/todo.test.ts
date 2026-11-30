@@ -15,7 +15,7 @@ import {
   type Left,
   type TaskLite,
 } from './shape';
-import { remainingCommand } from './command';
+import { commandHarness, remainingCommand } from './command';
 import { parseTodoUrl, todoSearch } from './url';
 
 const tasks: TaskLite[] = ['t1', 't2', 't3', 't4'].map((id) => ({ id, name: id, tier: 'Tier' }));
@@ -155,7 +155,6 @@ describe('ordering and recommendation (TODO-DATA-06, TODO-PICK-*)', () => {
     est: 0,
     unknown: 0,
     effort: 1,
-    pace: 1,
     ...over,
   });
   const entry = (label: string, score: number | null, l: Partial<Left>): Entry => ({
@@ -210,12 +209,36 @@ describe('ordering and recommendation (TODO-DATA-06, TODO-PICK-*)', () => {
 
 describe('buildTodo on a suite', () => {
   const index = syntheticIndex();
-  it('offers sections with tasks, never Combined; unknown mode falls back to the first', () => {
+  it('defaults to Combined and offers the individual sections', () => {
     const c = sectionChoices(index);
-    expect(c.map((x) => x.id)).toEqual(['chat', 'agentic']);
-    expect(pickSection(c, 'nope')!.id).toBe('chat');
+    expect(c.map((x) => x.id)).toEqual(['combined', 'chat', 'agentic']);
+    expect(pickSection(c, null)!.id).toBe('combined');
+    expect(pickSection(c, 'nope')!.id).toBe('combined');
     expect(pickSection(c, 'agentic')!.id).toBe('agentic');
     expect(pickSection([], null)).toBeNull();
+  });
+  it('counts tasks against their own setup and uses a fallback harness for an absent member', () => {
+    const build = buildTodo(index, 'combined', false, NO_TIMES);
+    expect(build.tasks.map((task) => task.id)).toEqual(['c1', 'c2', 'a1', 'a2']);
+    expect(build.considered).toBe(2);
+    expect(build.complete).toBe(1);
+    const missing = build.entries[0]!;
+    expect(missing.left.tasks.map((task) => task.task.id)).toEqual(['c1', 'c2', 'a2']);
+    expect(missing.stat.targets.get('c1')).toEqual({ source: 's-other', harnesses: ['direct'] });
+    expect(missing.stat.targets.get('a2')).toEqual({ source: 's-other', harnesses: ['pi'] });
+  });
+  it('preserves each member’s harness and pace for the tasks it still needs', () => {
+    const partial = syntheticIndex();
+    partial.cells = partial.cells.filter((cell) => cell.task !== 'c2' && cell.task !== 'a2');
+    const build = buildTodo(partial, 'combined', true, {
+      typical: () => 10,
+      pace: (setup) => (setup === 's-chat' ? 2 : 3),
+    });
+    const paired = build.entries.find((entry) => entry.stat.setup.id === 's-chat')!;
+    expect(paired.left.tasks.map((task) => task.task.id)).toEqual(['c2', 'a2']);
+    expect(paired.left.est).toBe(50);
+    expect(paired.stat.targets.get('c2')).toEqual({ source: 's-chat', harnesses: ['direct'] });
+    expect(paired.stat.targets.get('a2')).toEqual({ source: 's-pi', harnesses: ['pi'] });
   });
   it('lists only setups with tasks left and counts the complete ones', () => {
     const b = buildTodo(index, 'agentic', true, NO_TIMES);
@@ -249,4 +272,10 @@ it('uses the original model and skips tasks awaiting a score when building the c
     'crucible run t1 --model lmstudio/actual-model --agent pi --reasoning high',
   );
   expect(remainingCommand(left.tasks.slice(1), 'lmstudio/actual-model', 'default', 'direct')).toBeNull();
+});
+
+it('chooses a harness that can set explicit reasoning when the section has no recorded harness', () => {
+  expect(commandHarness(['opencode', 'pi'], 'default')).toBe('opencode');
+  expect(commandHarness(['opencode', 'pi'], 'high')).toBe('pi');
+  expect(commandHarness(['pi'], 'default')).toBe('pi');
 });

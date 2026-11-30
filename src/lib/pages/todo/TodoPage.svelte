@@ -2,12 +2,11 @@
   import { afterNavigate } from '$app/navigation';
   import { onMount, untrack } from 'svelte';
   import { SvelteSet } from 'svelte/reactivity';
-  import type { RowStats } from '$lib/core/scoring';
   import type { SuiteId } from '$lib/core/types';
   import { modelHref, suiteParam, taskHref } from '$lib/paths';
   import { setupLabel } from '$lib/labels';
   import TierCell from '$lib/ui/tables/TierCell.svelte';
-  import { buildTodo } from '$lib/pages/todo/build';
+  import { buildTodo, type TodoStats } from '$lib/pages/todo/build';
   import ModelRef from '$lib/pages/todo/ModelRef.svelte';
   import {
     catalogTimes,
@@ -68,7 +67,7 @@
       : 'Every setup here has a counted run of every scored task. Nothing left to run.',
   );
 
-  const columns: Column<Entry<RowStats>>[] = $derived([
+  const columns: Column<Entry<TodoStats>>[] = $derived([
     { id: 'setup', header: 'Setup', rowHeader: true },
     { id: 'done', header: 'Done', cardHide: true },
     { id: 'left', header: 'Left', align: 'end', cardHide: true },
@@ -83,7 +82,7 @@
   const sortOptions = SORT_KEYS.map((id) => ({ id, label: SORT_LABELS[id] }));
 
   const expandedScripts = new SvelteSet<string>();
-  const scriptId = (entry: Entry<RowStats>) =>
+  const scriptId = (entry: Entry<TodoStats>) =>
     `todo-script-${encodeURIComponent(JSON.stringify([st.suite, section?.id, entry.key]))}`;
 
   function toggleScript(id: string) {
@@ -92,7 +91,7 @@
   }
 </script>
 
-{#snippet scriptToggle(entry: Entry<RowStats>)}
+{#snippet scriptToggle(entry: Entry<TodoStats>)}
   {#if entry.left.toRun}
     {@const id = scriptId(entry)}
     {@const expanded = expandedScripts.has(id)}
@@ -174,7 +173,7 @@
             <p class="muted">Run these, quickest and never-failed first:</p>
             <TaskList items={pick.order} suite={suiteQ} />
             {#key JSON.stringify([st.suite, section.id, e.key])}
-              <RunScript suite={st.suite} setup={e.stat.setup} tasks={pick.order} />
+              <RunScript suite={st.suite} targets={e.stat.targets} tasks={pick.order} />
             {/key}
           {/if}
           {#if pick.then.length}
@@ -226,7 +225,7 @@
             <div {id} class="script-details">
               <RunScript
                 suite={st.suite}
-                setup={entry.stat.setup}
+                targets={entry.stat.targets}
                 tasks={entry.left.tasks}
                 disclosure={false}
               />

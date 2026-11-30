@@ -50,7 +50,13 @@ export class TodoState {
   #write() {
     if (!this.#mounted) return;
     const q = todoSearch(
-      { suite: this.suite, mode: this.mode, sort: this.sort, all: this.all, hardware: this.hardware },
+      {
+        suite: this.suite,
+        mode: this.mode === this.choices[0]?.id ? null : this.mode,
+        sort: this.sort,
+        all: this.all,
+        hardware: this.hardware,
+      },
       this.meta.current_suite,
     );
     replaceState(`${location.pathname}${q ? '?' + q : ''}`, {});
