@@ -77,9 +77,14 @@ async function themeControls(width) {
   const assertPinned = async () => {
     const viewport = page.viewportSize();
     const { x, y, width, height } = await toggle().boundingBox();
-    assert.equal(viewport.height - y - height, 16);
     const menu = await page.getByRole('button', { name: /^(Open|Close) menu$/ }).boundingBox();
-    assert.equal(menu.y + menu.height, y + height);
+    if (viewport.width >= 768) {
+      assert.equal(y, 16);
+      assert.equal(menu.y, y);
+    } else {
+      assert.equal(viewport.height - y - height, 16);
+      assert.equal(menu.y + menu.height, y + height);
+    }
     assert.equal(viewport.width - menu.x - menu.width, 16);
     assert.equal(menu.x - x - width, 8);
   };
@@ -189,6 +194,8 @@ findRepeat: for (const month of months.months) {
 assert.ok(repeat, 'The smoke data needs a repeated run with model outputs');
 
 try {
+  await page.setViewportSize({ width: 768, height: 900 });
+  await themeControls(768);
   for (const width of [1400, 375]) {
     await page.setViewportSize({ width, height: 900 });
     await themeControls(width);

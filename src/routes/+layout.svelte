@@ -251,7 +251,24 @@
     padding-bottom: var(--space-5);
     font-size: var(--text-sm);
   }
-  @media (max-width: 1100px) {
+  @media (768px <= width <= 1100px) {
+    .top {
+      --controls-top: calc(var(--space-4) + env(safe-area-inset-top, 0px));
+    }
+    .menu-toggle,
+    .theme-control {
+      top: var(--controls-top);
+      bottom: auto;
+    }
+    .menu-open .bar {
+      padding-top: calc(44px + var(--controls-top));
+      padding-bottom: 0;
+    }
+    main {
+      padding-top: calc(44px + var(--space-4) + var(--space-4) + env(safe-area-inset-top, 0px));
+    }
+  }
+  @media (width < 768px) {
     .foot {
       padding-bottom: calc(44px + 2 * var(--space-4) + env(safe-area-inset-bottom, 0px));
     }
