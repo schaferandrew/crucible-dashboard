@@ -23,6 +23,8 @@
     cell,
     empty = 'Nothing to show.',
     rowClass,
+    rowDetails,
+    rowExpanded,
   }: {
     rows: readonly T[];
     columns: readonly Column<T>[];
@@ -37,6 +39,9 @@
     /** Shown instead of the table when there are no rows. */
     empty?: string;
     rowClass?: (row: T) => string | undefined;
+    /** Details for an expanded row, spanning the table or appearing below the card's fields. */
+    rowDetails?: Snippet<[row: T]>;
+    rowExpanded?: (row: T) => boolean;
   } = $props();
 
   // null until mounted: both layouts are rendered and CSS picks
@@ -95,7 +100,8 @@
         <tbody>
           {#each rows as row (rowKey(row))}
             {@const to = href?.(row)}
-            <tr class={rowClass?.(row)}>
+            {@const expanded = !!rowDetails && rowExpanded?.(row)}
+            <tr class={rowClass?.(row)} class:expanded>
               {#each tableCols as c (c.id)}
                 {#if c.rowHeader}
                   <th scope="row" class="name {c.class ?? ''}" class:end={c.align === 'end'}>
@@ -107,6 +113,11 @@
                 {/if}
               {/each}
             </tr>
+            {#if rowDetails && expanded}
+              <tr>
+                <td class="row-details" colspan={tableCols.length}>{@render rowDetails(row)}</td>
+              </tr>
+            {/if}
           {/each}
         </tbody>
       </table>
@@ -148,6 +159,9 @@
                 <span class="v {c.class ?? ''}">{@render content(row, c, 'card')}</span>
               </div>
             {/each}
+            {#if rowDetails && rowExpanded?.(row)}
+              {@render rowDetails(row)}
+            {/if}
           </li>
         {/each}
       </ul>
@@ -176,6 +190,12 @@
     color: var(--muted);
     font-weight: 700;
     white-space: nowrap;
+  }
+  .expanded > :is(th, td) {
+    border-bottom: 0;
+  }
+  .row-details {
+    padding-block: 0 var(--space-3);
   }
   th.end,
   td.end {

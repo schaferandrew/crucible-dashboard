@@ -1,6 +1,7 @@
 <script lang="ts">
   import { afterNavigate } from '$app/navigation';
   import { onMount, untrack } from 'svelte';
+  import { SvelteSet } from 'svelte/reactivity';
   import type { RowStats } from '$lib/core/scoring';
   import type { SuiteId } from '$lib/core/types';
   import { modelHref, suiteParam, taskHref } from '$lib/paths';
@@ -30,6 +31,7 @@
   import PageHeader from '$lib/ui/layout/PageHeader.svelte';
   import ResponsiveTable from '$lib/ui/tables/ResponsiveTable.svelte';
   import SectionRadiogroup from '$lib/ui/controls/SectionRadiogroup.svelte';
+  import SelectField from '$lib/ui/controls/SelectField.svelte';
   import SuiteBar from '$lib/ui/controls/SuiteBar.svelte';
   import type { Column } from '$lib/ui/tables/table';
 
@@ -75,7 +77,39 @@
     { id: 'summary', header: 'Progress', tableHide: true, cardLabel: false },
     { id: 'cardtasks', header: 'Tasks left', tableHide: true, cardLabel: false },
   ]);
+
+  const hardwareOptions = $derived([{ id: '', label: 'All hardware' }, ...st.hardwareOptions]);
+  const sortOptions = SORT_KEYS.map((id) => ({ id, label: SORT_LABELS[id] }));
+
+  const expandedScripts = new SvelteSet<string>();
+  const scriptId = (entry: Entry<RowStats>) =>
+    `todo-script-${encodeURIComponent(JSON.stringify([st.suite, section?.id, entry.key]))}`;
+
+  function toggleScript(id: string) {
+    if (expandedScripts.has(id)) expandedScripts.delete(id);
+    else expandedScripts.add(id);
+  }
 </script>
+
+{#snippet scriptToggle(entry: Entry<RowStats>)}
+  {#if entry.left.toRun}
+    {@const id = scriptId(entry)}
+    {@const expanded = expandedScripts.has(id)}
+    <button
+      type="button"
+      class="script-toggle"
+      aria-label="Crucible script for {entry.label}"
+      aria-expanded={expanded}
+      aria-controls={expanded ? id : undefined}
+      onclick={() => toggleScript(id)}
+    >
+      <svg aria-hidden="true" focusable="false" width="12" height="12" viewBox="0 0 12 12">
+        <path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" />
+      </svg>
+      Crucible script
+    </button>
+  {/if}
+{/snippet}
 
 <PageHeader title="What to run next" crumbs={[{ label: 'What to run next' }]}>
   The setups and tasks that would most improve the leaderboard: which scored tasks each setup has no counted
@@ -103,18 +137,14 @@
   {/if}
 
   {#if st.hardwareOptions.length}
-    <div class="field">
-      <label class="lbl" for="todo-hardware">Hardware</label>
-      <select
+    <div class="hardware-filter">
+      <SelectField
         id="todo-hardware"
+        label="Hardware"
+        options={hardwareOptions}
         value={st.hardware ?? ''}
-        onchange={(e) => st.setHardware(e.currentTarget.value || null)}
-      >
-        <option value="">All hardware</option>
-        {#each st.hardwareOptions as option (option.id)}
-          <option value={option.id}>{option.label}</option>
-        {/each}
-      </select>
+        onchange={(value) => st.setHardware(value || null)}
+      />
     </div>
   {/if}
 
@@ -165,12 +195,13 @@
 
     <h2>Setups with tasks left</h2>
     <div class="controls">
-      <div class="field">
-        <label class="lbl" for="todo-sort">Sort by</label>
-        <select id="todo-sort" value={st.sort} onchange={(e) => st.setSort(e.currentTarget.value as SortKey)}>
-          {#each SORT_KEYS as k (k)}<option value={k}>{SORT_LABELS[k]}</option>{/each}
-        </select>
-      </div>
+      <SelectField
+        id="todo-sort"
+        label="Sort by"
+        options={sortOptions}
+        value={st.sort}
+        onchange={(value: SortKey) => st.setSort(value)}
+      />
       <label class="check">
         <input type="checkbox" checked={st.all} onchange={(e) => st.setAll(e.currentTarget.checked)} />
         Every setup, not just each model's best
@@ -185,16 +216,25 @@
         rowKey={(e) => e.key}
         caption="Setups with tasks left, {section.label}, {info.suite.name}"
         {empty}
+        rowExpanded={(entry) => entry.left.toRun > 0 && expandedScripts.has(scriptId(entry))}
       >
+        {#snippet rowDetails(entry)}
+          {@const id = scriptId(entry)}
+          {#key id}
+            <div {id} class="script-details">
+              <RunScript
+                suite={st.suite}
+                setup={entry.stat.setup}
+                tasks={entry.left.tasks}
+                disclosure={false}
+              />
+            </div>
+          {/key}
+        {/snippet}
         {#snippet cell(e, col)}
           {#if col.id === 'setup'}
             <ModelRef stat={e.stat} label={e.label} suite={suiteQ} />
             <div class="setup muted">{setupLabel(e.stat)}</div>
-            {#if e.left.toRun}
-              {#key JSON.stringify([st.suite, section.id])}
-                <RunScript suite={st.suite} setup={e.stat.setup} tasks={e.left.tasks} />
-              {/key}
-            {/if}
           {:else if col.id === 'done'}
             <CoverageBar
               done={e.stat.progress.done}
@@ -222,12 +262,14 @@
                   title="{x.task.tier ? x.task.tier + ' · ' : ''}{x.why}">{x.task.name}</a
                 >{/each}
             </span>
+            {@render scriptToggle(e)}
           {:else if col.id === 'summary'}
             {e.stat.progress.done}/{e.stat.progress.total} done · {e.left.tasks.length} left · {estimateText(
               e.left,
             )}
           {:else if col.id === 'cardtasks'}
             <TaskList items={e.left.tasks} limit={4} suite={suiteQ} />
+            {@render scriptToggle(e)}
           {/if}
         {/snippet}
       </ResponsiveTable>
@@ -242,39 +284,23 @@
   section.loading {
     opacity: 0.6;
   }
-  .field {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0.2rem;
+  .hardware-filter {
+    max-width: 28rem;
+    margin-top: var(--space-3);
     margin-bottom: var(--space-3);
-  }
-  .lbl {
-    font-size: var(--text-xs);
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    color: var(--muted);
-  }
-  select {
-    justify-self: start;
-    max-width: 100%;
-    border: 1px solid var(--border-strong);
-    border-radius: var(--radius);
-    padding: 0.3rem 0.6rem;
-    background: var(--surface);
-    color: var(--fg);
-    font-size: var(--text-sm);
   }
   .controls {
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-3) var(--space-5);
-    align-items: flex-end;
+    align-items: end;
+    margin-bottom: var(--space-3);
   }
   .check {
     display: flex;
     gap: var(--space-2);
     align-items: center;
-    margin-bottom: var(--space-3);
+    min-height: 2.5rem;
     font-size: var(--text-sm);
   }
   .sub {
@@ -302,5 +328,37 @@
   }
   .names {
     overflow-wrap: anywhere;
+  }
+  .script-toggle {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    min-height: 1.75rem;
+    margin-top: var(--space-1);
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--accent);
+    text-align: start;
+  }
+  .script-toggle svg {
+    flex: none;
+  }
+  .script-toggle[aria-expanded='true'] svg {
+    transform: rotate(180deg);
+  }
+  .script-toggle:hover {
+    text-decoration: underline;
+  }
+  .script-details {
+    display: flow-root;
+  }
+  .script-details :global(p) {
+    margin: var(--space-2) 0;
+  }
+  @media (pointer: coarse) {
+    .script-toggle {
+      min-height: 44px;
+    }
   }
 </style>

@@ -1,10 +1,16 @@
 <script lang="ts">
+  import { onMount } from 'svelte';
   import type { Setup, SuiteId } from '$lib/core/types';
   import { loadCellRuns, loadRun } from '$lib/data';
   import { remainingCommand } from './command';
   import type { LeftTask } from './shape';
 
-  let { suite, setup, tasks }: { suite: SuiteId; setup: Setup; tasks: readonly LeftTask[] } = $props();
+  let {
+    suite,
+    setup,
+    tasks,
+    disclosure = true,
+  }: { suite: SuiteId; setup: Setup; tasks: readonly LeftTask[]; disclosure?: boolean } = $props();
 
   let command = $state<string | null>(null);
   let loading = $state(false);
@@ -17,8 +23,12 @@
     return () => window.clearTimeout(timeout);
   });
 
-  async function show(event: Event) {
-    if (!(event.currentTarget as HTMLDetailsElement).open || loading || command) return;
+  onMount(() => {
+    if (!disclosure) void loadCommand();
+  });
+
+  async function loadCommand() {
+    if (loading || command) return;
     loading = true;
     error = '';
     try {
@@ -59,8 +69,7 @@
   }
 </script>
 
-<details ontoggle={show}>
-  <summary>Show Crucible script</summary>
+{#snippet script()}
   {#if command}
     <p class="muted">Run this with the hardware and model configuration shown for this setup.</p>
     <div class="script">
@@ -103,7 +112,16 @@
   {:else if loading}
     <p role="status">Loading script…</p>
   {/if}
-</details>
+{/snippet}
+
+{#if disclosure}
+  <details ontoggle={(event) => event.currentTarget.open && loadCommand()}>
+    <summary>Show Crucible script</summary>
+    {@render script()}
+  </details>
+{:else}
+  {@render script()}
+{/if}
 
 <style>
   details {
