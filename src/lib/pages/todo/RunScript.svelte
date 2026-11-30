@@ -1,16 +1,22 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import type { Setup, SuiteId } from '$lib/core/types';
+  import type { SuiteId } from '$lib/core/types';
   import { loadCellRuns, loadRun } from '$lib/data';
-  import { remainingCommand } from './command';
+  import type { RunTarget } from './build';
+  import { commandHarness, remainingCommand } from './command';
   import type { LeftTask } from './shape';
 
   let {
     suite,
-    setup,
+    targets,
     tasks,
     disclosure = true,
-  }: { suite: SuiteId; setup: Setup; tasks: readonly LeftTask[]; disclosure?: boolean } = $props();
+  }: {
+    suite: SuiteId;
+    targets: ReadonlyMap<string, RunTarget>;
+    tasks: readonly LeftTask[];
+    disclosure?: boolean;
+  } = $props();
 
   let command = $state<string | null>(null);
   let loading = $state(false);
@@ -33,24 +39,34 @@
     error = '';
     try {
       const links = await loadCellRuns(fetch, suite);
-      const setupIndex = links.setups.indexOf(setup.id);
-      const uuid = links.runs.find(([index]) => index === setupIndex)?.[2];
-      if (uuid) {
-        const run = await loadRun(fetch, uuid);
-        const summary = run.summary as
-          { model?: { id?: unknown; reasoning?: { requested?: unknown } } } | undefined;
-        const model = summary?.model?.id;
-        const reasoning = summary?.model?.reasoning?.requested;
-        if (typeof model === 'string' && model) {
-          command = remainingCommand(
-            tasks,
-            model,
-            typeof reasoning === 'string' ? reasoning : '',
-            setup.harness,
-          );
-        }
+      const groups = new Map<RunTarget, LeftTask[]>();
+      for (const task of tasks) {
+        if (task.kind === 'awaiting-score') continue;
+        const target = targets.get(task.task.id);
+        if (!target) continue;
+        const group = groups.get(target);
+        if (group) group.push(task);
+        else groups.set(target, [task]);
       }
+      const commands = await Promise.all(
+        [...groups].map(async ([target, group]) => {
+          const setupIndex = links.setups.indexOf(target.source);
+          const uuid = links.runs.find(([index]) => index === setupIndex)?.[2];
+          if (!uuid) return null;
+          const run = await loadRun(fetch, uuid);
+          const summary = run.summary as
+            { model?: { id?: unknown; reasoning?: { requested?: unknown } } } | undefined;
+          const model = summary?.model?.id;
+          if (typeof model !== 'string' || !model) return null;
+          const requested = summary?.model?.reasoning?.requested;
+          const reasoning = typeof requested === 'string' ? requested : '';
+          return remainingCommand(group, model, reasoning, commandHarness(target.harnesses, reasoning));
+        }),
+      );
+      command = commands.filter(Boolean).join('\n') || null;
       if (!command) error = 'The original Crucible model identifier is unavailable for this setup.';
+      else if (commands.includes(null))
+        error = 'Some commands are unavailable because a model identifier could not be found.';
     } catch {
       error = 'Could not load the original run. Close and reopen to try again.';
     } finally {
@@ -72,6 +88,7 @@
 {#snippet script()}
   {#if command}
     <p class="muted">Run this with the hardware and model configuration shown for this setup.</p>
+    {#if error}<p role="status">{error}</p>{/if}
     <div class="script">
       <div class="toolbar">
         <span class="language">Shell</span>

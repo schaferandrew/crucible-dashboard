@@ -103,7 +103,6 @@ export interface Left {
   /** Tasks to run with no time estimate. */
   unknown: number;
   effort: number;
-  pace: number;
 }
 
 /** Class slug of a why (TODO-TABLE-04): "failed 2×" -> `is-failed`, "timed out" -> `is-timed-out`, "not run" -> none. */
@@ -178,7 +177,7 @@ export function computeLeft(
   const toRun = out.filter((x) => x.kind !== 'awaiting-score');
   // Effort: tasks to run, each one the setup already failed on counting extra (up to 3 more)
   const effort = toRun.reduce((s, x) => s + 1 + Math.min(x.fails, 3), 0);
-  return { tasks: out, toRun: toRun.length, failed, awaiting, est, unknown, effort, pace };
+  return { tasks: out, toRun: toRun.length, failed, awaiting, est, unknown, effort };
 }
 
 // ---- Entries, ordering, text ----
