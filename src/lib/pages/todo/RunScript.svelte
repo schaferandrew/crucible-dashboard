@@ -9,7 +9,13 @@
   let command = $state<string | null>(null);
   let loading = $state(false);
   let error = $state('');
-  let copyStatus = $state('');
+  let copyFeedback = $state<{ copied: boolean } | null>(null);
+
+  $effect(() => {
+    if (!copyFeedback?.copied) return;
+    const timeout = window.setTimeout(() => (copyFeedback = null), 3000);
+    return () => window.clearTimeout(timeout);
+  });
 
   async function show(event: Event) {
     if (!(event.currentTarget as HTMLDetailsElement).open || loading || command) return;
@@ -46,9 +52,9 @@
     if (!command) return;
     try {
       await navigator.clipboard.writeText(command);
-      copyStatus = 'Copied';
+      copyFeedback = { copied: true };
     } catch {
-      copyStatus = 'Select the command to copy it manually.';
+      copyFeedback = { copied: false };
     }
   }
 </script>
@@ -57,9 +63,41 @@
   <summary>Show Crucible script</summary>
   {#if command}
     <p class="muted">Run this with the hardware and model configuration shown for this setup.</p>
-    <pre><code>{command}</code></pre>
-    <button type="button" onclick={copy}>Copy script</button>
-    <span role="status">{copyStatus}</span>
+    <div class="script">
+      <div class="toolbar">
+        <span class="language">Shell</span>
+        <span class="confirmation" role="status">
+          {#if copyFeedback?.copied}<span>Copied</span>{/if}
+        </span>
+        <button type="button" aria-label="Copy script" title="Copy script" onclick={copy}>
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+            focusable="false"
+          >
+            {#if copyFeedback?.copied}
+              <path d="m5 12 4 4L19 6" />
+            {:else}
+              <rect x="8" y="3" width="8" height="4" rx="1" />
+              <path d="M16 5h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2" />
+            {/if}
+          </svg>
+        </button>
+      </div>
+      <pre><code>{command}</code></pre>
+    </div>
+    <div role="status">
+      {#if copyFeedback && !copyFeedback.copied}
+        <p class="copy-error">Clipboard unavailable. Select and copy the command manually.</p>
+      {/if}
+    </div>
   {:else if error}
     <p role="status">{error}</p>
   {:else if loading}
@@ -75,11 +113,66 @@
   summary {
     cursor: pointer;
   }
+  .script {
+    margin-top: var(--space-2);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    background: var(--surface-2);
+    font-weight: 400;
+  }
+  .toolbar {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    padding: var(--space-1) var(--space-1) var(--space-1) var(--space-3);
+    border-bottom: 1px solid var(--border);
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    background: var(--tray);
+  }
+  .language {
+    margin-inline-end: auto;
+    color: var(--muted);
+    font-size: var(--text-xs);
+    font-weight: 600;
+  }
+  .confirmation span {
+    display: block;
+    padding: var(--space-1) var(--space-2);
+    border-radius: var(--radius-pill);
+    background: var(--good-soft);
+    color: var(--good);
+    font-size: var(--text-xs);
+    font-weight: 600;
+  }
+  button {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius);
+    background: transparent;
+    color: var(--fg);
+  }
+  button:hover,
+  button:focus-visible {
+    background: var(--surface);
+  }
   pre {
+    margin: 0;
+    padding: var(--space-3);
+    color: var(--fg);
+    font: var(--text-sm) / var(--leading) var(--mono);
     white-space: pre-wrap;
     overflow-wrap: anywhere;
-    padding: var(--space-2);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
+  }
+  code {
+    font: inherit;
+  }
+  .copy-error {
+    margin: var(--space-2) 0 0;
+    color: var(--bad);
   }
 </style>
