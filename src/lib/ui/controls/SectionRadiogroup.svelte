@@ -69,12 +69,14 @@
   .seg {
     display: inline-flex;
     flex-wrap: wrap;
-    justify-self: start;
-    padding: 3px;
+    justify-self: var(--segment-justify, start);
+    min-height: var(--field-control-height, auto);
+    padding: var(--segment-block-padding, 3px) 3px;
     background: var(--tray);
     border-radius: var(--radius);
   }
   .seg button {
+    flex: var(--segment-flex, 0 1 auto);
     background: none;
     border: 0;
     border-radius: var(--radius-sm);

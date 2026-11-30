@@ -32,7 +32,8 @@
   import ResponsiveTable from '$lib/ui/tables/ResponsiveTable.svelte';
   import SectionRadiogroup from '$lib/ui/controls/SectionRadiogroup.svelte';
   import SelectField from '$lib/ui/controls/SelectField.svelte';
-  import SuiteBar from '$lib/ui/controls/SuiteBar.svelte';
+  import SuiteNotes from '$lib/ui/controls/SuiteNotes.svelte';
+  import SuiteSelect from '$lib/ui/controls/SuiteSelect.svelte';
   import type { Column } from '$lib/ui/tables/table';
 
   import type { PageData } from '../../../routes/todo/$types';
@@ -118,15 +119,13 @@
 
 {#if st.failure}<p class="banner bad" role="alert">{st.failure}</p>{/if}
 
-<SuiteBar
-  index={st.index}
-  meta={data.meta}
-  suite={st.suite}
-  onsuite={(s: SuiteId) => st.setSuite(s)}
-  unknown={st.unknownSuite}
-/>
+<div class="filters">
+  {#if data.meta.suites.length > 1}
+    <div class="suite-filter">
+      <SuiteSelect meta={data.meta} value={st.suite} onchange={(suite: SuiteId) => st.setSuite(suite)} />
+    </div>
+  {/if}
 
-<section aria-label="Remaining tasks" class:loading={st.loading} aria-busy={st.loading}>
   {#if st.choices.length > 1}
     <SectionRadiogroup
       id="todo-mode"
@@ -147,7 +146,10 @@
       />
     </div>
   {/if}
+</div>
+<SuiteNotes index={st.index} meta={data.meta} unknown={st.unknownSuite} />
 
+<section aria-label="Remaining tasks" class:loading={st.loading} aria-busy={st.loading}>
   {#if !section}
     <Empty>{info.suite.name} has no sections with scored tasks yet.</Empty>
   {:else if !built}
@@ -284,10 +286,33 @@
   section.loading {
     opacity: 0.6;
   }
+  .filters {
+    --field-control-height: 2.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: start;
+    gap: var(--space-4);
+    max-width: 47.5rem;
+  }
+  .suite-filter {
+    flex: 1 1 10rem;
+    min-width: 0;
+  }
   .hardware-filter {
-    max-width: 28rem;
-    margin-top: var(--space-3);
-    margin-bottom: var(--space-3);
+    flex: 1.55 1 13rem;
+    min-width: 0;
+  }
+  @media (max-width: 639px) {
+    .filters {
+      --field-control-height: 2.75rem;
+      --select-font-size: var(--text-md);
+      --segment-justify: stretch;
+      --segment-flex: 1 1 0;
+      --segment-block-padding: 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-3);
+    }
   }
   .controls {
     display: flex;
