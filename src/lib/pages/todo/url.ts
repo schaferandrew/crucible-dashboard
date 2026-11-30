@@ -1,6 +1,4 @@
-// The todo page's URL codec (TODO-URL-01..04): `?suite=<id>&mode=<id>&sort=<key>&all=1`. The page keeps no
-// Combined and no filters (OQ-08), so this is the whole state. Same parameter names as the old hash.
-// Pure: never throws, and anything unreadable falls back to its default.
+// The to-do page URL codec. Unreadable parameters fall back to their defaults.
 
 import { SORT_KEYS, type SortKey } from './shape';
 
@@ -11,6 +9,7 @@ export interface TodoUrl {
   mode: string | null;
   sort: SortKey;
   all: boolean;
+  hardware: string | null;
 }
 
 function decode(v: string): string {
@@ -41,6 +40,7 @@ export function parseTodoUrl(search: string): TodoUrl {
     mode: p.get('mode') || null,
     sort: (SORT_KEYS as readonly string[]).includes(sort) ? (sort as SortKey) : 'easiest',
     all: p.get('all') === '1',
+    hardware: p.get('hw') || null,
   };
 }
 
@@ -52,5 +52,6 @@ export function todoSearch(s: TodoUrl, currentSuite: string): string {
   if (s.mode) add('mode', s.mode);
   if (s.sort !== 'easiest') add('sort', s.sort);
   if (s.all) parts.push('all=1');
+  if (s.hardware) add('hw', s.hardware);
   return parts.join('&');
 }

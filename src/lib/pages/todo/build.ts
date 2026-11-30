@@ -7,9 +7,11 @@ import {
   buildRows,
   rowLabel,
   sectionView,
+  type Candidate,
   type RowStats,
   type SectionView,
 } from '$lib/core/scoring';
+import { facetLabel, facetValue } from '$lib/core/scope';
 import type { SuiteIndex } from '$lib/core/types';
 import { computeLeft, type Entry, type TaskLite, type TaskTimes } from './shape';
 
@@ -56,20 +58,33 @@ export interface TodoBuild {
   entries: Entry<RowStats>[];
 }
 
-/**
- * Candidates: with `all`, every setup of the section with at least one counted run; otherwise each
- * leaderboard row's best setup, with no filters (TODO-DATA-01). An entry exists only for a candidate with
- * at least one scored task left (TODO-DATA-02).
- */
-export function buildTodo(index: SuiteIndex, section: string, all: boolean, times: TaskTimes): TodoBuild {
+export function hardwareChoices(index: SuiteIndex, section: string): SectionChoice[] {
+  const options = new Map<string, string>();
+  for (const { first } of sectionView(index, section).candidates()) {
+    const id = facetValue(first, 'hw');
+    if (id && !options.has(id)) options.set(id, facetLabel(index, 'hw', id, first));
+  }
+  return [...options].map(([id, label]) => ({ id, label })).sort((a, b) => a.label.localeCompare(b.label));
+}
+
+/** A candidate is listed only when it has at least one scored task left. */
+export function buildTodo(
+  index: SuiteIndex,
+  section: string,
+  all: boolean,
+  times: TaskTimes,
+  hardware: string | null = null,
+): TodoBuild {
   const view = sectionView(index, section);
   const tasks = sectionTasks(view);
+  const matches = ({ first }: Candidate) => !hardware || facetValue(first, 'hw') === hardware;
   const stats: RowStats[] = all
     ? view
         .candidates()
+        .filter(matches)
         .map((c) => view.stats(c))
         .filter((s) => s.runs > 0)
-    : buildRows(index, view);
+    : buildRows(index, view, matches);
   const entries: Entry<RowStats>[] = [];
   for (const s of stats) {
     const left = computeLeft(s.setup.id, tasks, cellsOf(index, s.setup.id), times);
