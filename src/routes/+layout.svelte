@@ -264,9 +264,6 @@
       padding-top: calc(44px + var(--controls-top));
       padding-bottom: 0;
     }
-    main {
-      padding-top: calc(44px + var(--space-4) + var(--space-4) + env(safe-area-inset-top, 0px));
-    }
   }
   @media (width < 768px) {
     .foot {
