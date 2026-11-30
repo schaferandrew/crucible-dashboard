@@ -65,13 +65,13 @@
     pointer-events: none;
   }
   select {
-    min-height: 2.5rem;
+    min-height: var(--field-control-height, 2.5rem);
     width: 100%;
     border: 1px solid var(--border-strong);
     border-radius: var(--radius);
     padding: 0.3rem 0.6rem;
     background: var(--surface);
-    font-size: var(--text-sm);
+    font-size: var(--select-font-size, var(--text-sm));
   }
   .with-icon {
     padding-inline-start: var(--space-6);
