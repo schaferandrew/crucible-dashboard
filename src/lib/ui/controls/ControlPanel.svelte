@@ -426,7 +426,7 @@
   <SuiteNotes {index} {meta} unknown={unknownSuite} />
 
   <!-- Info modal -->
-  <Modal open={showInfoModal} title="How Crucible runs tasks">
+  <Modal open={showInfoModal}>
     <div class="modal-header">
       <h2>How Crucible runs tasks</h2>
       <button type="button" class="close-btn" aria-label="Close (Esc)" onclick={closeInfoModal}>

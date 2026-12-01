@@ -4,18 +4,17 @@
 
   let {
     open,
-    title = '',
     children,
   }: {
     open: boolean;
-    title?: string;
     children?: Snippet;
   } = $props();
 
-  let dialog: HTMLDialogElement | null = $state(null);
-  let previousFocus: HTMLElement | null = $state(null);
-  let firstFocusable: HTMLElement | null = $state(null);
-  let lastFocusable: HTMLElement | null = $state(null);
+  // State variables - using Svelte runes mode pattern like FacetMenu.svelte
+  let dialog: HTMLDialogElement | undefined = $state();
+  let previousFocus: HTMLElement | undefined = $state();
+  let firstFocusable: HTMLElement | undefined = $state();
+  let lastFocusable: HTMLElement | undefined = $state();
 
   // Handle opening/closing via effect
   $effect(() => {
@@ -37,7 +36,6 @@
         const buttons = dialog.querySelectorAll('button');
         firstFocusable = buttons[0]! as HTMLElement;
         lastFocusable = buttons[buttons.length - 1]! as HTMLElement;
-        firstFocusable?.focus();
       }
     }, 0);
   }
@@ -46,7 +44,9 @@
     if (dialog) {
       dialog.close();
       document.body.style.overflow = '';
-      setTimeout(() => previousFocus?.focus(), 0);
+      setTimeout(() => {
+        previousFocus?.focus();
+      }, 0);
     }
   }
 
@@ -65,7 +65,9 @@
           lastFocusable.focus();
         } else if (!event.shiftKey && activeElement === lastFocusable) {
           event.preventDefault();
-          firstFocusable?.focus();
+          if (firstFocusable) {
+            firstFocusable.focus();
+          }
         }
       }
     };
@@ -79,7 +81,6 @@
   <button type="button" class="modal-backdrop" aria-label="Close modal" onclick={() => closeDialog()}></button>
   <div class="modal-container">
     <dialog bind:this={dialog} class="modal" aria-modal="true">
-      {#if title}<h2 class="modal-title">{title}</h2>{/if}
       <div class="modal-content">
         {@render children?.()}
       </div>
@@ -129,16 +130,8 @@
     flex-direction: column;
   }
 
-  .modal-title {
-    margin: 0 0 var(--space-3) 0;
-    font-size: var(--text-lg);
-  }
-
   .modal-content {
-    flex: 1;
     font-size: var(--text-sm);
-    max-height: 60vh;
-    overflow-y: auto;
   }
 
   dialog::backdrop {
