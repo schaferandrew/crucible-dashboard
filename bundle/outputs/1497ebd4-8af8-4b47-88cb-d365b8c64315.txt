@@ -1,0 +1,3 @@
+Reasoning: The current date is Tuesday, September 1, 2026 (America/Chicago), so I checked today at 3:30 PM. Your only event around that time is a "Design review" from 2:00 PM to 3:30 PM. It ends exactly at 3:30 PM, and the free/busy check shows no busy time after 15:30, so you're free at 3:30 PM.
+
+ANSWER: free
