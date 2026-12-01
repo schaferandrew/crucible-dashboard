@@ -175,10 +175,10 @@
     help you prepare the ZIP. Attach one ZIP in the GitHub issue form. The issue and ZIP are public.
   </p>
   <p>
-    GitHub Actions reproduces scores with the dashboard’s pinned Crucible release. Submit runs whose scores
-    can be reproduced from the final answer. Runs that need workspace files, hidden tests, or session evidence
-    cannot be verified from the current ZIP format. The bot opens a PR only if every run verifies. If
-    verification fails, it explains why on the issue so you can update the ZIP and retry.
+    GitHub Actions reproduces scores with the dashboard’s pinned Crucible release. Keep the original workspace
+    and session files when packaging Agentic runs, and review any evidence included in the ZIP. The bot opens
+    a PR only if every run verifies. The PR contains the runs, outputs, and reproduced scores. If verification
+    fails, it explains why on the issue so you can update the ZIP and retry.
   </p>
   <a
     class="submit-results"

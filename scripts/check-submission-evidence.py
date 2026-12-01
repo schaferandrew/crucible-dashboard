@@ -1,0 +1,82 @@
+"""Exercise evidence ZIPs from the current packager against the dashboard importer."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import shutil
+import sys
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from zipfile import ZipFile
+
+from crucible import graders, runrecord, submit, versioning, workspace
+from tests.records import run_meta, write_run
+
+from import_submission import import_zip
+
+
+def check(all_graders: bool = False) -> None:
+    with TemporaryDirectory() as folder:
+        root = Path(folder)
+        runs = []
+        hidden = sorted(path.parent.name for path in graders.GRADERS_DIR.glob("*/grader.yaml")) if all_graders else [
+            "php-booking-to-ruby", "js-to-typescript-port",
+        ]
+        names = ["calendar-free-at-330", "two-calendar-slots-json", "login-recovery", *hidden]
+        for index, name in enumerate(names, 1):
+            prompt = workspace.load_task(name)
+            uuid = f"10000000-0000-4000-8000-{index:012d}"
+            record = run_meta(name, run_uuid=uuid)
+            record["task"].update(versioning.task_identity(prompt))
+            record["harness"]["id"] = "pi"
+            answer = "ANSWER: free" if name == "calendar-free-at-330" else "FAILURE: wrong password"
+            run = write_run(root / name, record, answer)
+            runs.append(run)
+            state = run / "workspace"
+            state.mkdir()
+            if name == "calendar-free-at-330":
+                tool = next(c for c in prompt["checks"] if c["type"] == "tool_calls")["items"][0]["tool"]
+                runrecord.write_json(run / "session.json", [{"type": "toolCall", "name": tool, "args": {}}])
+            elif name == "two-calendar-slots-json":
+                (state / "slots.json").write_text('{"slots": []}')
+            elif name == "login-recovery":
+                workspace._copy_into(workspace.REPOS_DIR / prompt["repo"], state, contents_only=True)
+                for fixture in workspace.fixture_names(prompt):
+                    workspace._copy_into(workspace.FIXTURES_DIR / fixture, state)
+                audit = state / ".crucible" / "audit.jsonl"
+                audit.parent.mkdir(exist_ok=True)
+                previous = "genesis"
+                with audit.open("w") as output:
+                    for seq, event in enumerate(("login_failed", "reset_requested", "password_reset",
+                                                 "login_success", "dashboard_ok"), 1):
+                        line = json.dumps({"seq": seq, "prev": previous, "event": event,
+                                           "user": "testuser", "session": "test-session"})
+                        output.write(line + "\n")
+                        previous = hashlib.sha256(line.encode()).hexdigest()
+            else:
+                if prompt.get("repo"):
+                    shutil.copytree(workspace.REPOS_DIR / prompt["repo"], state, dirs_exist_ok=True)
+                shutil.copytree(graders.GRADERS_DIR / name / "solution", state, dirs_exist_ok=True)
+
+        zip_path = root / "results.zip"
+        assert submit.package(runs, zip_path) == len(names)
+        with ZipFile(zip_path) as archive:
+            members = archive.namelist()
+            assert any(name.endswith("/workspace/slots.json") for name in members)
+            assert any(name.endswith("/workspace/.crucible/audit.jsonl") for name in members)
+            assert not any(name.endswith("/session.json") or "/.git/" in name for name in members)
+        target = root / "bundle"
+        target.mkdir()
+        result = import_zip(zip_path, target, "contributor")
+        assert result.added == result.scores_added == len(names)
+        assert {entry.name for entry in target.iterdir()} == {"runs", "outputs", "scores"}
+        for index in range(3, len(names) + 1):  # audit replay and hidden graders
+            score, = target.glob(f"scores/*/10000000-0000-4000-8000-{index:012d}.*.json")
+            assert runrecord.read_json(score)["score"] == 10.0, score
+        assert import_zip(zip_path, target, "contributor").added == 0
+        print("Replayed tool calls, workspace file, audit and seeded state, pytest/Ruby, and Vitest.")
+
+
+if __name__ == "__main__":
+    check(all_graders="--all-graders" in sys.argv[1:])

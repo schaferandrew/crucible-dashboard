@@ -27,7 +27,7 @@ jobs:
       (contains(github.event.issue.labels.*.name, 'community-results') &&
       (github.event.action != 'labeled' || github.event.label.name == 'community-results'))
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 60
     steps:
       - name: Get bot token
         id: bot

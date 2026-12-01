@@ -46,6 +46,12 @@ jobs:
             --site-data "$RUNNER_TEMP/submission-site-data" \
             --fixture-out "$RUNNER_TEMP/crucible-results-smoke.zip"
 
+      - name: Reproduce scores from evidence ZIPs
+        env:
+          PYTHONPATH: .ci/crucible
+        run: |
+          uv run --project .ci/crucible python scripts/check-submission-evidence.py
+
       - name: Upload the synthetic results ZIP
         uses: actions/upload-artifact@v4
         with:

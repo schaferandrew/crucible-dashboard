@@ -12,10 +12,11 @@ until the bot posts a review PR or an error. From the CLI, use `crucible submit 
 find a batch, then run `crucible submit --batch BATCH_ID`. If the benchmark used
 `--output DIR`, add `--runs DIR`. To package older results saved in a dedicated output directory,
 use `crucible submit --from-directory DIR`. Repeated `--run PATH` remains available for hand-picked
-runs from mixed results. Use that selection to keep runs requiring workspace files, hidden tests,
-or session evidence out of the ZIP you submit for verification.
+runs from mixed results. Keep the original workspace and session files for Agentic runs. The
+updated packager includes selected workspace files, audit logs, and normalized tool-call summaries
+when the task rubric uses them.
 
-Review the ZIP's outputs before uploading. Attach exactly one ZIP (up to 20 MiB) in the form's
+Review the ZIP's outputs and evidence before uploading. Attach exactly one ZIP (up to 20 MiB) in the form's
 **Results ZIP** field, wait for the upload to finish, and leave only the attachment link in that
 field. The issue and attachment are public. After a maintainer merges the review PR, the dashboard
 publishes the runs and reproduced scores on its next deployment.
@@ -38,9 +39,14 @@ task and rubric. Every account follows the same checks. The review PR contains s
 by the verifier. Any score claimed in the ZIP must match the reproduced score and rubric.
 Metrics and model execution are self-reported.
 
-The verifier handles deterministic rubrics that can be evaluated from the final answer.
-Tasks requiring workspace files, hidden graders, or session evidence cannot currently be verified
-from a results ZIP. If any run fails verification, the workflow labels the issue
+The verifier handles deterministic final-answer checks, workspace and tool-call checks, and
+hidden graders. Hidden graders run in an offline container using the pinned Crucible tasks and
+seeded dependencies. The dashboard bundle gets only runs, outputs, and reproduced scores. The
+evidence stays in the public issue attachment. Reproducing a score establishes how the pinned
+rubric scored the submitted evidence. Model execution and evidence origin are self-reported.
+Retired tasks without a deterministic rubric cannot be scored by the bot.
+
+If any run fails verification, the workflow labels the issue
 `verification-failed`, explains the failure, and leaves the issue open without creating a PR.
 A temporary workflow error is marked `verification-retryable`.
 
@@ -49,7 +55,7 @@ reproduce missing scores for already-published runs. The import preserves existi
 
 ## Model corrections
 
-Submission archives accept run, score and output files. Bundles containing
+Submission archives accept run, score, output and rubric evidence files. Bundles containing
 `corrections.json`, registry data or other configuration are rejected. Model IDs stay as recorded
 in the imported run, so their content hashes remain valid.
 
