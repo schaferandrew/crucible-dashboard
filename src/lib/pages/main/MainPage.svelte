@@ -75,28 +75,8 @@
     sections and sorted into tiers of difficulty. Play around, I think you'll be surprised by the performance
     of these small models.
   </p>
-  <p class="muted">Everything below was created and written by or with the help of AI.</p>
-  <p>
-    Crucible runs the same real-world prompts in {info.modes.length || 2} separate sections, each ranked on its
-    own{#if info.hasCombined}, with a {info.combinedLabel} view that adds them together{/if}.
-    {#each info.modes as m (m.id)}
-      {@const areas = info.catalog.areas
-        .filter((a) => a.mode === null || a.mode === m.id)
-        .filter((a) => m.areas.length === 0 || m.areas.includes(a.id))
-        .map((a) => a.label.toLowerCase())}
-      <strong>{m.label || cap(m.id)}</strong> tasks{areas.length ? ` (${areas.join(', ')})` : ''}: {m.blurb}{m
-        .harnesses.length > 1
-        ? ', harness: ' + m.harnesses.join(' or ')
-        : ''}.{SP}
-    {/each}
-    Each run is scored 0&ndash;10 by automatic checks or hidden tests. Tasks come in tiers:
-    {#each info.tiers as t, i (t.id)}
-      <strong>{t.label}</strong> ({t.blurb}{t.role === 'gate' && !t.blurb.includes('gate')
-        ? ', pass or fail'
-        : t.role === 'headline' && !t.blurb.includes('headline')
-          ? ', the headline score'
-          : ''}){i < info.tiers.length - 1 ? ',' : '.'}{SP}
-    {/each}
+  <p class="muted">
+    Everything below was created and written by or with the help of AI.
     <a href={link('/about/')}>How Crucible works, and how to run it yourself &rarr;</a>
   </p>
 </PageHeader>

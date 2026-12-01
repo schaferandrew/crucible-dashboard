@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { onMount } from 'svelte';
+  
   // The one control panel every page uses (spec 6.3, data-model §1.2), bound to a DataContext.
   //
   //  - Section chips (Combined first), each with its task count.
@@ -20,6 +22,7 @@
   import { writeProvisional } from './prefs';
   import SuiteNotes from './SuiteNotes.svelte';
   import SuiteSelect from './SuiteSelect.svelte';
+  import { link } from '$lib/paths';
 
   /** The facets a panel offers by default. A page can pass fewer or more (`maker`, `model`, `provider`, `deployment`). */
   const DEFAULT_DIMS: Dim[] = [
@@ -180,6 +183,13 @@
   let openId: string | null = $state(null);
   let root: HTMLElement | undefined = $state();
 
+  // Modal state for info icon in header
+  let showInfoModal = $state(false);
+  let dialog: HTMLDialogElement | null = null;
+  let previousFocus: HTMLElement | null = null;
+  let firstFocusable: HTMLElement | null = null;
+  let lastFocusable: HTMLElement | null = null;
+
   function setFilter(dim: Dim, values: string[]) {
     const filters = { ...ctx.filters };
     if (values.length) filters[dim] = new Set(values);
@@ -218,6 +228,51 @@
     if (openId && hit?.dataset.facet !== openId) openId = null;
   }
 
+  // Modal functions for info icon
+  function openInfoModal() {
+    previousFocus = document.activeElement as HTMLElement;
+    showInfoModal = true;
+    setTimeout(() => {
+      if (dialog) {
+        dialog.showModal();
+        document.body.style.overflow = 'hidden';
+        // First focusable is the close button in header
+        const buttons = dialog.querySelectorAll('button');
+        firstFocusable = buttons[0]! as HTMLElement;
+        // Last focusable is the last footer button (Close)
+        lastFocusable = buttons[buttons.length - 1]! as HTMLElement;
+        // Also include the Learn More link and Upload button in focus order
+        const learnMoreLink = dialog.querySelector('.modal-link a') as HTMLElement;
+        if (learnMoreLink) {
+          lastFocusable = learnMoreLink;
+        }
+        firstFocusable?.focus();
+      }
+    }, 0);
+  }
+
+  function closeInfoModal() {
+    showInfoModal = false;
+    document.body.style.overflow = '';
+    setTimeout(() => previousFocus?.focus(), 0);
+  }
+
+  function handleTabKey(event: KeyboardEvent) {
+    if (event.key === 'Escape' && showInfoModal) {
+      event.preventDefault();
+      closeInfoModal();
+    } else if (event.key === 'Tab' && dialog?.open && firstFocusable && lastFocusable) {
+      const activeElement = document.activeElement as HTMLElement;
+      if (event.shiftKey && activeElement === firstFocusable) {
+        event.preventDefault();
+        lastFocusable.focus();
+      } else if (!event.shiftKey && activeElement === lastFocusable) {
+        event.preventDefault();
+        firstFocusable?.focus();
+      }
+    }
+  }
+
   const chips = $derived(
     DIMS.filter((d) => !pinned.includes(d)).flatMap((dim) =>
       [...(ctx.filters[dim] ?? [])].map((value) => ({
@@ -230,6 +285,11 @@
 </script>
 
 <svelte:window onclick={closeOnOutside} />
+
+{onMount(() => {
+  window.addEventListener('keydown', handleTabKey);
+  return () => window.removeEventListener('keydown', handleTabKey);
+})}
 
 <section class="panel" aria-label={label} bind:this={root}>
   <div class="row primary">
@@ -248,6 +308,20 @@
       >
         Filters ({nOn} on) <span aria-hidden="true">{open ? '▴' : '▾'}</span>
       </button>{/if}
+    <button
+      type="button"
+      class="info-btn"
+      title="Learn more about how Crucible works"
+      onclick={() => openInfoModal()}
+      aria-label="Learn more about how Crucible runs tasks"
+    >
+      <!-- Info icon SVG -->
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"></circle>
+        <line x1="12" y1="16" x2="12" y2="12"></line>
+        <line x1="12" y1="8" x2="12.01" y2="8"></line>
+      </svg>
+    </button>
   </div>
   {#if hint}<p class="hint muted">{hint}</p>{/if}
 
@@ -394,9 +468,59 @@
     {/if}
   </div>
   <SuiteNotes {index} {meta} unknown={unknownSuite} />
+
+  <!-- Info modal -->
+  {#if showInfoModal}
+    <button type="button" class="modal-backdrop" aria-label="Close modal" onclick={closeInfoModal}></button>
+    <div class="modal-container" role="presentation">
+      <dialog bind:this={dialog} class="modal" aria-label="How Crucible runs tasks" aria-modal="true" inert={!showInfoModal}>
+        <div class="modal-header">
+          <h2>How Crucible runs tasks</h2>
+          <button type="button" class="close-btn" aria-label="Close (Esc)" onclick={closeInfoModal}>
+            <!-- Close X SVG -->
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+        <div class="modal-body">
+          <p>Crucible runs the same real-world prompts in multiple separate sections, each ranked on its own.</p>
+          <p>Each run is scored 0–10 by automatic checks or hidden tests. Tasks come in tiers of difficulty: Spark (the basics), Temper (everyday work), Forge (frontier-level work).</p>
+        </div>
+        <p class="modal-link"><a href={link('/about/')} target="_blank" rel="noopener">Learn more about Crucible &rarr;</a></p>
+        <div class="modal-footer">
+          <button type="button" class="btn-primary" onclick={() => window.open('https://github.com/schaferandrew/crucible/issues/new', '_blank')}>Upload</button>
+          <button type="button" class="btn-secondary" onclick={closeInfoModal}>Close</button>
+        </div>
+      </dialog>
+    </div>
+  {/if}
 </section>
 
 <style>
+  /* Info button in header */
+  .info-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    margin-left: auto;
+  }
+
+  .info-btn svg {
+    color: var(--muted);
+    transition: color 0.2s;
+  }
+
+  .info-btn:hover svg,
+  .info-btn:focus svg {
+    color: var(--fg);
+  }
+
   .panel {
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
@@ -541,5 +665,135 @@
       padding: 0.3rem 0.4rem;
       font-size: var(--text-xs);
     }
+  }
+
+  /* Modal styles */
+  .modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    cursor: pointer;
+  }
+
+  .modal-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1001;
+    pointer-events: none;
+  }
+
+  .modal-container > * {
+    pointer-events: auto;
+  }
+
+  .modal {
+    max-width: 60rem;
+    width: 90%;
+    padding: var(--space-4);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    border: none;
+    box-shadow: var(--shadow);
+    max-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    pointer-events: auto;
+  }
+
+  .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--space-3);
+  }
+
+  .modal-header h2 {
+    margin: 0;
+    font-size: var(--text-lg);
+  }
+
+  .close-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+  }
+
+  .close-btn:hover {
+    color: var(--fg);
+  }
+
+  .modal-body {
+    flex: 1;
+    font-size: var(--text-sm);
+    max-height: 60vh;
+    overflow-y: auto;
+  }
+
+  .modal-link {
+    margin-top: var(--space-3);
+    font-size: var(--text-sm);
+  }
+
+  .modal-link a {
+    color: var(--accent);
+    text-decoration: underline;
+    cursor: pointer;
+  }
+
+  .modal-link a:hover {
+    text-decoration: none;
+  }
+
+  .modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--space-2);
+    margin-top: var(--space-3);
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--border);
+  }
+
+  .btn-secondary {
+    background: none;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    padding: 0.5rem 1rem;
+    font-size: var(--text-sm);
+    cursor: pointer;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    background: var(--accent-fill);
+    color: var(--on-accent);
+    border: none;
+    border-radius: var(--radius);
+    padding: 0.5rem 1rem;
+    font-size: var(--text-sm);
+    cursor: pointer;
+  }
+
+  .btn-primary:hover {
+    background: var(--accent);
+  }
+
+  dialog::backdrop {
+    background: transparent;
   }
 </style>
