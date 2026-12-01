@@ -1,0 +1,27 @@
+Done. Here's a summary of the changes:
+
+**Deleted**
+- The entire `pages/` directory (`_app.tsx`, `_document.tsx`, `index.tsx`, `about.tsx`, `search.tsx`, `404.tsx`, `books/[slug].tsx`, `genres/[genre].tsx`, `api/books.ts`)
+
+**Created under `app/`**
+- `app/layout.tsx` — root layout replacing `_app.tsx` + `_document.tsx`; imports `globals.css` and wraps content in the shared `Layout` component
+- `app/page.tsx` — home page, statically generated (equivalent to `getStaticProps`)
+- `app/about/page.tsx` — about page, static
+- `app/search/page.tsx` — server wrapper exporting metadata + `Suspense` boundary
+- `app/search/SearchPage.tsx` — client component that fetches `/api/books` and filters by `q` using `useSearchParams` (equivalent to the old `useRouter()` behavior)
+- `app/books/[slug]/page.tsx` — dynamic server-rendered page (equivalent to `getServerSideProps`), calls `notFound()` for unknown slugs
+- `app/genres/[genre]/page.tsx` — static with `generateStaticParams` and `dynamicParams = false` (exact equivalent to `getStaticPaths` + `fallback: false`), calls `notFound()` for invalid genres
+- `app/not-found.tsx` — custom 404 page
+- `app/api/books/route.ts` — App Router route handler exporting `GET` plus explicit 405 handlers for other methods, preserving the same status codes and JSON responses
+
+**Updated components**
+- `components/Layout.tsx` — switched from `useRouter().pathname` (Pages Router) to `usePathname()` (`next/navigation`); added `"use client"`
+- `components/ShareLink.tsx` — switched from `useRouter().query.slug` to `useParams().slug` (`next/navigation`); added `"use client"`
+
+**Verification**
+- `npm test` passes (7/7)
+- `npm run build` succeeds
+- All URLs, titles, descriptions, navigation active states, and rendering modes (static/dynamic) are preserved
+
+**One minor difference**
+- The search page now requires a `Suspense` boundary around the client component that uses `useSearchParams`; this is an App Router requirement, but the rendered HTML and runtime behavior remain identical to before.

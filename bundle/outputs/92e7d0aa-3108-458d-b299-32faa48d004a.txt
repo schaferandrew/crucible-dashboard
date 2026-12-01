@@ -1,0 +1,47 @@
+1. Monthly compounding:  
+   \[
+   A = 5000\left(1+\frac{0.04}{12}\right)^{12 \times 3}
+   = 5000(1.0033333333)^{36}
+   \approx 5636.35937
+   \]
+   Rounded to the cent: **$5,636.36**
+
+2. Add 10% waste:  
+   \[
+   1850 \times 1.10 = 2035 \text{ sq ft}
+   \]
+   Boxes needed:  
+   \[
+   2035 \div 23.5 \approx 86.5957
+   \]
+   Must buy whole boxes: **87 boxes**
+
+3. Gas needed:  
+   \[
+   412 \div 34 \approx 12.117647 \text{ gallons}
+   \]
+   Cost:  
+   \[
+   12.117647 \times 3.89 \approx 47.137647
+   \]
+   Rounded to the cent: **$47.14**
+
+4. Tip:  
+   \[
+   172.00 \times 0.18 = 30.96
+   \]
+   Total with tip:  
+   \[
+   186.40 + 30.96 = 217.36
+   \]
+   Split four ways:  
+   \[
+   217.36 \div 4 = 54.34
+   \]
+   Each person pays: **$54.34**
+
+ANSWERS
+1. $5,636.36
+2. 87 boxes
+3. $47.14
+4. $54.34

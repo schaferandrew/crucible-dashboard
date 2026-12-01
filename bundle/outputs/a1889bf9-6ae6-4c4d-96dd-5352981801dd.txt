@@ -1,0 +1,75 @@
+1. To calculate the future value of the savings account, we use the formula for compound interest: \( A = P \left(1 + \frac{r}{n}\right)^{nt} \), where \( A \) is the amount of money accumulated after n years, including interest, \( P \) is the principal amount (the initial amount of money), \( r \) is the annual interest rate (decimal), \( n \) is the number of times that interest is compounded per year, and \( t \) is the time the money is invested for in years.
+
+Here, \( P = 5000 \), \( r = 0.04 \), \( n = 12 \) (since it's compounded monthly), and \( t = 3 \).
+
+\[
+A = 5000 \left(1 + \frac{0.04}{12}\right)^{12 \times 3}
+\]
+
+\[
+A = 5000 \left(1 + 0.003333\right)^{36}
+\]
+
+\[
+A = 5000 \left(1.003333\right)^{36}
+\]
+
+Using a calculator:
+
+\[
+A \approx 5000 \times 1.126825 \approx 5634.13
+\]
+
+So, the savings account is worth approximately $5634.13 after 3 years.
+
+2. To find out how many boxes of flooring are needed, we first calculate the total area required, including the 10% extra for waste.
+
+\[
+\text{Total area} = 1850 \text{ sq ft} \times 1.10 = 2035 \text{ sq ft}
+\]
+
+Each box covers 23.5 sq ft, so the number of boxes needed is:
+
+\[
+\text{Number of boxes} = \frac{2035}{23.5} \approx 86.52
+\]
+
+Since you can't buy a fraction of a box, you need to round up to the next whole number, which is 87 boxes.
+
+3. To find out the cost of the gas, we first calculate the total miles driven and then the total gallons of gas used. Finally, we multiply by the price per gallon.
+
+\[
+\text{Total miles driven} = 412 \text{ miles}
+\]
+
+\[
+\text{Total gallons of gas} = \frac{412}{34} \approx 12.12 \text{ gallons}
+\]
+
+\[
+\text{Cost of gas} = 12.12 \times 3.89 \approx 47.44
+\]
+
+So, the gas cost is approximately $47.44.
+
+4. First, calculate the tip amount on the pre-tax amount:
+
+\[
+\text{Tip amount} = 172 \times 0.18 = 30.96
+\]
+
+\[
+\text{Total cost} = 172 + 30.96 = 202.96
+\]
+
+\[
+\text{Cost per person} = \frac{202.96}{4} = 50.74
+\]
+
+So, each person pays approximately $50.74.
+
+ANSWERS
+1. 5634.13
+2. 87
+3. 47.44
+4. 50.74

@@ -1,0 +1,50 @@
+**Reasoning**
+
+1. **Color of chair 1**  
+   Clue 3 says the person who likes green sits in chair 1.  
+   → Chair 1’s color = **green**.
+
+2. **Dave’s color**  
+   Clue 5: Dave likes red.  
+   → Dave’s color = **red**.
+
+3. **Carol’s color and relative position**  
+   Clue 4: Carol likes yellow and sits somewhere to the right of the person who likes red.  
+   → Carol’s color = **yellow**.  
+   The only “person who likes red” is Dave, so Dave must sit to the left of Carol.
+
+4. **Remaining color**  
+   The four colors are red, blue, green, yellow.  
+   We already have: green (chair 1), red (Dave), yellow (Carol).  
+   The only color left for the remaining person is **blue**.
+
+5. **Who likes blue?**  
+   The only people left who could like blue are Alice and Bob (Dave is red, Carol yellow).  
+   Clue 1: “Alice sits immediately to the left of the person who likes blue.”  
+   Alice cannot be the one who likes blue (she would have to sit left of herself).  
+   → **Bob** must be the one who likes blue.
+
+6. **Assigning chairs**  
+   - Chair 1: green → must be Alice (the only person left who can have green).  
+   - Clue 1 now forces the blue‑liker to be immediately right of Alice → Bob sits in chair 2.  
+   - Remaining chairs are 3 and 4 for Dave (red) and Carol (yellow).  
+   - From step 3, Dave must be left of Carol → Dave in chair 3, Carol in chair 4.  
+   - Clue 2 (“Bob does not sit in chair 4”) is satisfied.
+
+All clues are now satisfied with a single arrangement:
+
+| Chair | Person | Color |
+|-------|--------|-------|
+| 1     | Alice  | green |
+| 2     | Bob    | blue  |
+| 3     | Dave   | red   |
+| 4     | Carol  | yellow |
+
+**Answer**
+
+Chair 1: Alice, green  
+Chair 2: Bob, blue  
+Chair 3: Dave, red  
+Chair 4: Carol, yellow  
+
+ANSWER: Dave

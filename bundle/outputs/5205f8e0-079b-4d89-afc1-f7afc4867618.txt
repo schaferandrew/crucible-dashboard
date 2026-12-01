@@ -1,0 +1,40 @@
+Everything passes. Here's a summary of what was changed:
+
+---
+
+## Summary
+
+### Files created under `app/` (App Router routes):
+
+| Route | File | Rendering |
+|-------|------|-----------|
+| `/` | `app/page.tsx` | Static (○) — prerendered at build time |
+| `/about` | `app/about/page.tsx` | Static (○) |
+| `/search` | `app/search/page.tsx` | Dynamic (ƒ) — per-request via `dynamic = "force-dynamic"`, client-side search via `components/SearchClient.tsx` |
+| `/books/[slug]` | `app/books/[slug]/page.tsx` | Dynamic (ƒ) — per-request, records view count. Calls `notFound()` for unknown slugs |
+| `/genres/[genre]` | `app/genres/[genre]/page.tsx` | SSG (●) — 3 pre-rendered pages (fiction, science, history) via `generateStaticParams` |
+| `/api/books` | `app/api/books/route.ts` | Dynamic (ƒ) — Route Handler with `GET` + method-unsupported handlers |
+| 404 | `app/not-found.tsx` | Static (○) — custom not-found page |
+| root layout | `app/layout.tsx` | Pass-through root layout (required by Next.js 14 App Router) |
+
+### Files changed:
+
+- **`components/Layout.tsx`** — Removed `useRouter()` from `next/router`. Now accepts optional `pathname` prop (defaults to `"/"`). Also imports `../styles/globals.css` since the old `_app.tsx` no longer exists.
+- **`components/ShareLink.tsx`** — Removed `useRouter()`. Now accepts `slug` prop directly.
+- **`components/SearchClient.tsx`** (new) — Client component (`"use client"`) containing the search page's interactive logic (fetching books via API, reading `?q=` from URL, filtering).
+
+### Files deleted:
+- Entire `pages/` directory (`_app.tsx`, `_document.tsx`, `index.tsx`, `404.tsx`, `about.tsx`, `search.tsx`, `books/[slug].tsx`, `genres/[genre].tsx`, `api/books.ts`)
+
+### Behaviours preserved:
+
+- **All URLs** work as before (home, books, genres, search, about, API)
+- **Rendering behaviour**: static pages stay static, dynamic pages stay dynamic
+- **Navigation** has the same active-link detection (`aria-current="page"`) via the `pathname` prop passed from each page
+- **API status codes**: 200 for success, 400 for unknown genre, 405 with `Allow: GET` for unsupported methods
+- **Book view counter** still records on every request (dynamic page)
+- **Same rendered HTML content** (titles, descriptions, links, layout)
+
+### Test results:
+- `npm test` — **7/7 passed** (all existing unit tests unchanged)
+- `npm run build` — **succeeds** with no errors

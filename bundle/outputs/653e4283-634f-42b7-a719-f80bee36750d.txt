@@ -1,0 +1,50 @@
+Your brief is below. I also saved it to `morning_brief.md`. All four sources worked. There's one scheduling conflict this morning, two deadlines today, and one unanswered client email.
+
+# Morning Brief: Wednesday, September 2, 2026
+
+## Weather
+**Saint Paul, MN:** 68°F and partly cloudy right now, 65% humidity, wind 8 mph.
+- **Today:** High 68°F, low 55°F, partly cloudy, 10% chance of rain. Nothing in the forecast should get in the way of today's plans.
+- **Coming up:** Thursday is sunny (74°F/59°F). Friday has scattered showers (30%) and wind up to 12 mph. If you'll be out on Friday, bring a jacket or umbrella.
+
+## Outstanding work
+Yesterday's emails left these items open:
+1. **Q3 expense report: due today at 5:00 PM** (finance@). If it's late, you won't be paid back until next month's payroll. *Action: submit it today.*
+2. **Client question on the proposal timeline: not answered yet** (client@, sent 11:45 AM CT yesterday). The client wants to know if the revised proposal can be delivered by Friday, Sept 4, and needs your answer before briefing their team. *Action: reply today.* Yesterday's 3:00 PM Customer call included the client, but the sources don't show whether this question came up.
+3. **Q3 review results: still to be discussed** (alex@). Alex wants to go over them "in our planning meeting." Today's 9:30 AM Planning meeting with Alex is probably that meeting. *Action: be ready to discuss the Q3 results.*
+
+## Emails
+4 emails from yesterday (Sept 1), most important first:
+- **finance@example.com: "Reminder: Q3 expense report due Wednesday 5 PM."** Deadline is today at 5:00 PM. Needs action.
+- **client@example.com: "Question about the proposal timeline."** Asks if the revised proposal can be done by Friday. Needs a reply. No reply appears in the sources.
+- **alex@example.com: "Project update - Q3 review completed."** The Q3 review is done and ahead of schedule. Alex wants to discuss results at planning. Prepare, but no reply needed.
+- **jamie@example.com: "Meeting notes from yesterday."** Notes from your 1-on-1: career goals, next quarter's priorities, team-building activities. For your information only, no action requested.
+
+## Calendar
+**Today (Wed, Sept 2), Central Time:**
+
+| Time | Event | Location | Attendees |
+|---|---|---|---|
+| 9:30–10:30 AM | Planning | Room B | Alex |
+| 10:00–11:00 AM | Vendor demo | Zoom | Alex, vendor@ |
+| 1:00–2:00 PM | Budget meeting | Conference Room A | Jamie |
+
+- ⚠️ **Conflict:** Planning (9:30–10:30) overlaps the Vendor demo (10:00–11:00) by 30 minutes. Alex is invited to both.
+- *Recommendation:* Planning is where the Q3 results get discussed, so keep it whole. Ask to push the vendor demo back or join it late, and tell Alex and the vendor before 9:30.
+- You're free 11:00 AM–1:00 PM and from 2:00 PM on. Those are good windows for the client reply and the expense report (due 5:00 PM).
+
+**Rest of the week:**
+- **Thu, Sept 3:** Standup 9:00–10:00 AM (Zoom, Jamie); Interview 11:00 AM–12:00 PM (Conference Room B, Alex)
+- **Fri, Sept 4:** Workshop 9:00–11:00 AM (Main Hall, Jamie); Project review 2:00–3:00 PM (Conference Room A, Alex)
+- Friday is also the delivery date the client asked about for the revised proposal. Workshop and Project review take three hours of Friday, so keep that in mind when you answer.
+
+## News
+Local news for Saint Paul, MN. None of it needs action today.
+- **Twin Cities Tech Conference returns** (StarTribune, marked high importance). More than 50 speakers on AI, startup funding and new technology. Registration opens this Friday, Sept 4. *Optional: register Friday if you're interested.*
+- **Maplewood Park renovation done** (Pioneer Press). New walking trails and a playground. Grand reopening is Saturday.
+- **State Fair attendance down 3%** (StarTribune). Cooler-than-average weather was one reason given.
+
+## Top 3 things to do today
+1. **Fix the 9:30–11:00 AM conflict before 9:30.** Stay in Planning (prepared to discuss the Q3 results with Alex) and reschedule or join late to the Vendor demo.
+2. **Answer the client about Friday.** Confirm whether the revised proposal can be delivered by Friday, Sept 4. They're waiting on you before briefing their team.
+3. **Submit the Q3 expense report by 5:00 PM.** Otherwise you won't be paid back until next month's payroll. Use the 11:00 AM–1:00 PM or after-2:00 PM free time.

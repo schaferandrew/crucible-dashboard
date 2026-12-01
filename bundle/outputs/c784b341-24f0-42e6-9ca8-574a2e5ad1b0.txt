@@ -1,0 +1,20 @@
+All six modules in `src/` are now `.ts` files and the `.js` originals are gone. The module names, exports and call signatures are unchanged. The new `tsconfig.json` has `strict` on, uses `bundler` resolution so imports work without a file extension, and sets `noEmit`. `npx tsc -p tsconfig.json` passes with no errors and `npm test` passes all 21 tests. There is no `any` and no `@ts-` comment; the only matches for "any" are in comments.
+
+To check that behaviour hadn't changed, I ran the old and new code side by side in a temporary test I've since deleted. It covered 1,643 CLI runs (normal and broken JSON files, odd flags, a bad `today`) plus a sequence of direct API calls. Output, exit codes, audit lines and saved JSON were identical in every case.
+
+**Where the types were not obvious:**
+
+- **Values the original only checks are truthy.** `category`, `borrower`, `retiredReason` and the file's `nextId` can hold a number, `true`, an array or an object. I typed them as `string | Unchecked`, where `Unchecked` means "any non-null value". Converting them to strings would have changed the saved JSON.
+- **`nextId` as a non-number.** The original adds 1 to whatever is in the file, so `"5"` becomes `"51"` and `true` becomes `2`. A small `plusOne` helper does the same.
+- **Copied crash messages.** Where the original crashes with a built-in JavaScript error, the port throws the same message itself:
+  - a file with a non-array `tools`: `(raw.tools || []).map is not a function`
+  - a file containing `null`: `Cannot read properties of null …`
+  - a non-string category in `list`: `cell.padEnd is not a function`
+  - a bare `--search` or `--tag` flag (which arrives as `true`): `text.toLowerCase is not a function`
+
+  `readProperty(value, key)` reads untrusted data and caught errors the way plain JavaScript would.
+- **Flags.** A flag is `string | true | undefined`, so `ToolQuery` accepts `true` (a bare `--status` gives `unknown status "true"`, and a bare `--days` counts as 1).
+- **`dueDate` can be null while a tool is loaned.** If `addDays` throws on a bad `today`, the status and borrower are already set, so the field is `string | null`. `returnTool` passes `String(tool.dueDate)`, which keeps the original's NaN days late.
+- **Events.** `ToolEvent` is a union you can narrow on `type`. The `returned` event's `borrower` has the tool's borrower type, because it is copied from the tool and not checked.
+- **`byCategory` is typed `Record<string, number>`, which isn't always true.** It is still a plain `{}`, so the original's oddities stay: a category named `constructor` counts as a string, and `__proto__` disappears.
+- **Two small rewrites of equal effect.** `byStatus` is now a literal with the three statuses in the same order. `STATUSES` is now marked `as const` (read-only in the types; nothing changes at runtime).

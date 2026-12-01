@@ -1,0 +1,98 @@
+{
+ "record": "run",
+ "format_version": 3,
+ "run_uuid": "6f7eccbd-d37f-4b84-91b4-a5d74cfdad35",
+ "run_path": "lmstudio_openai_gpt-oss-20b@reasoning-high/competition-math/20261119_192857",
+ "legacy_run_id": null,
+ "started_at": "2026-11-19T19:28:57.704027+00:00",
+ "ended_at": "2026-11-19T19:31:18.582280+00:00",
+ "elapsed_s": 140.08,
+ "task": {
+  "id": "competition-math",
+  "version": 1,
+  "rubric_version": 1,
+  "content_hash": "a5574ec7fbcf8a8a",
+  "rubric_hash": "f6ab32399662966b",
+  "alias": null
+ },
+ "harness": {
+  "id": "direct",
+  "version": null
+ },
+ "model": {
+  "id": "lmstudio/openai/gpt-oss-20b",
+  "base": "openai/gpt-oss-20b",
+  "publisher": "openai",
+  "artifact": "openai/gpt-oss-20b",
+  "format": "mlx",
+  "quant": "MXFP4",
+  "reasoning": {
+   "requested": "high",
+   "resolved": "high",
+   "resolved_source": "requested"
+  },
+  "context_loaded": 131072,
+  "variant_key": "openai/gpt-oss-20b|openai|mlx|mxfp4",
+  "display": "gpt-oss-20b · MXFP4",
+  "origin": {
+   "maker": "openai",
+   "base_repo": null,
+   "params": null,
+   "active_params": null,
+   "source": "lmstudio-key"
+  }
+ },
+ "endpoint": {
+  "where": "local",
+  "provider": "lmstudio",
+  "app": null,
+  "served_via": null,
+  "device": "Ironwood",
+  "upstream": null,
+  "resolved_model": null
+ },
+ "hardware": {
+  "key": "m1-pro-32gb",
+  "class": "apple_silicon",
+  "accelerators": [],
+  "system_memory_gb": 32.0,
+  "cpu": "Apple M1 Pro",
+  "offload": null,
+  "label": "Ironwood"
+ },
+ "outcome": {
+  "status": "completed",
+  "harness_status": "COMPLETE",
+  "returncode": 0,
+  "timed_out": false,
+  "invalid": null,
+  "leaks": []
+ },
+ "metrics": {
+  "tests_passed": null,
+  "tests_failed": null,
+  "tool_calls": null,
+  "tokens_in": 291,
+  "tokens_out": 5253,
+  "model_responses": 1,
+  "ttft_s": 1.747,
+  "ttft_avg_s": 1.747,
+  "response_time_avg_s": 140.081,
+  "output_tokens_per_s": 38.0,
+  "cost_usd": null,
+  "cost_source": null,
+  "reasoning_chars": 16317
+ },
+ "output_ref": "outputs/6f7eccbd-d37f-4b84-91b4-a5d74cfdad35.txt",
+ "provenance": {
+  "crucible_version": "2.2.0",
+  "crucible_commit": "da514f6",
+  "crucible_dirty": true,
+  "machine_id": "m_f554f42a74a5",
+  "machine_label": "Ironwood",
+  "source": "crucible-run",
+  "content_hash": "sha256:cd8e4f9e1b54cedb788fb8963b7e594dd73b731c5fe4675d05207b8b0c218b09",
+  "submitter": null,
+  "verification": null
+ }
+}

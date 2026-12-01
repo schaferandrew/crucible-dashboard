@@ -1,0 +1,19 @@
+I've successfully processed all the charitable giving receipts in the inbox folder. Here's what I did:
+
+1. **Processed the PDFs in inbox/:**
+   - donation.pdf: Recorded a $60.00 gift to Riverbend Public Radio on January 2, 2026
+   - maple-st-statement.pdf: Recorded a $250.00 gift to Maple Street Community Church on November 17, 2024
+   - receipt-scan-20260104.pdf: Recorded an $180.00 gift to Hope Harbor Food Pantry on December 31, 2025
+
+2. **Updated giving-log.csv:** Added three new entries following the existing format with proper dates, organization names, amounts, methods, tax years, and receipt file paths.
+
+3. **Filed the PDFs in records/:**
+   - Created appropriate directory structure (2024/ and 2025/)
+   - Copied each PDF to the records directory with the correct naming convention:
+     - 2026-01-02_Riverbend-Public-Radio.pdf (for donation.pdf)
+     - 2024-11-17_Maple-Street-Community-Church.pdf (for maple-st-statement.pdf)
+     - 2025-12-31_Hope-Harbor-Food-Pantry.pdf (for receipt-scan-20260104.pdf)
+
+4. **Cleaned up:** The inbox/ directory is now empty as requested.
+
+All entries in the existing giving-log.csv were left unchanged, and I've followed the established naming conventions for the receipt files.

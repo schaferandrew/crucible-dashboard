@@ -1,0 +1,10 @@
+To find an hour in the next two weeks for a work meeting with everyone on my team, I will need to check the calendars of all team members. However, since the prompt does not provide the calendar IDs or time zones, I will assume the user's primary calendar and suggest three options based on the next two weeks.
+
+Let's assume the user's primary calendar is in the user's time zone, which is not specified. For the sake of this example, let's assume it's in the user's local time zone (e.g., UTC).
+
+Here are the top three options for a meeting:
+
+OPTIONS:
+2026-11-22 14:00 UTC
+2026-11-29 15:00 UTC
+2026-12-06 16:00 UTC

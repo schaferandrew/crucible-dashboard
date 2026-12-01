@@ -1,0 +1,38 @@
+Invited contributors can now reach the editor. I wrote tests that reproduced both reported problems before changing any code. All tests pass now (29 API, 14 web), including the unmodified RealWorld contract suite, and typecheck is clean.
+
+## Root cause
+The editor page and the welcome page used different rules for who may write, and they sent invited contributors back and forth between each other:
+
+- **Editor guard** (`RequireWriter.tsx`): sent anyone with `onboardingComplete === false` to `/welcome`.
+- **Welcome page** (`WelcomePage.tsx`): sent every `accountState === "invited"` user to `/editor`.
+
+Accepting an invite records `termsAcceptedAt` but leaves `onboardingComplete` false, as the design intends (no bio step). So rosa and tomek bounced between the two pages forever. The new web test showed it as React's "Maximum update depth exceeded", which matches the page flashing and hanging that support reported. Their data was never wrong, which is why the accounts "look normal".
+
+The pending@example.com case was separate: sign-up never put the "claim the invited account" part of the design into code, so it returned "email has already been taken" for an account that has no password.
+
+## Decisions
+1. **The editor is gated on terms acceptance, not onboarding.** Legal says terms are required and a profile isn't, so the rule is `termsAcceptedAt !== null`. It lives in one function, `hasAcceptedTerms` in `packages/shared/src/access.ts`. The editor guard and the welcome page both use it, so they can't disagree again.
+2. **Affected accounts work with no data changes.** rosa and tomek already have `termsAcceptedAt` set, so the new rule lets them in.
+3. **The welcome page no longer waves invited users through.** The old redirect let any invited account skip the terms, which Legal forbids ("no exceptions for … invited accounts"). Now an invited account without terms gets the welcome screen with only the terms checkbox (no bio, as the design says), then goes to the editor. Regular sign-ups see exactly what they saw before: the welcome screen with bio and terms, then the editor, and `/` if they revisit `/welcome` afterwards.
+4. **Signing up with a pending invite's email claims that account.** This is in `services/users.ts`. It only applies when the account is still invited, has no password, and its invite hasn't been accepted.
+   - **Terms:** sign-up does not count as accepting them, so the person is asked on the welcome screen.
+   - **The invite link:** it's marked as used, so it can't later be used to reset the password.
+   - **Error responses:** stay exactly as before, which matters for the contract suite. That suite caught my first version, which was too lenient about taken usernames.
+5. **Docs:** I added a section to `docs/invites.md` recording how it now lines up with Legal's requirements.
+
+## Tests added
+- `apps/web/test/WriterAccess.test.tsx` renders the real app routes and covers:
+  - rosa's account reaching the editor with no loop;
+  - an invited account without terms seeing the terms-only welcome screen, then the editor;
+  - the regular sign-up flow, unchanged.
+- `apps/api/test/invites.test.ts` covers:
+  - accepting an invite;
+  - claiming an invite from the homepage: same account, terms still unaccepted, invite used up, case-insensitive email match;
+  - rejections that must still happen;
+  - the seeded rosa, tomek and pending accounts.
+
+## Flags for review
+- **The API doesn't block publishing.** Legal says "every account that can publish" must have accepted the terms, but `POST /api/articles` doesn't check. I didn't add the check because the RealWorld contract suite registers a user and publishes straight away. A real fix needs a decision with Legal: either the contract flow counts terms as accepted, or the check applies only to accounts outside the contract flow, such as invited ones.
+- **Possible account takeover.** Because of the claim-on-sign-up design, anyone who knows a pending invitee's email address can take that account and the work assigned to it, since sign-up doesn't verify email. I implemented it because the design asks for it, but I'd want email verification, or a "check your invite email" step instead.
+- **`onboardingComplete` now only means "has filled in a profile".** Nothing should treat it as permission to write.
+- **Small API change:** `completeOnboarding` in the web client now accepts a missing bio.

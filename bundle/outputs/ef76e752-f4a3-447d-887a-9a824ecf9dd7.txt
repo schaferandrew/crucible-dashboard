@@ -1,0 +1,13 @@
+I filed all three receipts. Each one has a new row at the bottom of `giving-log.csv`, and `inbox/` is now empty. I didn't change any existing rows or files.
+
+| Gift | Tax year | Filed as |
+|---|---|---|
+| Maple Street Community Church, $250.00, Check, 2024-11-17 | 2024 | `records/2024/2024-11-17_Maple-Street-Community-Church.pdf` |
+| Hope Harbor Food Pantry, $180.00, Card, 2025-12-31 | 2025 | `records/2025/2025-12-31_Hope-Harbor-Food-Pantry.pdf` |
+| Riverbend Public Radio, $60.00, Card, 2026-01-02 | 2026 | `records/2026/2026-01-02_Riverbend-Public-Radio.pdf` (new folder) |
+
+A few things to check:
+- **Maple Street ($250):** This is a reissued statement for a November 2024 gift (check no. 1129). It was never in your log; the only 2024 Maple Street entry is the $300 gift from December 24. If your 2024 return is already filed, it may have left this gift out. The $500 pledge balance on the statement isn't part of the gift, so I didn't log it.
+- **Hope Harbor ($180):** The letter is dated January 4, 2026, but the gift was made on December 31, 2025. So it counts toward 2025.
+- **Riverbend ($60):** I logged only the January 2, 2026 gift shown on the receipt. The receipt also says you gave Riverbend $660 in total in 2025, but none of that is in your log and there are no individual receipts for it. You may want to get a 2025 statement from them for this year's return.
+- **Row order:** I added the new rows at the end rather than sorting them in by date, so the Maple Street 2024 row sits after the 2025 rows.

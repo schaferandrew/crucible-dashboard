@@ -1,0 +1,20 @@
+I checked free/busy for all 16 people on the Platform team (you plus 15 others) from today through Fri Sep 11. I left out Jordan and Sam, who are on Design, and the Atlas room, which only seats 12.
+
+**What limits the options:**
+- **Mon Sep 7:** everyone is blocked all day (Labor Day).
+- **Thu Sep 10 and Fri Sep 11:** Priya is blocked both full days.
+- **Today, Mon Aug 31:** Ben is busy 9–5.
+- **Marcus is in New York.** If he works 9–5 Eastern, that's 8–4 Central, so I looked between 9:00 and 16:00 CDT.
+
+**Times when all 16 are free for a full hour:**
+- **Thu Sep 3, 14:00–16:00 CDT:** a 2-hour gap, so it's the most flexible. It's mid-afternoon for Central and 3pm for Marcus.
+- **Tue Sep 1, 13:00–14:30 CDT:** a 90-minute gap, so there's some slack. Dana, Chloe and Ben have meetings starting at 14:30.
+- **Wed Sep 2, 09:00–10:00 CDT:** exactly one hour. Dana and Mei have meetings at 10:00, so there's no room to run over.
+- Other gaps that also work: Tue Sep 8 11:00–12:00 (Caleb is busy at 12:00, and it's near lunch) and Wed Sep 9 15:00–16:00 (Marcus's last hour of the day).
+
+I've ranked Sep 3 first, then Sep 1, then Sep 2.
+
+OPTIONS:
+2026-09-03 14:00 CDT
+2026-09-01 13:00 CDT
+2026-09-02 09:00 CDT

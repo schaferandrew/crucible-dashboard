@@ -1,0 +1,30 @@
+The Ruby port is finished, but I couldn't compare it against the real PHP app: PHP isn't installed here. I worked from the PHP source, the fixtures and PHP 8 semantics. `ruby test/run_tests.rb` passes all 8 legacy cases plus 27 I added. The expected results for those 27 came from the port itself after I checked several quotes by hand, so they protect against regressions but don't prove it matches PHP. It runs on the installed Ruby 2.6 with only the standard library, and `data/`, `tests/fixtures/` and the PHP files are unchanged.
+
+**Layout**
+- `app.rb`: entry point. It prints the body plus a newline and exits 0 for a 2xx response, 1 otherwise.
+- `lib/juniper.rb`: `Juniper.handle(request)` returns `[status, body]`.
+- `lib/juniper/router.rb`, `data_store.rb`, `pricing.rb`, `dates.rb`, `views.rb`: one file per PHP class.
+- `lib/juniper/csv_reader.rb`: reads CSV the way PHP's `fgetcsv` does (empty fields are `""`, blank lines are skipped).
+- `lib/juniper/php.rb`: the PHP behaviour the app depends on: numeric strings, loose `==` and `<=>`, `(int)`, string arithmetic, `round()`, float-to-string, `parse_str`, `htmlspecialchars`, `number_format`, `json_encode`.
+- `test/run_tests.rb`: compares the way `run_tests.php` does; extra cases are in `test/fixtures/extra_cases.json`.
+
+**PHP behaviour reproduced on purpose**
+- **Loose room matching:** `id=101.0`, `id=%20101` and `id=1.01e2` all find room 101. `/bookings?room=` filters the same way.
+- **Filtered bookings come back as a JSON object, not a list:** PHP keeps the original row numbers, so `room=101` returns `{"0":…,"5":…}`. No match returns `[]`, and `/bookings` without a filter is a list.
+- **Paid status in `/report`:** only `""` and `"0"` count as unpaid, so `"no"` counts as paid. `by_room` is an object keyed by room id.
+- **Guests is kept as the raw text from the request:**
+  - `0` or empty means 1 guest.
+  - The max-guests check uses PHP 8 rules, so `guests=abc` is "Too many guests" and `guests[]=…` is always too many.
+  - `2.5` adds an "Extra guests (0.5 x …)" line, divides per-guest by 2.5 and reports `"guests":2`.
+  - `-1` gives a negative per-guest figure.
+- **Nights are cut down to a whole number:** `2.9` is 2, `1e1` is 10, `3abc` is 3.
+- **Dates:** the checks accept day `00` and days past the end of the month, which roll over: `2024-02-31` is 2 March and `2024-03-00` is 29 February. `2024-3-16` is rejected. All dates are UTC and years are padded to 4 digits.
+- **Coupons:** codes are trimmed and upper-cased. An unknown code or a stay that's too short is silently ignored. Cleaning fee `"0"` means no cleaning line.
+- **Money:**
+  - Rounding is half away from zero using the PHP 8.3+ algorithm (13.625 becomes 13.63).
+  - The subtotal is a plain left-to-right sum, because Ruby's `Array#sum` can give a slightly different result.
+  - Numbers are joined into labels the way PHP prints them (14 significant digits).
+- **Cases where PHP would crash:** `guests=0.0` (division by zero), `checkin[]=…` or `coupon[]=…`, and text guests such as `-x` that get past the guest check. PHP 8 dies on these with exit status 255, so the port prints a "Fatal error" line and exits 255 too.
+- **Output PHP would mix into the response:** for a value like `guests=2x`, PHP 8 prints its warning in the middle of the response. The port sends the warning to stderr instead, so the output stays clean JSON. If a result can't be encoded (an infinite number), the body is an empty line with exit 0, as in PHP.
+
+**Version caveat:** I matched PHP 8 (8.3 or later for rounding). On PHP 7 several of the edge cases above would come out differently, notably text in `guests` and the space in ` 101`. PHP 8.0–8.2 round slightly differently, which only shows up in rare half-cent cases. If PHP becomes available, running the request list in `test/fixtures/extra_cases.json` through both apps is the quickest way to confirm.

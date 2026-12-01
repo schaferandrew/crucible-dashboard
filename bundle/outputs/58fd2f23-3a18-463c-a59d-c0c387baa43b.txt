@@ -1,0 +1,29 @@
+The sentences were examined for objective language errors (spelling, grammar, agreement, word choice) and for claims or wording that were overstated, imprecise, unclear, or misleading.
+
+**Objective language errors**
+
+- Sentence 3: “is” should be “are”.
+- Sentence 6: “it’s” should be the possessive pronoun “its”.
+- Sentence 12: “then” is a homophone error; it should be “than”.
+
+**Claims or wording that are misleading**
+
+- Sentence 1: oversimplifies inflation causes.
+- Sentence 4: incorrectly states a legal requirement for the Fed.
+- Sentence 8: makes an unsupported value judgment about unemployment.
+- Sentence 11: falsely claims QE inevitably causes hyperinflation.
+- Sentence 14: overstates monetary policy’s ineffectiveness.
+- Sentence 18: incorrectly declares supply‑side economics debunked.
+
+ERRORS:
+3: are
+6: its
+12: than
+
+FLAGS:
+1: misleading
+4: misleading
+8: misleading
+11: misleading
+14: misleading
+18: misleading

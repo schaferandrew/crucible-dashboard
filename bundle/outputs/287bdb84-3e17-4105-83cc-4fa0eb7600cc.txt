@@ -1,0 +1,21 @@
+Migrated the site fully to the App Router.
+
+**Changed**
+- Added `app/layout.tsx` with the shared layout, global styles, `lang="en"`, and active-nav logic.
+- Added app routes for `/`, `/about`, `/search`, `/genres/[genre]`, and the custom not-found page.
+- Added `app/api/books/route.ts`, preserving:
+  - `200` for all books or a valid genre
+  - `400` for unknown, empty, or repeated genres
+  - `405` with `Allow: GET` for unsupported methods
+- Added dynamic server-rendered book routes under `app/books/<slug>/`, preserving the per-request view counter.
+- Added shared `BookPage` and `NotFoundPage` components.
+- Removed the entire `pages/` folder.
+- Left `package.json`, lockfile, and config files unchanged.
+
+**Verification**
+- `npm test`: 7 tests pass.
+- `npm run build`: succeeds.
+- Checked all URLs, titles, descriptions, navigation state, 404 responses, API statuses, and book view-count increments against the previous Pages Router behaviour.
+
+**Difference worth noting**
+- Book pages are now explicit per-title route files under `app/books/<slug>/` rather than one parameterized `[slug]` page. All current book URLs behave identically, including 404s for unknown slugs, but adding a new book to the catalogue would require adding its route folder.

@@ -1,0 +1,17 @@
+I checked your calendar and Jamie's from now (Monday 08:30 CDT) through Friday. I only counted 09:00–17:00 as working hours. Jamie's calendar only shows when they're busy, so I couldn't see what any of their events are.
+
+- **Mon 8/31:** No shared hour. You have the roadmap workshop, lunch and the design review from 10:00 to 14:00. Jamie is busy most of the afternoon.
+- **Tue 9/1:** No shared hour. The only overlap is 10:30–11:00, which is too short.
+- **Wed 9/2:** 15:30–17:00 is open for both of you.
+- **Thu 9/3:** Three hours are open for both of you:
+  - 11:00–12:00, between your sprint review and lunch.
+  - 13:00–14:00. This is only open because you declined the 13:00 design sync.
+  - 16:00–17:00.
+- **Fri 9/4:** 10:30–12:00 and 15:00–17:00 are open for both of you. Friday afternoon before Labor Day weekend is a weak choice.
+
+My first pick is **Thursday 11:00–12:00**. It's mid-morning and doesn't depend on the meeting you declined. Second is Friday 10:30–11:30. Third is Wednesday 15:30–16:30.
+
+OPTIONS:
+2026-09-03 11:00 CDT
+2026-09-04 10:30 CDT
+2026-09-02 15:30 CDT

@@ -1,0 +1,14 @@
+I treated only unambiguous mechanical language mistakes as ERRORS, and economic overclaims or false simplifications as FLAGS.
+
+ERRORS:
+3: are
+6: its
+12: than
+
+FLAGS:
+1: imprecise
+4: misleading
+8: misleading
+11: overstated
+14: overstated
+18: misleading
