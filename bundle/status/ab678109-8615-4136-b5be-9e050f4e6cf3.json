@@ -1,0 +1,12 @@
+[
+ {
+  "record": "status",
+  "format_version": 3,
+  "run_uuid": "ab678109-8615-4136-b5be-9e050f4e6cf3",
+  "at": "2026-11-19T21:33:30+00:00",
+  "invalid": {
+   "reason": "LM Studio returned HTTP 400: No models loaded. No model tokens were generated."
+  },
+  "by": "maintainer"
+ }
+]

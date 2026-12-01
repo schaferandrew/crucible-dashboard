@@ -1,0 +1,90 @@
+{
+ "record": "run",
+ "format_version": 3,
+ "run_uuid": "b1fd886b-fa8a-4b63-97d2-6ca9533f9bd6",
+ "run_path": "openrouter_moonshotai_kimi-k2.6/migrate-pages-to-app-router/20261201_203327",
+ "legacy_run_id": null,
+ "started_at": "2026-12-01T20:33:34.186819+00:00",
+ "ended_at": "2026-12-01T20:36:58.854379+00:00",
+ "elapsed_s": 204.28,
+ "task": {
+  "id": "migrate-pages-to-app-router",
+  "version": 1,
+  "rubric_version": 2,
+  "content_hash": "6a15e01955042cb5",
+  "rubric_hash": "3d4574ec849d78cd",
+  "alias": null
+ },
+ "harness": {
+  "id": "pi",
+  "version": "1.4.0"
+ },
+ "model": {
+  "id": "openrouter/moonshotai/kimi-k2.6",
+  "base": "moonshotai/kimi-k2.6",
+  "publisher": "moonshotai",
+  "artifact": null,
+  "format": null,
+  "quant": null,
+  "reasoning": {
+   "requested": "default",
+   "resolved": null,
+   "resolved_source": "unknown"
+  },
+  "context_loaded": null,
+  "variant_key": "moonshotai/kimi-k2.6|moonshotai|api|-",
+  "display": "kimi-k2.6",
+  "origin": {
+   "maker": "moonshotai",
+   "base_repo": null,
+   "params": null,
+   "active_params": null,
+   "source": "openrouter"
+  }
+ },
+ "endpoint": {
+  "where": "cloud",
+  "provider": "openrouter",
+  "app": null,
+  "served_via": null,
+  "device": null,
+  "upstream": null,
+  "resolved_model": null
+ },
+ "hardware": null,
+ "outcome": {
+  "status": "completed",
+  "harness_status": "COMPLETE",
+  "returncode": 0,
+  "timed_out": false,
+  "invalid": null,
+  "leaks": []
+ },
+ "metrics": {
+  "tests_passed": null,
+  "tests_failed": null,
+  "tool_calls": 56,
+  "tokens_in": 707608,
+  "tokens_out": 19606,
+  "model_responses": 21,
+  "ttft_s": 0.802,
+  "ttft_avg_s": 0.925,
+  "response_time_avg_s": 8.822,
+  "output_tokens_per_s": 118.2,
+  "cost_usd": 0.17314,
+  "cost_source": "openrouter_billed",
+  "reasoning_chars": null
+ },
+ "output_ref": "outputs/b1fd886b-fa8a-4b63-97d2-6ca9533f9bd6.txt",
+ "provenance": {
+  "crucible_version": "2.2.0",
+  "crucible_commit": "df2042b",
+  "crucible_dirty": false,
+  "machine_id": "m_f554f42a74a5",
+  "machine_label": "Ironwood",
+  "source": "crucible-run",
+  "content_hash": "sha256:7a13dec70ab666cd70ff11fa9112ebe713d0d2605c15bfd58c30cc4993b93aec",
+  "submitter": null,
+  "verification": null
+ }
+}

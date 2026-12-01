@@ -1,0 +1,1 @@
+I checked the `inbox/` directory and there are no PDF files to process, so nothing was added to the log or moved. The existing `giving-log.csv` and all receipts in `records/` remain unchanged, and `inbox/` stays empty.

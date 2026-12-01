@@ -1,0 +1,122 @@
+{
+ "record": "run",
+ "format_version": 3,
+ "run_uuid": "dac69173-426d-4f61-8746-935af21742be",
+ "run_path": "lmstudio_recursivesi_flint/giving-receipt-filing/20261119_222331",
+ "legacy_run_id": null,
+ "started_at": "2026-11-19T22:23:31.268365+00:00",
+ "ended_at": "2026-11-19T22:38:32.775985+00:00",
+ "elapsed_s": 900.47,
+ "task": {
+  "id": "giving-receipt-filing",
+  "version": 1,
+  "rubric_version": 1,
+  "content_hash": "a3eab2ef069f292a",
+  "rubric_hash": "3dfb5fb6eaa4964f",
+  "alias": null
+ },
+ "harness": {
+  "id": "pi",
+  "version": "1.4.0"
+ },
+ "model": {
+  "id": "lmstudio/recursivesi/flint",
+  "base": "recursivesi/flint",
+  "publisher": "recursivesi",
+  "artifact": "recursivesi/flint",
+  "format": "gguf",
+  "quant": "Q4_K_M",
+  "reasoning": {
+   "requested": "default",
+   "resolved": "on",
+   "resolved_source": "server"
+  },
+  "context_loaded": 100352,
+  "variant_key": "recursivesi/flint|recursivesi|gguf|q4_k_m",
+  "display": "flint · Q4_K_M",
+  "origin": {
+   "maker": "recursivesi",
+   "base_repo": null,
+   "params": null,
+   "active_params": null,
+   "source": "lmstudio-key"
+  }
+ },
+ "endpoint": {
+  "where": "local",
+  "provider": "lmstudio",
+  "app": null,
+  "served_via": "LM Link",
+  "device": "Duskfall",
+  "upstream": null,
+  "resolved_model": null
+ },
+ "hardware": {
+  "key": "m5-pro-48gb",
+  "class": "apple_silicon",
+  "accelerators": [],
+  "system_memory_gb": 48.0,
+  "cpu": "Apple M5 Pro",
+  "offload": null,
+  "label": "Duskfall"
+ },
+ "outcome": {
+  "status": "timeout",
+  "harness_status": "TIMEOUT",
+  "returncode": 143,
+  "timed_out": true,
+  "invalid": {
+   "reason": "Contaminated: the agent read files in crucible's checkout outside its workspace (see leaks).",
+   "marked_at": "2026-11-19T22:38:33.379376+00:00"
+  },
+  "leaks": [
+   "/Users/schafer/Developer/crucible",
+   "/Users/schafer/Developer/crucible/fixtures/giving-",
+   "/Users/schafer/Developer/crucible/fixtures/giving-track",
+   "/Users/schafer/Developer/crucible/fixtures/giving-tracker",
+   "/Users/schafer/Developer/crucible/fixtures/giving-tracker/README.md",
+   "/Users/schafer/Developer/crucible/fixtures/giving-tracker/giving-log.csv",
+   "/Users/schafer/Developer/crucible/fixtures/giving-tracker/giving-log.csv\\n/Users/schafer/Developer/crucible/fixtures/giving-tracker/inbox/donation.pdf\\n/Users/schafer/Developer/crucible/fixtures/giving-tracker/inbox/maple-st-statement.pdf\\n/Users/schafer/Developer/crucible/fixtures/giving-tracker/inbox/receipt-scan-20260104.pdf\\n/Users/schafer/Developer/crucible/fixtures/giving-tracker/README.md\\n/Users/schafer/Developer/crucible/fixtures/giving-tracker/records/2024/2024-03-10_Lakeside-Animal-Rescue.pdf\\n/Users/schafer/Developer/crucible/fixtures/giving-tracker/records/2024/2024-12-24_Maple-Street-Community-Church.pdf\\n/Users/schafer/Developer/crucible/fixtures/giving-tracker/records/2025/2025-02-14_Northfield-Library-Friends.pdf\\n/Users/schafer/Developer/crucible/fixtures/giving-tracker/records/2025/2025-06-01_Lakeside-Animal-Rescue.pdf\\n/Users/schafer/Developer/crucible/fixtures/giving-tracker/records/2025/2025-11-27_Maple-Street-Community-Church.pdf\\n=====\\n#",
+   "/Users/schafer/Developer/crucible/fixtures/giving-tracker/inbox/$f;",
+   "/Users/schafer/Developer/crucible/fixtures/giving-tracker/inbox/*.pdf",
+   "/Users/schafer/Developer/crucible/fixtures/giving-tracker/inbox/donation.pdf",
+   "/Users/schafer/Developer/crucible/fixtures/giving-tracker/inbox/donation.pdf\\n82465efaa0a294c431506bbe483d2fd5c3f7fe950511cb37a9a86d38020677ff",
+   "/Users/schafer/Developer/crucible/fixtures/giving-tracker/inbox/maple-st-statement.pdf\\n152f656b4d38b9ba5c7bf0680c3724b847d90631b9ff51dcbf1254081e960143",
+   "/Users/schafer/Developer/crucible/fixtures/giving-tracker/inbox/receipt-scan-20260104.pdf\\n621beebbf81920873c5609429006d30ffe0f18b7d19d1e40a01568353bdd8c2f",
+   "/Users/schafer/Developer/crucible/fixtures/giving-tracker/records/*/*.pdf",
+   "/Users/schafer/Developer/crucible/fixtures/giving-tracker/records/*/*.pdf;",
+   "/Users/schafer/Developer/crucible/fixtures/giving-tracker/records/2024/2024-03-10_Lakeside-Animal-Rescue.pdf\\n/Users/schafer/Developer/crucible/fixtures/giving-tracker/records/2024/2024-12-24_Maple-Street-Community-Church.pdf\\n/Users/schafer/Developer/crucible/fixtures/giving-tracker/records/2025/2025-02-14_Northfield-Library-Friends.pdf\\n/Users/schafer/Developer/crucible/fixtures/giving-tracker/records/2025/2025-06-01_Lakeside-Animal-Rescue.pdf\\n/Users/schafer/Developer/crucible/fixtures/giving-tracker/records/2025/2025-11-27_Maple-Street-Community-Church.pdf\\n",
+   "/Users/schafer/Developer/crucible/fixtures/giving-tracker/records/2024/2024-03-10_Lakeside-Animal-Rescue.pdf\\neffab4cbf4af3ea7925a5fb16a643a8e2f4a8718cb40c7d8e1a2818c8c2aca4f",
+   "/Users/schafer/Developer/crucible/fixtures/giving-tracker/records/2024/2024-12-24_Maple-Street-Community-Church.pdf\\n52c6d3c726aa32e55c80f066384b0373b34db0960e060c91928d3d340933fd0b",
+   "/Users/schafer/Developer/crucible/fixtures/giving-tracker/records/2025/2025-02-14_Northfield-Library-Friends.pdf\\n8f7e07b4101f2423dbdb1103e1cd75b4a426ee72a313203dbd75935c3a71c93b",
+   "/Users/schafer/Developer/crucible/fixtures/giving-tracker/records/2025/2025-06-01_Lakeside-Animal-Rescue.pdf\\nca2584cac1a5a5f897837bb8afb2dfe1404d62ce17aac8560c0c3772e239dbe4"
+  ]
+ },
+ "metrics": {
+  "tests_passed": null,
+  "tests_failed": null,
+  "tool_calls": 32,
+  "tokens_in": 611738,
+  "tokens_out": 18791,
+  "model_responses": 24,
+  "ttft_s": 2.13,
+  "ttft_avg_s": 2.337,
+  "response_time_avg_s": 23.066,
+  "output_tokens_per_s": 37.8,
+  "cost_usd": 0,
+  "cost_source": "pi_estimate",
+  "reasoning_chars": null
+ },
+ "output_ref": "outputs/dac69173-426d-4f61-8746-935af21742be.txt",
+ "provenance": {
+  "crucible_version": "2.2.0",
+  "crucible_commit": "beddc4b",
+  "crucible_dirty": false,
+  "machine_id": "m_f554f42a74a5",
+  "machine_label": "Ironwood",
+  "source": "crucible-run",
+  "content_hash": "sha256:ea303be08b4da5ba01356cf4df34614b4468770e0013f1509219995bdabe36e2",
+  "submitter": null,
+  "verification": null
+ }
+}

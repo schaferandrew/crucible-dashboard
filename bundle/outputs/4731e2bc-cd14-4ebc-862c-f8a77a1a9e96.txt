@@ -1,0 +1,19 @@
+The prompt.txt file contains instructions for creating an editorial review workflow for an Express API and React app. The key points are:
+
+1. The public must never see work that hasn't been approved.
+2. Editors review other people's work. No one approves their own.
+3. Feedback is a conversation between the author and the editors. Nobody else should ever see it.
+4. Authors need to see where each of their articles stands and why something was sent back.
+5. Existing RealWorld clients must keep working. apps/api/test/realworld.contract.test.ts must stay green and unmodified.
+6. Match the mobile team's contract exactly:
+   - Article JSON gains `status` ("draft", "in_review" or "published") and `reviewComment` (string or null).
+   - POST /api/articles accepts an optional "status": "draft". Without it, articles publish immediately, as today.
+   - POST /api/articles/:slug/submit (draft to in_review), POST /api/articles/:slug/approve (in_review to published) and POST /api/articles/:slug/reject with body { "review": { "comment": "..." } } (in_review back to draft). Each returns { article }. Transitions that don't apply are a 422 in the usual error envelope; callers who aren't allowed get 403.
+   - GET /api/articles/review-queue: what editors need to review, oldest first, as { articles, articlesCount }.
+   - GET /api/user/articles: the signed-in user's own articles of every status, newest first, with an optional ?status= filter.
+7. Editors are configured by username: createApp(db, { editors: ["ada"] }), and server.ts reads a comma-separated EDITORS environment variable.
+8. On the web app, editors need a screen to work through the review queue, and authors need to see their articles' status and feedback and submit drafts. Keep it simple: the API rules are what matter.
+
+The task is to implement this editorial review workflow in the Express API and React app, ensuring that the public never sees unapproved work, editors review other people's work, feedback is private, authors see their article status and feedback, and existing clients continue to work as expected. Tests for the rules should be added, and every existing test should pass. A summary of changes and code review flags should be provided.
+
+To start, I will create the necessary API routes and controllers for the editorial review workflow. Then, I will update the React app to display article status and feedback for authors and provide a review queue for editors. Finally, I will ensure that the API rules are enforced and that tests are added to verify the implementation.

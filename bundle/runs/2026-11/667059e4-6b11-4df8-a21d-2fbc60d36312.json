@@ -1,0 +1,98 @@
+{
+ "record": "run",
+ "format_version": 3,
+ "run_uuid": "667059e4-6b11-4df8-a21d-2fbc60d36312",
+ "run_path": "lmstudio_allenai_olmocr-2-7b/logic-and-game-puzzles/20261119_190804",
+ "legacy_run_id": null,
+ "started_at": "2026-11-19T19:08:04.937198+00:00",
+ "ended_at": "2026-11-19T19:08:08.422055+00:00",
+ "elapsed_s": 2.89,
+ "task": {
+  "id": "logic-and-game-puzzles",
+  "version": 1,
+  "rubric_version": 1,
+  "content_hash": "8104a48508bbe599",
+  "rubric_hash": "2502acca0cb631ef",
+  "alias": null
+ },
+ "harness": {
+  "id": "direct",
+  "version": null
+ },
+ "model": {
+  "id": "lmstudio/allenai/olmocr-2-7b",
+  "base": "allenai/olmocr-2-7b",
+  "publisher": "allenai",
+  "artifact": "allenai/olmocr-2-7b",
+  "format": "gguf",
+  "quant": "Q4_K_M",
+  "reasoning": {
+   "requested": "default",
+   "resolved": null,
+   "resolved_source": "unknown"
+  },
+  "context_loaded": 128000,
+  "variant_key": "allenai/olmocr-2-7b|allenai|gguf|q4_k_m",
+  "display": "olmocr-2-7b · Q4_K_M",
+  "origin": {
+   "maker": "allenai",
+   "base_repo": null,
+   "params": null,
+   "active_params": null,
+   "source": "lmstudio-key"
+  }
+ },
+ "endpoint": {
+  "where": "local",
+  "provider": "lmstudio",
+  "app": null,
+  "served_via": "LM Link",
+  "device": "Duskfall",
+  "upstream": null,
+  "resolved_model": null
+ },
+ "hardware": {
+  "key": "m5-pro-48gb",
+  "class": "apple_silicon",
+  "accelerators": [],
+  "system_memory_gb": 48.0,
+  "cpu": "Apple M5 Pro",
+  "offload": null,
+  "label": "Duskfall"
+ },
+ "outcome": {
+  "status": "completed",
+  "harness_status": "COMPLETE",
+  "returncode": 0,
+  "timed_out": false,
+  "invalid": null,
+  "leaks": []
+ },
+ "metrics": {
+  "tests_passed": null,
+  "tests_failed": null,
+  "tool_calls": null,
+  "tokens_in": 1692,
+  "tokens_out": 45,
+  "model_responses": 1,
+  "ttft_s": 1.831,
+  "ttft_avg_s": 1.831,
+  "response_time_avg_s": 2.89,
+  "output_tokens_per_s": 42.5,
+  "cost_usd": null,
+  "cost_source": null,
+  "reasoning_chars": 0
+ },
+ "output_ref": "outputs/667059e4-6b11-4df8-a21d-2fbc60d36312.txt",
+ "provenance": {
+  "crucible_version": "2.2.0",
+  "crucible_commit": "da514f6",
+  "crucible_dirty": true,
+  "machine_id": "m_f554f42a74a5",
+  "machine_label": "Ironwood",
+  "source": "crucible-run",
+  "content_hash": "sha256:982dc609b313401841849a7790983ef536d667f9188fd4db6a885d8935aea8b0",
+  "submitter": null,
+  "verification": null
+ }
+}

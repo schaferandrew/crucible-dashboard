@@ -1,0 +1,27 @@
+The prompt.txt file describes the task of migrating article lists, the feed, and comments to cursor pagination in the Conduit monorepo, without breaking existing clients. Here's a summary of the changes required:
+
+1. **API Changes:**
+   - Add support for `cursor` and `nextCursor` in the API endpoints:
+     - `GET /api/articles` and `GET /api/articles/feed` now accept `cursor` alongside `limit`. Responses gain `nextCursor`: an opaque string for the next page, or null on the last page. `articlesCount` keeps meaning the total that matches the filters.
+   - Ensure that paging with cursors never skips or repeats an article, even when articles are created, deleted, or favorited between page requests. Order stays newest first.
+   - Cursors are opaque to clients and must not be forgeable into something else: a malformed or tampered cursor is a 422 with the usual error envelope ({ "errors": { "cursor": [...] } }).
+   - A cursor is only valid for the query that produced it. Using it with different filters (tag, author, favorited) or on a different endpoint is a 422.
+   - Sending both cursor and offset is a 422.
+   - Offset pagination keeps working exactly as before when no cursor is sent: apps/api/test/realworld.contract.test.ts must stay green and unmodified.
+   - `GET /api/articles/:slug/comments` gains the same cursor paging (`limit`, `cursor`, `nextCursor`), newest first. Without limit or cursor it returns every comment, as today.
+
+2. **Web App Changes:**
+   - Replace numbered pagination with a "Load more" button on every article list (home tabs and profile tabs), driven by nextCursor. Loaded articles stay on screen; the button disappears on the last page.
+   - Comments on the article page load the same way.
+
+3. **Shared Types:**
+   - Add tests that prove the no-skip/no-duplicate guarantee under concurrent writes, the validation rules, and the new web behavior.
+   - Keep every existing test passing.
+
+4. **Summary:**
+   - Migrated article lists, the feed, and comments to cursor pagination.
+   - Ensured no-skip/no-duplicate guarantee under concurrent writes.
+   - Added tests for validation rules and new web behavior.
+   - Kept every existing test passing.
+
+If you need help with the implementation or have any questions, feel free to ask!

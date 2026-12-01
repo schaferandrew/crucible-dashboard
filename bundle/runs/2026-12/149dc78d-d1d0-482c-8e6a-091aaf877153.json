@@ -1,0 +1,90 @@
+{
+ "record": "run",
+ "format_version": 3,
+ "run_uuid": "149dc78d-d1d0-482c-8e6a-091aaf877153",
+ "run_path": "openrouter_deepseek_deepseek-v4-flash/travel-planning-agent/20261201_204707",
+ "legacy_run_id": null,
+ "started_at": "2026-12-01T20:47:07.634840+00:00",
+ "ended_at": "2026-12-01T20:47:21.647940+00:00",
+ "elapsed_s": 13.79,
+ "task": {
+  "id": "travel-planning-agent",
+  "version": 1,
+  "rubric_version": 1,
+  "content_hash": "0b0723ef8c5ce93f",
+  "rubric_hash": "9d8e0c84768c23b5",
+  "alias": null
+ },
+ "harness": {
+  "id": "pi",
+  "version": "1.4.0"
+ },
+ "model": {
+  "id": "openrouter/deepseek/deepseek-v4-flash",
+  "base": "deepseek/deepseek-v4-flash",
+  "publisher": "deepseek",
+  "artifact": null,
+  "format": null,
+  "quant": null,
+  "reasoning": {
+   "requested": "default",
+   "resolved": null,
+   "resolved_source": "unknown"
+  },
+  "context_loaded": null,
+  "variant_key": "deepseek/deepseek-v4-flash|deepseek|api|-",
+  "display": "deepseek-v4-flash",
+  "origin": {
+   "maker": "deepseek",
+   "base_repo": null,
+   "params": null,
+   "active_params": null,
+   "source": "openrouter"
+  }
+ },
+ "endpoint": {
+  "where": "cloud",
+  "provider": "openrouter",
+  "app": null,
+  "served_via": null,
+  "device": null,
+  "upstream": null,
+  "resolved_model": null
+ },
+ "hardware": null,
+ "outcome": {
+  "status": "completed",
+  "harness_status": "COMPLETE",
+  "returncode": 0,
+  "timed_out": false,
+  "invalid": null,
+  "leaks": []
+ },
+ "metrics": {
+  "tests_passed": null,
+  "tests_failed": null,
+  "tool_calls": 12,
+  "tokens_in": 35823,
+  "tokens_out": 2300,
+  "model_responses": 7,
+  "ttft_s": 0.724,
+  "ttft_avg_s": 0.644,
+  "response_time_avg_s": 1.873,
+  "output_tokens_per_s": 267.5,
+  "cost_usd": 0.004004,
+  "cost_source": "openrouter_billed",
+  "reasoning_chars": null
+ },
+ "output_ref": "outputs/149dc78d-d1d0-482c-8e6a-091aaf877153.txt",
+ "provenance": {
+  "crucible_version": "2.2.0",
+  "crucible_commit": "df2042b",
+  "crucible_dirty": false,
+  "machine_id": "m_f554f42a74a5",
+  "machine_label": "Ironwood",
+  "source": "crucible-run",
+  "content_hash": "sha256:b9d9d6a3494b6ac3a7460cd7883caa0d3d7ce4429a0d712b9138bb40fe97bcbc",
+  "submitter": null,
+  "verification": null
+ }
+}

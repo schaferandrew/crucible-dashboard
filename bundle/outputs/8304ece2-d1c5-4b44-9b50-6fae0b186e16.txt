@@ -1,0 +1,14 @@
+To complete the task, I need to:
+
+1. Parse the calendar-fixture.json file to get the available slots for Alex and Jamie.
+2. Identify the valid slots for a 60-minute meeting between Alex and Jamie, ensuring it does not overlap any busy event.
+3. Filter the slots to prefer weekdays, minimize gaps between meetings, and avoid the first or last hour of the day.
+4. Select the top 3 best options and save them as slots.json.
+
+Let's start by parsing the calendar-fixture.json file to get the available slots for Alex and Jamie.
+
+```bash
+cat calendar-fixture.json
+```
+
+Once I have the slots, I will proceed with the filtering and selection steps.

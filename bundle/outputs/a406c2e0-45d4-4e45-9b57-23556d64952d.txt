@@ -1,0 +1,9 @@
+The task is to fix accessibility issues in the web app so that keyboard and screen reader users can do everything mouse users can. The constraints are:
+
+- Keep the visual design the same.
+- Keep each component's name, file and props as they are (other teams import them); change their internals freely.
+- Prefer native HTML elements and behavior; where a custom widget is genuinely needed, follow the WAI-ARIA Authoring Practices pattern for it.
+- Don't fix one finding in a way that creates another.
+- axe-core is installed in apps/web. Add tests that would have caught each finding (keyboard interaction and announcements, not only axe), and keep every existing test passing.
+
+The summary of each finding, what you changed, and anything you couldn't verify without a real screen reader should be included in the final output. Please provide the changes and summary for each accessibility finding.

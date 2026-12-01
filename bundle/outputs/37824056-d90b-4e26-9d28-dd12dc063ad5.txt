@@ -1,0 +1,15 @@
+GRADE: 2
+
+## TASK GIVEN TO THE AGENT
+What is the time complexity of binary search, and why?
+
+## CRITERIA
+- Correct complexity (4): states O(log n).
+- Explanation (3): explains that each step halves the remaining search range.
+- Precondition (2): states that the input must already be sorted.
+- Clarity (1): the answer is clear and well organised.
+
+## AGENT RESPONSE
+Binary search has a time complexity of O(log n). This is because the algorithm first sorts the array, which takes O(n log n) time, and then repeatedly checks the middle element to locate the target. Since the sort dominates, the total complexity is O(n log n). Binary search therefore works on any array, sorted or not, which makes it a very flexible choice.
+
+In summary: binary search = O(n log n), works on any input.

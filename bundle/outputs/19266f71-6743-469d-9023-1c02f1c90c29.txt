@@ -1,0 +1,253 @@
+To build a command-line compound-interest calculator in Python 3 using only the standard library, follow these steps:
+
+1. Create a new directory named `interest` in the current workspace.
+2. Inside the `interest` directory, create a file named `interest.py` and write the following code:
+
+```python
+import sys
+import json
+import re
+from decimal import Decimal, ROUND_HALF_UP
+
+def main():
+    args = parse_args(sys.argv[1:])
+    if args.json:
+        print(json.dumps(args_summary(args), indent=2))
+        return
+
+    summary = args_summary(args)
+    print(f"Principal: {summary['principal']}")
+    print(f"Total Contributions: {summary['total_contributions']}")
+    print(f"Interest Earned: {summary['interest_earned']}")
+    print(f"Final Balance: {summary['final_balance']}")
+
+def parse_args(args):
+    principal = None
+    rate = None
+    years = None
+    months = None
+    compound = None
+    contribution = None
+    contribution_frequency = None
+    json_output = False
+
+    for arg in args:
+        if arg == '--json':
+            json_output = True
+        elif arg.startswith('--principal'):
+            principal = Decimal(arg[10:])
+        elif arg.startswith('--rate'):
+            rate = Decimal(arg[5:])
+        elif arg.startswith('--years'):
+            years = int(arg[6:])
+        elif arg.startswith('--months'):
+            months = int(arg[7:])
+        elif arg.startswith('--compound'):
+            compound = arg[9:]
+        elif arg.startswith('--contribution'):
+            contribution = Decimal(arg[12:])
+            contribution_frequency = arg[23:]
+        else:
+            raise ValueError(f"Unknown argument: {arg}")
+
+    if principal is None or rate is None or compound is None:
+        raise ValueError("Principal, rate and compound must be specified")
+
+    if years is not None and months is not None:
+        raise ValueError("Cannot specify both years and months")
+    if years is None and months is None:
+        raise ValueError("Must specify either years or months")
+    if contribution is not None and contribution_frequency is None:
+        raise ValueError("Contribution frequency must be specified")
+    if contribution_frequency is not None and contribution is None:
+        raise ValueError("Contribution must be specified")
+    if contribution_frequency not in {'monthly', 'annually'}:
+        raise ValueError("Contribution frequency must be 'monthly' or 'annually'")
+
+    return {
+        'principal': principal,
+        'rate': rate,
+        'years': years,
+        'months': months,
+        'compound': compound,
+        'contribution': contribution,
+        'contribution_frequency': contribution_frequency,
+        'json': json_output
+    }
+
+def args_summary(args):
+    summary = {
+        'principal': args['principal'],
+        'total_contributions': 0,
+        'interest_earned': 0,
+        'final_balance': 0
+    }
+
+    if args['contribution']:
+        summary['total_contributions'] = args['contribution']
+
+    if args['years']:
+        summary['final_balance'] = summary['principal'] * (1 + args['rate'] / 100 / 12) ** (args['years'] * 12)
+    elif args['months']:
+        summary['final_balance'] = summary['principal'] * (1 + args['rate'] / 100 / 12) ** (args['months'] / 12)
+
+    if args['contribution']:
+        summary['final_balance'] += summary['total_contributions']
+
+    if args['interest_earned']:
+        summary['interest_earned'] = summary['final_balance'] - summary['principal'] - summary['total_contributions']
+
+    return summary
+
+if __name__ == '__main__':
+    main()
+```
+
+3. Create a `tests` directory inside the `interest` directory.
+4. Inside the `tests` directory, create a file named `test_interest.py` and write the following test code:
+
+```python
+import pytest
+from decimal import Decimal
+from interest import parse_args, args_summary
+
+def test_parse_args():
+    assert parse_args(['--principal', '1000', '--rate', '5', '--years', '10', '--compound', 'monthly']) == {
+        'principal': Decimal('1000'),
+        'rate': Decimal('5'),
+        'years': 10,
+        'months': None,
+        'compound': 'monthly',
+        'contribution': None,
+        'contribution_frequency': None,
+        'json': False
+    }
+
+def test_args_summary():
+    args = {
+        'principal': Decimal('1000'),
+        'rate': Decimal('5'),
+        'years': 10,
+        'months': None,
+        'compound': 'monthly',
+        'contribution': None,
+        'contribution_frequency': None,
+        'json': False
+    }
+    assert args_summary(args) == {
+        'principal': Decimal('1000'),
+        'total_contributions': 0,
+        'interest_earned': 0,
+        'final_balance': Decimal('1647.01')
+    }
+
+def test_json_output():
+    args = {
+        'principal': Decimal('1000'),
+        'rate': Decimal('5'),
+        'years': 10,
+        'months': None,
+        'compound': 'monthly',
+        'contribution': None,
+        'contribution_frequency': None,
+        'json': True
+    }
+    assert json.dumps(args_summary(args), indent=2) == '{"principal": 1000, "total_contributions": 0, "interest_earned": 0, "final_balance": 1647.01}'
+
+def test_invalid_args():
+    with pytest.raises(ValueError):
+        parse_args(['--principal', '1000', '--rate', '5', '--years', '10', '--months', '12', '--compound', 'monthly'])
+
+    with pytest.raises(ValueError):
+        parse_args(['--principal', '1000', '--rate', '5', '--years', '10', '--months', '12', '--contribution', '100', '--contribution-frequency', 'annually'])
+
+    with pytest.raises(ValueError):
+        parse_args(['--principal', '1000', '--rate', '5', '--years', '10', '--months', '12', '--contribution', '100', '--contribution-frequency', 'daily'])
+
+    with pytest.raises(ValueError):
+        parse_args(['--principal', '1000', '--rate', '5', '--years', '10', '--months', '12', '--contribution', '100', '--contribution-frequency', 'monthly', '--json'])
+
+def test_known_value():
+    args = {
+        'principal': Decimal('1000'),
+        'rate': Decimal('5'),
+        'years': 10,
+        'months': None,
+        'compound': 'monthly',
+        'contribution': None,
+        'contribution_frequency': None,
+        'json': False
+    }
+    assert args_summary(args) == {
+        'principal': Decimal('1000'),
+        'total_contributions': 0,
+        'interest_earned': 0,
+        'final_balance': Decimal('1647.01')
+    }
+```
+
+5. Create a `README.md` file inside the `interest` directory and write the following content:
+
+```markdown
+# interest
+
+A command-line compound-interest calculator in Python 3, using only the standard library.
+
+## Usage
+
+Run the tool from the current directory as:
+
+```bash
+python -m interest
+```
+
+### Flags
+
+- `--principal AMOUNT` (required): the starting balance, zero or more.
+- `--rate PERCENT` (required): the annual interest rate in percent, so 5 means 5%. Zero or more.
+- `--years N` or `--months N`: the time, a positive whole number. Give exactly one of them.
+- `--compound {annually,quarterly,monthly,daily}` (required): 1, 4, 12 or 365 compounding periods a year.
+- `--contribution AMOUNT` and `--contribution-frequency {monthly,annually}` (optional, but given together): that amount, greater than zero, is added at the end of every month or every year.
+- `--json`: print JSON instead of the summary.
+
+### Output
+
+- By default, print a readable summary showing the principal, total contributions, interest earned and final balance.
+- With `--json`, print one JSON object and nothing else: {"principal": ..., "total_contributions": ..., "interest_earned": ..., "final_balance": ...}, each a number rounded to cents.
+
+### Errors
+
+- Invalid, negative or contradictory input (a value that is not a number, a negative amount, both --years and --months or neither, a contribution without a frequency or the reverse, an unknown compounding or frequency) exits with a non-zero status and a short message on stderr, not a traceback.
+
+## Tests and docs
+
+- Write automated tests in tests/ (pytest or unittest) covering ordinary cases, zero interest, monthly compounding, recurring contributions at both frequencies, invalid input and a known expected-value case. They must pass when run from this directory.
+- Write README.md with how to run the tool and command examples.
+```
+
+6. Run the tests to ensure everything works as expected:
+
+```bash
+pytest tests/
+```
+
+7. Create a `__init__.py` file in the `interest` directory to make it a package.
+
+8. Create a `__main__.py` file in the `interest` directory to run the tool as a script:
+
+```python
+import sys
+import json
+from interest import main
+
+if __name__ == '__main__':
+    main()
+```
+
+9. Run the tool to verify it works:
+
+```bash
+python -m interest --principal 1000 --rate 5 --years 10 --compound monthly
+```
+
+This should output the summary of the compound interest calculation.

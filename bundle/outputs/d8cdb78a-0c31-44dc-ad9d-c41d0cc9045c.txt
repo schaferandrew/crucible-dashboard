@@ -1,0 +1,16 @@
+ERRORS:
+1: Inflation is when prices go up because the government prints too much money.
+3: The prices in the basket are weighted by how much households spend on each item.
+4: When CPI rises above 2% annually, the Federal Reserve is legally required to raise interest rates.
+6: A central bank can lose its credibility if it keeps missing its inflation target.
+7: Many economists estimate that the natural rate of unemployment in the United States is around 4%.
+8: Anyone unemployed above that rate is either lazy or the victim of bad policy.
+11: Quantitative easing, which is basically just printing money, inevitably causes hyperinflation.
+14: Japan's experience with deflation in the 1990s proves that monetary policy is completely ineffective at stimulating demand.
+18: Supply-side economics has been definitively debunked by the Reagan tax cuts, which increased the deficit without growing the economy at all.
+
+FLAGS:
+8: imprecise
+11: misleading
+14: imprecise
+18: imprecise

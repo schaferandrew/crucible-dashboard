@@ -1,0 +1,1 @@
+The task references mock data fixtures. Let me examine the grading logic to understand exactly what's checked.

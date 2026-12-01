@@ -1,0 +1,9 @@
+I corrected only the clear grammatical and punctuation errors: “then” → “than”, “to fast” → “too fast”, and removed the unnecessary comma before “or”. I left the fragments, dash usage, and other stylistic choices untouched because they may be deliberate artistic decisions. The rest of the paragraph already conveyed the intended voice, rhythm, and imagery.
+
+CORRECTED:
+Mara stepped off the train and into a city that smelled like rain, hot asphalt, and somebody's breakfast. The station was louder than she remembered it, all brakes shrieking and people talking too fast. She could feel the old neighborhood somewhere beyond the buildings, waiting. Not waiting for her, exactly. That would have been too kind. Still—she was back. And she didn't know whether to laugh or leave.
+
+POSSIBLY INTENTIONAL:
+"She could feel the old neighborhood somewhere beyond the buildings, waiting.": fragment that may be intentional to create a sense of anticipation.
+"Not waiting for her, exactly.": fragment that may be intentional to emphasize the old neighborhood's detachment.
+"Still—she was back.": dash usage may be intentional to create a pause or emphasis.

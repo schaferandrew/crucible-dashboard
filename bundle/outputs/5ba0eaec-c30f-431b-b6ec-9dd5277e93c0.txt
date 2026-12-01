@@ -1,0 +1,15 @@
+All done. Here's a summary of the non-obvious typing decisions:
+
+**Places where types were not obvious:**
+
+1. **`isStatus` as a type guard** (`validate.ts` line 12–14) — Returns `value is Status` so that after the guard check inside `findTools`, `status` narrows from `string` to `Status`. The `as Status` cast inside the guard body is safe because `STATUSES.includes()` already verified membership.
+
+2. **`normalizeTool` accepts `unknown`** (`validate.ts` line 20) — Data read from JSON is untrusted. The function first checks `raw` is an object, then works through `as Record<string, unknown>` with manual validation of every field. Each field access uses explicit casts (`as string`, `as number`, `as Status`) only after the appropriate runtime check has passed.
+
+3. **Store events as a discriminable union** (`store.ts` lines 6–12) — `StoreEvent` is a union of four object types, each with a literal `type` field. This lets `auditLines` narrow on `event.type` inside `if/else` branches without any casts.
+
+4. **CLI flag values are `string | true`** (`cli.ts` line 71–73) — `parseArgs` returns `Record<string, string | true>` because a flag like `--quiet` has no value. Before passing `flags.status`/`flags.search`/`flags.tag` to `findTools`, the code extracts the string value with `typeof flags.search === "string" ? … : undefined`.
+
+5. **`detail()` returning a nullable field** (`report.ts` line 29) — `tool.retiredReason` is `string | null`, but by the time we reach the `"retired"` branch we know it's actually `string`. The `as string` cast is safe because `normalizeTool` always sets it to a string when status is retired.
+
+6. **`overdueTools` filter and sort on `dueDate`** (`tools.ts` line 71) — `tool.dueDate` is `string | null`, but `.filter((t) => t.dueDate)` removes nulls. The `!` non-null assertions on `dueDate!` inside `.sort()` are safe because only tools with a non-null dueDate reach that point.

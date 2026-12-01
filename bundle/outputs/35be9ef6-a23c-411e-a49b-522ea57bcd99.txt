@@ -1,0 +1,40 @@
+⏺ bash(command=ls -la /Users/schafer/.crucible/workspaces/lmstudio_qwen3.8-)
+  ⎿ total 296
+drwxr-xr-x@  18 schafer  staff     576 Dec  1 00:27 .
+drwxr-xr-x@  14 schafer  staff     448 Dec  1 00:27 ..
+drwxr-xr-x@  14 schafer  staff     448 Dec  1 00:27 .git
+-rw-r--r--@   1 schafer 
+⏺ bash(command=cd /Users/schafer/.crucible/workspaces/lmstudio_qwen3.8-27b-)
+  ⎿ components/BookCard.test.tsx
+components/BookCard.tsx
+components/Layout.tsx
+components/ShareLink.tsx
+data/books.json
+lib/books.test.ts
+lib/books.ts
+lib/views.test.ts
+lib/views.ts
+pages/_app.tsx
+pages/_
+⏺ bash(command=cd /Users/schafer/.crucible/workspaces/lmstudio_qwen3.8-27b-)
+  ⎿ ===== pages/_app.tsx =====
+import type { AppProps } from "next/app";
+import Layout from "../components/Layout";
+import "../styles/globals.css";
+
+export default function App({ Component, pageProps }: A
+⏺ bash(command=cd /Users/schafer/.crucible/workspaces/lmstudio_qwen3.8-27b-)
+  ⎿ ===== components/Layout.tsx =====
+import Link from "next/link";
+import { useRouter } from "next/router";
+import type { ReactNode } from "react";
+
+const NAV = [
+  { href: "/", label: "Books" },
+  { hre
+⏺ bash(command=cd /Users/schafer/.crucible/workspaces/lmstudio_qwen3.8-27b-)
+  ⎿ ===== components/BookCard.test.tsx =====
+import { cleanup, render, screen } from "@testing-library/react";
+import { afterEach, describe, expect, it } from "vitest";
+import BookCard from "./BookCard";
+

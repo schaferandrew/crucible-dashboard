@@ -1,0 +1,95 @@
+To convert the JavaScript code in the `src/` directory to TypeScript, follow these steps:
+
+1. Convert every module in `src/` to TypeScript (`.ts`) and remove the `.js` originals. Keep the module names, the exported names and the call signatures, so `import { main } from "./cli"` still works.
+
+2. Add a `tsconfig.json` at the project root that turns on `strict`, covers `src/`, and makes `npx tsc -p tsconfig.json` pass with no errors. Don't switch off any strict option, don't use `// @ts-ignore`, `// @ts-nocheck` or `// @ts-expect-error`, and don't write `any`.
+
+3. Type the data as it really is. A tool's status is one of its three values, not a string; the fields that can hold `null` are typed as nullable; the events the store announces are a union you can narrow on its `type`; data read from the JSON file is untrusted until it has been checked.
+
+4. Behavior stays identical: the same command output, error messages, exit codes, saved JSON and audit lines for the same input. Fix nothing and improve nothing while you are in there; if something looks odd, port it as it is.
+
+5. The tests in `test/` must keep passing as they are (`npm test`). They are plain JavaScript and import the modules without a file extension; don't weaken or delete any of them.
+
+`package.json` and the lockfile stay as they are: `typescript`, `@types/node` and `vitest` are already installed. Only `src/` and `tsconfig.json` count. Run `npx tsc -p tsconfig.json` and `npm test` before you finish, and end with a short summary of the places where the types were not obvious.
+
+For example, if you have a file named `cli.js` in `src/`, you would rename it to `cli.ts` and convert its contents to TypeScript. If the file contains:
+
+```javascript
+import { main } from "./cli";
+
+main();
+```
+
+It would become:
+
+```typescript
+import { main } from "./cli";
+
+main();
+```
+
+If the file contains a function or class, you would add type annotations and ensure all variables and parameters are typed correctly. For example:
+
+```javascript
+function toolStatus(tool) {
+  return tool.status;
+}
+
+function toolName(tool) {
+  return tool.name;
+}
+
+function toolVersion(tool) {
+  return tool.version;
+}
+```
+
+Would become:
+
+```typescript
+function toolStatus(tool: Tool): Status {
+  return tool.status;
+}
+
+function toolName(tool: Tool): string {
+  return tool.name;
+}
+
+function toolVersion(tool: Tool): string {
+  return tool.version;
+}
+```
+
+Continue this process for all files in `src/`. After converting all files, add a `tsconfig.json` at the root of the project with the following content:
+
+```json
+{
+  "compilerOptions": {
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "noEmit": true,
+    "noImplicitAny": true,
+    "noImplicitReturns": true,
+    "noImplicitThis": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUncheckedIndexedAccess": true,
+    "resolveJsonModule": true,
+    "resolveJsonModule": true,
+    "module": "esnext",
+    "target": "es2018"
+  },
+  "include": ["src/**/*"]
+}
+```
+
+Run `npx tsc -p tsconfig.json` to ensure everything compiles without errors. Then run `npm test` to ensure the tests pass.
+
+Summary of places where the types were not obvious:
+- `Tool` and `Status` types were added to the code.
+- `null` values were typed as `null`.
+- Union types were used for events.
+- Data read from the JSON file was typed as untrusted until checked.

@@ -1,0 +1,26 @@
+The whole site now runs from `app/` and `pages/` is deleted. I built the old site, saved what it served for every page and the API, built the new one and compared them. Nearly everything is identical, but one thing isn't: when someone visits a book address that doesn't exist, the page now arrives empty and the browser fills in the "not found" page. `npm test` passes (7 tests), `npm run build` succeeds and the TypeScript check is clean.
+
+**What I changed**
+- **Shared layout:** `app/layout.tsx` provides the HTML shell, the global CSS and `lang="en"`. A route group, `app/(shop)/layout.tsx`, wraps every page in the existing site layout.
+- **Navigation:** the nav links moved into a new browser-side file, `components/Nav.tsx`, which reads the current address to decide which link is marked as current. The site layout passes it a `noCurrent` flag.
+- **Not-found page:** `app/not-found.tsx` draws the site layout with no nav link marked current, as the old 404 page did. That's why the pages sit in a route group: when a book page reports "not found", the replacement page is drawn outside the shop layout. Otherwise "Books" would show as current on `/books/<unknown>`.
+- **Pages:**
+  - `/`, `/about` and `/search` are built ahead of time, as before.
+  - `/genres/[genre]` builds the three genres ahead of time and returns 404 for any other genre.
+  - `/books/[slug]` is still rendered on every request, so the view counter goes up on each visit. Unknown books get 404.
+- **Page titles and descriptions** are now set with the App Router's built-in metadata instead of `next/head`.
+- **Search:** the search screen moved into `components/SearchClient.tsx`. The `?q=` value is read in a small separate piece that only runs in the browser, so the page can still be built ahead of time and serves the same HTML as before.
+- **`ShareLink`** now reads the book's slug with `useParams`.
+- **`/api/books`** (`app/api/books/route.ts`) gives the same responses and status codes as before:
+  - 200 with the books.
+  - 400 for an unknown, empty or repeated `genre`.
+  - 405 with `Allow: GET` for every other method, including HEAD and OPTIONS (Next.js would otherwise answer those itself).
+  - It also keeps the old `application/json; charset=utf-8` content type.
+
+**What behaves differently**
+1. **Unknown book addresses:** `/books/<unknown>` still returns 404 with the right title, but in Next.js 14.2 the HTML body arrives empty. The "Page not found" page, with the layout and no nav link marked current, appears once the browser has loaded the page's JavaScript. Without JavaScript you'd see a blank page. I couldn't find a way around this using only the files I'm allowed to change. Unknown genres and other unknown addresses still get the full page in the HTML.
+2. **Viewport tag:** pages now carry `width=device-width, initial-scale=1` instead of `width=device-width`. This is the App Router's default, and I couldn't switch it off.
+3. **No-index tag:** not-found pages now include `<meta name="robots" content="noindex">`, which Next.js adds automatically.
+4. **Page code sent to the browser:** this differs, as with any App Router site, but the visible text, links and nav state match the old site.
+
+`npm run build` rewrites a comment in `next-env.d.ts` to point at the App Router docs. I put that file back to its original contents.

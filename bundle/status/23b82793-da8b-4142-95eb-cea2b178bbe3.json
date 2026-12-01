@@ -1,0 +1,12 @@
+[
+ {
+  "record": "status",
+  "format_version": 3,
+  "run_uuid": "23b82793-da8b-4142-95eb-cea2b178bbe3",
+  "at": "2026-12-01T20:50:38+00:00",
+  "withdrawn": {
+   "reason": "answer embeds local filesystem paths and a loopback LM Studio URL; withheld from the public bundle by the site privacy guard"
+  },
+  "by": "schafer"
+ }
+]

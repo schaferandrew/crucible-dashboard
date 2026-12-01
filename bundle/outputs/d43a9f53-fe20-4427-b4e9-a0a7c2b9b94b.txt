@@ -1,0 +1,45 @@
+Puzzle A: The 7-letter slots force two possible placements for COUNCIL and COURAGE. If COURAGE is ACROSS in slot 4, slots 7 and 10 would both need a third letter O, but only PROBE has that, impossible. So the working 7-letter arrangement is 4-ACROSS COUNCIL, 4-DOWN COURAGE, 5-DOWN LIBRARY, 12-ACROSS ECONOMY. This forces the third-letter intersections for the 5-letter slots and uniquely determines the rest.
+
+Puzzle B: The six 7-letter slots are forced by their intersection pattern: 22-ACROSS PUBLISH, 23-DOWN BARGAIN, 24-DOWN IMAGINE, 17-DOWN ANOTHER, 27-ACROSS APRICOT, 18-DOWN PLASTIC. These in turn force all four 5-letter slots. The 3-letter slots are then resolved by the P-ending at 19-DOWN, giving TOP, and the remaining intersections force the unique left and right 3-letter clusters.
+
+ANSWERS:
+1-ACROSS: CANDY
+1-DOWN: CUBIC
+2-ACROSS: UPSET
+2-DOWN: UNCLE
+3-DOWN: THREW
+4-ACROSS: COUNCIL
+4-DOWN: COURAGE
+5-DOWN: LIBRARY
+6-ACROSS: COUNT
+7-ACROSS: ELBOW
+8-ACROSS: SWAMP
+8-DOWN: SQUAD
+9-DOWN: PROBE
+10-ACROSS: DEALT
+11-DOWN: TWIST
+12-ACROSS: ECONOMY
+13-ACROSS: DRIVE
+14-ACROSS: SHIRT
+15-ACROSS: ELF
+16-DOWN: FAN
+17-ACROSS: APPLY
+17-DOWN: ANOTHER
+18-DOWN: PLASTIC
+19-ACROSS: TEN
+19-DOWN: TOP
+20-ACROSS: AROMA
+21-DOWN: ONE
+22-ACROSS: PUBLISH
+23-DOWN: BARGAIN
+24-DOWN: IMAGINE
+25-ACROSS: TIE
+26-ACROSS: CAR
+26-DOWN: COG
+27-ACROSS: APRICOT
+28-DOWN: TOY
+29-ACROSS: ALIKE
+30-ACROSS: ANY
+30-DOWN: APT
+31-ACROSS: OUNCE
+32-ACROSS: TAR

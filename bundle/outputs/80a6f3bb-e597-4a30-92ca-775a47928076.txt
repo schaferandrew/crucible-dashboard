@@ -1,0 +1,12 @@
+The task is to diagnose and fix an intermittent blank dashboard state after login in the AllenAI OLMOCR-2-7b application. The steps are as follows:
+
+1. Open the local application in a real browser at http://localhost:3456.
+2. Reproduce the intermittent blank dashboard state after login.
+3. Inspect the browser console and network requests to identify the failing request or client-side error.
+4. Fix the underlying application code to prevent the blank state.
+5. Verify the fix in the browser.
+6. Add an automated regression test to ensure the fix works.
+
+The test accounts are listed in SKILL.md, and the app starts with `npm start` on http://localhost:3456. Login sessions last 30 seconds, so the blank state shows up whenever the dashboard is loaded a little after logging in. `npm test` runs the repo's tests.
+
+To begin, open the local application in a real browser at http://localhost:3456. Log in using the test accounts listed in SKILL.md. Reproduce the intermittent blank dashboard state after login. Inspect the browser console and network requests to identify the failing request or client-side error. Once identified, fix the underlying application code to prevent the blank state. Verify the fix in the browser. Finally, add an automated regression test to ensure the fix works.

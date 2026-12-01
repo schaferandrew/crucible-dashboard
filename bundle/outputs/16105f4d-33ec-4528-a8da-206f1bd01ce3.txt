@@ -1,0 +1,20 @@
+The prompt.txt file contains instructions for fixing a problem with contributor invites in a monorepo. Here's a summary of the tasks and requirements:
+
+1. The root cause of the problem needs to be identified.
+2. The feature's design and Legal's requirements need to be reviewed.
+3. The behavior needs to be fixed so that invited contributors can get to the editor and regular sign-ups continue to work as they do today.
+4. Existing tests need to be kept passing, and new tests need to be added to reproduce the problem and ensure it doesn't happen again.
+5. A write-up is required, explaining the root cause, decisions made, and any code review flags.
+
+To start, I'll read the relevant files and documentation to understand the problem and requirements:
+
+- Read the README.md in the monorepo root.
+- Read incident/support-notes.md for the collected problem details.
+- Read docs/invites.md for the feature's design.
+- Read docs/legal-contributor-terms.md for Legal's requirements.
+- Read apps/api/test/realworld.contract.test.ts for existing tests.
+
+Let's begin by reading the README.md in the monorepo root:
+```bash
+read /Users/schafer/.crucible/workspaces/lmstudio_allenai_olmocr-2-7b_invite-signup-loop_20261119_191437/README.md
+```

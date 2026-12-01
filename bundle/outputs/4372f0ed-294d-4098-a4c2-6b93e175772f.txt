@@ -1,0 +1,18 @@
+The task is to migrate the website for Lantern Books, a small bookshop, built on Next.js 14 with the Pages Router, to the App Router. The requirements are to migrate every page and the API route, keep every URL, HTTP status codes, rendered HTML content, rendering behavior, and ensure tests pass and the build succeeds. The instructions also specify not to add dependencies, change package.json, the lockfile, or the config files, and only change files under app/, components/, lib/ and styles/ (and delete pages/).
+
+The summary of changes and anything that behaves differently from before should be included at the end.
+
+To complete this task, you would need to:
+1. Delete the pages/ folder.
+2. Move all pages and the API route to the app/ folder.
+3. Ensure all URLs are kept.
+4. Keep the HTTP status codes, including 404 for anything unknown.
+5. Keep the rendered HTML content the same.
+6. Keep the rendering behavior the same.
+7. Ensure tests pass.
+8. Ensure the build succeeds.
+9. Not add dependencies.
+10. Not change package.json, the lockfile, or the config files.
+11. Only change files under app/, components/, lib/ and styles/ (and delete pages/).
+
+End with a short summary of what you changed and anything that behaves differently from before.

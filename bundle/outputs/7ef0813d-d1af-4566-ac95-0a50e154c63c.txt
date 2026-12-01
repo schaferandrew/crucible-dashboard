@@ -1,0 +1,13 @@
+From clue 3, chair 1 is green. From clue 5, Dave is red, and from clue 4, Carol is yellow. So Alice or Bob must be the green person in chair 1.
+
+If Bob were green in chair 1, then Alice would have to be blue (since Dave is red and Carol is yellow). But clue 1 requires Alice to sit immediately to the left of the person who likes blue, which is impossible if Alice herself is blue and the colors are unique. Therefore, Alice is green and sits in chair 1.
+
+Clue 1 then says the person in chair 2 likes blue. Since Carol is yellow and Dave is red, Bob must be blue in chair 2.
+
+Clue 4 says Carol (yellow) sits somewhere to the right of Dave (red). With chairs 3 and 4 remaining, Dave must be in chair 3 and Carol in chair 4. Clue 2 is satisfied because Bob is not in chair 4.
+
+Chair 1: Alice, green  
+Chair 2: Bob, blue  
+Chair 3: Dave, red  
+Chair 4: Carol, yellow  
+ANSWER: Dave

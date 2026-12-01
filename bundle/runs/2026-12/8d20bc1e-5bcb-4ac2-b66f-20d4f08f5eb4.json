@@ -1,0 +1,90 @@
+{
+ "record": "run",
+ "format_version": 3,
+ "run_uuid": "8d20bc1e-5bcb-4ac2-b66f-20d4f08f5eb4",
+ "run_path": "openrouter_anthropic_claude-opus-5.5/two-calendar-slots-json/20261201_201344",
+ "legacy_run_id": null,
+ "started_at": "2026-12-01T20:13:44.243988+00:00",
+ "ended_at": "2026-12-01T20:14:08.221617+00:00",
+ "elapsed_s": 23.77,
+ "task": {
+  "id": "two-calendar-slots-json",
+  "version": 3,
+  "rubric_version": 2,
+  "content_hash": "f768898b61923888",
+  "rubric_hash": "e6394e3e00a41fc7",
+  "alias": null
+ },
+ "harness": {
+  "id": "pi",
+  "version": "1.4.0"
+ },
+ "model": {
+  "id": "openrouter/anthropic/claude-opus-5.5",
+  "base": "anthropic/claude-opus-5.5",
+  "publisher": "anthropic",
+  "artifact": null,
+  "format": null,
+  "quant": null,
+  "reasoning": {
+   "requested": "default",
+   "resolved": null,
+   "resolved_source": "unknown"
+  },
+  "context_loaded": null,
+  "variant_key": "anthropic/claude-opus-5.5|anthropic|api|-",
+  "display": "claude-opus-5.5",
+  "origin": {
+   "maker": "anthropic",
+   "base_repo": null,
+   "params": null,
+   "active_params": null,
+   "source": "openrouter"
+  }
+ },
+ "endpoint": {
+  "where": "cloud",
+  "provider": "openrouter",
+  "app": null,
+  "served_via": null,
+  "device": null,
+  "upstream": null,
+  "resolved_model": null
+ },
+ "hardware": null,
+ "outcome": {
+  "status": "completed",
+  "harness_status": "COMPLETE",
+  "returncode": 0,
+  "timed_out": false,
+  "invalid": null,
+  "leaks": []
+ },
+ "metrics": {
+  "tests_passed": null,
+  "tests_failed": null,
+  "tool_calls": 3,
+  "tokens_in": 18210,
+  "tokens_out": 2188,
+  "model_responses": 4,
+  "ttft_s": 1.754,
+  "ttft_avg_s": 2.288,
+  "response_time_avg_s": 5.672,
+  "output_tokens_per_s": 161.7,
+  "cost_usd": 0.054753,
+  "cost_source": "openrouter_billed",
+  "reasoning_chars": null
+ },
+ "output_ref": "outputs/8d20bc1e-5bcb-4ac2-b66f-20d4f08f5eb4.txt",
+ "provenance": {
+  "crucible_version": "3.15.0",
+  "crucible_commit": "34bc401",
+  "crucible_dirty": false,
+  "machine_id": "m_f554f42a74a5",
+  "machine_label": "Ironwood",
+  "source": "crucible-run",
+  "content_hash": "sha256:0d7456020078207dd1a2b0e81ddb986d0c285a00c89c296c6ca4d5f80eb612b7",
+  "submitter": null,
+  "verification": null
+ }
+}

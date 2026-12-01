@@ -1,0 +1,7 @@
+ANSWERS:
+Flight: NW201
+Total: 234
+Restaurant: None
+Walk: 0.4
+Distance: 14.2
+Taxi: 30

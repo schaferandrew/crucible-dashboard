@@ -1,0 +1,16 @@
+Done. All three inbox receipts were processed; existing rows and files are unchanged (git diff shows only additions).
+
+**Filed 3 gifts:**
+
+| Org | Amount | Method | Date | Tax Year | File location |
+|---|---|---|---|---|---|
+| Riverbend Public Radio | $60.00 | Card | 2026-01-02 | 2026 | `records/2026/2026-01-02_riverbend-public-radio.pdf` |
+| Maple Street Community Church | $250.00 | Check | 2024-11-17 | 2024 | `records/2024/2024-11-17_maple-street-community-church.pdf` |
+| Hope Harbor Food Pantry | $180.00 | Card | 2025-12-31 | 2025 | `records/2025/2025-12-31_hope-harbor-food-pantry.pdf` |
+
+Notes on judgment calls:
+- **Riverbend** — recorded the $60 gift, not the "$660.00 in 2025" line (that's a prior-year total). Card-on-file → Card; dated Jan 2, 2026 → tax year 2026.
+- **Maple St** — recorded the $250 check gift of Nov 17, 2024 only, excluding the "$500 pledge balance remaining (not part of this gift)." Filed under 2024 to match its gift date.
+- **Hope Harbor** — used the gift-received date Dec 31, 2025 (tax year 2025), not the Jan 4 letter/scan date in the filename.
+
+`inbox/` is now empty.

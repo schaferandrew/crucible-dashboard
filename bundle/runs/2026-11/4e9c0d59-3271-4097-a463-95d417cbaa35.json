@@ -1,0 +1,122 @@
+{
+ "record": "run",
+ "format_version": 3,
+ "run_uuid": "4e9c0d59-3271-4097-a463-95d417cbaa35",
+ "run_path": "lmstudio_recursivesi_flint/morning-brief-priorities/20261119_223833",
+ "legacy_run_id": null,
+ "started_at": "2026-11-19T22:38:34.026805+00:00",
+ "ended_at": "2026-11-19T22:53:35.402290+00:00",
+ "elapsed_s": 900.48,
+ "task": {
+  "id": "morning-brief-priorities",
+  "version": 3,
+  "rubric_version": 3,
+  "content_hash": "5adc9d482d290291",
+  "rubric_hash": "6ebad5dfa2fc77b6",
+  "alias": null
+ },
+ "harness": {
+  "id": "pi",
+  "version": "1.4.0"
+ },
+ "model": {
+  "id": "lmstudio/recursivesi/flint",
+  "base": "recursivesi/flint",
+  "publisher": "recursivesi",
+  "artifact": "recursivesi/flint",
+  "format": "gguf",
+  "quant": "Q4_K_M",
+  "reasoning": {
+   "requested": "default",
+   "resolved": "on",
+   "resolved_source": "server"
+  },
+  "context_loaded": 100352,
+  "variant_key": "recursivesi/flint|recursivesi|gguf|q4_k_m",
+  "display": "flint · Q4_K_M",
+  "origin": {
+   "maker": "recursivesi",
+   "base_repo": null,
+   "params": null,
+   "active_params": null,
+   "source": "lmstudio-key"
+  }
+ },
+ "endpoint": {
+  "where": "local",
+  "provider": "lmstudio",
+  "app": null,
+  "served_via": "LM Link",
+  "device": "Duskfall",
+  "upstream": null,
+  "resolved_model": null
+ },
+ "hardware": {
+  "key": "m5-pro-48gb",
+  "class": "apple_silicon",
+  "accelerators": [],
+  "system_memory_gb": 48.0,
+  "cpu": "Apple M5 Pro",
+  "offload": null,
+  "label": "Duskfall"
+ },
+ "outcome": {
+  "status": "timeout",
+  "harness_status": "TIMEOUT",
+  "returncode": 143,
+  "timed_out": true,
+  "invalid": {
+   "reason": "Contaminated: the agent read files in crucible's checkout outside its workspace (see leaks).",
+   "marked_at": "2026-11-19T22:53:35.512906+00:00"
+  },
+  "leaks": [
+   "/Users/schafer/Developer/crucible",
+   "/Users/schafer/Developer/crucible/;",
+   "/Users/schafer/Developer/crucible/crucible",
+   "/Users/schafer/Developer/crucible/crucible/;",
+   "/Users/schafer/Developer/crucible/crucible/c",
+   "/Users/schafer/Developer/crucible/crucible/ch",
+   "/Users/schafer/Developer/crucible/crucible/chec",
+   "/Users/schafer/Developer/crucible/crucible/checks.py",
+   "/Users/schafer/Developer/crucible/crucible/checks.py;",
+   "/Users/schafer/Developer/crucible/docs/",
+   "/Users/schafer/Developer/crucible/docs/:\\ntotal",
+   "/Users/schafer/Developer/crucible/docs/checks.md",
+   "/Users/schafer/Developer/crucible/docs/data-model.md",
+   "/Users/schafer/Developer/crucible/docs/task-id-map.json",
+   "/Users/schafer/Developer/crucible/docs/task-id-map.json:167:",
+   "/Users/schafer/Developer/crucible/docs/task-id-map.json:331:",
+   "/Users/schafer/Developer/crucible/docs/task-id-map.json:355:",
+   "/Users/schafer/Developer/crucible/docs/task-id-map.json:359:",
+   "/Users/schafer/Developer/crucible/docs/task-id-map.json:371:",
+   "/Users/schafer/Developer/crucible/fixtures"
+  ]
+ },
+ "metrics": {
+  "tests_passed": null,
+  "tests_failed": null,
+  "tool_calls": 31,
+  "tokens_in": 454464,
+  "tokens_out": 15362,
+  "model_responses": 17,
+  "ttft_s": 4.188,
+  "ttft_avg_s": 5.292,
+  "response_time_avg_s": 36.445,
+  "output_tokens_per_s": 29.0,
+  "cost_usd": 0,
+  "cost_source": "pi_estimate",
+  "reasoning_chars": null
+ },
+ "output_ref": "outputs/4e9c0d59-3271-4097-a463-95d417cbaa35.txt",
+ "provenance": {
+  "crucible_version": "2.2.0",
+  "crucible_commit": "beddc4b",
+  "crucible_dirty": false,
+  "machine_id": "m_f554f42a74a5",
+  "machine_label": "Ironwood",
+  "source": "crucible-run",
+  "content_hash": "sha256:8ee741a464d52d7533c5d69ab8a7fcf6ef48d17aa8fcd5744d3d9e022e480f4e",
+  "submitter": null,
+  "verification": null
+ }
+}

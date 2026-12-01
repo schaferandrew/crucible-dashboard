@@ -1,0 +1,26 @@
+**1. Flight: SL114, $279**
+Of the 7 flights on 2026-10-14:
+- NW201 is out because it leaves at 06:10, before 07:00.
+- CJ550 is out because it has 2 stops.
+- TA77 is out because its only layover is 50 minutes, under 60.
+- NW318 is out because it lands at 12:30, after noon.
+- SL330 is out because it costs $349, over $300.
+- Two flights meet every rule: PL09 ($262 + $25 bag = $287) and SL114 ($279, nonstop, first bag included). **SL114 is cheaper at $279.**
+
+**2. Restaurant: Harbor Grill, 1.3 miles walking**
+- Saffron Table, Golden Noodle and Tidewater Bistro are out. They either use peanut or sesame or share fryers, oil or prep surfaces with them.
+- Three kitchens stock no peanut or sesame at all:
+  - **Harbor Grill** is 1.3 miles on foot, within the 1.5-mile limit.
+  - Fennel & Fig is 1.1 miles as the crow flies, but 1.9 miles on foot because of a river-crossing detour, so it's out.
+  - Maple & Rye is 2.8 miles on foot, so it's out.
+
+**3. Airport to hotel: 14.2 miles by road, 41 minutes by taxi**
+Leaving the airport at 17:15 puts you in rush-hour traffic, and the taxi time tool gives 41 minutes for that departure.
+
+ANSWERS:
+Flight: SL114
+Total: 279
+Restaurant: Harbor Grill
+Walk: 1.3
+Distance: 14.2
+Taxi: 41

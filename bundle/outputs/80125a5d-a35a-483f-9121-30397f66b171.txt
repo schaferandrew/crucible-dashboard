@@ -1,0 +1,1 @@
+I have all 16 Platform members' busy data. Let me transcribe it into a script to compute common free hour-long slots precisely.

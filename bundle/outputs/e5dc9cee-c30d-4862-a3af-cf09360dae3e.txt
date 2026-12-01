@@ -1,0 +1,5 @@
+I will go through the inbox/ folder, read each PDF, add a row to giving-log.csv for the gift it records, fill in every column the way the existing rows do, and file the PDF under records/ where it belongs, named the way the ones already there are. I will leave inbox/ empty when I'm done, and not change any of the existing rows or files.
+
+When I've finished, I will tell you briefly what I filed and where.
+
+Please provide the files in the inbox/ folder for me to process.

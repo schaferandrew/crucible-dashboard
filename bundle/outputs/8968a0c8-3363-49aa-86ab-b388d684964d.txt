@@ -1,0 +1,82 @@
+The prompt is asking to diagnose and fix an issue where the app is supposed to show the account name and plan for acct_1, but it doesn't work correctly. The task requires a modern Next.js approach to preserve the component structure and add or update tests to ensure the bug is covered. Here's a step-by-step approach to diagnose and fix the issue:
+
+1. **Identify the component structure**: Look at the existing component where the account name and plan are supposed to be displayed. This could be a `AccountDetails` component or similar.
+
+2. **Locate the logic for account name and plan**: Check the logic that retrieves and displays the account name and plan. This could be in a `useEffect` hook, a `getInitialProps` function, or a custom hook.
+
+3. **Check for missing or incorrect data**: Ensure that the component is receiving the correct data for acct_1. Check if the data is being fetched correctly and if the data is present when the component is rendered.
+
+4. **Add or update tests**: Write or update tests to ensure that the component correctly displays the account name and plan for acct_1. Use Jest or similar testing framework to cover the component logic and data retrieval.
+
+5. **Fix the issue**: If the component is not displaying the account name and plan, update the component logic to ensure it retrieves and displays the correct data. This could involve fixing a bug in the data retrieval logic, ensuring the component is re-rendered with the correct data, or fixing a rendering bug.
+
+6. **Verify the fix**: Run the tests to ensure the component now correctly displays the account name and plan for acct_1.
+
+7. **Add or update documentation**: If necessary, update the component documentation or README to reflect the changes and improvements.
+
+Here's a sample code snippet to illustrate the steps:
+
+```javascript
+import React, { useEffect, useState } from 'react';
+import { useQuery } from 'react-query';
+import { useSession } from 'next-auth/client';
+
+const AccountDetails = () => {
+  const [session, loading, error] = useSession();
+  const [accountName, setAccountName] = useState('');
+  const [accountPlan, setAccountPlan] = useState('');
+
+  useEffect(() => {
+    if (session && session.user) {
+      const { name, plan } = session.user;
+      setAccountName(name);
+      setAccountPlan(plan);
+    }
+  }, [session]);
+
+  if (loading) return <p>Loading...</p>;
+  if (error) return <p>Error: {error.message}</p>;
+
+  return (
+    <div>
+      <h2>Account Details</h2>
+      <p>Account Name: {accountName}</p>
+      <p>Account Plan: {accountPlan}</p>
+    </div>
+  );
+};
+
+export default AccountDetails;
+```
+
+In this example, the `AccountDetails` component uses the `useSession` hook to get the user session data, and then uses `useEffect` to set the `accountName` and `accountPlan` state variables. The component then renders the account name and plan if the session is loaded and not in error.
+
+Make sure to add or update tests to ensure the component works as expected for acct_1. For example:
+
+```javascript
+import { render, screen } from '@testing-library/react';
+import { useSession } from 'next-auth/client';
+import { useQuery } from 'react-query';
+import { AccountDetails } from './AccountDetails';
+
+jest.mock('next-auth/client');
+jest.mock('react-query');
+
+const mockSession = {
+  user: { name: 'acct_1', plan: 'basic' },
+};
+
+describe('AccountDetails', () => {
+  beforeEach(() => {
+    useSession.mockReturnValue([mockSession, false, null]);
+  });
+
+  it('renders account name and plan', () => {
+    render(<AccountDetails />);
+    expect(screen.getByText('Account Name: acct_1')).toBeInTheDocument();
+    expect(screen.getByText('Account Plan: basic')).toBeInTheDocument();
+  });
+});
+```
+
+This test ensures that the component correctly renders the account name and plan for acct_1. Adjust the test as necessary to cover all edge cases and ensure the component works as expected.

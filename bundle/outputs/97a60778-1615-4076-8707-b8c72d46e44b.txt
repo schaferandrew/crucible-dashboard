@@ -1,0 +1,37 @@
+All 8/8 tests pass. Here's a summary of the Ruby app:
+
+---
+
+## Layout
+
+```
+app.rb             — entry point (same interface as PHP: `ruby app.rb '/request'`)
+lib/
+  data_store.rb    — reads rooms.json, bookings.csv, coupons.csv
+  dates.rb         — date parsing (ISO YYYY-MM-DD and US MM/DD/YYYY), formatting, weekend detection
+  pricing.rb       — quote calculator (nightly rate, weekend surcharge, extra guests, cleaning, coupon, tax)
+  views.rb         — HTML rooms page with PHP-compatible number_format (commas for thousands)
+  router.rb        — dispatches routes: /rooms, /rooms.html, /room, /quote, /bookings, /report
+test/
+  run_tests.rb     — ported test runner with deep_loose_eq (int/float-tolerant)
+```
+
+## PHP behaviours reproduced deliberately
+
+1. **Loose comparison in `find_room`**: PHP's `$room['id'] == $id` matches `"102" == 102` as true. Ruby checks both string and integer forms.
+
+2. **Loose comparison in `bookings` filter**: `$b['room_id'] == $room` uses PHP `==` — our Ruby code compares `.to_s` values.
+
+3. **`$b['paid'] == false` semantics in report**: PHP casts string to bool: `"0"` and `""` → `false` (unpaid); `"1"`, `"yes"`, `"no"` → `true` (paid). Our `php_false?` helper replicates this exactly.
+
+4. **`empty()`-like guest default**: `empty($q['guests'])` treats missing, `""`, `"0"` as "use 1". Ruby replicates this.
+
+5. **`empty()` cleaning-fee check**: `!empty($room['cleaning_fee'])` excludes `"0"` and `0`. Ruby checks `.to_f > 0`.
+
+6. **`number_format` commas**: PHP's `number_format(1150, 2)` → `"1,150.00"`. Ruby's `Views.number_format` adds thousand separators.
+
+7. **Weekend detection**: PHP's `date('N') >= 6` maps to Ruby's `wday == 0 || wday == 6`.
+
+8. **CSV escaping**: PHP's `fgetcsv` with `\` as escape char is handled by Ruby's CSV stdlib, with nil-to-empty-string conversion for trailing empty fields.
+
+9. **JSON numeric types**: Ruby's `JSON.generate` is used directly. The test runner handles int/float equivalence (e.g. `89` vs `89.0`) via `deep_loose_eq`.
