@@ -9,12 +9,10 @@
     suite,
     targets,
     tasks,
-    disclosure = true,
   }: {
     suite: SuiteId;
     targets: ReadonlyMap<string, RunTarget>;
     tasks: readonly LeftTask[];
-    disclosure?: boolean;
   } = $props();
 
   let command = $state<string | null>(null);
@@ -80,8 +78,7 @@
   }
 </script>
 
-
-<details class="script-panel" ontoggle={(event) => event.currentTarget.open && loadCommand()} open={!disclosure}>
+<details class="script-panel" ontoggle={(event) => event.currentTarget.open && loadCommand()}>
   <summary>
     <span class="heading">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
