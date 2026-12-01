@@ -110,6 +110,8 @@ def process(repo: str, number: int, base: str, *, fetch=download, backfill=False
             result = import_zip(path, Path("bundle"), submitter,
                                 accept_submitted_scores=owner_submission, backfill_only=backfill)
             if not (result.added or result.scores_added):
+                if backfill:
+                    return "This ZIP has no eligible missing scores."
                 return "Already submitted. All runs in this ZIP are already published."
             command("git", "config", "user.name", "github-actions[bot]")
             command("git", "config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com")
@@ -146,7 +148,12 @@ def main() -> None:
     parser.add_argument("--backfill", action="store_true")
     args = parser.parse_args()
     if args.backfill:
-        print(process(os.environ["GITHUB_REPOSITORY"], args.issue, os.environ["DEFAULT_BRANCH"], backfill=True))
+        message = process(os.environ["GITHUB_REPOSITORY"], args.issue, os.environ["DEFAULT_BRANCH"], backfill=True)
+        if message:
+            print(message)
+            if summary := os.environ.get("GITHUB_STEP_SUMMARY"):
+                with Path(summary).open("a", encoding="utf-8") as output:
+                    print(message, file=output)
         return
     respond(os.environ["GITHUB_REPOSITORY"], args.issue, os.environ["DEFAULT_BRANCH"])
 
