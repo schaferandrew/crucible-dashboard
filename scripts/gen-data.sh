@@ -12,6 +12,8 @@ fi
 git -C .cache/crucible fetch -q --depth 1 origin "$ref"
 git -C .cache/crucible checkout -q --detach FETCH_HEAD
 rm -rf .cache/site-data
+# Corrections are uploaded as timestamped fragments; fold them before the build reads anything
+node scripts/merge-corrections.mjs --bundle bundle
 uv run --project .cache/crucible crucible site-data \
   --bundle bundle --outputs bundle/outputs \
   --display bundle/display.yml --fallbacks bundle/fallbacks.yml \

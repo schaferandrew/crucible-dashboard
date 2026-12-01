@@ -1,0 +1,14 @@
+{
+ "record": "correction",
+ "format_version": 1,
+ "at": "2026-11-30T00:00:00Z",
+ "note": "migrated from the single corrections.json this repository used before fragments",
+ "models": [
+  {
+   "base": "ornith-1.5-9b",
+   "to_base": "ornith-ai/Ornith-1.5-9B",
+   "maker": "ornith-ai",
+   "reason": "local key without the maker; artifact ornith-ai/Ornith-1.5-9B-GGUF"
+  }
+ ]
+}

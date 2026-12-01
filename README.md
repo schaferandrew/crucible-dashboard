@@ -99,3 +99,28 @@ as before.
 ## Screenshots
 
 `npm run shots -- --page <name> --new <path> --live <url> --port <dev-port>` (see docs/rewrite/phase-4-guide.md).
+
+## Model corrections
+
+A run records `model.base` as it was on the machine, and published runs are never edited. Fixing how a
+model reads is an **upload**, not an edit: one small timestamped file in `bundle/corrections/`.
+
+```bash
+crucible corrections add --to bundle \
+  --base lfm3-omni-2b@q8_0 --to-base liquid/lfm3-omni-2b --maker liquid \
+  --reason "LM Studio key with the quant tag; artifact LiquidAI/LFM3-Omni-2B-GGUF"
+```
+
+Several machines can upload without ever touching the same bytes. At build time
+`scripts/merge-corrections.mjs` folds `bundle/corrections/*.json` oldest-first, keeps the **newest**
+fragment per `model.base` (and per recorded publisher spelling), and writes:
+
+- `bundle/corrections.json` — the list the legacy page reads;
+- `bundle/registry/models.json` — the same fixes as registry aliases, which is what `crucible
+site-data` resolves identity from when `bundle/registry/` exists.
+
+`bundle/registry/models.base.json` holds the reviewed models. Edit that file to add a canonical
+model, and regenerate `models.json` from it and the fragments. The remaining registry files hold
+the makers, packagers, machines, and overrides. Validate fragments with
+`crucible corrections check --bundle bundle`; never guess a maker — if the answer isn't in the run's own
+`artifact` or `publisher`, ask.

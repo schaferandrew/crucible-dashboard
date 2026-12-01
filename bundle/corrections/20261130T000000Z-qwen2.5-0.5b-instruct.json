@@ -1,0 +1,14 @@
+{
+ "record": "correction",
+ "format_version": 1,
+ "at": "2026-11-30T00:00:00Z",
+ "note": "migrated from the single corrections.json this repository used before fragments",
+ "models": [
+  {
+   "base": "qwen2.5-0.5b-instruct",
+   "to_base": "qwen/qwen2.5-0.5b-instruct",
+   "maker": "qwen",
+   "reason": "local key without the maker"
+  }
+ ]
+}

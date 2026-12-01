@@ -34,6 +34,7 @@ runs:
     - name: Run crucible site-data
       shell: bash
       run: |
+        node scripts/merge-corrections.mjs --bundle bundle
         rm -rf static/data
         uv run --project .ci/crucible crucible site-data \
           --bundle bundle \
