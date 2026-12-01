@@ -79,7 +79,6 @@
 
   const hardwareOptions = $derived([{ id: '', label: 'All hardware' }, ...st.hardwareOptions]);
   const sortOptions = SORT_KEYS.map((id) => ({ id, label: SORT_LABELS[id] }));
-
 </script>
 
 <PageHeader title="What to run next" crumbs={[{ label: 'What to run next' }]}>
@@ -256,7 +255,9 @@
     max-width: 47.5rem;
     min-width: 0;
   }
-  .filters > :global(*) { min-width: 0; }
+  .filters > :global(*) {
+    min-width: 0;
+  }
   .suite-filter {
     flex: 1 1 10rem;
     min-width: 0;

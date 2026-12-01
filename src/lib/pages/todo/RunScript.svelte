@@ -1,5 +1,5 @@
 <script lang="ts">
-    import type { SuiteId } from '$lib/core/types';
+  import type { SuiteId } from '$lib/core/types';
   import { loadCellRuns, loadRun } from '$lib/data';
   import type { RunTarget } from './build';
   import { commandHarness, remainingCommand } from './command';
@@ -81,13 +81,34 @@
 <details class="script-panel" ontoggle={(event) => event.currentTarget.open && loadCommand()}>
   <summary>
     <span class="heading">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <svg
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
         <path d="m4 7 5 5-5 5M12 17h8" />
       </svg>
       <strong>Crucible script</strong>
       <span class="language">Shell</span>
     </span>
-    <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <svg
+      class="chevron"
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
       <path d="m6 9 6 6 6-6" />
     </svg>
   </summary>
@@ -96,7 +117,17 @@
       {#if copyFeedback?.copied}
         <span class="copied">Copied</span>
       {:else}
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
           <rect x="8" y="3" width="8" height="4" rx="1" />
           <path d="M16 5h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2" />
         </svg>
@@ -140,10 +171,23 @@
     cursor: pointer;
     list-style: none;
   }
-  summary::-webkit-details-marker { display: none; }
-  summary:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
-  .heading { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-2); min-width: 0; }
-  .heading strong { font-size: var(--text-md); }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: -2px;
+  }
+  .heading {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    min-width: 0;
+  }
+  .heading strong {
+    font-size: var(--text-md);
+  }
   .language {
     padding: 0.15rem 0.55rem;
     border-radius: var(--radius-pill);
@@ -152,9 +196,17 @@
     font-size: var(--text-xs);
     font-weight: 600;
   }
-  .chevron { flex: none; margin-inline-start: auto; }
-  details[open] .chevron { transform: rotate(180deg); }
-  details[open] summary { padding-inline-end: 4.5rem; border-bottom: 1px solid var(--border); }
+  .chevron {
+    flex: none;
+    margin-inline-start: auto;
+  }
+  details[open] .chevron {
+    transform: rotate(180deg);
+  }
+  details[open] summary {
+    padding-inline-end: 4.5rem;
+    border-bottom: 1px solid var(--border);
+  }
   .copy {
     position: absolute;
     top: 0.25rem;
@@ -170,10 +222,21 @@
     color: var(--fg);
     cursor: pointer;
   }
-  .copy:hover, .copy:focus-visible { background: var(--surface); }
-  .copied { color: var(--good); font-size: var(--text-xs); font-weight: 600; }
-  .body { padding: var(--space-3); }
-  .body p { margin: 0 0 var(--space-2); }
+  .copy:hover,
+  .copy:focus-visible {
+    background: var(--surface);
+  }
+  .copied {
+    color: var(--good);
+    font-size: var(--text-xs);
+    font-weight: 600;
+  }
+  .body {
+    padding: var(--space-3);
+  }
+  .body p {
+    margin: 0 0 var(--space-2);
+  }
   pre {
     margin: 0;
     padding: var(--space-3);
@@ -185,6 +248,11 @@
     white-space: pre-wrap;
     overflow-wrap: anywhere;
   }
-  code { font: inherit; }
-  .copy-error { margin-top: var(--space-2) !important; color: var(--bad); }
+  code {
+    font: inherit;
+  }
+  .copy-error {
+    margin-top: var(--space-2) !important;
+    color: var(--bad);
+  }
 </style>
