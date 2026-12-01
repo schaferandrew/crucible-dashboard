@@ -4,7 +4,7 @@
   import { DIMS_LEADERBOARD } from '$lib/pages/main/dims';
   import { scope } from '$lib/core/scope';
   import { OVERALL, type SortSpec } from '$lib/core/scoring';
-  import { cap } from '$lib/core/format';
+
   import { link, suiteParam, taskHref } from '$lib/paths';
   import Bars from '$lib/pages/main/Bars.svelte';
   import CompareTray from '$lib/pages/main/CompareTray.svelte';
@@ -24,7 +24,6 @@
   import type { PageData } from '../../../routes/$types';
 
   let { data }: { data: PageData } = $props();
-  const SP = ' ';
 
   // The default view (Combined, no filters) is what gets prerendered; the URL is read on mount.
   const cs = untrack(() => new ContextState({ meta: data.meta, index: data.index }));

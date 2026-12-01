@@ -1,6 +1,4 @@
 <script lang="ts">
-  import { onMount } from 'svelte';
-  
   // The one control panel every page uses (spec 6.3, data-model §1.2), bound to a DataContext.
   //
   //  - Section chips (Combined first), each with its task count.
@@ -272,7 +270,17 @@
       aria-label="Learn more about how Crucible runs tasks"
     >
       <!-- Info icon SVG -->
-      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
         <circle cx="12" cy="12" r="10"></circle>
         <line x1="12" y1="16" x2="12" y2="12"></line>
         <line x1="12" y1="8" x2="12.01" y2="8"></line>
@@ -431,7 +439,17 @@
       <h2>How Crucible runs tasks</h2>
       <button type="button" class="close-btn" aria-label="Close (Esc)" onclick={closeInfoModal}>
         <!-- Close X SVG -->
-        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
           <line x1="18" y1="6" x2="6" y2="18"></line>
           <line x1="6" y1="6" x2="18" y2="18"></line>
         </svg>
@@ -439,11 +457,21 @@
     </div>
     <div class="modal-body">
       <p>Crucible runs the same real-world prompts in multiple separate sections, each ranked on its own.</p>
-      <p>Each run is scored 0–10 by automatic checks or hidden tests. Tasks come in tiers of difficulty: Spark (the basics), Temper (everyday work), Forge (frontier-level work).</p>
+      <p>
+        Each run is scored 0–10 by automatic checks or hidden tests. Tasks come in tiers of difficulty: Spark
+        (the basics), Temper (everyday work), Forge (frontier-level work).
+      </p>
     </div>
-    <p class="modal-link"><a href={link('/about/')} target="_blank" rel="noopener">Learn more about Crucible &rarr;</a></p>
+    <p class="modal-link">
+      <a href={link('/about/')} target="_blank" rel="noopener">Learn more about Crucible &rarr;</a>
+    </p>
     <div class="modal-footer">
-      <button type="button" class="btn-primary" onclick={() => window.open('https://github.com/schaferandrew/crucible/issues/new', '_blank')}>Upload</button>
+      <button
+        type="button"
+        class="btn-primary"
+        onclick={() => window.open('https://github.com/schaferandrew/crucible/issues/new', '_blank')}
+        >Upload</button
+      >
       <button type="button" class="btn-secondary" onclick={closeInfoModal}>Close</button>
     </div>
   </Modal>

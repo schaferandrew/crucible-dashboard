@@ -31,15 +31,17 @@
       if (dialog) {
         dialog.showModal();
         document.body.style.overflow = 'hidden';
-        
+
         // Find ALL focusable elements for tab trapping
-        const focusableElements = dialog.querySelectorAll<
-          Element
-        >('button, a, input, select, textarea, [tabindex]:not([tabindex="-1"])');
+        const focusableElements = dialog.querySelectorAll<Element>(
+          'button, a, input, select, textarea, [tabindex]:not([tabindex="-1"])',
+        );
         if (focusableElements.length) {
           firstFocusable = focusableElements[0]! as HTMLElement;
           lastFocusable = focusableElements[focusableElements.length - 1]! as HTMLElement;
-          setTimeout(() => { firstFocusable?.focus() }, 0);
+          setTimeout(() => {
+            firstFocusable?.focus();
+          }, 0);
         }
       }
     }, 0);
@@ -59,7 +61,7 @@
   onMount(() => {
     const handler = (event: KeyboardEvent) => {
       if (!dialog?.open || !firstFocusable || !lastFocusable) return;
-      
+
       if (event.key === 'Escape') {
         event.preventDefault();
         closeDialog();
@@ -83,7 +85,8 @@
 </script>
 
 {#if open}
-  <button type="button" class="modal-backdrop" aria-label="Close modal" onclick={() => closeDialog()}></button>
+  <button type="button" class="modal-backdrop" aria-label="Close modal" onclick={() => closeDialog()}
+  ></button>
   <div class="modal-container">
     <dialog bind:this={dialog} class="modal" aria-modal="true">
       <div class="modal-content">
