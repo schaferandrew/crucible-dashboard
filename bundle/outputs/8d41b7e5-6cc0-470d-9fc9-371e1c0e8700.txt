@@ -1,0 +1,39 @@
+All done. Final state: **38 API tests** (19 contract, unmodified + 19 new editorial) and **13 web tests** (7 existing + 6 new) pass; `npm run typecheck` clean.
+
+## What I changed
+
+**`packages/shared`**
+- `types.ts`: `ArticleStatus`; `Article` gains `status` and `reviewComment` (additive — RealWorld allows extra fields).
+- `validation.ts`: `createArticleSchema` accepts optional `status: "draft"` (literal); new `rejectReviewSchema` requiring a non-blank `review.comment`.
+
+**`apps/api`**
+- `db.ts` / `repositories/articles.ts`: `ArticleRow` gains `status` + `reviewComment`; `listArticles` gains `statuses`, `excludeAuthorId`, `order` filters; `popularTags` counts only published articles.
+- `services/editorial.ts` (new): editor resolution by username at request time, visibility rules, submit/approve/reject transitions, review queue (oldest first, own work excluded), `myArticles`.
+- `services/articles.ts` / `comments.ts` / `presenters.ts`: public list and feed are always published-only; single-article, comments, favorites, update/delete go through `requireVisibleArticle` (404 for strangers on unpublished work); presenter masks `reviewComment` to `null` for anyone but the author and editors.
+- `routes/articles.ts`: `submit`/`approve`/`reject` endpoints; `review-queue` registered before `:slug`. `routes/users.ts`: `GET /user/articles` with validated `?status=`. `app.ts`: `createApp(db, { editors })`; `server.ts`: comma-separated `EDITORS` env.
+- `test/editorial.test.ts`: 19 tests covering privacy (list/feed/get/comments/favorites/tags/favorited-filter, 404-not-403), all transitions and their 401/403/404/422 paths, no self-review, feedback masking, queue ordering/paging/exclusions, own-articles listing/filtering, editor config.
+
+**`apps/web`**
+- `client.ts`: `status` on create + `submitForReview`/`approveArticle`/`rejectArticle`/`reviewQueue`/`myArticles`.
+- New `ReviewQueuePage` (approve / send back with feedback, 403 message for non-editors) and `MyArticlesPage` (status filter tabs, status badges, feedback, submit button); routes + nav links.
+- `EditorPage` "Save Draft"; `ArticlePage` shows status/feedback to the author and a submit button; `ArticlePreview` renders status badge + feedback and optional actions; own profile page uses the private list so drafts appear.
+- Tests for both new pages; `render.tsx` fixture gained the two new fields.
+
+## Judgment calls where the brief met existing behavior
+
+1. **Public list is published-only for *everyone*, including the author.** `GET /articles?author=me` previously showed all of a user's articles; filtering per-viewer would make responses vary by auth in a spec endpoint. Authors get full visibility via the new `/user/articles` (and their own profile page uses it), keeping RealWorld semantics intact.
+2. **Unpublished work returns 404, not 403, for strangers** — including on PUT/DELETE/favorite/comments — so its *existence* isn't leaked. Permission (403) is checked before state (422) on review endpoints, per the contract.
+3. **Tags are derived data too**: `popularTags` ignores unpublished articles, and the `favorited=` filter is published-only, so no side channel reveals drafts.
+4. **`status` on create accepts only `"draft"`** (422 otherwise) — exactly the mobile contract; omitting it publishes immediately, so old clients are untouched.
+5. **Feedback lifecycle**: `reviewComment` persists while a draft is reworked, and is cleared on resubmit and approve; the presenter masks it for non-participants regardless of what's stored.
+6. **Review queue excludes the editor's own submissions** ("what editors need to review" — they can't act on their own work anyway); self-approve/reject is 403 even for editors.
+7. **Editing a published article keeps it published** (no re-review on edit) — the brief doesn't ask for it and it would break existing clients; flagged below.
+
+## What I'd flag in code review
+
+- **Edits to `in_review` articles don't reset the review** — an author could swap the body after an editor read it. Consider bouncing edits back to draft, or snapshotting at submit time.
+- **Slug uniqueness spans unpublished work**: a draft reserves its slug, and a stranger creating the same title gets `-2`, a faint existence oracle. Acceptable trade-off for stable slugs; alternative is per-status slug namespacing.
+- **Editors can read drafts and comments on them** (needed to review), which is broader than "author + editors see feedback" strictly requires for comments — worth confirming product intent.
+- **The "Review" nav link shows for all signed-in users**; non-editors get a clear "only editors" message. A `role`/`isEditor` field on the user JSON would let the UI hide it, but that's outside the agreed contract.
+- **Environment, not code**: the pre-installed Node v26.8.0-alpha breaks jsdom's `localStorage` (web tests fail even on the pristine tree). I ran everything on Node v24.19.0 (already in nvm); recommend pinning via `.nvmrc`/`engines`.
+- Editors are resolved by username per request against an env-configured list — fine for this scale, but a real deployment would want roles in the users table.

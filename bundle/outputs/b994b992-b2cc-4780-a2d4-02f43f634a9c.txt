@@ -1,0 +1,25 @@
+Migration complete. All tests pass, the build succeeds, and every URL, status code, title, and nav marker was verified against a running production server.
+
+## What changed
+
+**Added `app/` (and deleted `pages/` entirely):**
+- `app/layout.tsx` — root layout replacing `_app.tsx` + `_document.tsx` (`<html lang="en">`, global CSS, shared `Layout`)
+- `app/page.tsx` — home (static, `getStaticProps` → direct data read in a server component)
+- `app/about/page.tsx` — static
+- `app/books/[slug]/page.tsx` — `export const dynamic = "force-dynamic"` replaces `getServerSideProps`; `generateMetadata` for title/description; `notFound()` for unknown slugs; `recordView` still runs on every request (verified: counter increments per request)
+- `app/genres/[genre]/page.tsx` — `generateStaticParams` + `dynamicParams = false` replaces `getStaticPaths` with `fallback: false` (unknown genres 404)
+- `app/search/page.tsx` + `SearchClient.tsx` + `SearchView.tsx` — page stays prerendered; `useSearchParams` replaces `useRouter().query`, wrapped in `Suspense` whose fallback SSRs the same initial form/"Loading books..." markup the old page emitted
+- `app/not-found.tsx` — custom 404 (title rendered as a hoisted `<title>` element, since `not-found` doesn't support `metadata` exports)
+- `app/api/books/route.ts` — `GET` handler plus explicit `HEAD/POST/PUT/PATCH/DELETE/OPTIONS` handlers returning the same `405 {"error":"Method not allowed"}` with `Allow: GET`; repeated `?genre=` params still 400, matching the old array-query behaviour
+
+**Components:**
+- `components/Layout.tsx` — now `"use client"`, `usePathname()` instead of `useRouter().pathname`; same active-link logic
+- `components/ShareLink.tsx` — now `"use client"`, `useParams()` instead of router query
+
+No changes to `package.json`, lockfile, or configs; no new dependencies.
+
+## Behaviour differences
+
+- **404 for an unknown book slug** (`/books/nope`): still HTTP 404 with the same final content, but Next 14's App Router serves dynamic-route `notFound()` as a minimal HTML shell whose body (layout + 404 content + title) is rendered client-side from the inlined flight data. The old Pages Router SSR'd it fully. This is inherent to Next 14 dynamic routes — I tested segment-level `not-found.tsx`, `notFound()` in `generateMetadata`, and static-params variants; none produce full SSR HTML without changing the per-request rendering. Unknown *routes* and unknown *genres* still return fully SSR'd 404 HTML identical to before.
+- On that same client-rendered book 404, the nav marks "Books" as current (path-based), whereas the old `/404` route marked none. All valid pages mark the same link as before.
+- Book titles/descriptions are emitted via the Metadata API, so `<meta name="description">` appears in `<head>` alongside the title, same as before.

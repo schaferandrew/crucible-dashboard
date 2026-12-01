@@ -1,0 +1,25 @@
+All done — contract test unmodified, full suite green (API 28, web 12), typecheck clean.
+
+## Write-up
+
+### Root cause
+Two independent bugs in the invite feature (CONTRIB-88):
+
+1. **The flashing / hang (rosa, tomek):** `acceptInvite` correctly records `termsAcceptedAt` but leaves `onboardingComplete: false` and `accountState: "invited"` (by design). The web app's two guards disagreed about what "ready to write" means: `RequireWriter` gated the editor on `onboardingComplete` → bounced invited users to `/welcome`; `WelcomePage`'s effect bounced `accountState === "invited"` back to `/editor`. Infinite redirect ping-pong — hence the flashing and "page not responding".
+2. **The stuck sign-up (pending@example.com):** `register` rejected *any* existing email with 422, including the password-less placeholder account a pending invite creates. The design doc's "claim the invited account" path was never implemented, and the account has no password, so sign-in was impossible too.
+
+### Decisions (Legal wins where docs disagree)
+- **Editor gate is `termsAcceptedAt`, not `onboardingComplete` or `accountState`** (`RequireWriter.tsx`, `WelcomePage.tsx`). Legal: everyone who publishes must have accepted terms; a profile is *not* required. This also heals rosa/tomek's existing accounts with **no data edits**: their `termsAcceptedAt` was already set at invite acceptance, so they now go straight to the editor. The design doc's "invited users skip welcome entirely" is honored *only when terms are already accepted* (the normal invite-link path).
+- **Sign-up with a pending-invite email claims the account** (`services/users.ts`): same row id (assigned work preserved), chosen username/password, `accountState` stays `"invited"` (editors track invite origin), outstanding invites closed so the email link can't be used to hijack the account afterwards. Terms are **not** auto-accepted — Legal requires explicit acceptance, so the claimed account sees a **terms-only welcome screen** (no bio, per the design doc; `completeOnboarding` now omits `bio` for invited users). Already-accepted invites and active accounts still get 422, and username collisions still fail.
+- **Server-side terms enforcement for invited accounts** on article create/update (403 before acceptance). I could not enforce it for *all* accounts: the unmodifiable RealWorld contract suite registers and publishes without any terms step. Flagged below.
+- Updated `docs/invites.md` to state the terms-based gate and the claim behavior, noting Legal's doc takes precedence.
+
+### Tests (written first, confirmed failing)
+- `apps/api/test/invites.test.ts` — documents the exact loop-inducing account state; claim flow (id/work preservation, login, invite closure, terms still null); 403 before terms / publish after terms-only onboarding; duplicate email/username still rejected; regular sign-up unchanged.
+- `apps/web/test/writer-access.test.tsx` — reproduces the escalation: invited+terms user reaches the editor with no welcome flash (previously looped until timeout); invited-without-terms gets a bio-less terms screen; regular fresh sign-up still gets bio + terms; onboarded and signed-out paths unchanged.
+
+### Flag for code review
+1. **Terms enforcement is incomplete server-side.** Legal says *every* publishing account must have accepted terms, but the RealWorld contract requires plain register→publish, so the API only enforces this for invited accounts; regular accounts are gated client-side only. This tension needs a product/Legal decision (e.g., a spec-compatible way to record acceptance at registration).
+2. **Test-environment fix:** all web tests failed at baseline on this Node (v26 alpha): Node's experimental `localStorage` global is `undefined` without `--localstorage-file` and shadows jsdom's. `apps/web/test/setup.ts` now installs an in-memory `Storage` when missing. No test assertions were changed; worth pinning Node or revisiting when Node's webstorage stabilizes.
+3. **Claim semantics:** claiming closes the invite link and keeps `accountState: "invited"` — confirm with editors that "invited" should include people who arrived via sign-up rather than the link.
+4. Placeholder usernames (`invited-<hex>`) are publicly visible on profiles until claimed/accepted; consider hiding invited accounts from profile pages.

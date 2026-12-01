@@ -1,0 +1,13 @@
+Both checks pass: `npx tsc -p tsconfig.json` is clean and all 21 tests pass unchanged. All `src/*.js` files were removed; `src/` now contains `cli.ts`, `dates.ts`, `report.ts`, `store.ts`, `tools.ts`, `validate.ts`, plus a strict `tsconfig.json` (no `any`, no suppression comments, no relaxed strict flags).
+
+**Where the types were not obvious:**
+
+1. **`normalizeTool` (validate.ts)** — input is `unknown` and validated field-by-field. Some fields are only *truthiness*-checked in the original (`category`, `borrower`, `retiredReason`), so a weird JSON file could put a non-string there. To keep behavior byte-identical I kept the exact checks and used `as string` assertions on those fallbacks rather than adding new validation. `isIsoDate` accepts `unknown` (it does its own `typeof` check), which lets the loaned-tool check narrow `dueDate` naturally.
+
+2. **Nullable loan fields vs. status invariants (tools.ts, report.ts)** — `Tool` is one interface with `borrower/dueDate/retiredReason: string | null` (a discriminated union would break the in-place status mutations). After a `status === "loaned"` guard, TypeScript still can't know `dueDate` is set, so `returnTool`, `detail`, and the insured-value sum use non-null assertions justified by `normalizeTool`'s guarantees. `overdueTools` uses a type-predicate filter (`tool is Tool & { dueDate: string }`) so the sort can compare due dates safely.
+
+3. **CLI flags are `string | boolean` (cli.ts / tools.ts)** — a bare `--search` yields `true`, and the original code then crashes on `true.toLowerCase()` (exit 1 with that TypeError message). `FindOptions` therefore accepts `string | boolean` and casts to `string` before `.toLowerCase()`, deliberately preserving that failure mode instead of "fixing" it. `Number(flags.cost)` etc. work on both flag kinds exactly as before.
+
+4. **Untrusted file shape (store.ts)** — `JSON.parse` result stays `unknown` until cast to `Record<string, unknown>`; `tools || []` and `nextId || highest + 1` keep the original falsy-fallback semantics (including `nextId: 0` falling back), with the ENOENT branch distinguished via `NodeJS.ErrnoException`.
+
+5. **Store events** — modeled as a four-member discriminated union on `type`; `auditLines` narrows it, with the final `else` being the `retired` event just as in the original. The `returned` event's `borrower` is `string | null` because it's captured from the nullable field before the reset.

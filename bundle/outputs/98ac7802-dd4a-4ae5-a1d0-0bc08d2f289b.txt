@@ -1,0 +1,25 @@
+Done. Summary of the full diagnosis-and-fix cycle:
+
+## Reproduction (real browser)
+Drove headless Chromium (playwright-core + cached Chrome for Testing) against `npm start` on :3456:
+- Logged in via the UI as `testuser` → dashboard rendered correctly.
+- Waited 32s (past the 30s session TTL), reloaded `/dashboard.html` → **blank state reproduced**: User and message fields empty, still on the dashboard URL.
+
+## Diagnosis (console + network)
+- **No client-side JS error** — the only console error was an unrelated favicon 404.
+- The failing request: `GET /api/dashboard` → **HTTP 200** `{"user":null,"dashboardMessage":""}`. The server detected `expired_session` but masked it as an empty success response, and `dashboard.html`'s `else` branch blanked the fields instead of redirecting.
+
+## Fix
+- **`server.js`** — `/api/dashboard` now returns **401** `{error: "expired_session"|"stale_session"|"no_session"}`, deletes the dead session, and clears the stale cookie.
+- **`public/dashboard.html`** — on 401 (or a null-user payload) redirects to `/login.html?expired=1` instead of rendering blank.
+- **`public/login.html`** — shows "Your session has expired. Please log in again." when `?expired=1` is present.
+
+## Browser verification
+Re-ran the same 32s-expiry scenario: after expiry the dashboard request returns 401, the browser lands on `login.html?expired=1` with the expiry notice, and re-login restores the dashboard — zero page errors. **VERIFICATION PASSED**.
+
+## Regression tests
+New `dashboard-session.test.js` (7 tests):
+- API: 401 for no session, expired session (fake clock past the 30s TTL, cookie cleared), stale signed cookie; 200 still works while valid.
+- Client: executes the actual inline script from `dashboard.html` in jsdom with stubbed fetch — asserts redirect on 401 and on null-user 200, and correct rendering for a valid session.
+
+`npm test`: **14/14 passed** (all pre-existing tests still green).
