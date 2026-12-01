@@ -40,7 +40,6 @@ def fixture(packer: Path, folder: Path) -> Path:
 import json
 import sys
 from pathlib import Path
-from crucible import runrecord
 from tests.records import run_meta, write_run
 
 task = json.loads(sys.argv[1])
@@ -48,12 +47,7 @@ record = run_meta(task["id"], run_uuid=sys.argv[2], model="openrouter/openai/gpt
 record["task"].update(task)
 record["model"]["base"] = sys.argv[4]
 record["local"]["batch"] = {"id": sys.argv[5], "planned": 2}
-run = write_run(Path(sys.argv[3]), record, "Canberra")
-runrecord.write_score(run, {
-    "record": "score", "format_version": 3, "run_uuid": sys.argv[2],
-    "rubric_version": task["rubric_version"], "method": "checks",
-    "raw": {"passed": 10, "total": 10, "unit": "points"}, "score": 10.0, "scale": 10,
-})
+write_run(Path(sys.argv[3]), record, "Canberra")
 '''
     archive = folder / "crucible-results.zip"
     runs = folder / "runs"
@@ -78,50 +72,43 @@ runrecord.write_score(run, {
     return archive
 
 
-def check_agentic_scores(archive: Path, root: Path) -> None:
-    source = root / "agentic.zip"
+def agentic_archive(archive: Path, root: Path, task_id: str, *, include_claim: bool = False) -> Path:
+    source = root / f"{task_id}.zip"
     output = "Synthetic agentic output."
-    task = workspace.load_task("calendar-free-at-330")
+    task = workspace.load_task(task_id)
     with ZipFile(archive) as original, ZipFile(source, "w") as submission:
         run_path, = (name for name in original.namelist() if name.endswith(f"/{UUID}.json"))
-        score_path, = (name for name in original.namelist()
-                       if name.startswith("scores/") and UUID in name)
         run = json.loads(original.read(run_path))
-        run["task"].update(versioning.task_identity(task), id="calendar-free-at-330")
+        run["task"].update(versioning.task_identity(task), id=task_id)
         run["harness"].update(id="pi", version="1.4.0")
         run["provenance"]["content_hash"] = bundle.content_hash(run, output)
-        score = json.loads(original.read(score_path))
+        score = {"record": "score", "format_version": 3, "run_uuid": UUID, "method": "checks",
+                 "raw": {"passed": 10, "total": 10, "unit": "points"}, "score": 10.0, "scale": 10}
         score["rubric_version"] = run["task"]["rubric_version"]
         score["rubric_hash"] = run["task"]["rubric_hash"]
+        for name in original.namelist():
+            if UNKNOWN_UUID in name:
+                submission.writestr(name, original.read(name))
         submission.writestr(run_path, json.dumps(run))
         submission.writestr(run["output_ref"], output)
-        submission.writestr(f"scores/{bundle.month(run)}/{bundle.score_name(score)}", json.dumps(score))
+        if include_claim:
+            submission.writestr(f"scores/{bundle.month(run)}/{bundle.score_name(score)}", json.dumps(score))
 
-    target = root / "agentic-bundle"
-    target.mkdir()
-    assert bot.import_zip(source, target, "owner").scores_added == 0
-    record = target / run_path
-    original_bytes = record.read_bytes()
-    expect_error(lambda: bot.import_zip(source, target, "other", accept_submitted_scores=True))
-    result = bot.import_zip(source, target, "owner", accept_submitted_scores=True, backfill_only=True)
-    assert (result.added, result.scores_added) == (0, 1)
-    assert record.read_bytes() == original_bytes
-    assert bundle.check_folder(target, target / "outputs") == []
-    assert bot.import_zip(source, target, "owner", accept_submitted_scores=True).scores_added == 0
-
-    fresh = root / "owner-bundle"
-    fresh.mkdir()
-    expect_error(lambda: bot.import_zip(source, fresh, "owner", accept_submitted_scores=True, backfill_only=True))
-    result = bot.import_zip(source, fresh, "owner", accept_submitted_scores=True)
-    assert (result.added, result.scores_added) == (1, 1)
-    assert runrecord.read_json(fresh / run_path)["provenance"]["verification"]["score"] == "maintainer-submitted"
+    return source
 
 
 def check(packer: Path, out: Path | None, fixture_out: Path | None) -> None:
     with TemporaryDirectory() as folder:
         root = Path(folder)
         archive = fixture(packer, root)
-        check_agentic_scores(archive, root)
+        agentic = agentic_archive(archive, root, "calendar-free-at-330", include_claim=True)
+        eligible = agentic_archive(archive, root, "calendar-hour-with-jamie")
+        target = root / "verified-agentic"
+        target.mkdir()
+        verified = bot.import_zip(eligible, target, "Smoke-Contributor")
+        assert (verified.added, verified.scores_added) == (2, 2)
+        agentic_record, = target.glob(f"runs/*/{UUID}.json")
+        assert runrecord.read_json(agentic_record)["provenance"]["verification"]["score"] == "rescored"
         remote, checkout = root / "remote.git", root / "dashboard"
         git(root, "init", "--bare", "--initial-branch=main", str(remote))
         git(root, "clone", str(remote), str(checkout))
@@ -169,14 +156,22 @@ def check(packer: Path, out: Path | None, fixture_out: Path | None) -> None:
                     raise subprocess.CalledProcessError(1, args)
                 pull_requests.append({"url": PR_URL, "state": "OPEN"})
                 return PR_URL
+            if args[:3] == ("gh", "label", "create"):
+                return ""
+            if args[:4] == ("gh", "issue", "edit", str(ISSUE)):
+                if "--add-label" in args:
+                    issue["labels"].append({"name": args[-1]})
+                else:
+                    issue["labels"] = [label for label in issue["labels"] if label["name"] != args[-1]]
+                return ""
             if args[:4] == ("gh", "issue", "comment", str(ISSUE)):
                 comments.append(args[args.index("--body") + 1])
                 return ""
             raise AssertionError(args)
 
-        def fetch(url: str, path: Path) -> str:
+        def fetch(url: str, path: Path, source: Path = archive) -> str:
             assert url == ATTACHMENT
-            data = archive.read_bytes()
+            data = source.read_bytes()
             path.write_bytes(data)
             return hashlib.sha256(data).hexdigest()
 
@@ -184,6 +179,15 @@ def check(packer: Path, out: Path | None, fixture_out: Path | None) -> None:
         os.chdir(checkout)
         try:
             with patch.object(bot, "command", github):
+                for login in ("Smoke-Contributor", REPO.split("/")[0]):
+                    issue["user"]["login"] = login
+                    bot.respond(REPO, ISSUE, "main", fetch=lambda url, path: fetch(url, path, agentic))
+                    assert "final answer alone" in comments[-1]
+                    assert {"name": bot.FAILED} in issue["labels"]
+                    assert not pull_requests
+                    assert not git(checkout, "ls-remote", "--heads", "origin", "community-results/*")
+                    assert not list(target.glob("runs/*/*.json"))
+                issue["user"]["login"] = "Smoke-Contributor"
                 try:
                     bot.process(REPO, ISSUE, "main", fetch=fetch)
                 except subprocess.CalledProcessError:
@@ -192,6 +196,7 @@ def check(packer: Path, out: Path | None, fixture_out: Path | None) -> None:
                 git(checkout, "reset", "--hard", "origin/main")
                 bot.respond(REPO, ISSUE, "main", fetch=fetch)
                 assert PR_URL in comments[-1]
+                assert {"name": bot.FAILED} not in issue["labels"]
                 bot.respond(REPO, ISSUE, "main", fetch=fetch)
                 assert PR_URL in comments[-1]
                 assert len(pull_requests) == 1
@@ -210,6 +215,14 @@ def check(packer: Path, out: Path | None, fixture_out: Path | None) -> None:
                 assert runrecord.read_json(actual_score)["score"] < 10
                 assert bundle.check_folder(target, target / "outputs") == []
                 assert bot.import_zip(archive, target, "Smoke-Contributor").added == 0
+                mismatch = root / "mismatch.zip"
+                wrong = runrecord.read_json(actual_score)
+                wrong["score"] = 10.0
+                with ZipFile(archive) as original, ZipFile(mismatch, "w") as modified:
+                    for name in original.namelist():
+                        modified.writestr(name, original.read(name))
+                    modified.writestr(actual_score.relative_to(target).as_posix(), json.dumps(wrong))
+                expect_error(lambda: bot.import_zip(mismatch, target, "Smoke-Contributor"))
 
                 for filename in ("corrections.json", "registry/models.json"):
                     with ZipFile(archive) as original, ZipFile(root / "policy.zip", "w") as modified:

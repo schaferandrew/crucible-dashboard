@@ -27,17 +27,19 @@ The workflow needs authorization to push a branch, open a PR, and comment on the
   pull requests** under **Settings → Actions → General → Workflow permissions**. Review approval
   behavior for CI runs opened by `GITHUB_TOKEN` and run or approve any required checks before merging.
 
-The bot downloads attachments from GitHub, validates paths and record hashes, and reuses an existing
-PR when an issue event is retried. It only writes run records, outputs, eligible scores, and updates an existing manifest. The importer recomputes eligible text scores
-against the pinned tasks. For issues authored by the repository owner, it also includes submitted
-agentic score files in the review PR. Those scores depend on the workspace or session used by the
-submitter and should be reviewed before merging. For other contributors, agentic runs are imported
-without scores. Hardware and performance are self-reported.
+The bot downloads the ZIP, validates its records and reproduces each score against the pinned
+task and rubric. Every account follows the same checks. The review PR contains scores generated
+by the verifier. Any score claimed in the ZIP must match the reproduced score and rubric.
+Metrics and model execution are self-reported.
 
-An owner can submit a ZIP again in a new issue to add missing scores to already-published runs.
-The run UUID, content hash, and submitter must match. The import preserves existing run and score
-files. For a closed issue, maintainers can run the Results submission workflow manually with
-the original issue number to open a score backfill PR.
+The verifier handles deterministic rubrics that can be evaluated from the final answer.
+Tasks requiring workspace files, hidden graders, or session evidence cannot currently be verified
+from a results ZIP. If any run fails verification, the workflow labels the issue
+`verification-failed`, explains the failure, and leaves the issue open without creating a PR.
+A temporary workflow error is marked `verification-retryable`.
+
+Maintainers can run the Results submission workflow manually with a closed issue number to
+reproduce missing scores for already-published runs. The import preserves existing records.
 
 ## Model corrections
 

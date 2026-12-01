@@ -14,9 +14,17 @@ from urllib.error import URLError
 from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, build_opener
 
-from import_submission import MAX_ZIP_BYTES, UUID, SubmissionError, import_zip
+from import_submission import MAX_ZIP_BYTES, UUID, SubmissionError, VerificationError, import_zip
 
 LABEL = "community-results"
+FAILED = "verification-failed"
+RETRYABLE = "verification-retryable"
+VERIFIED_TRAILER = "Submission-Verification: reproduced-v1"
+
+
+class RetryableError(RuntimeError):
+    """The attachment or verification infrastructure could not complete."""
+
 UNRESOLVED_TRAILER = "Submission-Unresolved-Run"
 UNRESOLVED_LINE = re.compile(rf"{UNRESOLVED_TRAILER}: ({UUID})")
 MAX_REVIEW_EXAMPLES = 10
@@ -54,7 +62,7 @@ def download(url: str, destination: Path) -> str:
         with build_opener(GitHubAssetRedirect).open(url, timeout=30) as response:
             data = response.read(MAX_ZIP_BYTES + 1)
     except (URLError, TimeoutError) as exc:
-        raise SubmissionError("GitHub could not serve the attachment. Wait for the upload to finish and try again.") from exc
+        raise RetryableError("GitHub could not serve the attachment. Wait for the upload to finish and try again.") from exc
     if len(data) > MAX_ZIP_BYTES:
         raise SubmissionError("The ZIP exceeds 20 MiB.")
     destination.write_bytes(data)
@@ -81,9 +89,8 @@ def process(repo: str, number: int, base: str, *, fetch=download, backfill=False
     issue = json.loads(command("gh", "api", f"repos/{repo}/issues/{number}"))
     labels = {label["name"] for label in issue.get("labels", [])}
     submitter = issue["user"]["login"]
-    owner_submission = submitter.casefold() == repo.split("/", 1)[0].casefold()
-    if backfill and (not owner_submission or issue["state"] != "closed"):
-        raise SubmissionError("Score backfills require a closed submission from the repository owner.")
+    if backfill and issue["state"] != "closed":
+        raise SubmissionError("Score backfills require a closed submission.")
     if (not backfill and issue["state"] != "open") or "pull_request" in issue or LABEL not in labels:
         return None
     branch = f"community-results/issue-{number}"
@@ -102,13 +109,14 @@ def process(repo: str, number: int, base: str, *, fetch=download, backfill=False
         if remote_ref:
             command("git", "fetch", "origin", f"refs/heads/{branch}")
             message = command("git", "log", "-1", "--format=%B", "FETCH_HEAD")
+            if VERIFIED_TRAILER not in message.splitlines():
+                raise VerificationError("This issue predates score verification. Open a new submission for the ZIP.")
             if f"Submission-SHA256: {digest}" not in message.splitlines():
                 raise SubmissionError("This issue already has a branch for a different attachment. Open a new submission.")
             unresolved = tuple(match[1] for line in message.splitlines()
                                if (match := UNRESOLVED_LINE.fullmatch(line)))
         else:
-            result = import_zip(path, Path("bundle"), submitter,
-                                accept_submitted_scores=owner_submission, backfill_only=backfill)
+            result = import_zip(path, Path("bundle"), submitter, backfill_only=backfill)
             if not (result.added or result.scores_added):
                 if backfill:
                     return "This ZIP has no eligible missing scores."
@@ -117,7 +125,7 @@ def process(repo: str, number: int, base: str, *, fetch=download, backfill=False
             command("git", "config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com")
             command("git", "add", "--", "bundle")
             unresolved = result.unresolved_runs
-            trailers = [f"Submission-SHA256: {digest}",
+            trailers = [f"Submission-SHA256: {digest}", VERIFIED_TRAILER,
                         *(f"{UNRESOLVED_TRAILER}: {uuid}" for uuid in unresolved)]
             command("git", "commit", "-m", f"Import community results from issue #{number}",
                     "-m", "\n".join(trailers))
@@ -127,19 +135,34 @@ def process(repo: str, number: int, base: str, *, fetch=download, backfill=False
         url = command("gh", "pr", "create", "--repo", repo, "--base", base, "--head", branch,
                       "--title", f"{prefix} Crucible results from issue #{number}",
                       "--body", f"{issue_ref}\n\nReview the imported runs before merging. "
-                      "Run metadata and metrics are self-reported. Eligible text scores were recomputed. "
-                      "Agentic scores from the repository owner are included for maintainer review."
+                      "Run metadata and metrics are self-reported. Scores were reproduced by the pinned verifier."
                       + model_review(unresolved))
     return f"Submission validated. Review pull request: {url}"
 
 
 def respond(repo: str, number: int, base: str, *, fetch=download) -> None:
+    label = None
+    retry_error = None
     try:
         message = process(repo, number, base, fetch=fetch)
     except SubmissionError as exc:
-        message = f"**Submission rejected.** {exc} Edit the issue to retry."
+        label = FAILED
+        message = f"**Submission rejected.** {exc}\n\nEdit the issue with a corrected ZIP to retry."
+    except Exception as exc:
+        label = RETRYABLE
+        retry_error = exc
+        message = "**Submission could not complete.** Retry the workflow without changing the ZIP."
     if message:
+        issue = json.loads(command("gh", "api", f"repos/{repo}/issues/{number}"))
+        existing = {item["name"] for item in issue.get("labels", [])}
+        if label and label not in existing:
+            command("gh", "label", "create", label, "--color", "D93F0B", "--force", "--repo", repo)
+            command("gh", "issue", "edit", str(number), "--repo", repo, "--add-label", label)
+        for stale in sorted((existing & {FAILED, RETRYABLE}) - {label}):
+            command("gh", "issue", "edit", str(number), "--repo", repo, "--remove-label", stale)
         command("gh", "issue", "comment", str(number), "--repo", repo, "--body", message)
+    if retry_error:
+        raise retry_error
 
 
 def main() -> None:
