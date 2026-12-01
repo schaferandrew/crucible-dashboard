@@ -14,9 +14,12 @@ from urllib.error import URLError
 from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, build_opener
 
-from import_submission import MAX_ZIP_BYTES, SubmissionError, import_zip
+from import_submission import MAX_ZIP_BYTES, UUID, SubmissionError, import_zip
 
 LABEL = "community-results"
+UNRESOLVED_TRAILER = "Submission-Unresolved-Run"
+UNRESOLVED_LINE = re.compile(rf"{UNRESOLVED_TRAILER}: ({UUID})")
+MAX_REVIEW_EXAMPLES = 10
 ATTACHMENT = re.compile(
     r"https://github\.com/user-attachments/files/[0-9]+/[A-Za-z0-9_.%-]+\.zip", re.IGNORECASE
 )
@@ -62,6 +65,18 @@ def command(*args: str) -> str:
     return subprocess.run(args, check=True, stdout=subprocess.PIPE, text=True).stdout.strip()
 
 
+def model_review(unresolved: tuple[str, ...]) -> str:
+    if not unresolved:
+        return ""
+    examples = ", ".join(f"`{uuid}`" for uuid in unresolved[:MAX_REVIEW_EXAMPLES])
+    more = f" (first {MAX_REVIEW_EXAMPLES} shown)" if len(unresolved) > MAX_REVIEW_EXAMPLES else ""
+    return (f"\n\n### Model identity review\n\n"
+            f"The dashboard registry could not resolve the model for {len(unresolved)} "
+            f"run{'s' if len(unresolved) != 1 else ''}. Affected run UUIDs{more} are {examples}. "
+            "Review the recorded model IDs before merging. Add any confirmed model or alias to "
+            "the Crucible registry through a maintainer-reviewed change.")
+
+
 def process(repo: str, number: int, base: str, *, fetch=download) -> str | None:
     issue = json.loads(command("gh", "api", f"repos/{repo}/issues/{number}"))
     labels = {label["name"] for label in issue.get("labels", [])}
@@ -83,20 +98,26 @@ def process(repo: str, number: int, base: str, *, fetch=download) -> str | None:
             message = command("git", "log", "-1", "--format=%B", "FETCH_HEAD")
             if f"Submission-SHA256: {digest}" not in message.splitlines():
                 raise SubmissionError("This issue already has a branch for a different attachment. Open a new submission.")
+            unresolved = tuple(match[1] for line in message.splitlines()
+                               if (match := UNRESOLVED_LINE.fullmatch(line)))
         else:
-            added = import_zip(path, Path("bundle"), issue["user"]["login"])
-            if not added:
+            result = import_zip(path, Path("bundle"), issue["user"]["login"])
+            if not result.added:
                 return "Already submitted. All runs in this ZIP are already published."
             command("git", "config", "user.name", "github-actions[bot]")
             command("git", "config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com")
             command("git", "add", "--", "bundle")
+            unresolved = result.unresolved_runs
+            trailers = [f"Submission-SHA256: {digest}",
+                        *(f"{UNRESOLVED_TRAILER}: {uuid}" for uuid in unresolved)]
             command("git", "commit", "-m", f"Import community results from issue #{number}",
-                    "-m", f"Submission-SHA256: {digest}")
+                    "-m", "\n".join(trailers))
             command("git", "push", "origin", f"HEAD:refs/heads/{branch}")
         url = command("gh", "pr", "create", "--repo", repo, "--base", base, "--head", branch,
                       "--title", f"Review Crucible results from issue #{number}",
                       "--body", f"Closes #{number}\n\nReview the imported runs before merging. "
-                      "Run metadata and metrics are self-reported. Eligible text scores were recomputed.")
+                      "Run metadata and metrics are self-reported. Eligible text scores were recomputed."
+                      + model_review(unresolved))
     return f"Submission validated. Review pull request: {url}"
 
 

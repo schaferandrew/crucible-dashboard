@@ -7,11 +7,13 @@ import json
 import re
 import stat
 import zlib
+from dataclasses import dataclass
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from zipfile import ZIP_DEFLATED, ZIP_STORED, BadZipFile, ZipFile
 
-from crucible import bundle, checks, manifest, runrecord, versioning, workspace
+from crucible import bundle, checks, manifest, registry, runrecord, versioning, workspace
+from crucible.sitedata.build import safe_resolve
 
 MAX_ZIP_BYTES = 20 * 1024 * 1024
 MAX_EXPANDED_BYTES = 64 * 1024 * 1024
@@ -30,6 +32,12 @@ TEXT_CHECKS_REQUIRING_CONTEXT = {"tool_calls", "audit_log", "workspace_unchanged
 
 class SubmissionError(ValueError):
     """A bundle the contributor can correct and resubmit."""
+
+
+@dataclass(frozen=True)
+class ImportResult:
+    added: int
+    unresolved_runs: tuple[str, ...] = ()
 
 
 def read_archive(path: Path) -> dict[str, str]:
@@ -154,7 +162,7 @@ def rescore(record: dict, output: str | None, scratch: Path) -> dict | None:
         return bundle.published_score(score)
 
 
-def import_zip(path: Path, target: Path, submitter: str) -> int:
+def import_zip(path: Path, target: Path, submitter: str) -> ImportResult:
     if not LOGIN.fullmatch(submitter):
         raise SubmissionError("Expected a GitHub login for the submitter.")
     if not target.is_dir():
@@ -174,8 +182,11 @@ def import_zip(path: Path, target: Path, submitter: str) -> int:
         if verdict == manifest.ADD:
             new.append((month, record, output))
     if not new:
-        return 0
+        return ImportResult(0)
 
+    # Choose the same reviewed registry that site-data uses.
+    reg = registry.load(target) if (target / "registry").is_dir() else registry.load()
+    unresolved = []
     # Score and validate all new files in staging before touching the destination.
     with TemporaryDirectory(dir=target.parent) as folder:
         staging = Path(folder)
@@ -188,6 +199,8 @@ def import_zip(path: Path, target: Path, submitter: str) -> int:
                 "submitter": {"login": submitter},
                 "verification": {"score": "rescored" if score else "unverified", "metrics": "self-reported"},
             }
+            if safe_resolve(reg, record).sources.get("model_from") == "unknown":
+                unresolved.append(record["run_uuid"])
             publisher.add(record, output, [score] if score else [], [])
         if publisher.errors or bundle.check_folder(staging, staging / "outputs"):
             raise SubmissionError("One or more records failed validation after scoring.")
@@ -211,7 +224,7 @@ def import_zip(path: Path, target: Path, submitter: str) -> int:
             for dest in written:
                 dest.unlink()
             raise
-    return len(new)
+    return ImportResult(len(new), tuple(sorted(unresolved)))
 
 
 def main() -> None:
@@ -221,10 +234,12 @@ def main() -> None:
     parser.add_argument("--submitter", required=True)
     args = parser.parse_args()
     try:
-        count = import_zip(args.zip, args.bundle, args.submitter)
+        result = import_zip(args.zip, args.bundle, args.submitter)
     except (SubmissionError, OSError) as exc:
         parser.exit(1, f"{exc}\n")
-    print(f"Added {count} new runs." if count else "Already submitted.")
+    print(f"Added {result.added} new runs." if result.added else "Already submitted.")
+    for uuid in result.unresolved_runs:
+        print(f"No dashboard registry model matched run {uuid}.")
 
 
 if __name__ == "__main__":

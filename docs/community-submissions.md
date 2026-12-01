@@ -24,6 +24,21 @@ scores, and updates an existing manifest. Submitted scores never determine ranki
 be recomputed when the pinned task is compatible. Scores that need a workspace or session are
 unverified and are not written to the score directory. Hardware and performance are self-reported.
 
+## Model corrections
+
+Submission archives accept run, score and output files. Bundles containing
+`corrections.json`, registry data or other configuration are rejected. Model IDs stay as recorded
+in the imported run, so their content hashes remain valid.
+
+The bot and the dashboard resolve model IDs against the dashboard bundle's reviewed `registry/`
+files when present, or the registry from the pinned Crucible checkout. The registry's existing
+aliases and overrides apply when the dashboard builds. `bundle/corrections.json` is a compatibility
+export for the legacy reader.
+
+If a run's model is unresolved, the review PR lists its UUID. Before merging, check the recorded
+metadata and submit any confirmed model, alias or override as a separate maintainer-reviewed registry
+change in Crucible. Model identity review does not reject an otherwise valid submission.
+
 ## Import a ZIP from a review checkout
 
 Use the same importer as the bot with the Crucible ref pinned in `.crucible-version`.
@@ -42,9 +57,9 @@ uv run --project /path/to/pinned/crucible python scripts/check_submission.py \
   /path/to/crucible-with-submit --site-data /tmp/crucible-submission-proof
 ```
 
-The proof packages a synthetic run, feeds a representative GitHub issue to the real bot code, and
+The proof packages synthetic runs, feeds a representative GitHub issue to the real bot code, and
 pushes to a temporary git remote. It simulates GitHub's attachment and PR APIs, verifies retry
-behavior and malformed submissions, and renders the imported run into site data.
+behavior and malformed submissions, and checks the imported runs' model identities in site data.
 
 For a live test, download the `crucible-results-smoke` CI artifact, extract the inner ZIP and attach
 it in a real submission issue after activating the workflow.
