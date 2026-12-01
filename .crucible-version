@@ -1,3 +1,3 @@
 # The schaferandrew/crucible release used for site data and submission validation.
 # Update this pin deliberately so dashboard builds use a reproducible ref.
-818814c12b630383ad1bb72199951ee114621c73
+b13374297e209e7f6dfe8b4d3e7494cda09a8fc1

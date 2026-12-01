@@ -73,12 +73,19 @@ def check(all_graders: bool = False) -> None:
         result = import_zip(zip_path, target, "contributor")
         assert result.added == result.scores_added == len(names)
         assert {entry.name for entry in target.iterdir()} == {"runs", "outputs", "scores"}
-        for index in range(3, len(names) + 1):  # audit replay and hidden graders
+        failures = []
+        for index, name in enumerate(names, 1):
+            if index < 3:  # text and file fixtures above intentionally earn partial credit
+                continue
             score, = target.glob(f"scores/*/10000000-0000-4000-8000-{index:012d}.*.json")
-            assert runrecord.read_json(score)["score"] == 10.0, score
+            value = runrecord.read_json(score)["score"]
+            if value != 10:
+                failures.append(f"{name} scored {value}/10")
+            print(f"{name}: {value}/10", flush=True)
+        assert not failures, "; ".join(failures)
         if not all_graders:
             assert import_zip(zip_path, target, "contributor").added == 0
-        print("Replayed tool calls, workspace file, audit and seeded state, pytest/Ruby, and Vitest.")
+        print(f"Replayed three context checks and {len(hidden)} hidden graders.")
 
 
 if __name__ == "__main__":
