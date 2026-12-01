@@ -1,0 +1,98 @@
+{
+ "record": "run",
+ "format_version": 3,
+ "run_uuid": "120f7daf-02ba-4205-a453-d0e62a64210a",
+ "run_path": "openrouter_qwen_qwen4-max@reasoning-low/grade-palindrome-function/20261201_055933",
+ "legacy_run_id": null,
+ "started_at": "2026-12-01T05:59:33.075308+00:00",
+ "ended_at": "2026-12-01T05:59:41.360582+00:00",
+ "elapsed_s": 8.27,
+ "task": {
+  "id": "grade-palindrome-function",
+  "version": 1,
+  "rubric_version": 1,
+  "content_hash": "07e7a478cef8a182",
+  "rubric_hash": "bb12e2e785065ea5",
+  "alias": null
+ },
+ "harness": {
+  "id": "direct",
+  "version": null
+ },
+ "model": {
+  "id": "openrouter/qwen/qwen4-max",
+  "base": "qwen/qwen4-max",
+  "publisher": "qwen",
+  "artifact": null,
+  "format": null,
+  "quant": null,
+  "reasoning": {
+   "requested": "low",
+   "resolved": "low",
+   "resolved_source": "requested"
+  },
+  "context_loaded": null,
+  "variant_key": "qwen/qwen4-max|qwen|api|-",
+  "display": "qwen4-max",
+  "origin": {
+   "maker": "qwen",
+   "base_repo": null,
+   "params": null,
+   "active_params": null,
+   "source": "openrouter"
+  }
+ },
+ "endpoint": {
+  "where": "cloud",
+  "provider": "openrouter",
+  "app": null,
+  "served_via": null,
+  "device": null,
+  "upstream": {
+   "name": "Alibaba",
+   "quant": null
+  },
+  "resolved_model": "qwen/qwen4-max"
+ },
+ "hardware": null,
+ "outcome": {
+  "status": "completed",
+  "harness_status": "COMPLETE",
+  "returncode": 0,
+  "timed_out": false,
+  "invalid": null,
+  "leaks": []
+ },
+ "metrics": {
+  "tests_passed": null,
+  "tests_failed": null,
+  "tool_calls": null,
+  "tokens_in": 459,
+  "tokens_out": 474,
+  "model_responses": 1,
+  "ttft_s": 1.31,
+  "ttft_avg_s": 1.31,
+  "response_time_avg_s": 6.006,
+  "output_tokens_per_s": 100.9,
+  "cost_usd": 0.002045,
+  "cost_source": "openrouter_billed",
+  "reasoning_chars": 661
+ },
+ "output_ref": "outputs/120f7daf-02ba-4205-a453-d0e62a64210a.txt",
+ "provenance": {
+  "crucible_version": null,
+  "crucible_commit": null,
+  "crucible_dirty": null,
+  "machine_id": null,
+  "machine_label": null,
+  "source": null,
+  "content_hash": "sha256:89bf21e50d0a6f113e5f9916eb010f6cb4d0bc8d4881001c4461145fa4c7a4b9",
+  "submitter": {
+   "login": "schaferandrew"
+  },
+  "verification": {
+   "score": "rescored",
+   "metrics": "self-reported"
+  }
+ }
+}
