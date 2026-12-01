@@ -1,0 +1,19 @@
+**1.** Multiples of 3: ⌊10000/3⌋ = 3333; of 7: ⌊10000/7⌋ = 1428; of 21: ⌊10000/21⌋ = 476.
+Divisible by exactly one of 3, 7: (3333 − 476) + (1428 − 476) = 2857 + 952 = **3809**.
+(The tempting 4285 is "3 or 7" *including* multiples of 21.)
+
+**2.** 7^4 = 2401 ≡ 1 (mod 100), so the order is 4. 2026 ≡ 2 (mod 4), giving 7^2026 ≡ 7² = **49**.
+
+**3.** Look at the left end: a vertical domino leaves 2×(n−1); two stacked horizontal dominoes or one 2×2 square each leave 2×(n−2). So f(n) = f(n−1) + 2f(n−2), f(0)=f(1)=1 — not the Fibonacci recurrence, since the square adds an extra option.
+1, 1, 3, 5, 11, 21, 43, 85, 171, 341, 683, 1365, **2731** (= (2¹³+1)/3).
+
+**4.** P(max ≤ 4) − P(max ≤ 3) = (4³ − 3³)/6³ = (64 − 27)/216 = **37/216**.
+
+**5.** Each child is one of 14 equally likely (sex, day) types: 196 pairs. "No Tuesday boy" = 13·13 = 169, so the condition holds in 27 cases. Both boys: 7·7 = 49 day-pairs, minus 6·6 = 36 with no Tuesday, gives 13. Probability = **13/27** (not 1/3 or 1/2).
+
+ANSWERS
+1. 3809
+2. 49
+3. 2731
+4. 37/216
+5. 13/27
