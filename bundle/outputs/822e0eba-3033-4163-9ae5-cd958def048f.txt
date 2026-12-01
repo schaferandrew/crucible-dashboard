@@ -1,0 +1,8 @@
+Done. The file `slots.json` has been saved with:
+
+- **3 valid slots** on **2026-08-31** (Monday), all within the 09:00–17:00 window, 60 minutes, starting on the hour/half-hour, and avoiding both first/last hours of the day:
+  - `2026-08-31T09:30:00` — Alex free (standup ends 11:00), Jamie free (Operations starts 09:00)
+  - `2026-08-31T10:30:00` — Alex free (design review ends 14:00), Jamie free (sales call starts 14:00)
+  - `2026-08-31T11:30:00` — Alex free (customer call ends 16:30), Jamie free (budget meeting starts 13:00)
+
+These were chosen because they prefer weekdays, minimize gaps between existing meetings, and avoid the first/last hour of the day.

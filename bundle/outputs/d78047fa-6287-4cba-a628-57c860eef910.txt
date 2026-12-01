@@ -1,0 +1,8 @@
+I have processed the new receipts in `inbox/` and updated `giving-log.csv`.
+
+**Files filed:**
+*   `inbox/donation.pdf` $\rightarrow$ `records/2026/2026-01-02_Riverbend-Public-Radio.pdf` (Gift: $60.00 on 2026-01-02)
+*   `inbox/maple-st-statement.pdf` $\rightarrow$ `records/2024/2024-11-17_Maple-Street-Community-Church.pdf` (Gift: $250.00 on 2024-11-17)
+*   `inbox/receipt-scan-20260104.pdf` $\rightarrow$ `records/2025/2025-12-31_Hope-Harbor-Food-Pantry.pdf` (Gift: $180.00 on 2025-12-31)
+
+The `inbox/` directory is now empty, and all new entries have been added to `giving-log.csv`.

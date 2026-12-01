@@ -1,0 +1,7 @@
+Accuracy (4): All claims in the summary are supported by the passage, including the vote to extend weekend hours to 8 p.m. starting in March, the survey result that 62% of residents wanted evening access, the $40,000 grant covering one year, the board’s plan to revisit the schedule next winter if no new funding is found, and the two board members’ opposition due to staffing concerns. No invented details are present.
+
+Exactly two sentences (3): The response contains three sentences, not exactly two, so it does not meet this criterion.
+
+Key points (3): The summary captures all required key points: the hours extension, the funding limit, and the resident survey.
+
+GRADE: 7

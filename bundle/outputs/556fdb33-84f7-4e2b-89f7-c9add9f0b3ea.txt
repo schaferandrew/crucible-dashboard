@@ -1,0 +1,182 @@
+⏺ bash(command=find /Users/andrew.schafer@homebot.ai/.crucible/workspaces/l)
+⏺ read(path=/Users/andrew.schafer@homebot.ai/.crucible/workspaces/lmstud)
+  ⎿ /Users/andrew.schafer@homebot.ai/.crucible/workspaces/lmstudio_ternary-bonsai-2.5-27b_accessibility-audit-fixes_20261125_045115
+/Users/andrew.schafer@homebot.ai/.crucible/workspaces/lmstudio_ternary-b
+  ⎿ # Conduit
+
+A [RealWorld](https://realworld.how) implementation: a Medium-style blogging platform with users, profiles, articles, comments, favorites, follows and tags.
+
+```
+apps/api         Express RE
+⏺ read(path=/Users/andrew.schafer@homebot.ai/.crucible/workspaces/lmstud)
+⏺ bash(command=find /Users/andrew.schafer@homebot.ai/.crucible/workspaces/l)
+  ⎿ # Accessibility audit: Conduit web app (summary)
+
+External audit against WCAG 2.2 AA, tested with VoiceOver (macOS Safari), NVDA (Firefox) and keyboard only. Overall result: **fail**. We need to pass 
+  ⎿ /Users/andrew.schafer@homebot.ai/.crucible/workspaces/lmstudio_ternary-bonsai-2.5-27b_accessibility-audit-fixes_20261125_045115/apps/web/src/api/client.ts
+/Users/andrew.schafer@homebot.ai/.crucible/wo
+⏺ read(path=/Users/andrew.schafer@homebot.ai/.crucible/workspaces/lmstud)
+⏺ read(path=/Users/andrew.schafer@homebot.ai/.crucible/workspaces/lmstud)
+⏺ read(path=/Users/andrew.schafer@homebot.ai/.crucible/workspaces/lmstud)
+⏺ read(path=/Users/andrew.schafer@homebot.ai/.crucible/workspaces/lmstud)
+  ⎿ interface Props {
+  open: boolean;
+  title: string;
+  message: string;
+  confirmLabel?: string;
+  onConfirm: () => void;
+  onCancel: () => void;
+}
+
+/** Confirmation overlay for destructive actions. */
+  ⎿ import { useState } from "react";
+
+interface Props {
+  text: string;
+  /** characters shown before "Read more" */
+  limit?: number;
+}
+
+/** Long article bodies start collapsed. */
+export function ReadM
+  ⎿ import { useState } from "react";
+
+interface Props {
+  tags: string[];
+  /** the selected tag, or null for all */
+  value: string | null;
+  onChange: (tag: string | null) => void;
+}
+
+/** "Filter by ta
+  ⎿ import type { Article } from "@conduit/shared";
+import { useState } from "react";
+import { api } from "../api/client";
+import { useAuth } from "../auth/AuthContext";
+
+/** Toggles a favorite. Shows the
+⏺ read(path=/Users/andrew.schafer@homebot.ai/.crucible/workspaces/lmstud)
+⏺ read(path=/Users/andrew.schafer@homebot.ai/.crucible/workspaces/lmstud)
+⏺ read(path=/Users/andrew.schafer@homebot.ai/.crucible/workspaces/lmstud)
+⏺ read(path=/Users/andrew.schafer@homebot.ai/.crucible/workspaces/lmstud)
+  ⎿ import type { ArticleListQuery, ArticlesResponse } from "@conduit/shared";
+import { useEffect, useState } from "react";
+import { ArticlePreview } from "./ArticlePreview";
+import { Pagination } from ".
+  ⎿ import type { Article } from "@conduit/shared";
+import { Link } from "react-router-dom";
+import { FavoriteButton } from "./FavoriteButton";
+
+export function ArticlePreview({ article }: { article: Arti
+  ⎿ interface Props {
+  total: number;
+  pageSize: number;
+  page: number; // 0-based
+  onChange: (page: number) => void;
+}
+
+/** Numbered page links for offset-based lists. */
+export function Pagination({
+  ⎿ import { useEffect, useState } from "react";
+
+/** Brief confirmation ("Article published") that fades after a few seconds. */
+export function Toast({ message }: { message: string | null }) {
+  const [
+⏺ read(path=/Users/andrew.schafer@homebot.ai/.crucible/workspaces/lmstud)
+⏺ read(path=/Users/andrew.schafer@homebot.ai/.crucible/workspaces/lmstud)
+⏺ read(path=/Users/andrew.schafer@homebot.ai/.crucible/workspaces/lmstud)
+  ⎿ import type { Article, Comment } from "@conduit/shared";
+import { type FormEvent, useEffect, useState } from "react";
+import { Link, useNavigate, useParams } from "react-router-dom";
+import { api } fr
+  ⎿ import { type FormEvent, useEffect, useState } from "react";
+import { useNavigate, useParams } from "react-router-dom";
+import { ApiError, api } from "../api/client";
+import { Toast } from "../compone
+  ⎿ import { useCallback, useEffect, useState } from "react";
+import type { ArticleListQuery } from "@conduit/shared";
+import { api } from "../api/client";
+import { useAuth } from "../auth/AuthContext";
+i
+⏺ read(path=/Users/andrew.schafer@homebot.ai/.crucible/workspaces/lmstud)
+⏺ read(path=/Users/andrew.schafer@homebot.ai/.crucible/workspaces/lmstud)
+⏺ read(path=/Users/andrew.schafer@homebot.ai/.crucible/workspaces/lmstud)
+⏺ read(path=/Users/andrew.schafer@homebot.ai/.crucible/workspaces/lmstud)
+  ⎿ import { type FormEvent, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { useAuth } from "../auth/AuthContext";
+
+export function LoginPage() {
+  const { login } = useA
+  ⎿ import type { ArticleListQuery, Profile } from "@conduit/shared";
+import { useCallback, useEffect, useState } from "react";
+import { useParams } from "react-router-dom";
+import { api } from "../api/cl
+  ⎿ import { Link, Route, Routes } from "react-router-dom";
+import { useAuth } from "./auth/AuthContext";
+import { ArticlePage } from "./pages/ArticlePage";
+import { EditorPage } from "./pages/EditorPage"
+  ⎿ import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import { BrowserRouter } from "react-router-dom";
+import { App } from "./App";
+import { AuthProvider } from "./auth/A
+⏺ read(path=/Users/andrew.schafer@homebot.ai/.crucible/workspaces/lmstud)
+⏺ read(path=/Users/andrew.schafer@homebot.ai/.crucible/workspaces/lmstud)
+⏺ read(path=/Users/andrew.schafer@homebot.ai/.crucible/workspaces/lmstud)
+⏺ read(path=/Users/andrew.schafer@homebot.ai/.crucible/workspaces/lmstud)
+  ⎿ import type { Article, ArticlesResponse } from "@conduit/shared";
+import { render } from "@testing-library/react";
+import type { ReactElement } from "react";
+import { MemoryRouter } from "react-router
+  ⎿ import "@testing-library/jest-dom/vitest";
+import { cleanup } from "@testing-library/react";
+import { afterEach, vi } from "vitest";
+
+afterEach(() => {
+  cleanup();
+  vi.restoreAllMocks();
+  localStor
+  ⎿ import { screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { describe, expect, it, vi } from "vitest";
+import { ArticleList, PAGE_SIZE } from "../src/
+  ⎿ import { screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { describe, expect, it, vi } from "vitest";
+import { api } from "../src/api/client";
+import
+⏺ bash(command=cd /Users/andrew.schafer@homebot.ai/.crucible/workspaces/lms)
+  ⎿ {
+  "name": "@conduit/web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "test": "vitest run"
+  },
+  "dependencies": {
+
+⏺ bash(command=cd /Users/andrew.schafer@homebot.ai/.crucible/workspaces/lms)
+  ⎿ import react from "@vitejs/plugin-react";
+import { defineConfig } from "vitest/config";
+
+export default defineConfig({
+  plugins: [react()],
+  server: {
+    proxy: { "/api": `http://localhost:${proces
+⏺ bash(command=cd /Users/andrew.schafer@homebot.ai/.crucible/workspaces/lms)
+  ⎿ <!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Conduit</title>
+  </head>
+  <body>
+    <d
+⏺ bash(command=cd /Users/andrew.schafer@homebot.ai/.crucible/workspaces/lms)
+  ⎿ // JSON shapes of the RealWorld API (https://realworld-docs.netlify.app/specifications/backend/api-response-format/).
+// Both apps import these, so changing a response shape surfaces everywhere it's u

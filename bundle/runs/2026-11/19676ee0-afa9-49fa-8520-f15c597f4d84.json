@@ -1,0 +1,98 @@
+{
+ "record": "run",
+ "format_version": 3,
+ "run_uuid": "19676ee0-afa9-49fa-8520-f15c597f4d84",
+ "run_path": "lmstudio_ternary-bonsai-2.5-27b/calendar-free-at-330/20261125_082510",
+ "legacy_run_id": null,
+ "started_at": "2026-11-25T08:25:10.632096+00:00",
+ "ended_at": "2026-11-25T08:27:30.769989+00:00",
+ "elapsed_s": 139.55,
+ "task": {
+  "id": "calendar-free-at-330",
+  "version": 2,
+  "rubric_version": 2,
+  "content_hash": "6d145f996bd1436b",
+  "rubric_hash": "d2ed1dccfdb0032f",
+  "alias": null
+ },
+ "harness": {
+  "id": "pi",
+  "version": "1.4.0"
+ },
+ "model": {
+  "id": "lmstudio/ternary-bonsai-2.5-27b",
+  "base": "ternary-bonsai-2.5-27b",
+  "publisher": "prism-ml",
+  "artifact": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
+  "format": "gguf",
+  "quant": "Q2_0",
+  "reasoning": {
+   "requested": "default",
+   "resolved": "on",
+   "resolved_source": "server"
+  },
+  "context_loaded": 262144,
+  "variant_key": "ternary-bonsai-2.5-27b|prism-ml|gguf|q2_0",
+  "display": "ternary-bonsai-2.5-27b · Q2_0",
+  "origin": {
+   "maker": null,
+   "base_repo": null,
+   "params": 27000000000,
+   "active_params": null,
+   "source": "gguf"
+  }
+ },
+ "endpoint": {
+  "where": "local",
+  "provider": "lmstudio",
+  "app": null,
+  "served_via": null,
+  "device": "Duskfall",
+  "upstream": null,
+  "resolved_model": null
+ },
+ "hardware": {
+  "key": "m5-pro-48gb",
+  "class": "apple_silicon",
+  "accelerators": [],
+  "system_memory_gb": 48.0,
+  "cpu": "Apple M5 Pro",
+  "offload": null,
+  "label": "Duskfall"
+ },
+ "outcome": {
+  "status": "completed",
+  "harness_status": "COMPLETE",
+  "returncode": 0,
+  "timed_out": false,
+  "invalid": null,
+  "leaks": []
+ },
+ "metrics": {
+  "tests_passed": null,
+  "tests_failed": null,
+  "tool_calls": 3,
+  "tokens_in": 10407,
+  "tokens_out": 1298,
+  "model_responses": 3,
+  "ttft_s": 20.95,
+  "ttft_avg_s": 9.152,
+  "response_time_avg_s": 46.237,
+  "output_tokens_per_s": 11.7,
+  "cost_usd": 0,
+  "cost_source": "pi_estimate",
+  "reasoning_chars": null
+ },
+ "output_ref": "outputs/19676ee0-afa9-49fa-8520-f15c597f4d84.txt",
+ "provenance": {
+  "crucible_version": "3.13.0",
+  "crucible_commit": "c1eb4c5",
+  "crucible_dirty": true,
+  "machine_id": "m_9482e089d1c3",
+  "machine_label": "Duskfall",
+  "source": "crucible-run",
+  "content_hash": "sha256:40e24232765378e3f1837c0771ba0204c09f6761a068d314f3526521ea8db4db",
+  "submitter": null,
+  "verification": null
+ }
+}

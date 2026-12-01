@@ -1,0 +1,18 @@
+## Emails
+- **Project update - Q3 review completed** (from alex@example.com): The Q3 review is now complete and ahead of schedule.
+- **Meeting notes from yesterday** (from jamie@example.com): Notes regarding career goals, next quarter priorities, and team building activities from yesterday's 1-on-1.
+- **Reminder: Q3 expense report due Wednesday 5 PM** (from finance@example.com): A reminder that Q3 expense reports must be submitted by 5:00 PM today.
+- **Question about the proposal timeline** (from client@example.com): Inquiry regarding whether the revised proposal can be delivered by Friday.
+
+## Calendar
+- **09:30 - 10:30**: Planning (Room B)
+- **10:00 - 11:00**: Vendor demo (Zoom)
+- **13:00 - 14:00**: Budget meeting (Conference Room A)
+
+## News
+- **Twin Cities Tech Conference Returns**: An annual tech conference is returning to Minneapolis, featuring over 50 speakers covering AI and emerging technologies.
+- **Maplewood Park Renovation Complete**: Renovations to Maplewood Park are finished, adding new walking trails and a playground.
+- **State Fair Attendance Drops Slightly**: The Minnesota State Fair saw a 3% decline in attendance, potentially due to cooler weather.
+
+## Spanish practice
+Hoy es un día muy ocupado con varias reuniones importantes, como la sesión de planificación y la reunión de presupuesto. Recuerda que debes enviar tu informe de gastos antes de las cinco de la tarde para asegurar que se procese a tiempo. También, podrías estar interesado en la conferencia tecnológica que regresa pronto a Minneapolis para aprender sobre inteligencia artificial.

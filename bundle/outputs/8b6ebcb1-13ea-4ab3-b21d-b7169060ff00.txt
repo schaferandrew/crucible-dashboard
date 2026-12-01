@@ -1,0 +1,1256 @@
+⏺ read(path=/Users/andrew.schafer@homebot.ai/.crucible/workspaces/lmstud)
+  ⎿ This is Conduit, a RealWorld (realworld.how) monorepo: an Express API in apps/api, a React app in apps/web, and shared types and validation in packages/shared. Read README.md first.
+
+Product brief: ed
+⏺ read(path=/Users/andrew.schafer@homebot.ai/.crucible/workspaces/lmstud)
+  ⎿ # Conduit
+
+A [RealWorld](https://realworld.how) implementation: a Medium-style blogging platform with users, profiles, articles, comments, favorites, follows and tags.
+
+```
+apps/api         Express RE
+⏺ read(path=/Users/andrew.schafer@homebot.ai/.crucible/workspaces/lmstud)
+  ⎿ ENOENT: no such file or directory, access '/Users/andrew.schafer@homebot.ai/.crucible/workspaces/lmstudio_lfm3-omni-2b@q8_0_editorial-review-workflow_20261129_040023/server.ts'
+⏺ bash(command=find /Users/andrew.schafer@homebot.ai/.crucible/workspaces/l)
+  ⎿ /Users/andrew.schafer@homebot.ai/.crucible/workspaces/lmstudio_lfm3-omni-2b@q8_0_editorial-review-workflow_20261129_040023/node_modules/entities/dist/commonjs/generated/decode-data-xml.js.map
+/Users/a
+⏺ read(path=/Users/andrew.schafer@homebot.ai/.crucible/workspaces/lmstud)
+  ⎿ ENOENT: no such file or directory, access '/Users/andrew.schafer@homebot.ai/.crucible/workspaces/lmstudio_lfm3-omni-2b@q8_0_editorial-review-workflow_20261129_040023/server.ts'
+⏺ bash(command=ls -la /Users/andrew.schafer@homebot.ai/.crucible/workspaces)
+  ⎿ total 376
+drwxr-xr-x@  12 andrew.schafer@homebot.ai  staff     384 Nov 28 22:00 .
+drwxr-xr-x@   9 andrew.schafer@homebot.ai  staff     288 Nov 28 22:00 ..
+drwxr-xr-x@  12 andrew.schafer@homebot.ai  st
+⏺ bash(command=find / -name "server.ts" 2>/dev/null | head -20)
+  ⎿ /System/Volumes/Data/private/tmp/claude-501/-Users-andrew-schafer-homebot-ai-code-sandbox-crucible/a9bc4298-b756-429b-b9d0-327339ecac03/scratchpad/repro/ws/apps/api/src/server.ts
+/System/Volumes/Data/
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ import { createApp } from "./app";
+import { createDb } from "./db";
+import { seed } from "./seed";
+
+const port = Number(process.env.PORT ?? 3000);
+const db = createDb();
+if (process.env.SEED !== "0") 
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ import { createApp } from "./app";
+import { createDb } from "./db";
+import { seed } from "./seed";
+
+const port = Number(process.env.PORT ?? 3000);
+const db = createDb();
+if (process.env.SEED !== "0") 
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ import { createApp } from "./app";
+import { createDb } from "./db";
+import { seed } from "./seed";
+
+const port = Number(process.env.PORT ?? 3000);
+const db = createDb();
+
+// Parse comma-separated EDIT
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ import { createApp } from "./app";
+import { createDb } from "./db";
+import { seed } from "./seed";
+
+const port = Number(process.env.PORT ?? 3000);
+const db = createDb();
+if (process.env.SEED !== "0") 
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ import { createApp } from "./app";
+import { createDb } from "./db";
+import { seed } from "./seed";
+
+const port = Number(process.env.PORT ?? 3000);
+const db = createDb();
+if (process.env.SEED !== "0") 
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_liquid_lfm2-24b-a2b/invite-signup-loop/20261104_191146/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ import { createApp } from "./app";
+import { createDb } from "./db";
+import { seed } from "./seed";
+
+const port = Number(process.env.PORT ?? 3000);
+const db = createDb();
+if (process.env.SEED !== "0") 
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ import { createApp } from "./app";
+import { createDb } from "./db";
+import { seed } from "./seed";
+
+const port = Number(process.env.PORT ?? 3000);
+const db = createDb();
+if (process.env.SEED !== "0") 
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ bash(command=find / -name "server.ts" 2>/dev/null | grep -v node_modules )
+  ⎿ /System/Volumes/Data/private/tmp/claude-501/-Users-andrew-schafer-homebot-ai-code-sandbox-crucible/a9bc4298-b756-429b-b9d0-327339ecac03/scratchpad/repro/ws/apps/api/src/server.ts
+/System/Volumes/Data/
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ import { createApp } from "./app";
+import { createDb } from "./db";
+import { seed } from "./seed";
+
+const port = Number(process.env.PORT ?? 3000);
+const db = createDb();
+if (process.env.SEED !== "0") 
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ import { createApp } from "./app";
+import { createDb } from "./db";
+import { seed } from "./seed";
+
+const port = Number(process.env.PORT ?? 3000);
+const db = createDb();
+if (process.env.SEED !== "0") 
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app
+⏺ read(path=/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sa)
+  ⎿ ENOENT: no such file or directory, access '/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/invite-signup-loop/20261102_212557/workspace/app

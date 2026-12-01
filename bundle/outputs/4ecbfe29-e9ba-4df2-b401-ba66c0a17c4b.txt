@@ -1,0 +1,31 @@
+The port of Toolshed from JavaScript to TypeScript is complete.
+
+### Changes made:
+1.  **Converted all `src/` modules to TypeScript**:
+    - `src/dates.ts` (formerly `.js`)
+    - `src/validate.ts` (formerly `.js`)
+    - `src/store.ts` (formerly `.js`)
+    - `src/tools.ts` (formerly `.js`)
+    - `src/report.ts` (formerly `.js`)
+    - `src/cli.ts` (formerly `.js`)
+2.  **Added `tsconfig.json`**: Configured with `strict: true`, `moduleResolution: "NodeNext"`, and targeted at Node.js environment to ensure maximum type safety.
+3.  **Strict Typing**:
+    - Defined a `Status` union type (`"available" | "loaned" | "retired"`).
+    - Created a `Tool` interface with properly typed fields, including nullable fields for borrower, due date, etc.
+    - Implemented a `StoreEvent` union type to allow safe narrowing of events emitted by the `ToolStore`.
+    - Used `RawTool` (as a `Record<string, unknown>`) for untrusted data read from JSON.
+    - Implemented type guards (e.g., `isStatus`, `isIsoDate`) to safely validate and narrow untrusted data.
+4.  **Behavior Preserved**: The logic remains identical to the original JavaScript version, ensuring all command outputs and file formats are unchanged. This was verified by passing all existing tests in `test/`.
+
+### Non-obvious typing locations:
+- **`ToolStore.load()`**: Handling the `unknown` result of `JSON.parse` and safely casting/validating fields to populate the `Tool[]` array.
+- **`Tool` status and nullable properties**: While a discriminated union would be more "idiomatic" TypeScript for the `Tool` type, I opted for an interface with nullable fields to remain faithful to the original mutable implementation (where properties like `status` and `borrower` are updated individually), as the instructions forbade changing behavior or improving implementation.
+- **Event Narrowing**: The `StoreEvent` union allows for exhaustive and safe access to event properties (like `lateDays` in the `"returned"` event) via type narrowing.
+- **Argument Parsing**: In `src/cli.ts`, the `flags` object is typed as `Record<string, string | boolean>` to handle both flag-only and flag-with-value arguments correctly.
+
+```bash
+# Verification results:
+$ npx tsc -p tsconfig.json
+$ npm test
+# (All tests passed)
+```

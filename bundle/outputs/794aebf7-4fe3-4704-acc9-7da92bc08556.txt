@@ -1,0 +1,1 @@
+Now let me check if PHP is available anywhere on this machine, and look at git history for clues:

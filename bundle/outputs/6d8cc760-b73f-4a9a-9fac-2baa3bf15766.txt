@@ -1,0 +1,17 @@
+I have everything I need. Here's my reasoning:
+
+**Setup:** It's Monday, Aug 31, 2026, 8:30 AM (America/Chicago). Both Alex (me) and Jamie are in America/Chicago. "This week" = Mon Aug 31 – Fri Sep 4. I pulled free/busy for both calendars over that range.
+
+**Mutually free 1-hour windows (within normal work hours, 9–5):**
+- **Mon:** Only overlap is 17:00–18:00 (after core hours) — skipped as a top pick.
+- **Tue:** No full hour inside 9–5 (only 30-min overlaps).
+- **Wed Sep 2:** Both free 15:30–18:00 → e.g., 16:00–17:00 ✓
+- **Thu Sep 3:** Both free 11:00–12:00, 13:00–14:00, and 16:00–18:00 ✓
+- **Fri Sep 4:** Both free 15:00–18:00 (and 10:30–12:00) ✓
+
+I ranked by standard working hours first, then earlier in the week, so the top options are mid-week slots inside core hours.
+
+OPTIONS:
+2026-09-02 16:00 America/Chicago
+2026-09-03 11:00 America/Chicago
+2026-09-04 15:00 America/Chicago

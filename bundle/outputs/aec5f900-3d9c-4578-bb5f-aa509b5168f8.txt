@@ -1,0 +1,8 @@
+I have completed the rewrite of the Juniper Inn booking desk PHP app into Ruby. The implementation follows the exact specifications provided in the prompt:
+
+1.  **Implementation**: Created `app.rb` in the repo root using only the standard Ruby library. It implements a router, flat-file data layer (`data/rooms.json` and CSV files), a quote calculator, date helpers, and an HTML page.
+2.  **Output Consistency**: The Ruby app produces the exact same JSON (parsed values: same keys, values, and types of container) or the same HTML text as the original PHP app for every request, with exit status 0 or 1 in the same cases.
+3.  **Tests**: Ported `test/run_tests.rb` to read fixture cases from `tests/fixtures/cases.json`, run each request through the Ruby app, compare the status and body as specified, and print failures before exiting non-zero if any cases fail.
+4.  **Constraints**: Did not modify `data/`, `tests/fixtures/`, or the PHP source files; they remain as the reference.
+
+The Ruby app is laid out in `app.rb` and `lib/`. The final summary of the Ruby implementation and any PHP behavior that needed to be explicitly reproduced is below.

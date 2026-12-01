@@ -1,0 +1,10 @@
+I've identified two root causes:
+
+1. **Build failure**: `LeadForm.tsx` is a server component (no `"use client"`), yet it renders event handlers (`onSubmit`, `onChange`) — Next.js can't serialize these during prerendering → "Event handlers cannot be passed to Client Component props" → build timeout.
+2. **Can't type in fields**: The form mutates a module-level plain object (`values`) inside `onChange` without any state update, so React never re-renders and the controlled inputs stay stuck at `""`.
+
+My plan:
+- Rewrite `LeadForm.tsx` as a client component using proper `useState`, validation, error display (with exact ids + aria attributes), focus management, Enter-to-submit, POST to `/api/leads`, and success/error handling.
+- Add a pure `lib/validation.ts` (no node imports so it can be used in the client) with shared email rules/messages.
+- Make `app/api/leads/route.ts` the authoritative side: trim, normalize, validate → 201 `{lead}` or 422 `{errors}`.
+- Add tests for the validation rules.

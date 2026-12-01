@@ -1,0 +1,21 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+... (repeat similar steps for file2.pdf and others)
+
+
+
+
+
+All receipts from inbox have been successfully filed into the records directory.

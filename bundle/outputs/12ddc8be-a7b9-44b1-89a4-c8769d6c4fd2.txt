@@ -1,0 +1,17 @@
+**Reasoning**
+
+- Clue 3 gives: **Green = Chair 1**.
+- Clue 5 gives: **Dave = Red**.
+- Clue 4 says Carol (yellow) is to the right of the red‑lover. Since Dave is Red, Carol must be in a chair to the right of chair 2, i.e., chairs 3 or 4.
+- Clue 2 says Bob is not in chair 4, so Bob cannot be in chair 4; therefore Bob must be in chair 1 or chair 2. Chair 1 is already taken by Green, so Bob = **Chair 2**.
+- Clue 1: Alice sits immediately left of the blue‑lover. Alice cannot be in chair 1 (Green), so Alice must be in chair 2 or 3. Chair 2 is taken by Bob, so Alice = **Chair 3**.
+- The only remaining chair is chair 4, which must be occupied by Carol (yellow) because the only color left is Yellow and Carol must be to the right of Red (Dave).
+
+Thus the full seating is:
+
+- Chair 1: Green
+- Chair 2: Bob, Blue
+- Chair 3: Alice, Red
+- Chair 4: Carol, Yellow
+
+**ANSWER: Alice**

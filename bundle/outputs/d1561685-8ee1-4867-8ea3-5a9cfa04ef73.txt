@@ -1,0 +1,23 @@
+**Reasoning**
+
+- **Objective errors:** missing articles (“my order,” “I would like”), misspelled words (“havent,” “crush,” “crack”), incorrect verb tense (“have not heard,” “seem to have passed already”), and a missing comma after the subject line.  
+- **Optional style improvements:** adding a greeting, tightening phrasing, and using “please” for politeness.
+
+**ERRORS**
+<original> → <fix>
+- “I am writing because my order arrived three days late, and one of the two items were damaged.” → “I am writing because my order arrived three days late, and one of the two items was damaged.”
+- “I contacted support last week but I havent heard anything back.” → “I contacted support last week but I have not heard anything back.”
+- “The box was clearly crush on one side, and the mug inside has a crack through the handle.” → “The box was clearly crushed on one side, and the mug inside has a crack through the handle.”
+- “I would like a refund for the mug, but please let me know if you need pictures of it.” → “I would like a refund for the mug, but please let me know if you need pictures of the mug.”
+- “your website says refunds are processed in 5-7 business days, which seem to have passed already for my earlier request.” → “your website says refunds are processed in 5‑7 business days, which seem to have passed already for my earlier request.”
+- “Can you tell me what the status is?” → “Can you tell me what the status is?” (no change needed)
+
+**CORRECTED**
+Subject: Refund for order 84721
+
+Hi Support,
+
+I am writing because my order arrived three days late, and one of the two items was damaged. I contacted support last week but I have not heard anything back. The box was clearly crushed on one side, and the mug inside has a crack through the handle. I would like a refund for the mug, but please let me know if you need pictures of the mug. Also, your website says refunds are processed in 5‑7 business days, which seem to have passed already for my earlier request. Can you tell me what the status is? Thanks for your help.
+
+**STYLE**
+<optional suggestion> Add a greeting at the beginning (e.g., “Dear Support Team”) and consider tightening phrasing such as “I would like a refund for the mug” to “I would like a refund for the mug.”
