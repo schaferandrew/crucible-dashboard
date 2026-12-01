@@ -169,10 +169,12 @@
   <p><a href={REPO_URL}>{REPO_NAME} on GitHub</a> has the full setup for each harness and provider.</p>
 
   <h2>Share your results</h2>
-  <div class="draft">
-    Coming soon. Once the results format is standardized, you'll be able to submit your own runs, from your
-    models on your hardware, to appear alongside these.
-  </div>
+  <p>Attach your Crucible results ZIP to a GitHub issue. The bot will open a pull request for review.</p>
+  <a
+    class="submit-results"
+    href="https://github.com/schaferandrew/crucible-dashboard/issues/new?template=submit-results.yml"
+    >Submit results on GitHub</a
+  >
   <p class="back"><a href={link('/')}>← Crucible results</a></p>
 </div>
 
@@ -241,11 +243,12 @@
     font-family: var(--mono);
     font-size: 0.92em;
   }
-  .draft {
-    padding: var(--space-3) var(--space-4);
-    border: 1px dashed var(--border-strong);
-    border-radius: var(--radius-lg);
-    color: var(--muted);
+  .submit-results {
+    display: inline-block;
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--accent);
+    border-radius: var(--radius);
+    font-weight: 600;
   }
   .back {
     margin-top: var(--space-5);

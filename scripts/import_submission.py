@@ -1,0 +1,231 @@
+"""Validate a community ZIP and add its new records to a dashboard bundle."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import stat
+import zlib
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from zipfile import ZIP_DEFLATED, ZIP_STORED, BadZipFile, ZipFile
+
+from crucible import bundle, checks, manifest, runrecord, versioning, workspace
+
+MAX_ZIP_BYTES = 20 * 1024 * 1024
+MAX_EXPANDED_BYTES = 64 * 1024 * 1024
+MAX_MEMBER_BYTES = 5 * 1024 * 1024
+MAX_MEMBERS = 1000
+UUID = r"[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}"
+MONTH = r"[0-9]{4}-(?:0[1-9]|1[0-2])"
+RUN = re.compile(rf"runs/({MONTH})/({UUID})\.json")
+SCORE = re.compile(rf"scores/({MONTH})/({UUID})\.r([1-9][0-9]*)\.(checks|hidden_tests)\.json")
+OUTPUT = re.compile(rf"outputs/({UUID})\.txt")
+HASH = re.compile(r"sha256:[0-9a-f]{64}")
+LOGIN = re.compile(r"[A-Za-z0-9][A-Za-z0-9-]{0,38}")
+TASK = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
+TEXT_CHECKS_REQUIRING_CONTEXT = {"tool_calls", "audit_log", "workspace_unchanged"}
+
+
+class SubmissionError(ValueError):
+    """A bundle the contributor can correct and resubmit."""
+
+
+def read_archive(path: Path) -> dict[str, str]:
+    if path.stat().st_size > MAX_ZIP_BYTES:
+        raise SubmissionError("The ZIP exceeds 20 MiB.")
+    files = {}
+    try:
+        with ZipFile(path) as archive:
+            members = archive.infolist()
+            if len(members) > MAX_MEMBERS or sum(info.file_size for info in members) > MAX_EXPANDED_BYTES:
+                raise SubmissionError("The ZIP exceeds the file count or expanded size limit.")
+            for info in members:
+                name = info.filename
+                kind = stat.S_IFMT(info.external_attr >> 16)
+                if (name != info.orig_filename or kind not in {0, stat.S_IFREG} or name in files
+                        or not any(pattern.fullmatch(name) for pattern in (RUN, SCORE, OUTPUT))):
+                    raise SubmissionError("The ZIP contains an unexpected, duplicate, or non-regular file.")
+                if info.compress_type not in {ZIP_STORED, ZIP_DEFLATED}:
+                    raise SubmissionError("Use standard ZIP compression.")
+                if info.file_size > MAX_MEMBER_BYTES or info.flag_bits & 1:
+                    raise SubmissionError("Use unencrypted files no larger than 5 MiB each.")
+                with archive.open(info) as member:
+                    data = member.read(MAX_MEMBER_BYTES + 1)
+                    if len(data) != info.file_size:
+                        raise SubmissionError("A ZIP member has an invalid size.")
+                    files[name] = data.decode("utf-8")
+    except (BadZipFile, EOFError, NotImplementedError, RuntimeError, UnicodeError, zlib.error) as exc:
+        raise SubmissionError("Use a valid ZIP containing UTF-8 records and outputs.") from exc
+    return files
+
+
+def read_record(text: str, kind: str, path: str) -> dict:
+    def invalid_number(_):
+        raise ValueError("Non-finite JSON number")
+
+    def unique(pairs):
+        result = dict(pairs)
+        if len(result) != len(pairs):
+            raise ValueError("Duplicate JSON field")
+        return result
+
+    try:
+        record = json.loads(text, parse_constant=invalid_number, object_pairs_hook=unique)
+        if not isinstance(record, dict) or "local" in record:
+            raise ValueError("Expected a public record")
+        # Reject exponent overflow (for example, 1e10000) as well as JSON NaN literals.
+        json.dumps(record, allow_nan=False, ensure_ascii=False).encode("utf-8")
+        problems = bundle.record_problems(kind, record, strict=kind == "run")
+    except (ValueError, TypeError, RecursionError) as exc:
+        raise SubmissionError(f"{path} is not a valid public JSON record.") from exc
+    if problems:
+        raise SubmissionError(f"{path} does not match the {kind} schema.")
+    return record
+
+
+def validate_records(files: dict[str, str]) -> dict[str, tuple[str, dict, str | None]]:
+    records = {}
+    used = set()
+    for path, text in files.items():
+        match = RUN.fullmatch(path)
+        if not match:
+            continue
+        month, uuid = match.groups()
+        record = read_record(text, "run", path)
+        if uuid in records or record["run_uuid"] != uuid or bundle.month(record) != month:
+            raise SubmissionError(f"{path} has a duplicate or mismatched run identity.")
+        out = f"outputs/{uuid}.txt"
+        ref = record.get("output_ref")
+        if ref is not None and (ref != out or out not in files):
+            raise SubmissionError(f"{path} refers to a missing or invalid output.")
+        output = files[out] if ref is not None else None
+        content_hash = record["provenance"]["content_hash"]
+        if not HASH.fullmatch(content_hash) or content_hash != bundle.content_hash(record, output):
+            raise SubmissionError(f"{path} does not match its content hash.")
+        records[uuid] = (month, record, output)
+        used.add(path)
+        if ref is not None:
+            used.add(out)
+    if not records:
+        raise SubmissionError("The ZIP contains no run records.")
+
+    for path, text in files.items():
+        match = SCORE.fullmatch(path)
+        if not match:
+            continue
+        month, uuid, _, _ = match.groups()
+        record = read_record(text, "score", path)
+        if uuid not in records or records[uuid][0] != month or path.rsplit("/", 1)[-1] != bundle.score_name(record):
+            raise SubmissionError(f"{path} does not match a run and score identity in this ZIP.")
+        used.add(path)
+    if used != files.keys():
+        raise SubmissionError("The ZIP contains output files without a matching run reference.")
+    return records
+
+
+def rescore(record: dict, output: str | None, scratch: Path) -> dict | None:
+    """Only reproduce text checks using the dashboard's pinned tasks and scorer."""
+    task = record["task"]
+    task_id = task.get("id")
+    if not isinstance(task_id, str) or not TASK.fullmatch(task_id):
+        raise SubmissionError("A run contains an invalid task ID.")
+    try:
+        prompt = workspace.load_task(task_id)
+    except FileNotFoundError:
+        return None
+    problem = bundle.harness_problem(record)
+    if problem:
+        raise SubmissionError(f"{task_id}: the recorded harness is incompatible with the task.")
+    identity = versioning.task_identity(prompt)
+    if (task.get("version") != identity["version"] or task.get("content_hash") != identity["content_hash"]
+            or record["harness"].get("id") != "direct" or prompt.get("grader") or not checks.fully_checked(prompt)
+            or any(check.get("file") or check["type"] in TEXT_CHECKS_REQUIRING_CONTEXT
+                   for check in prompt.get("checks", []))):
+        return None
+
+    with TemporaryDirectory(dir=scratch) as folder:
+        run_dir = Path(folder)
+        runrecord.write_json(run_dir / "meta.json", record)
+        results = checks.run_checks(prompt, output or "")
+        checks.save_check_score(run_dir, prompt, results)
+        score, = runrecord.scores(run_dir)
+        return bundle.published_score(score)
+
+
+def import_zip(path: Path, target: Path, submitter: str) -> int:
+    if not LOGIN.fullmatch(submitter):
+        raise SubmissionError("Expected a GitHub login for the submitter.")
+    if not target.is_dir():
+        raise SubmissionError("The destination bundle directory does not exist.")
+    submitter = submitter.lower()
+    records = validate_records(read_archive(path))
+    known = bundle.known_entries(target)
+    new = []
+    for uuid, (month, record, output) in records.items():
+        existing = known.get(uuid)
+        if existing and (existing.get("submitter") or "").lower() != submitter:
+            raise SubmissionError(f"Run {uuid} is already published under another owner.")
+        content_hash = record["provenance"]["content_hash"]
+        verdict, _ = manifest.decide(existing, content_hash)
+        if verdict == manifest.REJECT:
+            raise SubmissionError(f"Run {uuid} conflicts with a published run.")
+        if verdict == manifest.ADD:
+            new.append((month, record, output))
+    if not new:
+        return 0
+
+    # Score and validate all new files in staging before touching the destination.
+    with TemporaryDirectory(dir=target.parent) as folder:
+        staging = Path(folder)
+        publisher = bundle.Publisher(staging, staging / "outputs", submitter=submitter)
+        for _, record, output in new:
+            score = rescore(record, output, staging)
+            record["provenance"] = {
+                **runrecord.null_provenance(),
+                "content_hash": record["provenance"]["content_hash"],
+                "submitter": {"login": submitter},
+                "verification": {"score": "rescored" if score else "unverified", "metrics": "self-reported"},
+            }
+            publisher.add(record, output, [score] if score else [], [])
+        if publisher.errors or bundle.check_folder(staging, staging / "outputs"):
+            raise SubmissionError("One or more records failed validation after scoring.")
+        moves = [(file, target / file.relative_to(staging)) for file in staging.rglob("*") if file.is_file()]
+        if any(dest.exists() or dest.is_symlink() for _, dest in moves):
+            raise SubmissionError("A destination file already exists.")
+        written = []
+        try:
+            for source, dest in moves:
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                dest.hardlink_to(source)
+                written.append(dest)
+            if (target / manifest.FILE).is_file():
+                indexed = bundle.scan(target)
+                for uuid, entry in indexed.items():
+                    entry["submitter"] = known.get(uuid, {}).get("submitter") or entry["submitter"]
+                staged_manifest = staging / manifest.FILE
+                staged_manifest.write_text(manifest.dump({**manifest.empty(), "runs": indexed}), encoding="utf-8")
+                staged_manifest.replace(target / manifest.FILE)
+        except OSError:
+            for dest in written:
+                dest.unlink()
+            raise
+    return len(new)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("zip", type=Path)
+    parser.add_argument("--bundle", type=Path, default=Path("bundle"))
+    parser.add_argument("--submitter", required=True)
+    args = parser.parse_args()
+    try:
+        count = import_zip(args.zip, args.bundle, args.submitter)
+    except (SubmissionError, OSError) as exc:
+        parser.exit(1, f"{exc}\n")
+    print(f"Added {count} new runs." if count else "Already submitted.")
+
+
+if __name__ == "__main__":
+    main()

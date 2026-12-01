@@ -1,0 +1,120 @@
+"""Process a GitHub submission issue in a clean dashboard checkout."""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import re
+import subprocess
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from urllib.error import URLError
+from urllib.parse import urlsplit
+from urllib.request import HTTPRedirectHandler, build_opener
+
+from import_submission import MAX_ZIP_BYTES, SubmissionError, import_zip
+
+LABEL = "community-results"
+ATTACHMENT = re.compile(
+    r"https://github\.com/user-attachments/files/[0-9]+/[A-Za-z0-9_.%-]+\.zip", re.IGNORECASE
+)
+ASSET_HOSTS = {"github.com", "objects.githubusercontent.com", "github-production-user-asset-6210df.s3.amazonaws.com",
+               "github-production-repository-file-5c1aeb.s3.amazonaws.com"}
+
+
+class GitHubAssetRedirect(HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        target = urlsplit(newurl)
+        if (target.scheme != "https" or target.netloc not in ASSET_HOSTS
+                or target.hostname == "github.com" and not ATTACHMENT.fullmatch(newurl)):
+            raise SubmissionError("GitHub redirected the attachment to an unsupported host.")
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+def attachment_url(body: str) -> str:
+    heading = re.search(r"^### Results ZIP[ \t]*\r?$", body, re.MULTILINE)
+    if not heading:
+        raise SubmissionError("Use the submission form and attach a ZIP in the Results ZIP field.")
+    field = re.split(r"^### ", body[heading.end():], maxsplit=1, flags=re.MULTILINE)[0]
+    match = re.fullmatch(r"\s*\[[^\r\n]*\]\((" + ATTACHMENT.pattern + r")\)\s*", field, re.IGNORECASE)
+    if not match:
+        raise SubmissionError("Attach exactly one ZIP using GitHub's file uploader, with no extra text in that field.")
+    return match.group(1)
+
+
+def download(url: str, destination: Path) -> str:
+    if not ATTACHMENT.fullmatch(url) or urlsplit(url).netloc != "github.com":
+        raise SubmissionError("Use a GitHub ZIP attachment.")
+    try:
+        with build_opener(GitHubAssetRedirect).open(url, timeout=30) as response:
+            data = response.read(MAX_ZIP_BYTES + 1)
+    except (URLError, TimeoutError) as exc:
+        raise SubmissionError("GitHub could not serve the attachment. Wait for the upload to finish and try again.") from exc
+    if len(data) > MAX_ZIP_BYTES:
+        raise SubmissionError("The ZIP exceeds 20 MiB.")
+    destination.write_bytes(data)
+    return hashlib.sha256(data).hexdigest()
+
+
+def command(*args: str) -> str:
+    return subprocess.run(args, check=True, stdout=subprocess.PIPE, text=True).stdout.strip()
+
+
+def process(repo: str, number: int, base: str, *, fetch=download) -> str | None:
+    issue = json.loads(command("gh", "api", f"repos/{repo}/issues/{number}"))
+    labels = {label["name"] for label in issue.get("labels", [])}
+    if issue["state"] != "open" or "pull_request" in issue or LABEL not in labels:
+        return None
+    branch = f"community-results/issue-{number}"
+    previous = json.loads(command("gh", "pr", "list", "--repo", repo, "--head", branch,
+                                  "--base", base, "--state", "all", "--limit", "1", "--json", "url,state"))
+    if previous:
+        pr = previous[0]
+        return f"Submission review: {pr['url']} ({pr['state'].lower()})."
+
+    with TemporaryDirectory() as folder:
+        path = Path(folder) / "results.zip"
+        digest = fetch(attachment_url(issue["body"] or ""), path)
+        remote_ref = command("git", "ls-remote", "--heads", "origin", f"refs/heads/{branch}")
+        if remote_ref:
+            command("git", "fetch", "origin", f"refs/heads/{branch}")
+            message = command("git", "log", "-1", "--format=%B", "FETCH_HEAD")
+            if f"Submission-SHA256: {digest}" not in message.splitlines():
+                raise SubmissionError("This issue already has a branch for a different attachment. Open a new submission.")
+        else:
+            added = import_zip(path, Path("bundle"), issue["user"]["login"])
+            if not added:
+                return "Already submitted. All runs in this ZIP are already published."
+            command("git", "config", "user.name", "github-actions[bot]")
+            command("git", "config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com")
+            command("git", "add", "--", "bundle")
+            command("git", "commit", "-m", f"Import community results from issue #{number}",
+                    "-m", f"Submission-SHA256: {digest}")
+            command("git", "push", "origin", f"HEAD:refs/heads/{branch}")
+        url = command("gh", "pr", "create", "--repo", repo, "--base", base, "--head", branch,
+                      "--title", f"Review Crucible results from issue #{number}",
+                      "--body", f"Closes #{number}\n\nReview the imported runs before merging. "
+                      "Run metadata and metrics are self-reported. Eligible text scores were recomputed.")
+    return f"Submission validated. Review pull request: {url}"
+
+
+def respond(repo: str, number: int, base: str, *, fetch=download) -> None:
+    try:
+        message = process(repo, number, base, fetch=fetch)
+    except SubmissionError as exc:
+        message = f"**Submission rejected.** {exc} Edit the issue to retry."
+    if message:
+        command("gh", "issue", "comment", str(number), "--repo", repo, "--body", message)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("issue", type=int)
+    args = parser.parse_args()
+    respond(os.environ["GITHUB_REPOSITORY"], args.issue, os.environ["DEFAULT_BRANCH"])
+
+
+if __name__ == "__main__":
+    main()
