@@ -1,0 +1,19 @@
+Done. The build succeeds and `/` is now prerendered as static content with the account data baked in.
+
+## Diagnosis
+
+`app/page.tsx` used `React.useState` and `React.useEffect` but had no `'use client'` directive. In the App Router, files are **React Server Components by default**, so calling hooks there crashes at render/build time — the page never displayed the account. The old design also made an unnecessary client-side fetch round-trip to the app's own API route just to read data the server already has.
+
+## Fix (idiomatic modern Next.js)
+
+- **`lib/accounts.ts`** (new) — single server-side data access layer (`getAccount`), replacing the duplicated "database" objects in the page and the route.
+- **`app/page.tsx`** — now an **async Server Component** that reads `getAccount('acct_1')` directly on the server (no hooks, no fetch, no loading flash) and calls `notFound()` if the account is missing. The original JSX structure (`main`/`h1`/`p` with Name/Plan) is preserved.
+- **`app/api/account/route.ts`** — kept for external consumers, now sharing `getAccount` so there's one source of truth.
+
+## Tests (`app/page.test.tsx`)
+
+- Kept the two existing API tests (200 for `acct_1`, 404 for unknown).
+- **Regression test**: renders the page server-side via `renderToStaticMarkup(await AccountPage())` and asserts `Name: Alice` / `Plan: Pro` appear with no `Loading...` fallback — this would fail against the original hooks-in-RSC code.
+- Not-found test: stubs `getAccount` to return `undefined` and asserts `notFound()` is triggered.
+
+Verification: `vitest run` — 4/4 pass; `tsc --noEmit` — clean; `next build` — succeeds.

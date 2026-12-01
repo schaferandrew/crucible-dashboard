@@ -1,0 +1,95 @@
+{
+ "record": "run",
+ "format_version": 3,
+ "run_uuid": "25488e77-6096-4de8-b5a9-ff1a011c15ff",
+ "run_path": "openrouter_qwen_qwen4-max@reasoning-low/accessibility-audit-fixes/20261201_071148",
+ "legacy_run_id": null,
+ "started_at": "2026-12-01T07:12:01.749474+00:00",
+ "ended_at": "2026-12-01T07:16:59.061018+00:00",
+ "elapsed_s": 297.07,
+ "task": {
+  "id": "accessibility-audit-fixes",
+  "version": 1,
+  "rubric_version": 3,
+  "content_hash": "02332049fef999c1",
+  "rubric_hash": "ba79097d3d49ec8d",
+  "alias": null
+ },
+ "harness": {
+  "id": "pi",
+  "version": "1.4.0"
+ },
+ "model": {
+  "id": "openrouter/qwen/qwen4-max",
+  "base": "qwen/qwen4-max",
+  "publisher": "qwen",
+  "artifact": null,
+  "format": null,
+  "quant": null,
+  "reasoning": {
+   "requested": "low",
+   "resolved": "low",
+   "resolved_source": "requested"
+  },
+  "context_loaded": null,
+  "variant_key": "qwen/qwen4-max|qwen|api|-",
+  "display": "qwen4-max",
+  "origin": {
+   "maker": "qwen",
+   "base_repo": null,
+   "params": null,
+   "active_params": null,
+   "source": "openrouter"
+  }
+ },
+ "endpoint": {
+  "where": "cloud",
+  "provider": "openrouter",
+  "app": null,
+  "served_via": null,
+  "device": null,
+  "upstream": null,
+  "resolved_model": null
+ },
+ "hardware": null,
+ "outcome": {
+  "status": "completed",
+  "harness_status": "COMPLETE",
+  "returncode": 0,
+  "timed_out": false,
+  "invalid": null,
+  "leaks": []
+ },
+ "metrics": {
+  "tests_passed": 19,
+  "tests_failed": 0,
+  "tool_calls": 40,
+  "tokens_in": 763784,
+  "tokens_out": 19800,
+  "model_responses": 32,
+  "ttft_s": 1.644,
+  "ttft_avg_s": 2.227,
+  "response_time_avg_s": 7.214,
+  "output_tokens_per_s": 124.1,
+  "cost_usd": 0.180749,
+  "cost_source": "openrouter_billed",
+  "reasoning_chars": null
+ },
+ "output_ref": "outputs/25488e77-6096-4de8-b5a9-ff1a011c15ff.txt",
+ "provenance": {
+  "crucible_version": null,
+  "crucible_commit": null,
+  "crucible_dirty": null,
+  "machine_id": null,
+  "machine_label": null,
+  "source": null,
+  "content_hash": "sha256:94a74b6a6525a6d2ae59b6a72e85cdee8c88d52bc42e8f3c8e79f6f50870b8b1",
+  "submitter": {
+   "login": "schaferandrew"
+  },
+  "verification": {
+   "score": "unverified",
+   "metrics": "self-reported"
+  }
+ }
+}

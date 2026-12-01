@@ -1,0 +1,10 @@
+Done. **slots.json** saved with 85 valid slots.
+
+Summary:
+- Enumerated every :00/:30 start from 2026-08-31 09:00 through 2026-09-07 16:00 (last start allowing a 60-min meeting to end by 17:00), keeping only slots fully within 9–5 local time and non-overlapping with all of Alex's and Jamie's busy events (back-to-back allowed).
+- Notable exclusions verified: Tue 9/1 16:00 (Alex's call runs to 16:30), Mon 8/31 09:00–09:30 (Jamie's Operations), Wed 9/2 09:00–10:00 (Alex's Planning), Fri 9/4 mornings (Jamie's Workshop).
+
+**Top 3** (weekdays, zero-gap adjacency, mid-day):
+1. `2026-08-31T11:00` — starts right after Alex's standup, ends an hour before his design review.
+2. `2026-08-31T12:00` — ends exactly at Alex's 13:00 design review, one hour after his standup.
+3. `2026-09-02T10:30` — starts right as Alex's planning ends, well before Jamie's 13:00 budget meeting.

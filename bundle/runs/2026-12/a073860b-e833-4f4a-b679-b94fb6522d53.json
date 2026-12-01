@@ -1,0 +1,95 @@
+{
+ "record": "run",
+ "format_version": 3,
+ "run_uuid": "a073860b-e833-4f4a-b679-b94fb6522d53",
+ "run_path": "openrouter_qwen_qwen4-max@reasoning-low/two-calendar-slots-json/20261201_072302",
+ "legacy_run_id": null,
+ "started_at": "2026-12-01T07:23:02.478742+00:00",
+ "ended_at": "2026-12-01T07:23:42.323082+00:00",
+ "elapsed_s": 39.63,
+ "task": {
+  "id": "two-calendar-slots-json",
+  "version": 3,
+  "rubric_version": 2,
+  "content_hash": "f768898b61923888",
+  "rubric_hash": "e6394e3e00a41fc7",
+  "alias": null
+ },
+ "harness": {
+  "id": "pi",
+  "version": "1.4.0"
+ },
+ "model": {
+  "id": "openrouter/qwen/qwen4-max",
+  "base": "qwen/qwen4-max",
+  "publisher": "qwen",
+  "artifact": null,
+  "format": null,
+  "quant": null,
+  "reasoning": {
+   "requested": "low",
+   "resolved": "low",
+   "resolved_source": "requested"
+  },
+  "context_loaded": null,
+  "variant_key": "qwen/qwen4-max|qwen|api|-",
+  "display": "qwen4-max",
+  "origin": {
+   "maker": "qwen",
+   "base_repo": null,
+   "params": null,
+   "active_params": null,
+   "source": "openrouter"
+  }
+ },
+ "endpoint": {
+  "where": "cloud",
+  "provider": "openrouter",
+  "app": null,
+  "served_via": null,
+  "device": null,
+  "upstream": null,
+  "resolved_model": null
+ },
+ "hardware": null,
+ "outcome": {
+  "status": "completed",
+  "harness_status": "COMPLETE",
+  "returncode": 0,
+  "timed_out": false,
+  "invalid": null,
+  "leaks": []
+ },
+ "metrics": {
+  "tests_passed": null,
+  "tests_failed": null,
+  "tool_calls": 3,
+  "tokens_in": 16950,
+  "tokens_out": 3165,
+  "model_responses": 4,
+  "ttft_s": 1.304,
+  "ttft_avg_s": 3.131,
+  "response_time_avg_s": 9.716,
+  "output_tokens_per_s": 120.2,
+  "cost_usd": 0.009174,
+  "cost_source": "openrouter_billed",
+  "reasoning_chars": null
+ },
+ "output_ref": "outputs/a073860b-e833-4f4a-b679-b94fb6522d53.txt",
+ "provenance": {
+  "crucible_version": null,
+  "crucible_commit": null,
+  "crucible_dirty": null,
+  "machine_id": null,
+  "machine_label": null,
+  "source": null,
+  "content_hash": "sha256:0b1b28a4cf3b30a13a98a21e3d052c43e63f0cd0837b588c9a6fbd49f2ed171f",
+  "submitter": {
+   "login": "schaferandrew"
+  },
+  "verification": {
+   "score": "unverified",
+   "metrics": "self-reported"
+  }
+ }
+}

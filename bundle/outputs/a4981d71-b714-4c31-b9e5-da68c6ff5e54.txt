@@ -1,0 +1,14 @@
+I checked both calendars for this week (Mon Aug 31 – Fri Sep 4). Jamie's calendar is shared free/busy-only, so I compared busy blocks against yours (all times America/Chicago, same zone for both).
+
+- **Mon 8/31:** Your workshop/design review/customer call plus Jamie's 9–11 and 14–17 blocks leave no shared hour.
+- **Tue 9/1:** Your 11–13 and 14–17 blocks overlap Jamie's 9:30–10:30 and 12–14:30 — only a 30-min gap (10:30–11), too short.
+- **Wed 9/2:** Both free from 15:30 onward → 15:30–16:30 works.
+- **Thu 9/3:** 11:00–12:00 is fully free for both (your 13–15 design sync is declined, so 13–14 also works, but 11–12 is cleaner).
+- **Fri 9/4:** Both free 10:30–12:00 → 10:30–11:30 works.
+
+Best options: Thursday 11:00 (a clean mid-morning hour), then Wednesday 15:30 (earliest available), then Friday 10:30.
+
+OPTIONS:
+2026-09-03 11:00 America/Chicago
+2026-09-02 15:30 America/Chicago
+2026-09-04 10:30 America/Chicago

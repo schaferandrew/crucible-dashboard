@@ -1,0 +1,12 @@
+All done: 46 tests pass, `npm run build` succeeds, and the prerendered `/contact` HTML contains the full form with all required ids.
+
+## What was wrong
+- **Build failure**: `app/contact/LeadForm.tsx` used event handlers but had no `"use client"`, so Next.js tried to render it as a Server Component and failed.
+- **Couldn't type**: field values lived in a plain module-level object mutated in `onChange` — no state, so React never re-rendered.
+- **No validation anywhere**: the form posted whatever it had, and the API saved anything unconditionally with no trimming, email normalization, or error handling.
+
+## What I changed (only under `app/` and `lib/`)
+- **`lib/validation.ts`** (new): shared rules used by both form and API — trims all fields (whitespace-only = empty), defaults missing company to `""`, normalizes email (trim + lowercase), strict email check (one `@`, no spaces/empty dot segments, letter/digit labels with inner hyphens, TLD ≥ 2 letters; accepts plus addressing, dots, subdomains, long TLDs), plus the app's own error messages.
+- **`app/contact/LeadForm.tsx`**: `"use client"` + `useState` controlled fields; `noValidate` so browser popups never appear; on invalid submit shows `lead-<field>-error` only while errored, sets `aria-invalid`/`aria-describedby`, focuses the first bad field, keeps typed values, sends nothing; on valid submit POSTs trimmed JSON, shows `lead-success` (replacing the form) only on 201, otherwise keeps the form and surfaces server errors. Tab order and Enter-to-submit come from native form semantics; all test ids preserved.
+- **`app/api/leads/route.ts`**: validates via the shared module before saving — 422 `{errors}` with nothing saved on any problem (including non-JSON bodies), 201 `{lead}` with the trimmed/normalized saved lead otherwise.
+- **Tests added**: `lib/validation.test.ts`, `app/api/leads/route.test.ts`, `app/contact/LeadForm.test.tsx` (typing, tab order, Enter submit, error focus/ARIA, success/rejection/network-failure paths). No dependencies or config files touched.

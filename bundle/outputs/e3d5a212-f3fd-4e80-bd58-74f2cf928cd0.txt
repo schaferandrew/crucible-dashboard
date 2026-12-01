@@ -1,0 +1,9 @@
+Done — 3 receipts filed, 3 rows added to giving-log.csv, inbox/ is empty, and all existing rows/files are untouched.
+
+**What I filed** (dated by the actual gift date, not the print/letter date):
+
+1. **Maple Street Community Church** — $250.00 by check, gift of **Nov 17, 2024** (reissued statement printed Mar 2026; a separate gift from your Dec 24, 2024 one). Logged under tax year 2024 → `records/2024/2024-11-17_Maple-Street-Community-Church.pdf`. The $500 pledge balance was excluded since it isn't part of the gift.
+
+2. **Hope Harbor Food Pantry** — $180.00 by card, **received Dec 31, 2025** (letter dated Jan 4, 2026, but the gift counts for 2025). Logged under tax year 2025 → `records/2025/2025-12-31_Hope-Harbor-Food-Pantry.pdf`.
+
+3. **Riverbend Public Radio** — $60.00 monthly sustainer by card, gift of **Jan 2, 2026**. Logged under tax year 2026 (new folder) → `records/2026/2026-01-02_Riverbend-Public-Radio.pdf`. I recorded just the $60 gift, not the $660 annual 2025 total mentioned on the receipt.
