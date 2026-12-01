@@ -1,0 +1,25 @@
+I have successfully migrated the Lantern Books website from the Next.js Pages Router to the App Router.
+
+### Summary of changes:
+- **Directory Structure**: Created the `app/` directory and moved all routes into it. Removed the `pages/` directory.
+- **Layout & Styles**: 
+    - Created `app/layout.tsx` which incorporates the functionality of `pages/_document.tsx` and `pages/_app.tsx`.
+    - Refactored `components/Layout.tsx` to be a Client Component using `usePathname` from `next/navigation` to maintain the "current page" navigation styling.
+    - Imported global styles in `app/layout.tsx`.
+- **Pages**:
+    - Migrated all pages (`index`, `about`, `search`, `books/[slug]`, `genres/[genre]`) to the new directory structure.
+    - Converted pages to use the App Router's `metadata` API for SEO.
+    - Maintained rendering behavior: 
+        - Home and Genre pages remain statically generated (SSG).
+        - The Book page is now explicitly marked as dynamic (`force-dynamic`) to ensure it remains server-rendered (SSR) on every request, preserving the view counter behavior.
+        - The Search page uses a Client Component wrapped in a `Suspense` boundary to handle client-side search parameter reading.
+    - Implemented the custom 404 page in `app/not-found.tsx`.
+- **API Routes**: 
+    - Migrated `/api/books` from a Page Router handler to an App Router Route Handler in `app/api/books/route.ts`.
+- **Components**: 
+    - Updated `components/ShareLink.tsx` to be a Client Component using `useParams` from `next/navigation`.
+- **Testing & Build**: 
+    - Verified that existing tests pass (`npm test`).
+    - Verified that the production build succeeds (`npm run build`).
+
+All original URLs, HTTP status codes, and HTML content have been preserved.

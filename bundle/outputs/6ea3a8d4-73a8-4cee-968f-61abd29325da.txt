@@ -1,0 +1,25 @@
+The investigation revealed two primary issues in the contributor invite flow:
+
+1.  **Redirect Loop for Invited Contributors:** When an invited contributor accepted their invitation, they were assigned `accountState: "invited"` but `onboardingComplete: false`. This caused a redirect loop where the `RequireWriter` component redirected them to `/welcome` (due to incomplete onboarding), and the `WelcomePage` immediately redirected them back to `/editor` (because they were an "invited" user).
+2.  **Sign-up Blocking for Pending Invites:** Users attempting to register with an email address that had a pending invite were blocked by the "email has already been taken" error, preventing them from claiming the account their editor had prepared.
+
+### Decisions and Reasoning
+
+- **API - `acceptInvite`**: I updated this service to set `onboardingComplete: true` upon successful acceptance. This aligns with the design goal that invited contributors skip the bio-setting step and are considered "ready" once they've accepted the terms.
+- **API - `register`**: I modified the registration logic to allow users to "claim" an existing invited account if the email exists and has no password set. This allows regular sign-ups to seamlessly transition into an existing invited account, as requested by support.
+- **Web - `RequireWriter`**: I updated this component to allow users with `accountState: "invited"` and a non-null `termsAcceptedAt` to bypass the onboarding check. This is the key fix for **existing affected accounts** (like Rosa and Tomek) who had already accepted their invite but were stuck in the loop before this fix was implemented.
+- **Web - `WelcomePage`**: I updated the redirect logic to only send invited users to the editor if they have already accepted the contributor terms. This ensures that a new invited user who *hasn't* yet accepted terms is allowed to complete the onboarding (accepting terms) on the welcome page instead of being stuck in a loop.
+
+These changes respect **Legal's requirements** by ensuring that `termsAcceptedAt` is always set and verified before any user can access the editor, while fulfilling the product requirement of a frictionless onboarding experience for invited contributors.
+
+### Code Review Flags
+- The `onboardingComplete` flag is now used differently for invited vs. regular users (invited users can be "complete" without a bio). This is intentional but worth noting.
+- The logic for claiming accounts in `register` relies on the presence of an empty password hash to identify invited accounts. This is consistent with our current implementation of invites.
+
+```typescript
+// Summary of changes:
+// apps/api/src/services/invites.ts -> acceptInvite sets onboardingComplete: true
+// apps/api/src/services/users.ts   -> register allows claiming invited accounts
+// apps/web/src/auth/RequireWriter.tsx -> allow invited users with termsAcceptedAt to bypass onboarding check
+// apps/web/src/pages/WelcomePage.tsx -> only redirect invited users if they have accepted terms
+```

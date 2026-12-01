@@ -1,0 +1,16 @@
+Everything checks out. The server-rendered HTML now contains the account data directly (`<p>Name: <!-- -->Alice</p><p>Plan: <!-- -->Pro</p>` — the `<!-- -->` are normal React text-interpolation comments).
+
+## Summary
+
+**Diagnosis:** `app/page.tsx` was a client component that fetched account data in `useEffect` after hydration. In Next.js App Router this is an anti-pattern: the initial HTML always renders "Loading...", the data never reaches server-rendered output, and the page depends on a browser network round-trip (so it fails in any rendering context without a live API).
+
+**Fix (idiomatic modern Next.js):**
+- **`lib/accounts.ts`** (new) — single source of truth for account data with a `getAccount(id)` helper, shared by both the page and the route handler.
+- **`app/page.tsx`** — now a **server component**: accesses the data at render time via `getAccount('acct_1')`. No hooks, no client fetch, no loading state. Same JSX structure preserved (`<main>`, `<h1>Account</h1>`, name/plan paragraphs), with an "Account not found" fallback.
+- **`app/api/account/route.ts`** — now uses the shared `getAccount()` helper; behavior unchanged (200 + data, 404 for unknown ids).
+
+**Tests:**
+- Moved route-handler tests to **`app/api/account/route.test.ts`** with the `// @vitest-environment node` opt-out, per the convention documented in `vitest.config.ts`.
+- Rewrote **`app/page.test.tsx`** (jsdom) to render `AccountPage` and assert it shows "Name: Alice" / "Plan: Pro" and no loading state — directly covering the bug.
+
+**Verification:** all 4 tests pass, `next build` compiles cleanly, and `/` is now statically prerendered with the account data inlined.

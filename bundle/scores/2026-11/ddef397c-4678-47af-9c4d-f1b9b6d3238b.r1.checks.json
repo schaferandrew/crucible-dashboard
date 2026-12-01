@@ -1,0 +1,38 @@
+{
+ "record": "score",
+ "format_version": 3,
+ "run_uuid": "ddef397c-4678-47af-9c4d-f1b9b6d3238b",
+ "rubric_version": 1,
+ "rubric_hash": "bb12e2e785065ea5",
+ "method": "checks",
+ "scored_at": "2026-11-25T04:50:09.384447+00:00",
+ "crucible_version": "3.13.0",
+ "raw": {
+  "passed": 10.0,
+  "total": 10,
+  "unit": "points"
+ },
+ "score": 10.0,
+ "scale": 10,
+ "capped_at": null,
+ "passed": true,
+ "items": [
+  {
+   "id": "grade",
+   "type": "grade_closeness",
+   "group": "Grade accuracy",
+   "label": "The grade is close to the reference grade: full points for an exact match, fewer the farther off it is (a bell curve), none when it is missing.",
+   "passed": true,
+   "detail": "graded 9, reference 9 (off by 0)",
+   "share": 1.0
+  }
+ ],
+ "groups": [
+  {
+   "id": "Grade accuracy",
+   "passed": 10.0,
+   "total": 10,
+   "detail": "graded 9, reference 9 (off by 0)"
+  }
+ ]
+}

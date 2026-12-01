@@ -1,0 +1,1 @@
+The fix works. Let me apply it to `test/setup.ts` and verify the full web baseline is green:

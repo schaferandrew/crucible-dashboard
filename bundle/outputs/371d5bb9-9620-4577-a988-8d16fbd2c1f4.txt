@@ -1,0 +1,6 @@
+- **Correct complexity (4):** The response states `O(n log n)`, not `O(log n)`. It does not meet this criterion.  
+- **Explanation (3):** The response mentions checking the middle element, but it does not explain that each step halves the remaining search range. It does not meet this criterion.  
+- **Precondition (2):** The response says binary search works on any array and even claims it sorts first. It does not state that the input must already be sorted. It does not meet this criterion.  
+- **Clarity (1):** The answer is concise, organised, and easy to follow, though its content is incorrect. It meets this criterion.
+
+GRADE: 1

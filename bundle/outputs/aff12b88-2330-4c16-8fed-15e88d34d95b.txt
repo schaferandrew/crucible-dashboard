@@ -1,0 +1,1 @@
+The `realworld-contract.test.ts` exists (it was missing from my read — I must have misread). Let me verify it passes:

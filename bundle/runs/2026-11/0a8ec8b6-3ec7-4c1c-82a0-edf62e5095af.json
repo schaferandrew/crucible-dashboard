@@ -1,0 +1,98 @@
+{
+ "record": "run",
+ "format_version": 3,
+ "run_uuid": "0a8ec8b6-3ec7-4c1c-82a0-edf62e5095af",
+ "run_path": "lmstudio_granite-4.2-3b-mlx@4bit/blank-dashboard-debug/20261130_194946",
+ "legacy_run_id": null,
+ "started_at": "2026-11-30T19:49:46.790567+00:00",
+ "ended_at": "2026-11-30T19:50:41.735258+00:00",
+ "elapsed_s": 54.23,
+ "task": {
+  "id": "blank-dashboard-debug",
+  "version": 2,
+  "rubric_version": 2,
+  "content_hash": "1cd54ceb401f0947",
+  "rubric_hash": "06e4cbe9cdd9ea08",
+  "alias": null
+ },
+ "harness": {
+  "id": "pi",
+  "version": "1.4.0"
+ },
+ "model": {
+  "id": "lmstudio/granite-4.2-3b-mlx@4bit",
+  "base": "granite-4.2-3b",
+  "publisher": "lmstudio-community",
+  "artifact": null,
+  "format": "mlx",
+  "quant": "4bit",
+  "reasoning": {
+   "requested": "default",
+   "resolved": null,
+   "resolved_source": "unknown"
+  },
+  "context_loaded": null,
+  "variant_key": "granite-4.2-3b|lmstudio-community|mlx|mlx-4bit",
+  "display": "granite-4.2-3b · 4bit",
+  "origin": {
+   "maker": null,
+   "base_repo": null,
+   "params": null,
+   "active_params": null,
+   "source": "none"
+  }
+ },
+ "endpoint": {
+  "where": "local",
+  "provider": "lmstudio",
+  "app": null,
+  "served_via": null,
+  "device": null,
+  "upstream": null,
+  "resolved_model": null
+ },
+ "hardware": {
+  "key": "m5-pro-48gb",
+  "class": "apple_silicon",
+  "accelerators": [],
+  "system_memory_gb": 48.0,
+  "cpu": "Apple M5 Pro",
+  "offload": null,
+  "label": "Duskfall"
+ },
+ "outcome": {
+  "status": "failed",
+  "harness_status": "ERROR (exit 1)",
+  "returncode": 1,
+  "timed_out": false,
+  "invalid": null,
+  "leaks": []
+ },
+ "metrics": {
+  "tests_passed": null,
+  "tests_failed": null,
+  "tool_calls": 11,
+  "tokens_in": 57978,
+  "tokens_out": 2869,
+  "model_responses": 12,
+  "ttft_s": 0.59,
+  "ttft_avg_s": 0.369,
+  "response_time_avg_s": 3.561,
+  "output_tokens_per_s": 74.5,
+  "cost_usd": 0,
+  "cost_source": "pi_estimate",
+  "reasoning_chars": null
+ },
+ "output_ref": "outputs/0a8ec8b6-3ec7-4c1c-82a0-edf62e5095af.txt",
+ "provenance": {
+  "crucible_version": "3.13.0",
+  "crucible_commit": "c1eb4c5",
+  "crucible_dirty": true,
+  "machine_id": "m_9482e089d1c3",
+  "machine_label": "Duskfall",
+  "source": "crucible-run",
+  "content_hash": "sha256:1a860508554951494ccad043e7e8ff1e6388cf0d111699af3303611dd1042033",
+  "submitter": null,
+  "verification": null
+ }
+}

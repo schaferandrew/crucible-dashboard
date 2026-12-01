@@ -1,0 +1,98 @@
+{
+ "record": "run",
+ "format_version": 3,
+ "run_uuid": "ccfd7694-189b-4a07-8b57-fdb4aff9bb7b",
+ "run_path": "lmstudio_allenai_olmo-3-32b-think/migrate-pages-to-app-router/20261130_185549",
+ "legacy_run_id": null,
+ "started_at": "2026-11-30T18:55:53.097140+00:00",
+ "ended_at": "2026-11-30T19:06:52.381330+00:00",
+ "elapsed_s": 658.38,
+ "task": {
+  "id": "migrate-pages-to-app-router",
+  "version": 1,
+  "rubric_version": 2,
+  "content_hash": "6a15e01955042cb5",
+  "rubric_hash": "f3cc6ca7578db627",
+  "alias": null
+ },
+ "harness": {
+  "id": "pi",
+  "version": "1.4.0"
+ },
+ "model": {
+  "id": "lmstudio/allenai/olmo-3-32b-think",
+  "base": "allenai/olmo-3-32b-think",
+  "publisher": "allenai",
+  "artifact": "allenai/olmo-3-32b-think",
+  "format": "mlx",
+  "quant": "4bit",
+  "reasoning": {
+   "requested": "default",
+   "resolved": "on",
+   "resolved_source": "server"
+  },
+  "context_loaded": 65536,
+  "variant_key": "allenai/olmo-3-32b-think|allenai|mlx|mlx-4bit",
+  "display": "olmo-3-32b-think · 4bit",
+  "origin": {
+   "maker": "allenai",
+   "base_repo": null,
+   "params": null,
+   "active_params": null,
+   "source": "lmstudio-key"
+  }
+ },
+ "endpoint": {
+  "where": "local",
+  "provider": "lmstudio",
+  "app": null,
+  "served_via": null,
+  "device": "Duskfall",
+  "upstream": null,
+  "resolved_model": null
+ },
+ "hardware": {
+  "key": "m5-pro-48gb",
+  "class": "apple_silicon",
+  "accelerators": [],
+  "system_memory_gb": 48.0,
+  "cpu": "Apple M5 Pro",
+  "offload": null,
+  "label": "Duskfall"
+ },
+ "outcome": {
+  "status": "completed",
+  "harness_status": "COMPLETE",
+  "returncode": 0,
+  "timed_out": false,
+  "invalid": null,
+  "leaks": []
+ },
+ "metrics": {
+  "tests_passed": null,
+  "tests_failed": null,
+  "tool_calls": 10,
+  "tokens_in": 20257,
+  "tokens_out": 7985,
+  "model_responses": 3,
+  "ttft_s": 2.195,
+  "ttft_avg_s": 8.166,
+  "response_time_avg_s": 219.153,
+  "output_tokens_per_s": 12.6,
+  "cost_usd": 0,
+  "cost_source": "pi_estimate",
+  "reasoning_chars": null
+ },
+ "output_ref": "outputs/ccfd7694-189b-4a07-8b57-fdb4aff9bb7b.txt",
+ "provenance": {
+  "crucible_version": "3.8.0",
+  "crucible_commit": "c1eb4c5",
+  "crucible_dirty": true,
+  "machine_id": "m_9482e089d1c3",
+  "machine_label": "Duskfall",
+  "source": "crucible-run",
+  "content_hash": "sha256:c45a29d707ac68a3fe57b7eef8750a1c6363491bb81aee930ee2cd996bfe7b6f",
+  "submitter": null,
+  "verification": null
+ }
+}

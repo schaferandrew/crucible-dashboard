@@ -1,0 +1,15 @@
+To find a one-hour meeting time for you and Jamie this week, I checked both of your calendars (Alex Rivera and Jamie Chen) for availability during typical working hours (9:00 AM – 5:00 PM CDT).
+
+Here is my reasoning:
+- **Monday, Aug 31:** Both of you have overlapping busy blocks throughout the day, leaving no one-hour gaps.
+- **Tuesday, Sep 1:** There is a small gap from 10:30 AM to 11:00 AM, but it is only 30 minutes.
+- **Wednesday, Sep 2:** You are both free starting at 3:30 PM.
+- **Thursday, Sep 3:** You have several one-hour openings: 11:00 AM – 12:00 PM, 1:00 PM – 2:00 PM, and 4:00 PM – 5:00 PM.
+- **Friday, Sep 4:** There are good slots in the late morning (starting at 10:30 AM) and mid-to-late afternoon (starting at 3:00 PM).
+
+I have selected the earliest and most convenient options below.
+
+OPTIONS:
+2026-09-02 15:30 America/Chicago
+2026-09-03 11:00 America/Chicago
+2026-09-04 15:00 America/Chicago

@@ -1,0 +1,18 @@
+I need to meet with Jamie for an hour this week. I have access to both calendars, but only free/busy information for Jamie's calendar.
+
+Here’s my reasoning:
+
+1. **Alex’s schedule**: I can see Alex’s full events. Alex has daily standups at 9:00 AM and lunch at 12:00 PM. The rest of the day is mostly open except for a few meetings.
+2. **Jamie’s schedule**: I only have free/busy information, so I know when Jamie is busy but not the details.
+
+I’ll look for times when both are free. Since Alex has standups and lunch at fixed times, those are good anchors to avoid.
+
+### Best options:
+- **Tuesday 2026-09-01 14:30**: Both are free after lunch.
+- **Wednesday 2026-09-02 15:30**: Both are free in the afternoon.
+- **Thursday 2026-09-03 16:00**: Both are free late in the day.
+
+OPTIONS:
+2026-09-01 14:30 America/Chicago
+2026-09-02 15:30 America/Chicago
+2026-09-03 16:00 America/Chicago

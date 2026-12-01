@@ -1,0 +1,8 @@
+I checked your primary calendar for today, Tuesday, September 1, 2026, around 3:30 PM (America/Chicago). The events in that window are:
+
+- **Design review**: 2:00–3:30 PM (Conference Room A) — ends exactly at 3:30
+- **Customer call**: 4:00–5:00 PM (Zoom) — starts at 4:00
+
+Since the design review ends right at 3:30 and your next event doesn't start until 4:00, you have a free window from 3:30 to 4:00. At exactly 3:30 you're not in any meeting.
+
+ANSWER: free

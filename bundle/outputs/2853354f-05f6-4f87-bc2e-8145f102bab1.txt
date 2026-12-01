@@ -1,0 +1,17 @@
+1. Correct: 1066  
+2. Correct: 1215  
+3. Incorrect: 1493  
+4. Correct: 1776  
+5. Correct: 1789  
+6. Incorrect: 1812  
+7. Correct: 1912  
+8. Correct: 1947  
+9. Correct: 1969  
+10. Correct: 1991  
+11. Incorrect: 1990  
+12. Correct: 1994  
+
+ERRORS:
+3
+6
+11

@@ -1,0 +1,1 @@
+Boundary confirmed: works at 10s, blank at 35s. Now let me see exactly what the server returns for an expired session:

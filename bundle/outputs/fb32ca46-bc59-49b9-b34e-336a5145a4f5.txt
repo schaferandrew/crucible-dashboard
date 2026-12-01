@@ -1,0 +1,1 @@
+I found that `localStorage` isn't in vitest's jsdom key list, so it falls back to Node's experimental global which is undefined without a flag. Now I'll check how Node 26 defines this property:

@@ -1,0 +1,1 @@
+The `moduleResolution` option is deprecated in ES2022. Let me fix it to use the correct option:
