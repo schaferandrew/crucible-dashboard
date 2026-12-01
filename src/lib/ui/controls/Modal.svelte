@@ -32,10 +32,15 @@
         dialog.showModal();
         document.body.style.overflow = 'hidden';
         
-        // Find focusable elements for tab trapping
-        const buttons = dialog.querySelectorAll('button');
-        firstFocusable = buttons[0]! as HTMLElement;
-        lastFocusable = buttons[buttons.length - 1]! as HTMLElement;
+        // Find ALL focusable elements for tab trapping
+        const focusableElements = dialog.querySelectorAll<
+          Element
+        >('button, a, input, select, textarea, [tabindex]:not([tabindex="-1"])');
+        if (focusableElements.length) {
+          firstFocusable = focusableElements[0]! as HTMLElement;
+          lastFocusable = focusableElements[focusableElements.length - 1]! as HTMLElement;
+          setTimeout(() => { firstFocusable?.focus() }, 0);
+        }
       }
     }, 0);
   }
