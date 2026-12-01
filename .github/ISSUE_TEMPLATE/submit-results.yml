@@ -10,7 +10,12 @@ body:
         `crucible submit --list-batches` and then `crucible submit --batch BATCH_ID`.
 
         Review the ZIP contents before attaching it below. The issue and attachment are public.
-        The bot replies here with a review pull request or a validation error.
+        GitHub Actions reproduces each score using the dashboard's pinned Crucible release.
+        Include only runs whose rubrics can be scored from the final answer. The current ZIP format
+        cannot verify workspace files, hidden tests, or session evidence.
+
+        If every run verifies, the bot opens a review PR. If any run fails verification, the bot
+        explains why here and opens no PR. Edit the issue with a corrected ZIP to retry.
   - type: textarea
     id: zip
     attributes:

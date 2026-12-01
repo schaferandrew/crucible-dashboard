@@ -12,7 +12,13 @@ until the bot posts a review PR or an error. From the CLI, use `crucible submit 
 find a batch, then run `crucible submit --batch BATCH_ID`. If the benchmark used
 `--output DIR`, add `--runs DIR`. To package older results saved in a dedicated output directory,
 use `crucible submit --from-directory DIR`. Repeated `--run PATH` remains available for hand-picked
-runs from mixed results.
+runs from mixed results. Use that selection to keep runs requiring workspace files, hidden tests,
+or session evidence out of the ZIP you submit for verification.
+
+Review the ZIP's outputs before uploading. Attach exactly one ZIP (up to 20 MiB) in the form's
+**Results ZIP** field, wait for the upload to finish, and leave only the attachment link in that
+field. The issue and attachment are public. After a maintainer merges the review PR, the dashboard
+publishes the runs and reproduced scores on its next deployment.
 
 ## Repository setup
 
