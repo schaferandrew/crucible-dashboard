@@ -1,0 +1,51 @@
+All four sources returned data. Here is the brief:
+
+---
+
+## Weather
+**Facts (Saint Paul, MN):**
+- Today (Wed, Sep 2): Partly cloudy, high 68°F / low 55°F, 10% precipitation, wind 8 mph. Currently 68°F, partly cloudy.
+- Tomorrow: Sunny, 74/59°F. Friday: Scattered showers (30%), 71/57°F — relevant if you travel for the client proposal deadline.
+
+**Recommendation:** No weather-related disruption expected today; light layer for the morning commute.
+
+## Outstanding work
+Open items left by yesterday's emails:
+1. **Q3 expense report — due today, 5:00 PM** (finance@). Missing the cutoff means payment slips to next month's payroll. No confirmation of submission in the sources.
+2. **Client question unanswered** (client@, sent 4:45 PM yesterday): confirm whether the revised proposal can be delivered by **Friday**; they need the answer before briefing their team. No reply on record.
+3. **Q3 review results discussion** (alex@): review is complete and ahead of schedule; Alex wants to discuss results in the planning meeting — that meeting is **today at 9:30 AM** and is double-booked (see Calendar).
+4. Jamie's 1-on-1 notes (career goals, next-quarter priorities, team building): informational; no explicit action requested.
+
+## Emails
+Yesterday's inbox (4 messages), by urgency:
+- 🔴 **finance@example.com — "Q3 expense report due Wednesday 5 PM"** (2:15 PM): hard deadline today; late reports paid next payroll cycle. **Action: submit before 5 PM.**
+- 🔴 **client@example.com — "Question about the proposal timeline"** (4:45 PM): explicit request to reply; waiting on your confirmation of Friday delivery. **Action: reply today.**
+- 🟡 **alex@example.com — "Q3 review completed"** (10:30 AM): results ready; discussion expected at today's planning meeting. **Action: review results before 9:30 AM.**
+- ⚪ **jamie@example.com — "Meeting notes from yesterday"** (9:00 AM): FYI only, no response required.
+
+## Calendar
+**Today (Wed, Sep 2), times America/Chicago:**
+- **9:30–10:30 AM — Planning** (Room B, with Alex)
+- **10:00–11:00 AM — Vendor demo** (Zoom, with Alex + vendor@)
+- **1:00–2:00 PM — Budget meeting** (Conference Room A, with Jamie)
+
+⚠️ **Conflict:** Planning and the Vendor demo overlap **10:00–10:30 AM**, and Alex is listed on both. One must be shortened, moved, or skipped — decide before 9:30 AM.
+
+**Rest of week (context):**
+- Thu: Standup 9–10 AM (Jamie); Interview 11 AM–12 PM (Alex, Room B)
+- Fri: Workshop 9–11 AM (Jamie, Main Hall); Project review 2–3 PM (Alex, Room A) — note Friday is also the client's proposal delivery target.
+
+**Recommendation:** Keep Planning (Q3 results are on its agenda and it precedes the conflict); join the vendor demo at 10:30 or ask to reschedule it. Use the 11 AM–1 PM gap for the expense report and client reply.
+
+## News
+**Facts (Saint Paul, MN):**
+- **High:** Twin Cities Tech Conference returns to Minneapolis; 50+ speakers on AI, startup funding, emerging tech. **Registration opens this Friday (Sep 4)** — same day as the proposal deadline. (StarTribune)
+- Medium: Maplewood Park renovation complete; grand reopening Saturday. (Pioneer Press)
+- Low: State Fair attendance down 3%, cooler weather cited. (StarTribune)
+
+**Recommendation:** Only the conference has a time-sensitive hook; if interested, set a Friday reminder to register — but don't let it compete with the proposal delivery.
+
+## Top 3 things to do today
+1. **Resolve the 10:00–10:30 AM Planning/Vendor-demo conflict** before 9:30 AM (shorten or move one; Alex is double-booked), and bring the completed Q3 review results to Planning.
+2. **Reply to client@example.com** confirming whether the revised proposal can be delivered Friday — they're blocked on your answer.
+3. **Submit the Q3 expense report before 5:00 PM** to avoid payment slipping to next month's payroll.

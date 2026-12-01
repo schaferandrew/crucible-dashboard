@@ -1,0 +1,39 @@
+Everything is green: API 19/19, web 36/36 (was 7 tests), and `npm run typecheck` passes. 
+
+## Summary of fixes
+
+**Finding 1 — Delete confirmation keyboard trap** (`src/components/ConfirmDialog.tsx`)
+- Rebuilt as a WAI-ARIA modal dialog: `role="dialog"`, `aria-modal="true"`, `aria-labelledby` (title) and `aria-describedby` (message), so screen readers announce it on open.
+- The `div` "buttons" are now real `<button>`s (same `btn btn-secondary` / `btn btn-danger` classes).
+- Focus moves to **Cancel** (least destructive) on open; Tab/Shift+Tab cycle inside the dialog only; **Escape** cancels; focus returns to the opener on close (including from the real ArticlePage "Delete Article" button — covered by an end-to-end test).
+- Tests: `test/ConfirmDialog.test.tsx` (7) + `test/ArticlePage.test.tsx` (1) — role/name/description, focus-in, Tab containment both directions, Escape, keyboard confirm/cancel, focus restore, axe.
+
+**Finding 2 — "Read more" mouse-only** (`src/components/ReadMore.tsx`)
+- The `span` is now a native `<button>` (same `read-more` class) using the disclosure pattern: `aria-expanded` + `aria-controls` pointing at the adjacent text region, so state changes are announced and the revealed text is right next to the button, not back at the top.
+- Tests: `test/ReadMore.test.tsx` (5) — Tab reachability, Enter/Space toggling, `aria-expanded`, controlled region contains full text and sits beside the button, axe.
+
+**Finding 3 — Tag filter mouse-only** (`src/components/TagFilter.tsx`)
+- Implemented the APG **menu button** pattern: trigger is a `<button aria-haspopup="menu" aria-expanded>`; options are `role="menuitemradio"` with `aria-checked` marking the selection (including "All tags").
+- Keyboard: Enter/Space/ArrowDown/ArrowUp open (focus lands on the checked item), arrows wrap, Home/End, Enter/Space choose, Escape closes and restores focus, Tab closes and moves on. Same class names throughout.
+- Tests: `test/TagFilter.test.tsx` (8) — semantics, selection marking, full keyboard flow, focus restore, axe.
+
+**Finding 4 — Unnamed favorite button** (`src/components/FavoriteButton.tsx`)
+- Added `aria-label="Favorite <title>, <n> favorites"` (stable action name; on/off state stays with the existing `aria-pressed`), and hid the decorative heart icon from AT.
+- Tests: 2 new cases in `test/FavoriteButton.test.tsx` — accessible name, keyboard operation with state via `aria-pressed`. All original tests untouched and passing.
+
+**Finding 5 — Editor errors disconnected** (`src/pages/EditorPage.tsx`)
+- Each field gets an `id`, and on error `aria-invalid="true"` + `aria-describedby` pointing at the error span (which also has `role="alert"` so it's announced on appearance). Focus moves to the first invalid field on failed submit; stale errors clear on resubmit.
+- Tests: `test/EditorPage.test.tsx` (3) — description/invalid wiring, focus to first invalid field, valid fields untouched, cleanup after success, axe.
+
+**Finding 6 — Silent "Article published" toast** (`src/components/Toast.tsx`)
+- A `role="status" aria-live="polite"` region now persists in the DOM (empty, unstyled wrapper — no visual change); the styled `.toast` appears inside it, which is what makes live announcements reliable.
+- Tests: `test/Toast.test.tsx` (3) — region pre-exists, same node reused when the message appears, axe.
+
+**Infrastructure**
+- `test/axe.ts`: shared helper running axe-core's WCAG 2.x A/AA rules (color-contrast disabled — jsdom has no layout); used in every new suite so regressions of any finding get caught by axe *and* by the interaction tests.
+- `test/setup.ts`: worked around a pre-existing environment failure — Node ≥22's experimental `localStorage` global shadows jsdom's and is `undefined` here, which broke **all** web tests before any of my changes. Setup now installs a working jsdom storage when needed.
+
+## Couldn't verify without a real screen reader
+- Actual VoiceOver/NVDA announcement wording and timing: that the dialog title/description are read on open, that the tag menu announces position/checked state, and that the toast is spoken politely before the 1.5 s navigation in EditorPage (the region and content are correct per ARIA, but real SR speech queues vary).
+- Whether the disclosure's revealed text is read comfortably after "Read more" on every SR — the pattern is standard, but browse-mode cursor behavior differs between VoiceOver and NVDA.
+- Visual parity: all class names are preserved, but `.read-more`, `.tag-filter-trigger`, and the dialog actions are now `<button>` elements; the project's stylesheet (not in this repo) should give them the usual button reset (`background: none; border: 0; font: inherit; padding: 0`) if it doesn't already. Color contrast also can't be checked in jsdom.

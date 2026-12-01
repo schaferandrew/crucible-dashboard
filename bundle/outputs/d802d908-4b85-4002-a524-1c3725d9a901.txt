@@ -1,0 +1,18 @@
+All done — 24 tests pass. Summary of what was built:
+
+**Package `interest/`** (runs as `python -m interest` from this directory):
+- `interest/core.py` — simulation engine using `Decimal` for money and `Fraction` for exact event times. Interest is credited at each compounding-period end (rate/n on the current balance); contributions are added at their period end *after* any interest at that same moment. A pro-rated simple-interest stub handles horizons ending mid-period (e.g. `--months 6 --compound annually`).
+- `interest/cli.py` — argparse CLI with all required flags, numeric/positivity validation, mutually exclusive `--years`/`--months` (exactly one required), paired contribution flags check, readable summary or single JSON object with values rounded to cents (half-up). All errors exit non-zero with a short stderr message, no tracebacks.
+- `interest/__main__.py`, `interest/__init__.py`
+
+**Tests `tests/test_interest.py`** — 24 unittest cases (also pytest-compatible): known value (1000 @ 5% annually × 10y → 1628.89), zero interest, monthly & quarterly compounding, contributions at both frequencies, contribution-after-interest ordering, months/years equivalence, JSON shape, and 13 invalid-input CLI cases.
+
+**`README.md`** — usage, flag reference, compounding rules, and command examples.
+
+Verified:
+```
+python3 -m unittest discover -s tests   → Ran 24 tests ... OK
+python3 -m interest --principal 1000 --rate 5 --years 10 --compound annually
+  → Final balance: $1,628.89
+negative principal → exit 2, short stderr message
+```
