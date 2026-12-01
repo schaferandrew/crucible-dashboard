@@ -1,0 +1,23 @@
+Done. All 8 original fixtures plus 18 hand-verified extra cases pass (`26/26`, exit 0), and `data/`, `tests/fixtures/` and the PHP files are untouched.
+
+## Layout
+
+- **`app.rb`** — entry point; `handle(request)` → `[status, body]`, prints body + newline, exits 0 for 2xx / 1 otherwise (no arg → `/`, same as PHP).
+- **`lib/router.rb`** — routes, validation order (room → nights → guests → check-in → coupon), report stats.
+- **`lib/data_store.rb`** — rooms JSON + CSV via stdlib `csv`; CSV values stay strings.
+- **`lib/pricing.rb`** — quote calculator.
+- **`lib/dates.rb`** — date parsing/formatting on plain `Date` (UTC).
+- **`lib/views.rb`** — byte-identical HTML page.
+- **`lib/php.rb`** — PHP-semantics layer: `parse_str`, loose `==`/`>`, `empty()`, int casts, numeric strings, `round()`, float-to-string, `number_format`, `htmlspecialchars`, list-vs-object JSON encoding.
+- **`test/run_tests.rb`** + **`test/extra_cases.json`** — port of `tests/run_tests.php` (loose value comparison, same FAIL output, non-zero exit on failure) plus extra cases.
+
+## PHP behaviour reproduced deliberately
+
+- **`round()` pre-rounding**: PHP's half-away-from-zero with the 15-significant-digit pre-round step (`round(0.145,2)=0.15`, `round(2.675,2)=2.68`), not naive float rounding; always returns Float, while an unapplied `discount` stays Integer `0`.
+- **`array_filter` key preservation**: `/bookings?room=102` returns a JSON **object** `{"1":…,"3":…}`, not a list; empty filters return `[]`.
+- **Loose comparisons (PHP 8 rules)**: `?id=101.0` / `?room=0101` find room 101 (numeric-string equality); non-numeric guests like `abc` compare string-wise against max_guests (`"abc" > "1"` → 422); arrays from `room[]=` never match.
+- **`empty()` quirks**: `guests=0` defaults to 1; `nights=2.9` casts to 2; `guests=2.9` passes the max check, yields an "Extra guests (0.9 x …)" line, but reports `guests: 2` and divides per-guest by 2.9; `guests=2abc` computes with prefix 2; negative guests give negative `per_guest`.
+- **Date rollover**: the PHP regexes accept `2024-03-00` and `2024-02-31`; `strtotime` rollover is reproduced (`2024-03-00` → Feb 29, `2024-02-30` → Mar 1). Labels use unpadded day (`j`), e.g. "Sun 3 Mar 2024".
+- **`parse_str`**: URL decoding (`+` → space), `.`/space → `_` in key names, last duplicate wins, `name[]=`/`name[k]=` arrays.
+- **CSV**: empty trailing fields are `""` (Ruby CSV's `nil` normalized), blank lines skipped, `paid == false` counts only `""`/`"0"` as unpaid ("no"/"yes" are paid).
+- **`number_format`**: comma thousands ("$1,150.00") and `htmlspecialchars` for "Bunk &amp; Breakfast Room".

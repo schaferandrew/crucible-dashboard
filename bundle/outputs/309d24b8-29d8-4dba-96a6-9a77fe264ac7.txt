@@ -1,0 +1,29 @@
+Everything is green: **37 API tests** (including the untouched RealWorld contract suite) and **12 web tests**, plus a clean `npm run typecheck`.
+
+## What changed
+
+**Shared (`packages/shared/src/types.ts`)**
+- `ArticlesResponse` and `CommentsResponse` gain `nextCursor: string | null`; `ArticleListQuery` gains `cursor?: string`; new `CommentListQuery`.
+
+**API (`apps/api`)**
+- `src/cursor.ts` (new): `CursorCodec` — cursors are `base64url(payload).base64url(HMAC-SHA256)`. The payload holds the last row's sort key (`createdAt`, `id`) plus a hash of the query scope (endpoint + filters + viewer for feed). Verified with `timingSafeEqual`; malformed, tampered, forged, or wrong-scope cursors all fail.
+- `routes/pagination.ts`: `pageFrom` now takes the codec and scope. Explicit `offset` → legacy offset paging exactly as before (`nextCursor: null`). No offset → keyset paging (`cursor` optional, first page without). `cursor`+`offset` → 422; bad cursor → 422 `{"errors":{"cursor":[...]}}`. `commentsPageFrom`: no limit/cursor → every comment, as today.
+- `repositories/articles.ts`: extracted `matchArticles` (filter + `createdAt DESC, id DESC` sort); new `listArticlesAfter` does keyset paging (`limit + 1` rows to detect more pages). Because the cursor is a **sort key, not an index**, inserts/deletes/favorite changes before the position can't cause skips or duplicates — even deleting the exact row the cursor points at. `repositories/comments.ts` gets `commentsAfter` with the same comparator.
+- Services/routes wire it through; `articlesCount` remains the full filter total. `app.ts` builds one codec per app (`CONDUIT_CURSOR_SECRET` env, else random per-process secret).
+
+**Web (`apps/web`)**
+- `ArticleList` accumulates pages and shows **Load more** driven by `nextCursor` (disabled while loading, gone on the last page, defensive dedupe by slug). Numbered `Pagination.tsx` deleted. Home and profile tabs pass `{limit, cursor}`; tab changes reset the list via `key`.
+- `ArticlePage` loads comments with `limit: 10` and a "Load more comments" button; `api.comments` returns the full `CommentsResponse`.
+
+**Tests**
+- `apps/api/test/cursor.pagination.test.ts` (new, 18 tests): full traversal for list/tag/author/favorited/feed/comments; no-skip/no-duplicate under concurrent create/delete/favorite/unfavorite between pages; deleted cursor anchor; timestamp ties; tamper/forge/replay-across-filters/endpoints/viewers; cursor+offset; repeated params; offset regression.
+- Web: rewrote `ArticleList.test.tsx` for Load-more behavior (append, cursor calls, button lifecycle, dedupe, errors) and added `ArticlePage.test.tsx` for comment paging.
+
+## Things I'd flag in code review
+
+1. **Two existing web tests were replaced, not kept**: they asserted numbered/offset paging, which the task removes. The API contract suite is byte-for-byte unmodified.
+2. **Pre-existing environment breakage fixed in `apps/web/test/setup.ts`**: on this Node (v26 alpha), the experimental `localStorage` global shadows jsdom's and made *all* web tests fail even on the untouched baseline (verified via `git stash`). Setup now installs an in-memory Storage only when the native one is broken.
+3. **Cursor secret lifecycle**: without `CONDUIT_CURSOR_SECRET`, cursors die on restart and don't work across instances. Fine for the in-memory DB, but a real deployment must set the env var (documented in `app.ts`).
+4. **Scope binds raw query strings** (`author=jake`, slug, viewer id), so a username/slug change invalidates outstanding cursors with a 422 — deliberate ("valid only for the query that produced it"), but worth confirming as product behavior.
+5. **Inherent keyset semantics**: articles created *ahead* of the cursor appear only on refresh, and `articlesCount` can drift from what a traversal yields under concurrent writes. That's the correct trade-off vs. offset's skips/duplicates, but clients should treat the count as approximate.
+6. Offset responses always carry `nextCursor: null` rather than a usable cursor — mixing modes mid-traversal isn't supported; clients should pick one mode per traversal.

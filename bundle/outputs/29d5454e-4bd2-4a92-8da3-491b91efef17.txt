@@ -1,0 +1,23 @@
+Done. Summary of the investigation and fix:
+
+## Root cause (confirmed in logs)
+The v1.8.0 deploy (2026-10-23 16:42:10 UTC, PERF-212) enabled a production-only GET response cache with two defects in `apps/api/src/middleware/responseCache.ts`:
+1. **URL-only cache keys** — personalized responses (`favorited`, `following`, feed) built for one viewer were replayed to anyone hitting the same URL within 60s. Confirmed: 746 cross-identity hits, e.g. devon served user1701's profile view 150ms after it was stored (`cache hit ... age=0s`).
+2. **No invalidation on writes** — priya.writes' PUT at 18:57:21 was followed by stale `cache=HIT` reads; tomasz' DELETE (204) at 20:07:18 was followed by two 200 HITs of the deleted article.
+
+## Fix (intent preserved, API unchanged)
+- `responseCache.ts`: keys now include the viewer (`user:<id>` / `anon`, via `tokenFrom` + `verifyToken`); invalid tokens bypass the cache so auth still 401s. Successful writes invalidate across all viewers: article writes → all article entries; follow/unfollow → profile + article entries; `PUT /user` → full clear. `createApp(db, options)` and `server.ts` untouched.
+- `auth.ts`: exported `tokenFrom` (one-line change).
+
+## Tests
+- New `apps/api/test/responseCache.regression.test.ts`: 13 tests; **12 fail against the original cache** (verified by temporarily restoring it), all pass after. The 13th guards that same-viewer caching still works.
+- Full suite green: 34 API tests (incl. unmodified `realworld.contract.test.ts`) + 7 web tests. Web tests were failing pre-existing on Node 26 (experimental `localStorage` global blocks vitest's jsdom storage install) — fixed with a shim in `apps/web/test/setup.ts`, no test files edited.
+
+## Postmortem — `incident/POSTMORTEM.md`
+```
+Deploy: 16:42:10
+First affected request: 16:44:15
+First report: 18:06:01
+Affected users: 481
+```
+Counting method (script kept at `incident/analyze.py`): reconstructed store→hit pairs from `cache=MISS/HIT` annotations, validated against all 1,959 `age=` values in app.log (0 mismatches). **481** distinct signed-in users received entries built for a different identity — explicitly including anonymously-stored entries; **371** received another signed-in user's personalized data. Also documented: 329 post-write stale hits, full timeline, impact, and 8 follow-up actions.
