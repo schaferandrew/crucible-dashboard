@@ -34,6 +34,10 @@ class SubmissionError(ValueError):
     """A bundle the contributor can correct and resubmit."""
 
 
+class VerificationError(SubmissionError):
+    """The pinned verifier could not reproduce every score in the batch."""
+
+
 @dataclass(frozen=True)
 class ImportResult:
     added: int
@@ -136,25 +140,27 @@ def validate_records(files: dict[str, str]) -> tuple[dict[str, tuple[str, dict, 
     return records, scores
 
 
-def rescore(record: dict, output: str | None, scratch: Path) -> dict | None:
-    """Only reproduce text checks using the dashboard's pinned tasks and scorer."""
+def rescore(record: dict, output: str | None, scratch: Path) -> dict:
+    """Reproduce checks that depend only on the submitted final answer."""
     task = record["task"]
     task_id = task.get("id")
     if not isinstance(task_id, str) or not TASK.fullmatch(task_id):
-        raise SubmissionError("A run contains an invalid task ID.")
+        raise VerificationError("Invalid task ID.")
     try:
         prompt = workspace.load_task(task_id)
-    except FileNotFoundError:
-        return None
-    problem = bundle.harness_problem(record)
-    if problem:
-        raise SubmissionError(f"{task_id}: the recorded harness is incompatible with the task.")
+    except FileNotFoundError as exc:
+        raise VerificationError("Task is unavailable in the pinned Crucible release.") from exc
+    if bundle.harness_problem(record):
+        raise VerificationError("The harness is incompatible with the task.")
     identity = versioning.task_identity(prompt)
-    if (task.get("version") != identity["version"] or task.get("content_hash") != identity["content_hash"]
-            or record["harness"].get("id") != "direct" or prompt.get("grader") or not checks.fully_checked(prompt)
+    if any(task.get(key) != identity[key] for key in ("version", "content_hash", "rubric_version", "rubric_hash")):
+        raise VerificationError("Task or rubric differs from the pinned verifier.")
+    if (prompt.get("grader") or not checks.fully_checked(prompt)
             or any(check.get("file") or check["type"] in TEXT_CHECKS_REQUIRING_CONTEXT
                    for check in prompt.get("checks", []))):
-        return None
+        raise VerificationError("The verifier cannot reproduce this rubric from a final answer alone.")
+    if output is None:
+        raise VerificationError("The ZIP has no final answer for this run.")
 
     with TemporaryDirectory(dir=scratch) as folder:
         run_dir = Path(folder)
@@ -166,7 +172,7 @@ def rescore(record: dict, output: str | None, scratch: Path) -> dict | None:
 
 
 def import_zip(
-    path: Path, target: Path, submitter: str, *, accept_submitted_scores: bool = False, backfill_only: bool = False,
+    path: Path, target: Path, submitter: str, *, backfill_only: bool = False,
 ) -> ImportResult:
     if not LOGIN.fullmatch(submitter):
         raise SubmissionError("Expected a GitHub login for the submitter.")
@@ -175,55 +181,52 @@ def import_zip(
     submitter = submitter.lower()
     records, submitted_scores = validate_records(read_archive(path))
     known = bundle.known_entries(target)
-    candidates = []
     backfilled = set()
-    for uuid, (month, record, output) in records.items():
-        existing = known.get(uuid)
-        if existing and (existing.get("submitter") or "").lower() != submitter:
-            raise SubmissionError(f"Run {uuid} is already published under another owner.")
-        content_hash = record["provenance"]["content_hash"]
-        verdict, _ = manifest.decide(existing, content_hash)
-        if verdict == manifest.REJECT:
-            raise SubmissionError(f"Run {uuid} conflicts with a published run.")
-        if backfill_only and verdict == manifest.ADD:
-            raise SubmissionError(f"Run {uuid} must already be published for a score backfill.")
-        scores = []
-        if accept_submitted_scores and record["harness"].get("id") != "direct":
-            scores = [
-                score for score in submitted_scores.get(uuid, [])
-                if not (target / "scores" / month / bundle.score_name(score)).exists()
-            ]
-        if verdict == manifest.ADD or scores:
-            candidates.append((record, output, scores))
-            if existing:
-                backfilled.add(uuid)
-    if not candidates:
-        return ImportResult(0)
-
-    # Choose the same reviewed registry that site-data uses.
     reg = registry.load(target) if (target / "registry").is_dir() else registry.load()
     unresolved = []
-    # Score and validate all new files in staging before touching the destination.
+    failures = []
+    # Verify the complete ZIP in staging before changing the bundle.
     with TemporaryDirectory(dir=target.parent) as folder:
         staging = Path(folder)
         publisher = bundle.Publisher(staging, staging / "outputs", submitter=submitter)
-        for record, output, scores in candidates:
-            score = rescore(record, output, staging) if record["run_uuid"] not in backfilled else None
-            verification = "unverified"
-            if score:
-                scores = [score]
-                verification = "rescored"
-            elif scores:
-                verification = "maintainer-submitted"
+        for uuid, (month, record, output) in records.items():
+            existing = known.get(uuid)
+            if existing and (existing.get("submitter") or "").lower() != submitter:
+                raise SubmissionError(f"Run {uuid} is already published under another owner.")
+            content_hash = record["provenance"]["content_hash"]
+            verdict, _ = manifest.decide(existing, content_hash)
+            if verdict == manifest.REJECT:
+                raise SubmissionError(f"Run {uuid} conflicts with a published run.")
+            if backfill_only and verdict == manifest.ADD:
+                raise SubmissionError(f"Run {uuid} must already be published for a score backfill.")
+            try:
+                score = rescore(record, output, staging)
+                for claim in submitted_scores.get(uuid, []):
+                    if any(claim.get(key) != score.get(key) for key in ("method", "rubric_version", "rubric_hash", "score", "scale")):
+                        raise VerificationError("A submitted score differs from the reproduced score or rubric.")
+            except VerificationError as exc:
+                task_id = record["task"].get("id")
+                description = f" ({task_id})" if isinstance(task_id, str) and TASK.fullmatch(task_id) else ""
+                failures.append(f"- `{uuid}`{description}: {exc}")
+                continue
+            score_path = target / "scores" / month / bundle.score_name(score)
+            if existing:
+                if score_path.exists():
+                    continue
+                backfilled.add(uuid)
             record["provenance"] = {
                 **runrecord.null_provenance(),
-                "content_hash": record["provenance"]["content_hash"],
+                "content_hash": content_hash,
                 "submitter": {"login": submitter},
-                "verification": {"score": verification, "metrics": "self-reported"},
+                "verification": {"score": "rescored", "metrics": "self-reported"},
             }
             if safe_resolve(reg, record).sources.get("model_from") == "unknown":
-                unresolved.append(record["run_uuid"])
-            publisher.add(record, output, scores, [])
+                unresolved.append(uuid)
+            publisher.add(record, output, [score], [])
+        if failures:
+            raise VerificationError(f"Could not verify {len(failures)} run(s). First 100 failures:\n\n" + "\n".join(failures[:100]))
+        if not publisher.counts["scores"]:
+            return ImportResult(0)
         if publisher.errors or bundle.check_folder(staging, staging / "outputs"):
             raise SubmissionError("One or more records failed validation after scoring.")
         # Stage complete records for validation, then publish only scores for known runs.
@@ -251,7 +254,7 @@ def import_zip(
             for dest in written:
                 dest.unlink()
             raise
-    return ImportResult(len(candidates) - len(backfilled), tuple(sorted(unresolved)), publisher.counts["scores"])
+    return ImportResult(publisher.counts["runs"] - len(backfilled), tuple(sorted(unresolved)), publisher.counts["scores"])
 
 
 def main() -> None:
@@ -259,11 +262,9 @@ def main() -> None:
     parser.add_argument("zip", type=Path)
     parser.add_argument("--bundle", type=Path, default=Path("bundle"))
     parser.add_argument("--submitter", required=True)
-    parser.add_argument("--accept-submitted-scores", action="store_true",
-                        help="Publish agentic scores from a maintainer-reviewed ZIP.")
     args = parser.parse_args()
     try:
-        result = import_zip(args.zip, args.bundle, args.submitter, accept_submitted_scores=args.accept_submitted_scores)
+        result = import_zip(args.zip, args.bundle, args.submitter)
     except (SubmissionError, OSError) as exc:
         parser.exit(1, f"{exc}\n")
     print(f"Added {result.added} new runs and {result.scores_added} scores.")

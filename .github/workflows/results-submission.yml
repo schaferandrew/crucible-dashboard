@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       issue_number:
-        description: Closed repository-owner submission to backfill
+        description: Closed submission to backfill with independently reproduced scores
         required: true
         type: number
   issues:
