@@ -11,6 +11,7 @@ const template = await readFile(
 assert.ok(template.includes('`submit-results`'));
 assert.ok(template.includes('`crucible submit --list-batches`'));
 assert.ok(template.includes('`crucible submit --batch BATCH_ID`'));
+assert.ok(template.includes('If every run verifies'));
 const browser = await chromium.launch({
   executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || undefined,
 });
@@ -23,6 +24,7 @@ try {
     const submit = page.getByRole('link', { name: 'Submit results on GitHub' });
     await submit.scrollIntoViewIfNeeded();
     assert.ok(await page.getByText('submit-results', { exact: true }).isVisible());
+    assert.ok(await page.getByText(/The bot opens a PR only if every run verifies/).isVisible());
     assert.equal(await submit.getAttribute('href'), form);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await page.screenshot({ path: `test-results/community-submission/${width}.png` });

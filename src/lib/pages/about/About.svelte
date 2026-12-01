@@ -170,8 +170,15 @@
 
   <h2>Share your results</h2>
   <p>
-    Use the <code>submit-results</code> skill to find your batch and create a ZIP. Attach it on GitHub to get a
-    pull request for review.
+    Run <code>crucible submit --list-batches</code> to find your batch, then
+    <code>crucible submit --batch BATCH_ID</code> to package it. The <code>submit-results</code> skill can also
+    help you prepare the ZIP. Attach one ZIP in the GitHub issue form. The issue and ZIP are public.
+  </p>
+  <p>
+    GitHub Actions reproduces scores with the dashboard’s pinned Crucible release. Submit runs whose scores
+    can be reproduced from the final answer. Runs that need workspace files, hidden tests, or session evidence
+    cannot be verified from the current ZIP format. The bot opens a PR only if every run verifies. If
+    verification fails, it explains why on the issue so you can update the ZIP and retry.
   </p>
   <a
     class="submit-results"
