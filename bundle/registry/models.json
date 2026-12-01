@@ -86,13 +86,12 @@
    "maker": "ibm-granite",
    "aliases": [
     {
-     "base": "granite-4.2-3b-mlx@4bit",
-     "reason": "LM Studio key with the format and quant tags; IBM's Granite 4.2 3B (ibm-granite/granite-4.2-3b)"
+     "base": "granite-4.2-3b",
+     "reason": "local key without the maker; IBM's Granite 4.2 3B (ibm-granite/granite-4.2-3b)"
     },
     {
-     "base": "granite-4.2-3b",
-     "legacy_to_base": "ibm-granite/granite-4.2-3b",
-     "reason": "local key without the maker; IBM's Granite 4.2 3B (ibm-granite/granite-4.2-3b)"
+     "base": "granite-4.2-3b-mlx@4bit",
+     "reason": "LM Studio key with the format and quant tags; IBM's Granite 4.2 3B (ibm-granite/granite-4.2-3b)"
     }
    ]
   },
@@ -120,7 +119,6 @@
    "aliases": [
     {
      "base": "lfm3-omni-2b@q8_0",
-     "legacy_to_base": "liquid/lfm3-omni-2b",
      "reason": "LM Studio key with the quant tag; Liquid AI's LFM3 Omni 2B (artifact LiquidAI/LFM3-Omni-2B-GGUF, params 2B, Q8_0)"
     }
    ]
@@ -131,7 +129,6 @@
    "aliases": [
     {
      "base": "mlx-community/muse-glimmer-30b",
-     "packager": "mlx-community",
      "reason": "mlx-community's conversion of Meta's Muse Glimmer (one size, 29.6B, released as meta-models/Muse-Glimmer-30B), recorded under the packager's namespace"
     }
    ]
@@ -172,7 +169,6 @@
    "aliases": [
     {
      "base": "nvidia-nemotron-3.5-lightning-30b-a3b",
-     "legacy_to_base": "nvidia/nemotron-3.5-lightning-30b-a3b",
      "reason": "local key without the maker; NVIDIA Nemotron 3.5 Lightning 30B A3B"
     }
    ]
@@ -191,7 +187,6 @@
    "aliases": [
     {
      "base": "~openai/gpt-luna-latest",
-     "packager": "openai",
      "reason": "OpenRouter's ~ latest alias prefix"
     }
    ]
@@ -216,7 +211,6 @@
    "aliases": [
     {
      "base": "ornith-1.5-35b-a3b",
-     "legacy_to_base": "ornith-ai/Ornith-1.5-35B-A3B",
      "reason": "local key without the maker; the 35B-A3B size of ornith-ai/Ornith-1.5. Publisher is left unset on purpose: most runs recorded the bartowski GGUF repack, some recorded ornith-ai's own publish, and the field would only fill a blank run — keeping all of them as recorded"
     }
    ]
@@ -236,7 +230,6 @@
    "aliases": [
     {
      "base": "ornith-1.5-9b",
-     "legacy_to_base": "ornith-ai/Ornith-1.5-9B",
      "reason": "local key without the maker; artifact ornith-ai/Ornith-1.5-9B-GGUF"
     }
    ]
@@ -261,7 +254,6 @@
    "aliases": [
     {
      "base": "ternary-bonsai-2.5-27b",
-     "legacy_to_base": "prism-ml/ternary-bonsai-2.5-27b",
      "reason": "local key without the maker; Prism ML's Ternary Bonsai 2.5 27B (artifact prism-ml/Ternary-Bonsai-2.5-27B-GGUF). Kept apart from prism-ml/bonsai-27b: nothing recorded says they are the same model"
     }
    ]
@@ -322,13 +314,16 @@
     },
     {
      "base": "qwen3.8-27b-splash",
-     "packager": "incoai",
      "reason": "incoai's Splash-runtime repack of Qwen3.8-27B (incoai/Qwen3.8-27B-Splash, format \"splash\", not mlx); the same model as the qwen/qwen3.8-27b runs, grouped under qwen and distinguished by the run's format/variant_key"
     }
    ]
   },
   {
    "id": "qwen/qwen3.8-flash",
+   "maker": "qwen"
+  },
+  {
+   "id": "qwen/qwen4-max",
    "maker": "qwen"
   },
   {

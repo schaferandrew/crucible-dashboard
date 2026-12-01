@@ -16,8 +16,9 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const arg = (name, fallback) => {
   const i = process.argv.indexOf(name);
   return i === -1 ? fallback : process.argv[i + 1];
@@ -26,21 +27,33 @@ const bundle = path.resolve(arg('--bundle', path.join(root, 'bundle')));
 const checkOnly = process.argv.includes('--check');
 
 const readJson = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
-const writeJson = (p, v) => { fs.mkdirSync(path.dirname(p), { recursive: true });
-  fs.writeFileSync(p, JSON.stringify(v, null, 1) + '\n'); };
+const writeJson = (p, v) => {
+  fs.mkdirSync(path.dirname(p), { recursive: true });
+  fs.writeFileSync(p, JSON.stringify(v, null, 1) + '\n');
+};
 
 const problems = [];
 const dir = path.join(bundle, 'corrections');
 
 // ---- fragments, oldest first so a later one overwrites an earlier one ----
 const fragments = fs.existsSync(dir)
-  ? fs.readdirSync(dir).filter((f) => f.endsWith('.json')).sort()
+  ? fs
+      .readdirSync(dir)
+      .filter((f) => f.endsWith('.json'))
+      .sort()
       .map((name) => {
         const file = path.join(dir, name);
         let data;
-        try { data = readJson(file); } catch (e) { problems.push(`${name}: not valid JSON`); return null; }
+        try {
+          data = readJson(file);
+        } catch {
+          problems.push(`${name}: not valid JSON`);
+          return null;
+        }
         if (data.record !== 'correction') problems.push(`${name}: record must be "correction"`);
-        if (!data.at) problems.push(`${name}: missing "at" (the timestamp that decides what wins)`);
+        if (data.format_version !== 1) problems.push(`${name}: format_version must be 1`);
+        if (typeof data.at !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(data.at))
+          problems.push(`${name}: missing "at" (the timestamp that decides what wins)`);
         for (const m of data.models || []) {
           for (const key of ['base', 'to_base', 'maker', 'reason'])
             if (!m[key]) problems.push(`${name}: model ${m.base || '?'}: missing "${key}"`);
@@ -50,33 +63,47 @@ const fragments = fs.existsSync(dir)
         for (const p of data.publishers || []) {
           if (!p.from || !p.to) problems.push(`${name}: publisher entry needs "from" and "to"`);
         }
-        return { name, ...data };
+        return { ...data, name };
       })
       .filter(Boolean)
-      .sort((a, b) => (a.at === b.at ? a.name.localeCompare(b.name) : a.at.localeCompare(b.at)))
+      .sort((a, b) =>
+        a.at === b.at
+          ? path.parse(a.name).name.localeCompare(path.parse(b.name).name, 'en', { numeric: true })
+          : String(a.at ?? '').localeCompare(String(b.at ?? '')),
+      )
   : [];
 
 // ---- fold: latest wins per base / per recorded spelling ----
 const models = new Map();
 const publishers = new Map();
 for (const f of fragments) {
-  for (const m of f.models || []) models.set(m.base, { ...m, from: f.name, at: f.at });
-  for (const p of f.publishers || []) publishers.set(p.from, { ...p, from: f.name, at: f.at });
+  for (const m of f.models || []) models.set(m.base, m);
+  for (const p of f.publishers || []) publishers.set(p.from, p);
 }
 
 const corrections = {
   record: 'corrections',
   format_version: 3,
-  models: [...models.values()].sort((a, b) => a.base.localeCompare(b.base))
-    .map(({ base, to_base, maker, publisher, reason }) =>
-      ({ base, to_base, maker, ...(publisher ? { publisher } : {}), reason })),
-  publishers: [...publishers.values()].sort((a, b) => a.from.localeCompare(b.from))
+  models: [...models.values()]
+    .sort((a, b) => a.base.localeCompare(b.base))
+    .map(({ base, to_base, maker, publisher, reason }) => ({
+      base,
+      to_base,
+      maker,
+      ...(publisher ? { publisher } : {}),
+      reason,
+    })),
+  publishers: [...publishers.values()]
+    .sort((a, b) => a.from.localeCompare(b.from))
     .map(({ from: recorded, to }) => ({ from: recorded, to })),
 };
 
 // ---- the same fixes as registry aliases ----
 const modelsPath = path.join(bundle, 'registry', 'models.json');
-const registry = fs.existsSync(modelsPath) ? readJson(modelsPath) : { models: [] };
+const registry = readJson(path.join(bundle, 'registry', 'models.base.json'));
+for (const model of registry.models) {
+  if (model.aliases) model.aliases = model.aliases.filter((alias) => !models.has(alias.base));
+}
 const byId = new Map(registry.models.map((m) => [m.id, m]));
 // A correction's to_base may differ from the registry id only by case (legacy spellings keep capitals).
 // Matching case-insensitively stops one model appearing twice under two casings.
@@ -98,7 +125,7 @@ for (const [base, c] of [...models.entries()].sort((a, b) => a[0].localeCompare(
     aliases.push({ base, reason: c.reason });
     added.push(`alias ${base} -> ${targetId}`);
   } else if (alias.reason !== c.reason) {
-    alias.reason = c.reason;   // the newest fragment for this base wins
+    alias.reason = c.reason; // the newest fragment for this base wins
     added.push(`alias ${base} -> ${targetId} (updated)`);
   }
 }
@@ -122,6 +149,8 @@ if (!checkOnly) {
 }
 console.log(
   `corrections: ${fragments.length} fragments -> ${corrections.models.length} models, ${corrections.publishers.length} publisher spellings` +
-  (checkOnly ? ' (check only, nothing written)' : `; ${changedCorrections ? 'corrections.json updated' : 'corrections.json unchanged'}, ` +
-    `${changedModels ? `registry/models.json updated (${added.length} changes)` : 'registry/models.json unchanged'}`)
+    (checkOnly
+      ? ' (check only, nothing written)'
+      : `; ${changedCorrections ? 'corrections.json updated' : 'corrections.json unchanged'}, ` +
+        `${changedModels ? `registry/models.json updated (${added.length} changes)` : 'registry/models.json unchanged'}`),
 );

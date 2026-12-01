@@ -110,12 +110,12 @@
  ],
  "publishers": [
   {
-   "from": "20261130T000000Z-publishers.json",
-   "to": "qwen"
+   "from": "~openai",
+   "to": "openai"
   },
   {
-   "from": "20261130T000000Z-publishers.json",
-   "to": "openai"
+   "from": "Qwen",
+   "to": "qwen"
   }
  ]
 }

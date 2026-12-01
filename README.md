@@ -117,9 +117,10 @@ fragment per `model.base` (and per recorded publisher spelling), and writes:
 
 - `bundle/corrections.json` — the list the legacy page reads;
 - `bundle/registry/models.json` — the same fixes as registry aliases, which is what `crucible
-  site-data` resolves identity from when `bundle/registry/` exists.
+site-data` resolves identity from when `bundle/registry/` exists.
 
-`bundle/registry/*.json` is the base registry (makers, models, packagers, machines, overrides) as data,
-so identity no longer depends on which Crucible branch a build happens to use. Validate fragments with
+`bundle/registry/models.base.json` holds the reviewed models. Edit that file to add a canonical
+model, and regenerate `models.json` from it and the fragments. The remaining registry files hold
+the makers, packagers, machines, and overrides. Validate fragments with
 `crucible corrections check --bundle bundle`; never guess a maker — if the answer isn't in the run's own
 `artifact` or `publisher`, ask.
