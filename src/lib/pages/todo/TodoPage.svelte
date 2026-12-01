@@ -192,12 +192,7 @@
       >
         {#snippet rowDetails(entry)}
           <div class="script-details">
-              <RunScript
-                suite={st.suite}
-                targets={entry.stat.targets}
-                tasks={entry.left.tasks}
-                
-              />
+            <RunScript suite={st.suite} targets={entry.stat.targets} tasks={entry.left.tasks} />
           </div>
         {/snippet}
         {#snippet cell(e, col)}
@@ -253,6 +248,7 @@
   }
   .filters {
     --field-control-height: 2.5rem;
+    --segment-block-padding: 0;
     display: flex;
     flex-wrap: wrap;
     align-items: start;
@@ -281,7 +277,6 @@
       gap: var(--space-3);
     }
   }
-  .controls > :global(.field) { width: min(100%, 14rem); }
   .controls {
     display: flex;
     flex-wrap: wrap;
