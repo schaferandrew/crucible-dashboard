@@ -4,6 +4,9 @@ function shellArg(value: string): string {
   return /^[a-zA-Z0-9_][a-zA-Z0-9_./:@+-]*$/.test(value) ? value : "'" + value.replaceAll("'", "'\\''") + "'";
 }
 
+// Setup labels can include provider defaults such as "on" or "xhigh" that the CLI cannot request.
+const explicitReasoning = new Set(['off', 'low', 'medium', 'high']);
+
 export function remainingCommand(
   tasks: readonly LeftTask[],
   model: string,
@@ -14,11 +17,12 @@ export function remainingCommand(
   if (!ids.length) return null;
   const args = [...ids.map(shellArg), '--model', shellArg(model)];
   if (harness && harness !== 'direct') args.push('--agent', shellArg(harness));
-  if (reasoning && reasoning !== 'default') args.push('--reasoning', shellArg(reasoning));
+  const canSetReasoning = !harness || harness === 'direct' || harness === 'pi';
+  args.push('--reasoning', canSetReasoning && explicitReasoning.has(reasoning) ? reasoning : 'default');
   return 'crucible run ' + args.join(' ');
 }
 
 /** Preserve a recorded harness. For a new section, prefer Pi when the run sets a reasoning level. */
 export function commandHarness(harnesses: readonly string[], reasoning: string): string | undefined {
-  return reasoning && reasoning !== 'default' && harnesses.includes('pi') ? 'pi' : harnesses[0];
+  return explicitReasoning.has(reasoning) && harnesses.includes('pi') ? 'pi' : harnesses[0];
 }
