@@ -78,10 +78,50 @@ runrecord.write_score(run, {
     return archive
 
 
+def check_agentic_scores(archive: Path, root: Path) -> None:
+    source = root / "agentic.zip"
+    output = "Synthetic agentic output."
+    task = workspace.load_task("calendar-free-at-330")
+    with ZipFile(archive) as original, ZipFile(source, "w") as submission:
+        run_path, = (name for name in original.namelist() if name.endswith(f"/{UUID}.json"))
+        score_path, = (name for name in original.namelist()
+                       if name.startswith("scores/") and UUID in name)
+        run = json.loads(original.read(run_path))
+        run["task"].update(versioning.task_identity(task), id="calendar-free-at-330")
+        run["harness"].update(id="pi", version="1.4.0")
+        run["provenance"]["content_hash"] = bundle.content_hash(run, output)
+        score = json.loads(original.read(score_path))
+        score["rubric_version"] = run["task"]["rubric_version"]
+        score["rubric_hash"] = run["task"]["rubric_hash"]
+        submission.writestr(run_path, json.dumps(run))
+        submission.writestr(run["output_ref"], output)
+        submission.writestr(f"scores/{bundle.month(run)}/{bundle.score_name(score)}", json.dumps(score))
+
+    target = root / "agentic-bundle"
+    target.mkdir()
+    assert bot.import_zip(source, target, "owner").scores_added == 0
+    record = target / run_path
+    original_bytes = record.read_bytes()
+    expect_error(lambda: bot.import_zip(source, target, "other", accept_submitted_scores=True))
+    result = bot.import_zip(source, target, "owner", accept_submitted_scores=True, backfill_only=True)
+    assert (result.added, result.scores_added) == (0, 1)
+    assert record.read_bytes() == original_bytes
+    assert bundle.check_folder(target, target / "outputs") == []
+    assert bot.import_zip(source, target, "owner", accept_submitted_scores=True).scores_added == 0
+
+    fresh = root / "owner-bundle"
+    fresh.mkdir()
+    expect_error(lambda: bot.import_zip(source, fresh, "owner", accept_submitted_scores=True, backfill_only=True))
+    result = bot.import_zip(source, fresh, "owner", accept_submitted_scores=True)
+    assert (result.added, result.scores_added) == (1, 1)
+    assert runrecord.read_json(fresh / run_path)["provenance"]["verification"]["score"] == "maintainer-submitted"
+
+
 def check(packer: Path, out: Path | None, fixture_out: Path | None) -> None:
     with TemporaryDirectory() as folder:
         root = Path(folder)
         archive = fixture(packer, root)
+        check_agentic_scores(archive, root)
         remote, checkout = root / "remote.git", root / "dashboard"
         git(root, "init", "--bare", "--initial-branch=main", str(remote))
         git(root, "clone", str(remote), str(checkout))

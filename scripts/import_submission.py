@@ -38,6 +38,7 @@ class SubmissionError(ValueError):
 class ImportResult:
     added: int
     unresolved_runs: tuple[str, ...] = ()
+    scores_added: int = 0
 
 
 def read_archive(path: Path) -> dict[str, str]:
@@ -93,8 +94,9 @@ def read_record(text: str, kind: str, path: str) -> dict:
     return record
 
 
-def validate_records(files: dict[str, str]) -> dict[str, tuple[str, dict, str | None]]:
+def validate_records(files: dict[str, str]) -> tuple[dict[str, tuple[str, dict, str | None]], dict[str, list[dict]]]:
     records = {}
+    scores: dict[str, list[dict]] = {}
     used = set()
     for path, text in files.items():
         match = RUN.fullmatch(path)
@@ -127,10 +129,11 @@ def validate_records(files: dict[str, str]) -> dict[str, tuple[str, dict, str | 
         record = read_record(text, "score", path)
         if uuid not in records or records[uuid][0] != month or path.rsplit("/", 1)[-1] != bundle.score_name(record):
             raise SubmissionError(f"{path} does not match a run and score identity in this ZIP.")
+        scores.setdefault(uuid, []).append(record)
         used.add(path)
     if used != files.keys():
         raise SubmissionError("The ZIP contains output files without a matching run reference.")
-    return records
+    return records, scores
 
 
 def rescore(record: dict, output: str | None, scratch: Path) -> dict | None:
@@ -162,15 +165,18 @@ def rescore(record: dict, output: str | None, scratch: Path) -> dict | None:
         return bundle.published_score(score)
 
 
-def import_zip(path: Path, target: Path, submitter: str) -> ImportResult:
+def import_zip(
+    path: Path, target: Path, submitter: str, *, accept_submitted_scores: bool = False, backfill_only: bool = False,
+) -> ImportResult:
     if not LOGIN.fullmatch(submitter):
         raise SubmissionError("Expected a GitHub login for the submitter.")
     if not target.is_dir():
         raise SubmissionError("The destination bundle directory does not exist.")
     submitter = submitter.lower()
-    records = validate_records(read_archive(path))
+    records, submitted_scores = validate_records(read_archive(path))
     known = bundle.known_entries(target)
-    new = []
+    candidates = []
+    backfilled = set()
     for uuid, (month, record, output) in records.items():
         existing = known.get(uuid)
         if existing and (existing.get("submitter") or "").lower() != submitter:
@@ -179,9 +185,19 @@ def import_zip(path: Path, target: Path, submitter: str) -> ImportResult:
         verdict, _ = manifest.decide(existing, content_hash)
         if verdict == manifest.REJECT:
             raise SubmissionError(f"Run {uuid} conflicts with a published run.")
-        if verdict == manifest.ADD:
-            new.append((month, record, output))
-    if not new:
+        if backfill_only and verdict == manifest.ADD:
+            raise SubmissionError(f"Run {uuid} must already be published for a score backfill.")
+        scores = []
+        if accept_submitted_scores and record["harness"].get("id") != "direct":
+            scores = [
+                score for score in submitted_scores.get(uuid, [])
+                if not (target / "scores" / month / bundle.score_name(score)).exists()
+            ]
+        if verdict == manifest.ADD or scores:
+            candidates.append((record, output, scores))
+            if existing:
+                backfilled.add(uuid)
+    if not candidates:
         return ImportResult(0)
 
     # Choose the same reviewed registry that site-data uses.
@@ -191,20 +207,31 @@ def import_zip(path: Path, target: Path, submitter: str) -> ImportResult:
     with TemporaryDirectory(dir=target.parent) as folder:
         staging = Path(folder)
         publisher = bundle.Publisher(staging, staging / "outputs", submitter=submitter)
-        for _, record, output in new:
-            score = rescore(record, output, staging)
+        for record, output, scores in candidates:
+            score = rescore(record, output, staging) if record["run_uuid"] not in backfilled else None
+            verification = "unverified"
+            if score:
+                scores = [score]
+                verification = "rescored"
+            elif scores:
+                verification = "maintainer-submitted"
             record["provenance"] = {
                 **runrecord.null_provenance(),
                 "content_hash": record["provenance"]["content_hash"],
                 "submitter": {"login": submitter},
-                "verification": {"score": "rescored" if score else "unverified", "metrics": "self-reported"},
+                "verification": {"score": verification, "metrics": "self-reported"},
             }
             if safe_resolve(reg, record).sources.get("model_from") == "unknown":
                 unresolved.append(record["run_uuid"])
-            publisher.add(record, output, [score] if score else [], [])
+            publisher.add(record, output, scores, [])
         if publisher.errors or bundle.check_folder(staging, staging / "outputs"):
             raise SubmissionError("One or more records failed validation after scoring.")
-        moves = [(file, target / file.relative_to(staging)) for file in staging.rglob("*") if file.is_file()]
+        # Stage complete records for validation, then publish only scores for known runs.
+        moves = []
+        for file in staging.rglob("*"):
+            relative = file.relative_to(staging)
+            if file.is_file() and (relative.parts[0] == "scores" or file.stem not in backfilled):
+                moves.append((file, target / relative))
         if any(dest.exists() or dest.is_symlink() for _, dest in moves):
             raise SubmissionError("A destination file already exists.")
         written = []
@@ -224,7 +251,7 @@ def import_zip(path: Path, target: Path, submitter: str) -> ImportResult:
             for dest in written:
                 dest.unlink()
             raise
-    return ImportResult(len(new), tuple(sorted(unresolved)))
+    return ImportResult(len(candidates) - len(backfilled), tuple(sorted(unresolved)), publisher.counts["scores"])
 
 
 def main() -> None:
@@ -232,12 +259,14 @@ def main() -> None:
     parser.add_argument("zip", type=Path)
     parser.add_argument("--bundle", type=Path, default=Path("bundle"))
     parser.add_argument("--submitter", required=True)
+    parser.add_argument("--accept-submitted-scores", action="store_true",
+                        help="Publish agentic scores from a maintainer-reviewed ZIP.")
     args = parser.parse_args()
     try:
-        result = import_zip(args.zip, args.bundle, args.submitter)
+        result = import_zip(args.zip, args.bundle, args.submitter, accept_submitted_scores=args.accept_submitted_scores)
     except (SubmissionError, OSError) as exc:
         parser.exit(1, f"{exc}\n")
-    print(f"Added {result.added} new runs." if result.added else "Already submitted.")
+    print(f"Added {result.added} new runs and {result.scores_added} scores.")
     for uuid in result.unresolved_runs:
         print(f"No dashboard registry model matched run {uuid}.")
 
