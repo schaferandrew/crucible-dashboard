@@ -68,6 +68,7 @@
     color: var(--muted);
   }
   .seg {
+    box-sizing: border-box;
     max-width: 100%;
     display: inline-flex;
     flex-wrap: wrap;
