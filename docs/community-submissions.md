@@ -1,9 +1,18 @@
 # Community results submissions
 
-Contributors package one or more selected local runs and attach the ZIP to the
+Contributors package a batch of task runs and attach the ZIP to the
 [Submit Crucible results form](https://github.com/schaferandrew/crucible-dashboard/issues/new?template=submit-results.yml).
 The dashboard links to the form from About. The GitHub issue and ZIP are public.
 A successful submission receives a link to a pull request. A maintainer reviews and merges it.
+
+## Package a batch
+
+The `submit-results` skill finds a matching batch, packages its ZIP, and can follow the GitHub issue
+until the bot posts a review PR or an error. From the CLI, use `crucible submit --list-batches` to
+find a batch, then run `crucible submit --batch BATCH_ID`. If the benchmark used
+`--output DIR`, add `--runs DIR`. To package older results saved in a dedicated output directory,
+use `crucible submit --from-directory DIR`. Repeated `--run PATH` remains available for hand-picked
+runs from mixed results.
 
 ## Repository setup
 
@@ -24,6 +33,21 @@ scores, and updates an existing manifest. Submitted scores never determine ranki
 be recomputed when the pinned task is compatible. Scores that need a workspace or session are
 unverified and are not written to the score directory. Hardware and performance are self-reported.
 
+## Model corrections
+
+Submission archives accept run, score and output files. Bundles containing
+`corrections.json`, registry data or other configuration are rejected. Model IDs stay as recorded
+in the imported run, so their content hashes remain valid.
+
+The bot and the dashboard resolve model IDs against the dashboard bundle's reviewed `registry/`
+files when present, or the registry from the pinned Crucible checkout. The registry's existing
+aliases and overrides apply when the dashboard builds. `bundle/corrections.json` is a compatibility
+export for the legacy reader.
+
+If a run's model is unresolved, the review PR lists its UUID. Before merging, check the recorded
+metadata and submit any confirmed model, alias or override as a separate maintainer-reviewed registry
+change in Crucible. Model identity review does not reject an otherwise valid submission.
+
 ## Import a ZIP from a review checkout
 
 Use the same importer as the bot with the Crucible ref pinned in `.crucible-version`.
@@ -42,9 +66,9 @@ uv run --project /path/to/pinned/crucible python scripts/check_submission.py \
   /path/to/crucible-with-submit --site-data /tmp/crucible-submission-proof
 ```
 
-The proof packages a synthetic run, feeds a representative GitHub issue to the real bot code, and
+The proof packages two synthetic task runs from one batch, feeds a representative GitHub issue to the real bot code, and
 pushes to a temporary git remote. It simulates GitHub's attachment and PR APIs, verifies retry
-behavior and malformed submissions, and renders the imported run into site data.
+behavior and malformed submissions, and checks the imported runs' model identities in site data.
 
 For a live test, download the `crucible-results-smoke` CI artifact, extract the inner ZIP and attach
 it in a real submission issue after activating the workflow.

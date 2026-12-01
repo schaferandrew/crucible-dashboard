@@ -14,13 +14,18 @@ from tempfile import TemporaryDirectory
 from unittest.mock import patch
 from zipfile import ZipFile
 
-from crucible import bundle, runrecord, versioning, workspace
+from crucible import bundle, registry, runrecord, versioning, workspace
 
 import submission_bot as bot
 
 REPO = "schaferandrew/crucible-dashboard"
 ISSUE = 42
+BATCH_ID = "11000000-0000-4000-8000-000000000042"
 UUID = "10000000-0000-4000-8000-000000000042"
+UNKNOWN_UUID = "10000000-0000-4000-8000-000000000043"
+REVIEWED_BASE = "qwen3.8-27b-splash"
+UNRESOLVED_BASE = "example/unregistered-submission-fixture"
+CANONICAL_MODEL = "qwen/qwen3.8-27b"
 ATTACHMENT = "https://github.com/user-attachments/files/1234/crucible-results.zip"
 PR_URL = f"https://github.com/{REPO}/pull/100"
 DASHBOARD = Path(__file__).resolve().parent.parent
@@ -31,11 +36,6 @@ def git(cwd: Path, *args: str) -> str:
 
 
 def fixture(packer: Path, folder: Path) -> Path:
-    run = folder / "run"
-    task = workspace.load_task("capitals-not-largest-city")
-    identity = {key: value for key, value in versioning.task_identity(task).items()
-                if key in {"id", "version", "rubric_version", "content_hash", "rubric_hash"}}
-    identity["id"] = task["id"]
     generate = '''
 import json
 import sys
@@ -46,6 +46,8 @@ from tests.records import run_meta, write_run
 task = json.loads(sys.argv[1])
 record = run_meta(task["id"], run_uuid=sys.argv[2], model="openrouter/openai/gpt-5")
 record["task"].update(task)
+record["model"]["base"] = sys.argv[4]
+record["local"]["batch"] = {"id": sys.argv[5], "planned": 2}
 run = write_run(Path(sys.argv[3]), record, "Canberra")
 runrecord.write_score(run, {
     "record": "score", "format_version": 3, "run_uuid": sys.argv[2],
@@ -53,9 +55,26 @@ runrecord.write_score(run, {
     "raw": {"passed": 10, "total": 10, "unit": "points"}, "score": 10.0, "scale": 10,
 })
 '''
-    subprocess.run(["uv", "run", "python", "-c", generate, json.dumps(identity), UUID, str(run)], cwd=packer, check=True)
     archive = folder / "crucible-results.zip"
-    subprocess.run(["uv", "run", "crucible", "submit", "--run", str(run), "--output", str(archive)], cwd=packer, check=True)
+    runs = folder / "runs"
+    fixtures = ((UUID, REVIEWED_BASE, "capitals-not-largest-city"),
+                (UNKNOWN_UUID, UNRESOLVED_BASE, "proofread-customer-email"))
+    for uuid, model_base, task_id in fixtures:
+        task = workspace.load_task(task_id)
+        identity = {key: value for key, value in versioning.task_identity(task).items()
+                    if key in {"version", "rubric_version", "content_hash", "rubric_hash"}}
+        identity["id"] = task_id
+        run = runs / "fixture-model" / task_id / uuid
+        subprocess.run(["uv", "run", "python", "-c", generate, json.dumps(identity), uuid, str(run), model_base, BATCH_ID],
+                       cwd=packer, check=True)
+    listed = subprocess.check_output(["uv", "run", "crucible", "submit", "--list-batches",
+                                      "--json", "--runs", str(runs)], cwd=packer, text=True)
+    batch, = json.loads(listed)
+    assert batch["id"] == BATCH_ID
+    assert batch["recorded"] == batch["planned"] == 2
+    assert batch["task_ids"] == sorted(row[2] for row in fixtures)
+    subprocess.run(["uv", "run", "crucible", "submit", "--batch", batch["id"], "--runs", str(runs),
+                    "--output", str(archive)], cwd=packer, check=True)
     return archive
 
 
@@ -68,8 +87,13 @@ def check(packer: Path, out: Path | None, fixture_out: Path | None) -> None:
         git(root, "clone", str(remote), str(checkout))
         git(checkout, "config", "user.email", "smoke@example.invalid")
         git(checkout, "config", "user.name", "Submission smoke test")
-        (checkout / "bundle").mkdir()
-        (checkout / "bundle" / ".gitkeep").touch()
+        target = checkout / "bundle"
+        reg = registry.load()
+        for name, record in reg.files().items():
+            runrecord.write_json(target / "registry" / f"{name}.json", record)
+        legacy = bundle.corrections(reg)
+        legacy["models"].append({"base": UNRESOLVED_BASE, "to_base": CANONICAL_MODEL, "reason": "legacy-only alias"})
+        runrecord.write_json(target / "corrections.json", legacy)
         git(checkout, "add", "bundle")
         git(checkout, "commit", "-m", "Synthetic dashboard baseline")
         git(checkout, "push", "origin", "main")
@@ -96,7 +120,10 @@ def check(packer: Path, out: Path | None, fixture_out: Path | None) -> None:
                 return json.dumps(pull_requests)
             if args[:3] == ("gh", "pr", "create"):
                 assert args[args.index("--base") + 1] == "main"
-                assert f"Closes #{ISSUE}" in args[args.index("--body") + 1]
+                body = args[args.index("--body") + 1]
+                assert f"Closes #{ISSUE}" in body
+                assert "### Model identity review" in body
+                assert UNKNOWN_UUID in body and UUID not in body
                 if fail_pr_once:
                     fail_pr_once = False
                     raise subprocess.CalledProcessError(1, args)
@@ -132,15 +159,24 @@ def check(packer: Path, out: Path | None, fixture_out: Path | None) -> None:
                 assert git(checkout, "rev-parse", f"origin/community-results/issue-{ISSUE}") == first
                 git(checkout, "merge", "--ff-only", first)
 
-                target = checkout / "bundle"
+                assert git(checkout, "diff", "--name-only", "origin/main", first, "--",
+                           "bundle/corrections.json", "bundle/registry") == ""
                 record, = target.glob(f"runs/*/{UUID}.json")
                 data = runrecord.read_json(record)
+                assert data["model"]["base"] == REVIEWED_BASE
                 assert data["provenance"]["submitter"] == {"login": "smoke-contributor"}
                 assert data["provenance"]["verification"]["score"] == "rescored"
                 actual_score, = target.glob(f"scores/*/{UUID}.*.json")
                 assert runrecord.read_json(actual_score)["score"] < 10
                 assert bundle.check_folder(target, target / "outputs") == []
-                assert bot.import_zip(archive, target, "Smoke-Contributor") == 0
+                assert bot.import_zip(archive, target, "Smoke-Contributor").added == 0
+
+                for filename in ("corrections.json", "registry/models.json"):
+                    with ZipFile(archive) as original, ZipFile(root / "policy.zip", "w") as modified:
+                        for name in original.namelist():
+                            modified.writestr(name, original.read(name))
+                        modified.writestr(filename, "{}")
+                    expect_error(lambda: bot.import_zip(root / "policy.zip", target, "smoke-contributor"))
 
                 unsafe = root / "unsafe.zip"
                 with ZipFile(unsafe, "w") as output:
@@ -171,18 +207,23 @@ def check(packer: Path, out: Path | None, fixture_out: Path | None) -> None:
 
                 if out:
                     # Build dashboard data with the real catalogs, plus the synthetic PR's added records.
-                    for name in ("catalog", "display.yml", "fallbacks.yml", "corrections.json"):
+                    for name in ("catalog", "display.yml", "fallbacks.yml"):
                         (target / name).symlink_to(DASHBOARD / "bundle" / name)
                     subprocess.run([sys.executable, "-m", "crucible.cli", "site-data",
                                     "--bundle", str(target), "--outputs", str(target / "outputs"),
                                     "--display", str(target / "display.yml"), "--fallbacks", str(target / "fallbacks.yml"),
                                     "--out", str(out)], check=True)
-                    assert (out / "runs" / f"{UUID}.json").is_file()
+                    reviewed = runrecord.read_json(out / "runs" / f"{UUID}.json")
+                    unresolved = runrecord.read_json(out / "runs" / f"{UNKNOWN_UUID}.json")
+                    assert reviewed["resolution"]["model"] == CANONICAL_MODEL
+                    assert reviewed["resolution"]["sources"]["model_from"] == "alias"
+                    assert unresolved["resolution"]["sources"]["model_from"] == "unknown"
+                    assert reviewed["summary"]["task"]["id"] != unresolved["summary"]["task"]["id"]
             if fixture_out:
                 shutil.copyfile(archive, fixture_out)
         finally:
             os.chdir(original_cwd)
-    print("Passed ZIP packaging, issue attachment, validation, bot PR request/retry, and dashboard data generation.")
+    print("Passed ZIP packaging, validation, registry review, bot PR retry, and dashboard data generation.")
 
 
 def expect_error(call) -> None:

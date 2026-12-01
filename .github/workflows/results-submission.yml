@@ -1,4 +1,5 @@
 name: Results submission
+run-name: 'Results submission #${{ github.event.issue.number }}'
 
 on:
   issues:

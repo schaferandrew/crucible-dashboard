@@ -1,13 +1,16 @@
 name: Submit Crucible results
-description: Attach a Crucible results ZIP for review.
+description: Attach a Crucible batch ZIP for review.
 title: '[Results submission] '
 labels: [community-results]
 body:
   - type: markdown
     attributes:
       value: |
-        Run `crucible submit --run PATH/TO/RUN` (repeat `--run` for each run), then attach the ZIP below.
-        The issue and attachment are public. Review the ZIP contents before sharing.
+        Use the `submit-results` skill to find your batch and create a ZIP. To do it from the CLI, run
+        `crucible submit --list-batches` and then `crucible submit --batch BATCH_ID`.
+
+        Review the ZIP contents before attaching it below. The issue and attachment are public.
+        The bot replies here with a review pull request or a validation error.
   - type: textarea
     id: zip
     attributes:
