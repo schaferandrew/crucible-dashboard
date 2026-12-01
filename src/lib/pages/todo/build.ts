@@ -56,6 +56,7 @@ function sectionTasks(view: View): TaskLite[] {
 
 export interface RunTarget {
   source: SetupId;
+  reasoning: string;
   harnesses: readonly string[];
 }
 
@@ -117,6 +118,7 @@ export function buildTodo(
       remaining.push(left);
       const target = {
         source: member?.id ?? s.setup.id,
+        reasoning: member?.reasoning ?? s.setup.reasoning,
         harnesses: member ? [member.harness] : part.harnesses,
       };
       for (const task of left.tasks) targets.set(task.task.id, target);
