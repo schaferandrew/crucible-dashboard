@@ -1,5 +1,5 @@
+<!-- The suite line and notes under the select (SUITE-02..04) and the unknown-suite notice (B-10). -->
 <script lang="ts">
-  // The suite line and notes under the select (SUITE-02..04) and the unknown-suite notice (B-10).
   import { suiteInfo } from '$lib/core/catalog';
   import { fmtDate } from '$lib/core/format';
   import type { Meta, SuiteIndex } from '$lib/core/types';
@@ -26,12 +26,14 @@
 {#if unknown}
   <p class="banner" role="status">Suite "{unknown}" isn't available, so this is {meta.current_suite}.</p>
 {/if}
+
 <p class="line muted">
   {suite.name}{suite.version ? ` (version ${suite.version})` : ''} &middot; {nTasks} scored tasks{suite.cut_at
     ? ` · cut ${fmtDate(suite.cut_at)}`
     : ''}{#if changelog}
     &middot; <a href={changelog} rel="noopener">What changed</a>{/if}
 </p>
+
 {#if past}
   <p class="past muted">
     A past suite: its own tasks, tiers and weights, and only the runs that count in it (a run counts in every

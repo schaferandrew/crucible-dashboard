@@ -16,10 +16,12 @@
   import { viewFor } from '$lib/core/scoring';
   import { COMBINED, type Meta, type SuiteId, type SuiteIndex, type TierId } from '$lib/core/types';
   import FacetMenu from './FacetMenu.svelte';
+  import Modal from './Modal.svelte';
   import SectionRadiogroup from './SectionRadiogroup.svelte';
   import { writeProvisional } from './prefs';
   import SuiteNotes from './SuiteNotes.svelte';
   import SuiteSelect from './SuiteSelect.svelte';
+  import { link } from '$lib/paths';
 
   /** The facets a panel offers by default. A page can pass fewer or more (`maker`, `model`, `provider`, `deployment`). */
   const DEFAULT_DIMS: Dim[] = [
@@ -180,6 +182,9 @@
   let openId: string | null = $state(null);
   let root: HTMLElement | undefined = $state();
 
+  // Modal state for info icon in header
+  let showInfoModal = $state(false);
+
   function setFilter(dim: Dim, values: string[]) {
     const filters = { ...ctx.filters };
     if (values.length) filters[dim] = new Set(values);
@@ -218,6 +223,15 @@
     if (openId && hit?.dataset.facet !== openId) openId = null;
   }
 
+  // Modal functions for info icon
+  function openInfoModal() {
+    showInfoModal = true;
+  }
+
+  function closeInfoModal() {
+    showInfoModal = false;
+  }
+
   const chips = $derived(
     DIMS.filter((d) => !pinned.includes(d)).flatMap((dim) =>
       [...(ctx.filters[dim] ?? [])].map((value) => ({
@@ -248,6 +262,30 @@
       >
         Filters ({nOn} on) <span aria-hidden="true">{open ? '▴' : '▾'}</span>
       </button>{/if}
+    <button
+      type="button"
+      class="info-btn"
+      title="Learn more about how Crucible works"
+      onclick={() => openInfoModal()}
+      aria-label="Learn more about how Crucible runs tasks"
+    >
+      <!-- Info icon SVG -->
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <circle cx="12" cy="12" r="10"></circle>
+        <line x1="12" y1="16" x2="12" y2="12"></line>
+        <line x1="12" y1="8" x2="12.01" y2="8"></line>
+      </svg>
+    </button>
   </div>
   {#if hint}<p class="hint muted">{hint}</p>{/if}
 
@@ -394,9 +432,74 @@
     {/if}
   </div>
   <SuiteNotes {index} {meta} unknown={unknownSuite} />
+
+  <!-- Info modal -->
+  <Modal open={showInfoModal}>
+    <div class="modal-header">
+      <h2>How Crucible runs tasks</h2>
+      <button type="button" class="close-btn" aria-label="Close (Esc)" onclick={closeInfoModal}>
+        <!-- Close X SVG -->
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <p>Crucible runs the same real-world prompts in multiple separate sections, each ranked on its own.</p>
+      <p>
+        Each run is scored 0–10 by automatic checks or hidden tests. Tasks come in tiers of difficulty: Spark
+        (the basics), Temper (everyday work), Forge (frontier-level work).
+      </p>
+    </div>
+    <p class="modal-link">
+      <a href={link('/about/')} target="_blank" rel="noopener">Learn more about Crucible &rarr;</a>
+    </p>
+    <div class="modal-footer">
+      <button
+        type="button"
+        class="btn-primary"
+        onclick={() => window.open('https://github.com/schaferandrew/crucible/issues/new', '_blank')}
+        >Upload</button
+      >
+      <button type="button" class="btn-secondary" onclick={closeInfoModal}>Close</button>
+    </div>
+  </Modal>
 </section>
 
 <style>
+  /* Info button in header */
+  .info-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    margin-left: auto;
+  }
+
+  .info-btn svg {
+    color: var(--muted);
+    transition: color 0.2s;
+  }
+
+  .info-btn:hover svg,
+  .info-btn:focus svg {
+    color: var(--fg);
+  }
+
   .panel {
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
@@ -541,5 +644,89 @@
       padding: 0.3rem 0.4rem;
       font-size: var(--text-xs);
     }
+  }
+
+  /* Modal content styles (modal container is now in Modal.svelte) */
+  .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--space-3);
+  }
+
+  .modal-header h2 {
+    margin: 0;
+    font-size: var(--text-lg);
+  }
+
+  .close-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+  }
+
+  .close-btn:hover {
+    color: var(--fg);
+  }
+
+  .modal-body {
+    flex: 1;
+    font-size: var(--text-sm);
+    max-height: 60vh;
+    overflow-y: auto;
+  }
+
+  .modal-link {
+    margin-top: var(--space-3);
+    font-size: var(--text-sm);
+  }
+
+  .modal-link a {
+    color: var(--accent);
+    text-decoration: underline;
+    cursor: pointer;
+  }
+
+  .modal-link a:hover {
+    text-decoration: none;
+  }
+
+  .modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--space-2);
+    margin-top: var(--space-3);
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--border);
+  }
+
+  .btn-secondary {
+    background: none;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    padding: 0.5rem 1rem;
+    font-size: var(--text-sm);
+    cursor: pointer;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    background: var(--accent-fill);
+    color: var(--on-accent);
+    border: none;
+    border-radius: var(--radius);
+    padding: 0.5rem 1rem;
+    font-size: var(--text-sm);
+    cursor: pointer;
+  }
+
+  .btn-primary:hover {
+    background: var(--accent);
   }
 </style>
