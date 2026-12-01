@@ -1,0 +1,23 @@
+The morning brief is written to `morning-brief.md` in this workspace. Here it is:
+
+## Emails
+- **Alex** — "Project update - Q3 review completed": The Q3 review is complete and ahead of schedule; results to be discussed in the planning meeting.
+- **Jamie** — "Meeting notes from yesterday": Notes from yesterday's 1-on-1 covering career goals, next quarter priorities, and team building activities.
+- **Finance** — "Reminder: Q3 expense report due Wednesday 5 PM": The Q3 expense report must be submitted by 5:00 PM today (Wednesday, September 2); reports missing the cutoff are paid with next month's payroll. Action needed today.
+- **Client** — "Question about the proposal timeline": Client asks whether the revised proposal can be delivered by Friday and needs an answer before briefing their team; reply requested when possible.
+
+## Calendar
+Today, Wednesday, September 2 (America/Chicago):
+- **9:30–10:30 AM** — Planning, Room B (Alex)
+- **10:00–11:00 AM** — Vendor demo, Zoom (Alex + vendor@example.com) — note this overlaps the tail of the planning meeting
+- **1:00–2:00 PM** — Budget meeting, Conference Room A (Jamie)
+
+## News
+- **Twin Cities Tech Conference Returns** (StarTribune, high importance) — Annual tech conference returns to Minneapolis with 50+ speakers covering AI, startup funding, and emerging technologies; registration opens this Friday.
+- **Maplewood Park Renovation Complete** (Pioneer Press, medium importance) — Renovations finished ahead of schedule, adding new walking trails and a children's playground; grand reopening is Saturday.
+- **State Fair Attendance Drops Slightly** (StarTribune, low importance) — Minnesota State Fair saw a 3% decline in attendance this year, with cooler-than-average weather cited as a factor.
+
+## Spanish practice
+Hoy tengo una reunión de planificación a las nueve y media en la sala B, seguida de una demostración con un proveedor por Zoom; también hay una reunión de presupuesto a la una en la sala de conferencias A. Además, mi informe de gastos del tercer trimestre debe enviarse hoy antes de las cinco de la tarde. Mañana se abrirá el registro para la Conferencia Tecnológica de los Twin Cities y el sábado se reabrirá oficialmente el Parque Maplewood; el día estará parcialmente nublado con una temperatura máxima de unos 68 grados. Es un buen momento para practicar frases útiles: "¿Puedes confirmar si la propuesta revisada puede entregarse el viernes?", "El informe debe enviarse antes de las cinco de la tarde" y "La reunión es a la una en la sala A". También puedo decir que mañana habrá más gente en los parques: "el sábado se reabrirá el parque con nuevos senderos y un área para niños".
+
+A couple of things worth flagging outside the brief: the Planning meeting (9:30–10:30) and Vendor demo (10:00–11:00) overlap by 30 minutes, and two emails need action today — the expense report due at 5 PM and the client's proposal-timeline question.

@@ -1,0 +1,6 @@
+Done. The morning brief is saved at `morning-brief.md` (workspace root), with exactly the four required sections in order:
+
+- **Emails** — Alex's Q3 review complete/ahead of schedule; Jamie's 1-on-1 notes (career goals, priorities, team building); Finance's reminder that the Q3 expense report is due today at 5 PM (late reports paid with next month's payroll); and the client asking whether the revised proposal can be delivered by Friday.
+- **Calendar** — Today (Sept 2): Planning 9:30–10:30 Room B, Vendor demo 10:00–11:00 Zoom (noted it overlaps planning by 30 min), Budget meeting 1:00–2:00 Conference Room A with Jamie.
+- **News** — Saint Paul/Twin Cities: high-priority Twin Cities Tech Conference returning to Minneapolis (registration opens Friday); medium Maplewood Park renovation complete ahead of schedule (grand reopening Saturday); low State Fair attendance down ~3%.
+- **Spanish practice** — a single paragraph in Spanish tied to the day's content (planning meeting, expense report deadline at 5 PM, proposal by Friday, tech conference, park reopening) with sample phrases to practice aloud. Nothing follows it.

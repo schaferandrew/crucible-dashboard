@@ -1,0 +1,55 @@
+⏺ read(path=/Users/andrew.schafer@homebot.ai/.crucible/workspaces/lmstud)
+⏺ read(path=/Users/andrew.schafer@homebot.ai/.crucible/workspaces/lmstud)
+  ⎿ Open the local application in a real browser and diagnose why the dashboard intermittently shows a blank state after login. Reproduce the issue, inspect the browser console and network requests, ident
+  ⎿ # Login Service Skill
+
+This document describes the login and recovery procedures for the test application.
+
+## Application
+- URL: http://localhost:3456 (start it with `npm start`)
+- Pages: /login.html
+⏺ bash(command=ls -la /Users/andrew.schafer@homebot.ai/.crucible/workspaces)
+⏺ bash(command=ls -la /Users/andrew.schafer@homebot.ai/.crucible/workspaces)
+  ⎿ total 256
+drwxr-xr-x@  14 andrew.schafer@homebot.ai  staff    448 Nov 28 18:02 .
+drwxr-xr-x@   9 andrew.schafer@homebot.ai  staff    288 Nov 28 18:02 ..
+drwxr-xr-x@  12 andrew.schafer@homebot.ai  staf
+  ⎿ ls: /Users/andrew.schafer@homebot.ai/.crucible/workspaces/lmstudio_lfm3-omni-2b@q8_0_blank-dashboard-debug_20261129_000252/node_modules/@earendil-works/pi-coding-agent/: No such file or directory
+
+
+Co
+⏺ read(path=/Users/andrew.schafer@homebot.ai/.crucible/workspaces/lmstud)
+⏺ read(path=/Users/andrew.schafer@homebot.ai/.crucible/workspaces/lmstud)
+⏺ read(path=/Users/andrew.schafer@homebot.ai/.crucible/workspaces/lmstud)
+  ⎿ {
+  "name": "login-service",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "body-parser": "^1.20.2",
+    
+  ⎿ const express = require('express');
+const cookieParser = require('cookie-parser');
+const bodyParser = require('body-parser');
+const crypto = require('crypto');
+const fs = require('fs');
+const path = r
+  ⎿ import { describe, it, expect } from 'vitest';
+import request from 'supertest';
+import app from './server.js';
+
+// Gives testuser a known password through the reset flow, whatever the account was seed
+⏺ bash(command=cd /Users/andrew.schafer@homebot.ai/.crucible/workspaces/lms)
+  ⎿ > login-service@0.1.0 test
+> vitest run
+
+
+ RUN  v5.0.5 /Users/andrew.schafer@homebot.ai/.crucible/workspaces/lmstudio_lfm3-omni-2b@q8_0_blank-dashboard-debug_20261129_000252
+
+
+ Test Files  1 passed (1
+⏺ bash(command=cd /Users/andrew.schafer@homebot.ai/.crucible/workspaces/lms)

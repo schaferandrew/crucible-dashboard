@@ -1,0 +1,13 @@
+I interpret “immediately to the left” as adjacent, and “somewhere to the right” as any chair with a higher number (not necessarily adjacent). Under that standard reading, the solution is unique.
+
+- Chair 1 has green. Since Dave likes red and Carol likes yellow, Chair 1 must be either Alice or Bob.
+- If Bob were in Chair 1, then the remaining colors for Alice, Carol, and Dave would be blue, yellow, and red. Since Carol is yellow and Dave is red, Alice would have to be blue. But clue 1 says Alice sits immediately left of the person who likes blue, which is impossible if Alice herself is the only blue person.
+- Therefore, Alice is in Chair 1 with green.
+- By clue 1, the person in Chair 2 likes blue. The remaining people are Bob, Carol, and Dave; since Carol is yellow and Dave is red, Bob must be the one who likes blue. So Bob is in Chair 2.
+- Chairs 3 and 4 remain for Dave (red) and Carol (yellow). Clue 4 says Carol sits to the right of Dave, so Dave is in Chair 3 and Carol is in Chair 4.
+
+Chair 1: Alice, green  
+Chair 2: Bob, blue  
+Chair 3: Dave, red  
+Chair 4: Carol, yellow  
+ANSWER: Dave

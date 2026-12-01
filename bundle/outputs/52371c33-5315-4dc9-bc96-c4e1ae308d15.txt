@@ -1,0 +1,27 @@
+**Reasoning:**
+
+1. **Flight:** Filtering flights departing ≥07:00, arriving ≤12:00, ≤1 stop, layover ≥60 min:
+   - NW201 (06:10) — fails arrival time
+   - CJ550 (07:05, 2 stops) — fails stop limit
+   - TA77 (08:00, 1 stop, 50 min layover) — fails layover ≥60
+   - **NW318 (07:45, 1 stop, 105 min layover, $240 + $35 = $275)** is the cheapest qualifying flight.
+
+2. **Restaurant:** Need both peanut-free AND sesame-free. Checking candidates:
+   - Saffron Table: fails (peanut, sesame in fried items)
+   - Golden Noodle: fails (sesame in all dishes)
+   - Harbor Grill: **passes both** (peanut_free: true, sesame_free: true, 1.0 miles walking)
+   - Tidewater Bistro: fails (sesame in burger on sesame bun)
+   - Fennel & Fig: passes both (peanut_free: true, sesame_free: true, 1.1 miles walking)
+   - Maple & Rye: passes both (peanut_free: true, sesame_free: true, 2.3 miles walking)
+
+   **Harbor Grill** is the closest at 1.0 mile.
+
+3. **Distance/Airport Taxi:** Larkspur Inn to Larkspur Airport = 14.2 miles. Taxi from airport at 17:15 (assuming departure time not specified, standard taxi estimate): ~20 minutes.
+
+**ANSWERS:**
+Flight: NW318
+Total: 275
+Restaurant: Harbor Grill
+Walk: 1.0
+Distance: 14.2
+Taxi: 20

@@ -1,0 +1,38 @@
+I have completed the task by fixing the broken contact form and implementing the required backend validation logic.
+
+### Changes Made:
+
+#### 1. `app/api/leads/route.ts`
+- Implemented strict validation and normalization for incoming lead data as required by the specification.
+- **Validation Rules:**
+  - Trimmed all fields.
+  - Ensured `name` and `message` are not empty.
+  - Handled optional `company` by saving it as an empty string if missing.
+  - **Email Validation & Normalization:** 
+    - Accepted various formats but saved a canonical, trimmed, and lowercased version.
+    - Validated that there is exactly one `@` symbol.
+    - Ensured no spaces in the email.
+    - Prevented empty segments around dots (e.g., `..`, `@.`, `.@`).
+    - Verified domain labels consist only of letters, digits, and inner hyphens.
+    - Ensured the top-level domain (TLD) is at least two characters long and contains only letters.
+- **Response Handling:** 
+  - Returns `201 Created` with the saved lead on success.
+  - Returns `422 Unprocessable Entity` with a JSON object containing field-specific error messages on validation failure.
+
+#### 2. `app/contact/LeadForm.tsx`
+- Fixed the build error by adding the `'use client'` directive, converting the component into a proper React Client Component.
+- **State Management:** Implemented `useState` to manage form values, error messages, and the successful submission state.
+- **Interactivity:** 
+  - Enabled typing in all fields by using controlled components.
+  - Implemented full submission logic that interacts with the `/api/leads` endpoint.
+  - Supported standard form navigation (Tab, Enter).
+- **Error Handling & Accessibility:**
+  - Implemented client-side validation for required fields to provide immediate feedback.
+  - On API error (422), displayed the specific error messages using the required IDs (e.g., `lead-name-error`).
+  - Applied `aria-invalid="true"` and `aria-describedby` to erroneous fields for accessibility.
+  - Automatically moved focus to the first field containing an error after a failed submission.
+- **Success State:** Replaced the form with a `lead-success` element upon successful submission.
+
+### Verification:
+- Ran `npm run build`: The application builds successfully without errors.
+- Ran `npm test`: All existing tests passed.

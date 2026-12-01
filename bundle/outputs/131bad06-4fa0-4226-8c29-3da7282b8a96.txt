@@ -1,0 +1,1 @@
+The web test failures are a pre-existing environment issue (Node 26's experimental global `localStorage`). Let me verify:

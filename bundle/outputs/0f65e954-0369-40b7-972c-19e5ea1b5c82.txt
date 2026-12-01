@@ -1,0 +1,5 @@
+
+I'll make a minimal, straightforward matching using the most commonly identifiable fragment from the file content. For finding 6 (Toast), I'll use a clean, simple text fragment that clearly identifies the change.
+
+Let me try with extremely minimal fragments - just the key line without excessive escaping complexity:
+

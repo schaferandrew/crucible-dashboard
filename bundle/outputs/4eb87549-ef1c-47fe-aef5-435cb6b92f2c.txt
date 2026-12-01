@@ -1,0 +1,80 @@
+**1.**  
+Principal \(P = \$5{,}000\).  
+Annual rate \(r = 4\% = 0.04\).  
+Compounded monthly, so \(n = 12\) times per year.  
+Time \(t = 3\) years.  
+
+Future value:  
+\[
+A = P(1+r)^n = 5000\,(1+0.04)^{12}
+\]
+\[
+(1.04)^{12} \approx 1.480244
+\]
+\[
+A \approx 5000 \times 1.480244 = 7401.22
+\]
+
+**Answer:** 7401.22  
+
+---
+
+**2.**  
+Flooring area: \(1850\ \text{sq ft}\).  
+Box size: \(23.5\ \text{sq ft}\).  
+Waste allowance: 10 % → extra area \(0.10 \times 1850 = 185\ \text{sq ft}\).
+
+Total area needed:  
+\[
+1850 + 185 = 2035\ \text{sq ft}
+\]
+
+Number of boxes required:  
+\[
+\frac{2035}{23.5} \approx 86.57
+\]
+
+Since you cannot buy a fraction of a box, round up to the next whole box.
+
+**Answer:** 87  
+
+---
+
+**3.**  
+Road length: \(412\) miles.  
+Car fuel efficiency: \(34\) miles per gallon → gallons needed:  
+\[
+\frac{412}{34} = 12.147\ \text{gallons}
+\]
+
+Gas price: \$3.89 per gallon → cost:  
+\[
+12.147 \times 3.89 \approx 47.27
+\]
+
+**Answer:** 47.27  
+
+---
+
+**4.**  
+Pre‑tax dinner: \$172.00.  
+Tip: 18 % of pre‑tax amount:  
+\[
+0.18 \times 172 = 31.04
+\]
+Total with tip: \(172 + 31.04 = 203.04\).
+
+Split among four people:  
+\[
+\frac{203.04}{4} = 50.76
+\]
+
+**Answer:** 50.76  
+
+---
+
+**ANSWERS**  
+1. 7401.22  
+2. 87  
+3. 47.27  
+4. 50.76

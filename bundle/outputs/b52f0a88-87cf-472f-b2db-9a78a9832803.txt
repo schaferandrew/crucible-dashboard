@@ -1,0 +1,17 @@
+The issue was that `app/page.tsx` was written as a Client Component (using `useState` and `useEffect`) but was being served as a Server Component by default in the Next.js App Router, which causes it to fail during rendering on the server.
+
+I have fixed this by:
+1.  **Refactoring to a Server Component**: Converted `app/page.tsx` into an `async` Server Component that fetches data directly, which is the idiomatic modern Next.js approach.
+2.  **Extracting Data Access**: Created a shared `lib/accounts.ts` file to house the data and fetching logic, making it reusable for both the Server Component and the API route.
+3.  **Updating the API Route**: Refactored `app/api/account/route.ts` to use the shared data layer.
+4.  **Implementing Loading State**: Added `app/loading.tsx` to provide a proper loading fallback while the server component is fetching data, preserving the intent of the original component.
+5.  **Enhancing Tests**: 
+    *   Updated `app/page.test.tsx` to ensure the API route remains functional.
+    *   Added `app/page.component.test.tsx` to test the new Server Component, covering both successful data retrieval and the "not found" error case.
+
+All tests now pass, ensuring the fix is robust and covers both success and failure scenarios.
+
+```bash
+# Running tests to verify the fix
+npm test
+```

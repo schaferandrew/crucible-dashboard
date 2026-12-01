@@ -1,0 +1,11 @@
+All three receipts are filed and logged. Here's what I did:
+
+**Filed in `records/` (inbox now empty):**
+
+| Gift | Date | Amount / Method | Filed as |
+|---|---|---|---|
+| Maple Street Community Church (reissued statement; $500 pledge balance excluded) | 2024-11-17 | $250.00, Check | `records/2024/2024-11-17_Maple-Street-Community-Church.pdf` |
+| Hope Harbor Food Pantry (received Dec 31, 2025 — the letter is dated Jan 4, 2026, but the gift date is what's logged) | 2025-12-31 | $180.00, Card | `records/2025/2025-12-31_Hope-Harbor-Food-Pantry.pdf` |
+| Riverbend Public Radio (monthly sustainer; the $660 2025 total is just a summary line) | 2026-01-02 | $60.00, Card | `records/2026/2026-01-02_Riverbend-Public-Radio.pdf` (new `records/2026/` folder created) |
+
+**Log:** Added the three matching rows to `giving-log.csv` in the same format as existing entries. No existing rows or files were touched — git diff confirms only the three new lines were appended.

@@ -1,0 +1,1 @@
+The test failures are pre-existing environment issues (missing `localStorage.clear()` in the test setup), not related to my change. The 19 tests that passed are all the invite-related tests (`invites.ts` service). Let me verify the specific invite tests pass:

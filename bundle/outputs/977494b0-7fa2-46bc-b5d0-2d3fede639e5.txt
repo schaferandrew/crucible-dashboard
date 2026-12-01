@@ -1,0 +1,8 @@
+Reasoning: The earliest event is the printing of the Gutenberg Bible (1440). Next comes the signing of Magna Carta (1215). Then the start of the French Revolution (1789). After that is the fall of the Berlin Wall (1989). Finally, the first Moon landing occurred in 1969.
+
+ORDER:
+1. The printing of the Gutenberg Bible — 1440
+2. The signing of Magna Carta — 1215
+3. The start of the French Revolution — 1789
+4. The fall of the Berlin Wall — 1989
+5. The first Moon landing — 1969

@@ -1,0 +1,50 @@
+1. Count multiples of 3 or 7, excluding multiples of 21:
+\[
+\left\lfloor \frac{10000}{3}\right\rfloor+\left\lfloor \frac{10000}{7}\right\rfloor-2\left\lfloor \frac{10000}{21}\right\rfloor
+=3333+1428-952=3809.
+\]
+
+2. Since \(7^4=2401\equiv 1\pmod{100}\), the powers of 7 modulo 100 have period 4.  
+\(2026\equiv 2\pmod{4}\), so
+\[
+7^{2026}\equiv 7^2=49\pmod{100}.
+\]
+
+3. Let \(f(n)\) be the number of tilings of a \(2\times n\) board. A width-1 block can only be one vertical domino, and a width-2 block can be either a \(2\times 2\) square or two horizontal dominoes. Thus
+\[
+f(n)=f(n-1)+2f(n-2),\qquad f(0)=1,\ f(1)=1.
+\]
+Computing up to \(n=12\):
+\[
+f_{12}=2731.
+\]
+
+4. The largest die is exactly 4 iff all dice are at most 4 and at least one die is 4:
+\[
+4^3-3^3=64-27=37.
+\]
+There are \(6^3=216\) total outcomes, so the probability is
+\[
+\frac{37}{216}.
+\]
+
+5. There are \(14^2=196\) equally likely ordered child-gender/day pairs.  
+The condition “at least one boy born on Tuesday” excludes cases where neither child is a boy born on Tuesday: \(13^2=169\). So the denominator is
+\[
+196-169=27.
+\]
+For both children to be boys, there are \(7^2=49\) possibilities; excluding those where neither boy was born on Tuesday gives
+\[
+49-6^2=13.
+\]
+Thus the probability is
+\[
+\frac{13}{27}.
+\]
+
+ANSWERS
+1. 3809
+2. 49
+3. 2731
+4. 37/216
+5. 13/27

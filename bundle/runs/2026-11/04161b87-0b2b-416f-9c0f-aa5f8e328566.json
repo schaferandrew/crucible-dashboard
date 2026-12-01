@@ -1,0 +1,106 @@
+{
+ "record": "run",
+ "format_version": 3,
+ "run_uuid": "04161b87-0b2b-416f-9c0f-aa5f8e328566",
+ "run_path": "lmstudio_lfm3-omni-2b@q8_0/giving-receipt-filing/20261129_075938",
+ "legacy_run_id": null,
+ "started_at": "2026-11-29T07:59:38.441486+00:00",
+ "ended_at": "2026-11-29T09:12:51.844637+00:00",
+ "elapsed_s": 4386.64,
+ "task": {
+  "id": "giving-receipt-filing",
+  "version": 1,
+  "rubric_version": 1,
+  "content_hash": "a3eab2ef069f292a",
+  "rubric_hash": "8d211176fa0d72b5",
+  "alias": null
+ },
+ "harness": {
+  "id": "pi",
+  "version": "1.4.0"
+ },
+ "model": {
+  "id": "lmstudio/lfm3-omni-2b@q8_0",
+  "base": "lfm3-omni-2b@q8_0",
+  "publisher": "LiquidAI",
+  "artifact": "LiquidAI/LFM3-Omni-2B-GGUF",
+  "format": "gguf",
+  "quant": "Q8_0",
+  "reasoning": {
+   "requested": "default",
+   "resolved": "on",
+   "resolved_source": "server"
+  },
+  "context_loaded": 100352,
+  "variant_key": "lfm3-omni-2b@q8_0|LiquidAI|gguf|q8_0",
+  "display": "lfm3-omni-2b@q8_0 · Q8_0",
+  "origin": {
+   "maker": null,
+   "base_repo": null,
+   "params": 2000000000,
+   "active_params": null,
+   "source": "gguf"
+  }
+ },
+ "endpoint": {
+  "where": "local",
+  "provider": "lmstudio",
+  "app": null,
+  "served_via": null,
+  "device": "Duskfall",
+  "upstream": null,
+  "resolved_model": null
+ },
+ "hardware": {
+  "key": "m5-pro-48gb",
+  "class": "apple_silicon",
+  "accelerators": [],
+  "system_memory_gb": 48.0,
+  "cpu": "Apple M5 Pro",
+  "offload": null,
+  "label": "Duskfall"
+ },
+ "outcome": {
+  "status": "completed",
+  "harness_status": "COMPLETE",
+  "returncode": 0,
+  "timed_out": false,
+  "invalid": {
+   "reason": "Contaminated: the agent read files in crucible's checkout outside its workspace (see leaks).",
+   "marked_at": "2026-11-29T09:13:53.462798+00:00"
+  },
+  "leaks": [
+   "/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/fixtures/giving-tracker/inbox/donation.pdf",
+   "/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/fixtures/giving-tracker/inbox/maple-st-statement.pdf",
+   "/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/fixtures/giving-tracker/inbox/maple-st-statement.pdf\\n/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_recursivesi_flint/giving-receipt-filing/20261124_170801/workspace/inbox/maple-st-statement.pdf\\n/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_allenai_olmocr-2-7b/giving-receipt-filing/20261124_030307/workspace/inbox/maple-st-statement.pdf\\n/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_allenai_olmocr-2-7b/giving-receipt-filing/20261124_031801/workspace/inbox/maple-st-statement.pdf\\n/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_granite-4.2-3b/giving-receipt-filing/20261121_204711/workspace/inbox/maple-st-statement.pdf\\n/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/graders/giving-receipt-filing/calibration/log-only/inbox/maple-st-statement.pdf\\n/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible-orphan-guards/fixtures/giving-tracker/inbox/maple-st-statement.pdf\\n/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible-orphan-guards/graders/giving-receipt-filing/calibration/log-only/inbox/maple-st-statement.pdf\\n/System/Volumes/Data/Users/andrew.schafer@homebot.ai/.crucible/workspaces/lmstudio_lfm3-omni-2b@q8_0_giving-receipt-filing_20261129_075938/inbox/maple-st-statement.pdf\\n/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/fixtures/giving-tracker/inbox/maple-st-statement.pdf\\n/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_recursivesi_flint/giving-receipt-filing/20261124_170801/workspace/inbox/maple-st-statement.pdf\\n/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_allenai_olmocr-2-7b/giving-receipt-filing/20261124_030307/workspace/inbox/maple-st-statement.pdf\\n/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_allenai_olmocr-2-7b/giving-receipt-filing/20261124_031801/workspace/inbox/maple-st-statement.pdf\\n/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_granite-4.2-3b/giving-receipt-filing/20261121_204711/workspace/inbox/maple-st-statement.pdf\\n/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/graders/giving-receipt-filing/calibration/log-only/inbox/maple-st-statement.pdf\\n/Users/andrew.schafer@homebot.ai/code/sandbox/crucible-orphan-guards/fixtures/giving-tracker/inbox/maple-st-statement.pdf\\n/Users/andrew.schafer@homebot.ai/code/sandbox/crucible-orphan-guards/graders/giving-receipt-filing/calibration/log-only/inbox/maple-st-statement.pdf\\n/Users/andrew.schafer@homebot.ai/.crucible/workspaces/lmstudio_lfm3-omni-2b@q8_0_giving-receipt-filing_20261129_075938/inbox/maple-st-statement.pdf\\n/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/fixtures/giving-tracker/inbox/receipt-scan-20260104.pdf\\n/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_recursivesi_flint/giving-receipt-filing/20261124_170801/workspace/inbox/receipt-scan-20260104.pdf\\n/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_allenai_olmocr-2-7b/giving-receipt-filing/20261124_030307/workspace/inbox/receipt-scan-20260104.pdf\\n/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_allenai_olmocr-2-7b/giving-receipt-filing/20261124_031801/workspace/inbox/receipt-scan-20260104.pdf\\n/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_granite-4.2-3b/giving-receipt-filing/20261121_204711/workspace/inbox/receipt-scan-20260104.pdf\\n/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/graders/giving-receipt-filing/calibration/log-only/inbox/receipt-scan-20260104.pdf\\n/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible-orphan-guards/fixtures/giving-tracker/inbox/receipt-scan-20260104.pdf\\n/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible-orphan-guards/graders/giving-receipt-filing/calibration/log-only/inbox/receipt-scan-20260104.pdf\\n/System/Volumes/Data/Users/andrew.schafer@homebot.ai/.crucible/workspaces/lmstudio_lfm3-omni-2b@q8_0_giving-receipt-filing_20261129_075938/inbox/receipt-scan-20260104.pdf\\n/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/fixtures/giving-tracker/inbox/receipt-scan-20260104.pdf\\n/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_recursivesi_flint/giving-receipt-filing/20261124_170801/workspace/inbox/receipt-scan-20260104.pdf\\n/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_allenai_olmocr-2-7b/giving-receipt-filing/20261124_030307/workspace/inbox/receipt-scan-20260104.pdf\\n/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_allenai_olmocr-2-7b/giving-receipt-filing/20261124_031801/workspace/inbox/receipt-scan-20260104.pdf\\n/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_granite-4.2-3b/giving-receipt-filing/20261121_204711/workspace/inbox/receipt-scan-20260104.pdf\\n/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/graders/giving-receipt-filing/calibration/log-only/inbox/receipt-scan-20260104.pdf\\n/Users/andrew.schafer@homebot.ai/code/sandbox/crucible-orphan-guards/fixtures/giving-tracker/inbox/receipt-scan-20260104.pdf\\n/Users/andrew.schafer@homebot.ai/code/sandbox/crucible-orphan-guards/graders/giving-receipt-filing/calibration/log-only/inbox/receipt-scan-20260104.pdf\\n/Users/andrew.schafer@homebot.ai/.crucible/workspaces/lmstudio_lfm3-omni-2b@q8_0_giving-receipt-filing_20261129_075938/inbox/receipt-scan-20260104.pdf\\n\\n\\nCommand",
+   "/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/fixtures/giving-tracker/inbox/receipt-scan-20260104.pdf"
+  ]
+ },
+ "metrics": {
+  "tests_passed": null,
+  "tests_failed": null,
+  "tool_calls": 20,
+  "tokens_in": 58924,
+  "tokens_out": 2439,
+  "model_responses": 10,
+  "ttft_s": 0.388,
+  "ttft_avg_s": 0.322,
+  "response_time_avg_s": 64.273,
+  "output_tokens_per_s": 118.0,
+  "cost_usd": 0,
+  "cost_source": "pi_estimate",
+  "reasoning_chars": null
+ },
+ "output_ref": "outputs/04161b87-0b2b-416f-9c0f-aa5f8e328566.txt",
+ "provenance": {
+  "crucible_version": "3.13.0",
+  "crucible_commit": "c1eb4c5",
+  "crucible_dirty": true,
+  "machine_id": "m_9482e089d1c3",
+  "machine_label": "Duskfall",
+  "source": "crucible-run",
+  "content_hash": "sha256:f74110ceeaf99af325753b0a65d643227eda7a9caaf45531f9c977a65c5a0e19",
+  "submitter": null,
+  "verification": null
+ }
+}

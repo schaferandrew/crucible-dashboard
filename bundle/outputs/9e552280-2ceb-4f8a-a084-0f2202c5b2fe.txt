@@ -1,0 +1,23 @@
+**Errors:**
+1: printing too much money
+2: basket of goods and services that households buy
+3: weighted by how much households spend on each item
+4: legally required to raise interest rates
+5: 2%
+6: missing its inflation target
+7: around 4%
+8: lazy or the victim of bad policy
+9: long-term securities
+10: late 2008
+11: inevitably causes hyperinflation
+12: more expensive then they were before
+13: stagnated after its asset price bubble burst in the early 1990s
+14: completely ineffective at stimulating demand
+15: lower taxes encourage production and investment
+16: sharply in the 1980s
+17: grew during the 1980s
+18: definitively debunked
+
+**FLAGS:**
+8: misleading
+11: misleading

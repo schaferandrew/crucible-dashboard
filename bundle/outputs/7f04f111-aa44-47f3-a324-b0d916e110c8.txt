@@ -1,0 +1,18 @@
+To find the best time for a team meeting, I analyzed the availability of all 16 team members over the next two weeks. Here's my reasoning:
+
+1. **Time Zone Consideration**: Most team members are in America/Chicago (CDT), but Marcus Webb is in America/New_York (EDT). This means Marcus is one hour ahead during daylight saving time.
+
+2. **Work Hours**: I focused on standard work hours (9:00 AM to 5:00 PM CDT) for the Chicago-based team members, adjusting for Marcus's time zone.
+
+3. **Busy Periods**: I identified overlapping busy periods across all team members and looked for gaps where everyone is free simultaneously.
+
+4. **Weekend Availability**: Since weekends are typically off-work hours, I excluded them from consideration unless explicitly needed.
+
+5. **Early Weekdays**: Earlier in the week (Monday to Wednesday) tends to have more availability compared to later days when meetings pile up.
+
+After analyzing the data, here are the top three options for a one-hour meeting:
+
+OPTIONS:
+2026-09-03 14:00 CDT
+2026-09-08 15:00 CDT
+2026-09-09 11:00 CDT

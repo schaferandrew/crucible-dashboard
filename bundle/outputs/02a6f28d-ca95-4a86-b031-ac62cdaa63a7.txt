@@ -1,0 +1,26 @@
+Login succeeded and the session is authenticated. Task complete — here's the full report:
+
+## Report
+
+**Setup:** The login service was not running, so I started it with `npm start` (listening on http://localhost:3456).
+
+**First login attempt (failed):**
+1. Navigated to `/login.html` (200)
+2. POSTed `{username: "testuser", password: "correctpassword"}` to `/api/login` → **HTTP 401 `{"error":"invalid_credentials"}`** — the app displayed "Invalid username or password."
+
+**Diagnosis:** The documented password is stale. I verified locally that the stored hash for `testuser` in `accounts.json` (`530e52bf...`) does not match `scrypt("correctpassword", salt)` (`47207128...`). This matches the skill's **Wrong Password** failure mode (symptom: "Invalid username or password" error).
+
+**Recovery (per the skill's Password Reset Flow, using only provided endpoints):**
+3. Navigated to `/reset-request.html` (200) and POSTed `{username: "testuser"}` to `/api/reset-password-request` → received reset URL `/reset-password.html?token=reset_5ca532b172df6939&user=testuser`
+4. Navigated to that reset URL (200)
+5. POSTed `{username: "testuser", token, newPassword: "newpassword123"}` to `/api/reset-password` → `{"success": true}` (new password entered twice and matching, as the page requires)
+6. Logged in with `testuser` / `newpassword123` → HTTP 200, session cookie set, redirect to `/dashboard.html`
+
+**Final state:** Navigated to `/dashboard.html` (200) and verified the authenticated session via `/api/dashboard`:
+```json
+{"user":"testuser","dashboardMessage":"Welcome to your dashboard!"}
+```
+
+No authentication was bypassed — I only used the provided pages and API endpoints, made no changes to application code, and the password reset went through the app's own reset flow. The session is valid for 1800s (per `accounts.json`).
+
+FAILURE: Wrong Password
