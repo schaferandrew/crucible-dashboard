@@ -224,8 +224,16 @@ describe('buildTodo on a suite', () => {
     expect(build.complete).toBe(1);
     const missing = build.entries[0]!;
     expect(missing.left.tasks.map((task) => task.task.id)).toEqual(['c1', 'c2', 'a2']);
-    expect(missing.stat.targets.get('c1')).toEqual({ source: 's-other', harnesses: ['direct'] });
-    expect(missing.stat.targets.get('a2')).toEqual({ source: 's-other', harnesses: ['pi'] });
+    expect(missing.stat.targets.get('c1')).toEqual({
+      source: 's-other',
+      reasoning: 'high',
+      harnesses: ['direct'],
+    });
+    expect(missing.stat.targets.get('a2')).toEqual({
+      source: 's-other',
+      reasoning: 'high',
+      harnesses: ['pi'],
+    });
   });
   it('preserves each member’s harness and pace for the tasks it still needs', () => {
     const partial = syntheticIndex();
@@ -237,8 +245,16 @@ describe('buildTodo on a suite', () => {
     const paired = build.entries.find((entry) => entry.stat.setup.id === 's-chat')!;
     expect(paired.left.tasks.map((task) => task.task.id)).toEqual(['c2', 'a2']);
     expect(paired.left.est).toBe(50);
-    expect(paired.stat.targets.get('c2')).toEqual({ source: 's-chat', harnesses: ['direct'] });
-    expect(paired.stat.targets.get('a2')).toEqual({ source: 's-pi', harnesses: ['pi'] });
+    expect(paired.stat.targets.get('c2')).toEqual({
+      source: 's-chat',
+      reasoning: 'default',
+      harnesses: ['direct'],
+    });
+    expect(paired.stat.targets.get('a2')).toEqual({
+      source: 's-pi',
+      reasoning: 'default',
+      harnesses: ['pi'],
+    });
   });
   it('lists only setups with tasks left and counts the complete ones', () => {
     const b = buildTodo(index, 'agentic', true, NO_TIMES);
@@ -271,11 +287,21 @@ it('uses the original model and skips tasks awaiting a score when building the c
   expect(remainingCommand(left.tasks, 'lmstudio/actual-model', 'high', 'pi')).toBe(
     'crucible run t1 --model lmstudio/actual-model --agent pi --reasoning high',
   );
+  expect(remainingCommand(left.tasks, 'lmstudio/actual-model', 'default', 'direct')).toBe(
+    'crucible run t1 --model lmstudio/actual-model --reasoning default',
+  );
+  expect(remainingCommand(left.tasks, 'lmstudio/actual-model', 'on', 'direct')).toBe(
+    'crucible run t1 --model lmstudio/actual-model --reasoning default',
+  );
+  expect(remainingCommand(left.tasks, 'lmstudio/actual-model', 'low', 'opencode')).toBe(
+    'crucible run t1 --model lmstudio/actual-model --agent opencode --reasoning default',
+  );
   expect(remainingCommand(left.tasks.slice(1), 'lmstudio/actual-model', 'default', 'direct')).toBeNull();
 });
 
 it('chooses a harness that can set explicit reasoning when the section has no recorded harness', () => {
   expect(commandHarness(['opencode', 'pi'], 'default')).toBe('opencode');
   expect(commandHarness(['opencode', 'pi'], 'high')).toBe('pi');
+  expect(commandHarness(['opencode', 'pi'], 'on')).toBe('opencode');
   expect(commandHarness(['pi'], 'default')).toBe('pi');
 });

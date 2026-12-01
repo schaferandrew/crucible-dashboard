@@ -54,13 +54,15 @@
           const uuid = links.runs.find(([index]) => index === setupIndex)?.[2];
           if (!uuid) return null;
           const run = await loadRun(fetch, uuid);
-          const summary = run.summary as
-            { model?: { id?: unknown; reasoning?: { requested?: unknown } } } | undefined;
+          const summary = run.summary as { model?: { id?: unknown } } | undefined;
           const model = summary?.model?.id;
           if (typeof model !== 'string' || !model) return null;
-          const requested = summary?.model?.reasoning?.requested;
-          const reasoning = typeof requested === 'string' ? requested : '';
-          return remainingCommand(group, model, reasoning, commandHarness(target.harnesses, reasoning));
+          return remainingCommand(
+            group,
+            model,
+            target.reasoning,
+            commandHarness(target.harnesses, target.reasoning),
+          );
         }),
       );
       command = commands.filter(Boolean).join('\n') || null;
