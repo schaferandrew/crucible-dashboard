@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1450" height="490" viewBox="0 0 1450 490">
+<rect width="1450" height="490" fill="#16141b"/>
+<path d="M28 36H1422" stroke="#322e3d"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<g fill="#ece9f2" font-size="22">
+<text x="48" y="91">thinkingmachines /</text>
+<text x="48" y="124" fill="#7db2f5" text-decoration="underline">thinkingmachines/inkling-2-mini</text>
+<text x="350" y="91" font-weight="bold">43/44</text>
+<text x="575" y="91">1</text>
+<text x="660" y="91">≈ 10m 17s</text>
+<text x="845" y="91" font-weight="bold">33.6</text>
+<text x="1060" y="91" fill="#7db2f5" text-decoration="underline">An hour for a team of 16</text>
+</g>
+<g fill="#b0aac0" font-size="17">
+<text x="48" y="158">local · thinkingmachines</text>
+<text x="48" y="182">q4_k_m · Apple M5 Pro, 48 GB</text>
+<text x="48" y="206">direct + pi</text>
+<text x="845" y="126">43/44 tasks</text>
+</g>
+<rect x="350" y="105" width="110" height="9" rx="4" fill="#322e3d"/>
+<rect x="350" y="105" width="107" height="9" rx="4" fill="#5aa2f2"/>
+<rect x="845" y="66" width="120" height="9" rx="4" fill="#322e3d"/>
+<rect x="845" y="66" width="86" height="9" rx="4" fill="#5aa2f2"/>
+<rect x="35" y="252" width="1380" height="204" rx="11" fill="#231f2b" stroke="#4a4458" stroke-width="2"/>
+<path d="M46 252H1404Q1415 252 1415 263V310H35V263Q35 252 46 252" fill="#2a2633"/>
+<path d="M35 310H1415" stroke="#4a4458"/>
+<g font-size="21" fill="#ece9f2">
+<text x="60" y="292" font-family="monospace">❯_</text>
+<text x="110" y="292" font-weight="bold">Crucible script</text>
+</g>
+<rect x="291" y="266" width="67" height="32" rx="16" fill="#393443"/>
+<text x="306" y="288" fill="#b0aac0" font-size="18">Shell</text>
+<g fill="none" stroke="#ece9f2" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+<rect x="1340" y="275" width="17" height="20" rx="2"/><path d="M1345 271H1352V279H1345Z"/>
+<path d="m1380 286 9-9 9 9"/>
+</g>
+<text x="57" y="352" font-size="18" fill="#b0aac0">Run this with the hardware and model configuration shown for this setup.</text>
+<rect x="56" y="371" width="1338" height="60" rx="9" fill="#2a2633" stroke="#4a4458"/>
+<text x="75" y="406" font-size="19" fill="#ece9f2" font-family="monospace">crucible run calendar-team-of-16 --model lmstudio/thinkingmachines/inkling-2-mini --agent pi</text>
+</g>
+</svg>

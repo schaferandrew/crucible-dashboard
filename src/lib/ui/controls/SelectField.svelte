@@ -41,6 +41,8 @@
 
 <style>
   .field {
+    min-width: 0;
+    width: 100%;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 0.2rem;
@@ -52,6 +54,7 @@
     color: var(--muted);
   }
   .control {
+    min-width: 0;
     position: relative;
   }
   .icon {
@@ -65,6 +68,8 @@
     pointer-events: none;
   }
   select {
+    box-sizing: border-box;
+    max-width: 100%;
     min-height: var(--field-control-height, 2.5rem);
     width: 100%;
     border: 1px solid var(--border-strong);
