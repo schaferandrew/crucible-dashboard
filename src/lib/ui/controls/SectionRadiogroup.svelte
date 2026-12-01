@@ -57,7 +57,6 @@
 
 <style>
   .field {
-    min-width: 0;
     display: grid;
     gap: 0.2rem;
   }
@@ -68,8 +67,6 @@
     color: var(--muted);
   }
   .seg {
-    box-sizing: border-box;
-    max-width: 100%;
     display: inline-flex;
     flex-wrap: wrap;
     justify-self: var(--segment-justify, start);

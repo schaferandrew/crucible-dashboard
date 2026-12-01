@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { onMount } from 'svelte';
   import type { SuiteId } from '$lib/core/types';
   import { loadCellRuns, loadRun } from '$lib/data';
   import type { RunTarget } from './build';
@@ -9,10 +10,12 @@
     suite,
     targets,
     tasks,
+    disclosure = true,
   }: {
     suite: SuiteId;
     targets: ReadonlyMap<string, RunTarget>;
     tasks: readonly LeftTask[];
+    disclosure?: boolean;
   } = $props();
 
   let command = $state<string | null>(null);
@@ -24,6 +27,10 @@
     if (!copyFeedback?.copied) return;
     const timeout = window.setTimeout(() => (copyFeedback = null), 3000);
     return () => window.clearTimeout(timeout);
+  });
+
+  onMount(() => {
+    if (!disclosure) void loadCommand();
   });
 
   async function loadCommand() {
@@ -78,171 +85,119 @@
   }
 </script>
 
-<details class="script-panel" ontoggle={(event) => event.currentTarget.open && loadCommand()}>
-  <summary>
-    <span class="heading">
-      <svg
-        width="18"
-        height="18"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.8"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        aria-hidden="true"
-      >
-        <path d="m4 7 5 5-5 5M12 17h8" />
-      </svg>
-      <strong>Crucible script</strong>
-      <span class="language">Shell</span>
-    </span>
-    <svg
-      class="chevron"
-      width="18"
-      height="18"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="2"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-      aria-hidden="true"
-    >
-      <path d="m6 9 6 6 6-6" />
-    </svg>
-  </summary>
+{#snippet script()}
   {#if command}
-    <button class="copy" type="button" aria-label="Copy script" title="Copy script" onclick={copy}>
-      {#if copyFeedback?.copied}
-        <span class="copied">Copied</span>
-      {:else}
-        <svg
-          width="20"
-          height="20"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.75"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <rect x="8" y="3" width="8" height="4" rx="1" />
-          <path d="M16 5h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2" />
-        </svg>
-      {/if}
-    </button>
-  {/if}
-  <div class="body">
-    {#if command}
-      <p class="muted">Run this with the hardware and model configuration shown for this setup.</p>
-      {#if error}<p role="status">{error}</p>{/if}
+    <p class="muted">Run this with the hardware and model configuration shown for this setup.</p>
+    {#if error}<p role="status">{error}</p>{/if}
+    <div class="script">
+      <div class="toolbar">
+        <span class="language">Shell</span>
+        <span class="confirmation" role="status">
+          {#if copyFeedback?.copied}<span>Copied</span>{/if}
+        </span>
+        <button type="button" aria-label="Copy script" title="Copy script" onclick={copy}>
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+            focusable="false"
+          >
+            {#if copyFeedback?.copied}
+              <path d="m5 12 4 4L19 6" />
+            {:else}
+              <rect x="8" y="3" width="8" height="4" rx="1" />
+              <path d="M16 5h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2" />
+            {/if}
+          </svg>
+        </button>
+      </div>
       <pre><code>{command}</code></pre>
+    </div>
+    <div role="status">
       {#if copyFeedback && !copyFeedback.copied}
-        <p class="copy-error" role="status">Clipboard unavailable. Select and copy the command manually.</p>
+        <p class="copy-error">Clipboard unavailable. Select and copy the command manually.</p>
       {/if}
-    {:else if error}
-      <p role="status">{error}</p>
-    {:else if loading}
-      <p role="status">Loading script…</p>
-    {/if}
-  </div>
-</details>
+    </div>
+  {:else if error}
+    <p role="status">{error}</p>
+  {:else if loading}
+    <p role="status">Loading script…</p>
+  {/if}
+{/snippet}
+
+{#if disclosure}
+  <details ontoggle={(event) => event.currentTarget.open && loadCommand()}>
+    <summary>Show Crucible script</summary>
+    {@render script()}
+  </details>
+{:else}
+  {@render script()}
+{/if}
 
 <style>
-  .script-panel {
-    position: relative;
+  details {
+    margin-top: var(--space-2);
+    font-size: var(--text-sm);
+  }
+  summary {
+    cursor: pointer;
+  }
+  .script {
     margin-top: var(--space-2);
     border: 1px solid var(--border-strong);
     border-radius: var(--radius-lg);
     background: var(--surface-2);
-    font-size: var(--text-sm);
-    overflow: hidden;
+    font-weight: 400;
   }
-  summary {
+  .toolbar {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: var(--space-3);
-    min-height: 3rem;
-    padding: var(--space-2) var(--space-3);
+    gap: var(--space-1);
+    padding: var(--space-1) var(--space-1) var(--space-1) var(--space-3);
+    border-bottom: 1px solid var(--border);
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
     background: var(--tray);
-    cursor: pointer;
-    list-style: none;
-  }
-  summary::-webkit-details-marker {
-    display: none;
-  }
-  summary:focus-visible {
-    outline: 2px solid var(--focus);
-    outline-offset: -2px;
-  }
-  .heading {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: var(--space-2);
-    min-width: 0;
-  }
-  .heading strong {
-    font-size: var(--text-md);
   }
   .language {
-    padding: 0.15rem 0.55rem;
-    border-radius: var(--radius-pill);
-    background: var(--surface);
+    margin-inline-end: auto;
     color: var(--muted);
     font-size: var(--text-xs);
     font-weight: 600;
   }
-  .chevron {
-    flex: none;
-    margin-inline-start: auto;
-  }
-  details[open] .chevron {
-    transform: rotate(180deg);
-  }
-  details[open] summary {
-    padding-inline-end: 4.5rem;
-    border-bottom: 1px solid var(--border);
-  }
-  .copy {
-    position: absolute;
-    top: 0.25rem;
-    right: 2.8rem;
-    display: grid;
-    place-items: center;
-    height: 2.5rem;
-    min-width: 2.5rem;
-    padding: 0 var(--space-1);
-    border: 0;
-    border-radius: var(--radius);
-    background: transparent;
-    color: var(--fg);
-    cursor: pointer;
-  }
-  .copy:hover,
-  .copy:focus-visible {
-    background: var(--surface);
-  }
-  .copied {
+  .confirmation span {
+    display: block;
+    padding: var(--space-1) var(--space-2);
+    border-radius: var(--radius-pill);
+    background: var(--good-soft);
     color: var(--good);
     font-size: var(--text-xs);
     font-weight: 600;
   }
-  .body {
-    padding: var(--space-3);
+  button {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius);
+    background: transparent;
+    color: var(--fg);
   }
-  .body p {
-    margin: 0 0 var(--space-2);
+  button:hover,
+  button:focus-visible {
+    background: var(--surface);
   }
   pre {
     margin: 0;
     padding: var(--space-3);
-    border: 1px solid var(--border-strong);
-    border-radius: var(--radius);
-    background: var(--tray);
     color: var(--fg);
     font: var(--text-sm) / var(--leading) var(--mono);
     white-space: pre-wrap;
@@ -252,7 +207,7 @@
     font: inherit;
   }
   .copy-error {
-    margin-top: var(--space-2) !important;
+    margin: var(--space-2) 0 0;
     color: var(--bad);
   }
 </style>
