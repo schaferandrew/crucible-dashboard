@@ -1,7 +1,13 @@
 name: Results submission
-run-name: 'Results submission #${{ github.event.issue.number }}'
+run-name: 'Results submission #${{ github.event.issue.number || inputs.issue_number }}'
 
 on:
+  workflow_dispatch:
+    inputs:
+      issue_number:
+        description: Closed repository-owner submission to backfill
+        required: true
+        type: number
   issues:
     types: [opened, edited, reopened, labeled]
 
@@ -11,14 +17,15 @@ permissions:
   issues: write
 
 concurrency:
-  group: results-submission-${{ github.event.issue.number }}
+  group: results-submission-${{ github.event.issue.number || inputs.issue_number }}
   cancel-in-progress: false
 
 jobs:
   review:
     if: >-
-      contains(github.event.issue.labels.*.name, 'community-results') &&
-      (github.event.action != 'labeled' || github.event.label.name == 'community-results')
+      github.event_name == 'workflow_dispatch' ||
+      (contains(github.event.issue.labels.*.name, 'community-results') &&
+      (github.event.action != 'labeled' || github.event.label.name == 'community-results'))
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -56,6 +63,12 @@ jobs:
       - name: Import results and open review PR
         env:
           GH_TOKEN: ${{ steps.bot.outputs.token || github.token }}
-          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ISSUE_NUMBER: ${{ github.event.issue.number || inputs.issue_number }}
+          EVENT_NAME: ${{ github.event_name }}
           DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
-        run: uv run --project .ci/crucible python scripts/submission_bot.py "$ISSUE_NUMBER"
+        run: |
+          args=("$ISSUE_NUMBER")
+          if [[ "$EVENT_NAME" == workflow_dispatch ]]; then
+            args+=(--backfill)
+          fi
+          uv run --project .ci/crucible python scripts/submission_bot.py "${args[@]}"

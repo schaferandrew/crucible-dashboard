@@ -28,10 +28,16 @@ The workflow needs authorization to push a branch, open a PR, and comment on the
   behavior for CI runs opened by `GITHUB_TOKEN` and run or approve any required checks before merging.
 
 The bot downloads attachments from GitHub, validates paths and record hashes, and reuses an existing
-PR when an issue event is retried. It only writes run records, outputs, eligible server-generated
-scores, and updates an existing manifest. Submitted scores never determine ranking. Text scores can
-be recomputed when the pinned task is compatible. Scores that need a workspace or session are
-unverified and are not written to the score directory. Hardware and performance are self-reported.
+PR when an issue event is retried. It only writes run records, outputs, eligible scores, and updates an existing manifest. The importer recomputes eligible text scores
+against the pinned tasks. For issues authored by the repository owner, it also includes submitted
+agentic score files in the review PR. Those scores depend on the workspace or session used by the
+submitter and should be reviewed before merging. For other contributors, agentic runs are imported
+without scores. Hardware and performance are self-reported.
+
+An owner can submit a ZIP again in a new issue to add missing scores to already-published runs.
+The run UUID, content hash, and submitter must match. The import preserves existing run and score
+files. For a closed issue, maintainers can run the Results submission workflow manually with
+the original issue number to open a score backfill PR.
 
 ## Model corrections
 

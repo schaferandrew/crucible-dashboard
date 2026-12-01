@@ -77,12 +77,18 @@ def model_review(unresolved: tuple[str, ...]) -> str:
             "the Crucible registry through a maintainer-reviewed change.")
 
 
-def process(repo: str, number: int, base: str, *, fetch=download) -> str | None:
+def process(repo: str, number: int, base: str, *, fetch=download, backfill=False) -> str | None:
     issue = json.loads(command("gh", "api", f"repos/{repo}/issues/{number}"))
     labels = {label["name"] for label in issue.get("labels", [])}
-    if issue["state"] != "open" or "pull_request" in issue or LABEL not in labels:
+    submitter = issue["user"]["login"]
+    owner_submission = submitter.casefold() == repo.split("/", 1)[0].casefold()
+    if backfill and (not owner_submission or issue["state"] != "closed"):
+        raise SubmissionError("Score backfills require a closed submission from the repository owner.")
+    if (not backfill and issue["state"] != "open") or "pull_request" in issue or LABEL not in labels:
         return None
     branch = f"community-results/issue-{number}"
+    if backfill:
+        branch += "-scores"
     previous = json.loads(command("gh", "pr", "list", "--repo", repo, "--head", branch,
                                   "--base", base, "--state", "all", "--limit", "1", "--json", "url,state"))
     if previous:
@@ -101,8 +107,11 @@ def process(repo: str, number: int, base: str, *, fetch=download) -> str | None:
             unresolved = tuple(match[1] for line in message.splitlines()
                                if (match := UNRESOLVED_LINE.fullmatch(line)))
         else:
-            result = import_zip(path, Path("bundle"), issue["user"]["login"])
-            if not result.added:
+            result = import_zip(path, Path("bundle"), submitter,
+                                accept_submitted_scores=owner_submission, backfill_only=backfill)
+            if not (result.added or result.scores_added):
+                if backfill:
+                    return "This ZIP has no eligible missing scores."
                 return "Already submitted. All runs in this ZIP are already published."
             command("git", "config", "user.name", "github-actions[bot]")
             command("git", "config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com")
@@ -113,10 +122,13 @@ def process(repo: str, number: int, base: str, *, fetch=download) -> str | None:
             command("git", "commit", "-m", f"Import community results from issue #{number}",
                     "-m", "\n".join(trailers))
             command("git", "push", "origin", f"HEAD:refs/heads/{branch}")
+        prefix = "Add scores from" if backfill else "Review"
+        issue_ref = f"Original submission #{number}" if backfill else f"Closes #{number}"
         url = command("gh", "pr", "create", "--repo", repo, "--base", base, "--head", branch,
-                      "--title", f"Review Crucible results from issue #{number}",
-                      "--body", f"Closes #{number}\n\nReview the imported runs before merging. "
-                      "Run metadata and metrics are self-reported. Eligible text scores were recomputed."
+                      "--title", f"{prefix} Crucible results from issue #{number}",
+                      "--body", f"{issue_ref}\n\nReview the imported runs before merging. "
+                      "Run metadata and metrics are self-reported. Eligible text scores were recomputed. "
+                      "Agentic scores from the repository owner are included for maintainer review."
                       + model_review(unresolved))
     return f"Submission validated. Review pull request: {url}"
 
@@ -133,7 +145,16 @@ def respond(repo: str, number: int, base: str, *, fetch=download) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("issue", type=int)
+    parser.add_argument("--backfill", action="store_true")
     args = parser.parse_args()
+    if args.backfill:
+        message = process(os.environ["GITHUB_REPOSITORY"], args.issue, os.environ["DEFAULT_BRANCH"], backfill=True)
+        if message:
+            print(message)
+            if summary := os.environ.get("GITHUB_STEP_SUMMARY"):
+                with Path(summary).open("a", encoding="utf-8") as output:
+                    print(message, file=output)
+        return
     respond(os.environ["GITHUB_REPOSITORY"], args.issue, os.environ["DEFAULT_BRANCH"])
 
 
