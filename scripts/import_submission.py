@@ -171,7 +171,7 @@ def rescore(record: dict, output: str | None, scratch: Path, evidence: dict[str,
         raise VerificationError("Task or rubric differs from the pinned verifier.")
     if not checks.fully_checked(prompt):
         raise VerificationError("This rubric does not have a deterministic scorer.")
-    if output is None and not prompt.get("grader"):
+    if output is None and not evidence:
         raise VerificationError("The ZIP has no final answer for this run.")
 
     with TemporaryDirectory(dir=scratch) as folder:

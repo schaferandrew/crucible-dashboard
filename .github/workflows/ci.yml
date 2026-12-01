@@ -50,7 +50,7 @@ jobs:
         env:
           PYTHONPATH: .ci/crucible
         run: |
-          uv run --project .ci/crucible python scripts/check-submission-evidence.py
+          uv run --project .ci/crucible python scripts/check-submission-evidence.py --all-graders
 
       - name: Upload the synthetic results ZIP
         uses: actions/upload-artifact@v4

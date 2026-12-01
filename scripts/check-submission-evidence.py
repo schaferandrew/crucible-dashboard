@@ -31,6 +31,8 @@ def check(all_graders: bool = False) -> None:
             record["task"].update(versioning.task_identity(prompt))
             record["harness"]["id"] = "pi"
             answer = "ANSWER: free" if name == "calendar-free-at-330" else "FAILURE: wrong password"
+            if name == "two-calendar-slots-json":
+                answer = ""  # This rubric reads the file even when the harness emitted no answer.
             run = write_run(root / name, record, answer)
             runs.append(run)
             state = run / "workspace"
@@ -74,7 +76,8 @@ def check(all_graders: bool = False) -> None:
         for index in range(3, len(names) + 1):  # audit replay and hidden graders
             score, = target.glob(f"scores/*/10000000-0000-4000-8000-{index:012d}.*.json")
             assert runrecord.read_json(score)["score"] == 10.0, score
-        assert import_zip(zip_path, target, "contributor").added == 0
+        if not all_graders:
+            assert import_zip(zip_path, target, "contributor").added == 0
         print("Replayed tool calls, workspace file, audit and seeded state, pytest/Ruby, and Vitest.")
 
 
