@@ -1,7 +1,6 @@
 <script lang="ts">
   import { afterNavigate } from '$app/navigation';
   import { onMount, untrack } from 'svelte';
-  import { SvelteSet } from 'svelte/reactivity';
   import type { SuiteId } from '$lib/core/types';
   import { modelHref, suiteParam, taskHref } from '$lib/paths';
   import { setupLabel } from '$lib/labels';
@@ -81,35 +80,7 @@
   const hardwareOptions = $derived([{ id: '', label: 'All hardware' }, ...st.hardwareOptions]);
   const sortOptions = SORT_KEYS.map((id) => ({ id, label: SORT_LABELS[id] }));
 
-  const expandedScripts = new SvelteSet<string>();
-  const scriptId = (entry: Entry<TodoStats>) =>
-    `todo-script-${encodeURIComponent(JSON.stringify([st.suite, section?.id, entry.key]))}`;
-
-  function toggleScript(id: string) {
-    if (expandedScripts.has(id)) expandedScripts.delete(id);
-    else expandedScripts.add(id);
-  }
 </script>
-
-{#snippet scriptToggle(entry: Entry<TodoStats>)}
-  {#if entry.left.toRun}
-    {@const id = scriptId(entry)}
-    {@const expanded = expandedScripts.has(id)}
-    <button
-      type="button"
-      class="script-toggle"
-      aria-label="Crucible script for {entry.label}"
-      aria-expanded={expanded}
-      aria-controls={expanded ? id : undefined}
-      onclick={() => toggleScript(id)}
-    >
-      <svg aria-hidden="true" focusable="false" width="12" height="12" viewBox="0 0 12 12">
-        <path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" />
-      </svg>
-      Crucible script
-    </button>
-  {/if}
-{/snippet}
 
 <PageHeader title="What to run next" crumbs={[{ label: 'What to run next' }]}>
   The setups and tasks that would most improve the leaderboard: which scored tasks each setup has no counted
@@ -217,20 +188,17 @@
         rowKey={(e) => e.key}
         caption="Setups with tasks left, {section.label}, {info.suite.name}"
         {empty}
-        rowExpanded={(entry) => entry.left.toRun > 0 && expandedScripts.has(scriptId(entry))}
+        rowExpanded={(entry) => entry.left.toRun > 0}
       >
         {#snippet rowDetails(entry)}
-          {@const id = scriptId(entry)}
-          {#key id}
-            <div {id} class="script-details">
+          <div class="script-details">
               <RunScript
                 suite={st.suite}
                 targets={entry.stat.targets}
                 tasks={entry.left.tasks}
-                disclosure={false}
+                
               />
-            </div>
-          {/key}
+          </div>
         {/snippet}
         {#snippet cell(e, col)}
           {#if col.id === 'setup'}
@@ -263,14 +231,12 @@
                   title="{x.task.tier ? x.task.tier + ' · ' : ''}{x.why}">{x.task.name}</a
                 >{/each}
             </span>
-            {@render scriptToggle(e)}
           {:else if col.id === 'summary'}
             {e.stat.progress.done}/{e.stat.progress.total} done · {e.left.tasks.length} left · {estimateText(
               e.left,
             )}
           {:else if col.id === 'cardtasks'}
             <TaskList items={e.left.tasks} limit={4} suite={suiteQ} />
-            {@render scriptToggle(e)}
           {/if}
         {/snippet}
       </ResponsiveTable>
@@ -292,7 +258,9 @@
     align-items: start;
     gap: var(--space-4);
     max-width: 47.5rem;
+    min-width: 0;
   }
+  .filters > :global(*) { min-width: 0; }
   .suite-filter {
     flex: 1 1 10rem;
     min-width: 0;
@@ -313,6 +281,7 @@
       gap: var(--space-3);
     }
   }
+  .controls > :global(.field) { width: min(100%, 14rem); }
   .controls {
     display: flex;
     flex-wrap: wrap;
@@ -353,36 +322,10 @@
   .names {
     overflow-wrap: anywhere;
   }
-  .script-toggle {
-    display: flex;
-    align-items: center;
-    gap: var(--space-1);
-    min-height: 1.75rem;
-    margin-top: var(--space-1);
-    padding: 0;
-    border: 0;
-    background: transparent;
-    color: var(--accent);
-    text-align: start;
-  }
-  .script-toggle svg {
-    flex: none;
-  }
-  .script-toggle[aria-expanded='true'] svg {
-    transform: rotate(180deg);
-  }
-  .script-toggle:hover {
-    text-decoration: underline;
-  }
   .script-details {
     display: flow-root;
   }
   .script-details :global(p) {
     margin: var(--space-2) 0;
-  }
-  @media (pointer: coarse) {
-    .script-toggle {
-      min-height: 44px;
-    }
   }
 </style>
