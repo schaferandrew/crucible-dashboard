@@ -1,0 +1,18 @@
+name: Submit Crucible results
+description: Attach a Crucible results ZIP for review.
+title: '[Results submission] '
+labels: [community-results]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Run `crucible submit --run PATH/TO/RUN` (repeat `--run` for each run), then attach the ZIP below.
+        The issue and attachment are public. Review the ZIP contents before sharing.
+  - type: textarea
+    id: zip
+    attributes:
+      label: Results ZIP
+      description: Drag and drop one ZIP here, up to 20 MiB. Wait for GitHub to finish uploading. Leave only the attachment link in this field.
+      placeholder: Drop crucible-results.zip here.
+    validations:
+      required: true

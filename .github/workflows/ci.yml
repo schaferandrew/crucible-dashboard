@@ -31,6 +31,20 @@ jobs:
         with:
           token: ${{ secrets.CRUCIBLE_READ_TOKEN || github.token }}
 
+      - name: Check out the contributor CLI
+        uses: actions/checkout@v4
+        with:
+          repository: schaferandrew/crucible
+          ref: adc6785a2d56cb060d68087ae1a0eccd1d8542f7
+          path: .ci/submitter
+          token: ${{ secrets.CRUCIBLE_READ_TOKEN || github.token }}
+          persist-credentials: false
+
+      - name: Exercise submission from ZIP through a review branch
+        run: |
+          uv run --project .ci/crucible python scripts/check_submission.py .ci/submitter \
+            --site-data "$RUNNER_TEMP/submission-site-data"
+
       - run: npm run check
       - run: npm test
       - run: npm run build
@@ -45,4 +59,12 @@ jobs:
           preview_pid=$!
           trap 'kill "$preview_pid"' EXIT
           curl --fail --silent --retry 15 --retry-connrefused --retry-delay 1 http://localhost:4173/crucible-dashboard/ > /dev/null
+          node scripts/check-submission-link.mjs http://localhost:4173
           npm run test:ui -- http://localhost:4173
+
+      - name: Upload submission screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: community-submission-screenshots
+          path: test-results/community-submission/

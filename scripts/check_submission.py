@@ -1,0 +1,177 @@
+"""Prove the contributor-to-PR flow with synthetic runs and an isolated git remote."""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import subprocess
+import sys
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
+from zipfile import ZipFile
+
+from crucible import bundle, runrecord, versioning, workspace
+
+import submission_bot as bot
+
+REPO = "schaferandrew/crucible-dashboard"
+ISSUE = 42
+UUID = "10000000-0000-4000-8000-000000000042"
+ATTACHMENT = "https://github.com/user-attachments/files/1234/crucible-results.zip"
+PR_URL = f"https://github.com/{REPO}/pull/100"
+DASHBOARD = Path(__file__).resolve().parent.parent
+
+
+def git(cwd: Path, *args: str) -> str:
+    return subprocess.check_output(["git", *args], cwd=cwd, text=True).strip()
+
+
+def fixture(packer: Path, folder: Path) -> Path:
+    run = folder / "run"
+    task = workspace.load_task("capitals-not-largest-city")
+    identity = {key: value for key, value in versioning.task_identity(task).items()
+                if key in {"id", "version", "rubric_version", "content_hash", "rubric_hash"}}
+    identity["id"] = task["id"]
+    generate = '''
+import json
+import sys
+from pathlib import Path
+from crucible import runrecord
+from tests.records import run_meta, write_run
+
+task = json.loads(sys.argv[1])
+record = run_meta(task["id"], run_uuid=sys.argv[2], model="openrouter/openai/gpt-5")
+record["task"].update(task)
+run = write_run(Path(sys.argv[3]), record, "Canberra")
+runrecord.write_score(run, {
+    "record": "score", "format_version": 3, "run_uuid": sys.argv[2],
+    "rubric_version": task["rubric_version"], "method": "checks",
+    "raw": {"passed": 10, "total": 10, "unit": "points"}, "score": 10.0, "scale": 10,
+})
+'''
+    subprocess.run(["uv", "run", "python", "-c", generate, json.dumps(identity), UUID, str(run)], cwd=packer, check=True)
+    archive = folder / "crucible-results.zip"
+    subprocess.run(["uv", "run", "crucible", "submit", "--run", str(run), "--output", str(archive)], cwd=packer, check=True)
+    return archive
+
+
+def check(packer: Path, out: Path | None) -> None:
+    with TemporaryDirectory() as folder:
+        root = Path(folder)
+        archive = fixture(packer, root)
+        remote, checkout = root / "remote.git", root / "dashboard"
+        git(root, "init", "--bare", "--initial-branch=main", str(remote))
+        git(root, "clone", str(remote), str(checkout))
+        git(checkout, "config", "user.email", "smoke@example.invalid")
+        git(checkout, "config", "user.name", "Submission smoke test")
+        (checkout / "bundle").mkdir()
+        (checkout / "bundle" / ".gitkeep").touch()
+        git(checkout, "add", "bundle")
+        git(checkout, "commit", "-m", "Synthetic dashboard baseline")
+        git(checkout, "push", "origin", "main")
+
+        issue = {
+            "title": "[Results submission] smoke test",
+            "labels": [{"name": bot.LABEL}],
+            "body": f"### Results ZIP\n\n[crucible-results.zip]({ATTACHMENT})",
+            "state": "open",
+            "user": {"login": "Smoke-Contributor"},
+        }
+        pull_requests = []
+        fail_pr_once = True
+
+        def github(*args: str) -> str:
+            nonlocal fail_pr_once
+            if args[0] == "git":
+                return git(checkout, *args[1:])
+            if args == ("gh", "api", f"repos/{REPO}/issues/{ISSUE}"):
+                return json.dumps(issue)
+            if args[:3] == ("gh", "pr", "list"):
+                assert args[args.index("--head") + 1] == f"community-results/issue-{ISSUE}"
+                return json.dumps(pull_requests)
+            if args[:3] == ("gh", "pr", "create"):
+                assert args[args.index("--base") + 1] == "main"
+                assert f"Closes #{ISSUE}" in args[args.index("--body") + 1]
+                if fail_pr_once:
+                    fail_pr_once = False
+                    raise subprocess.CalledProcessError(1, args)
+                pull_requests.append({"url": PR_URL, "state": "OPEN"})
+                return PR_URL
+            raise AssertionError(args)
+
+        def fetch(url: str, path: Path) -> str:
+            assert url == ATTACHMENT
+            data = archive.read_bytes()
+            path.write_bytes(data)
+            return hashlib.sha256(data).hexdigest()
+
+        original_cwd = Path.cwd()
+        os.chdir(checkout)
+        try:
+            with patch.object(bot, "command", github):
+                try:
+                    bot.process(REPO, ISSUE, "main", fetch=fetch)
+                except subprocess.CalledProcessError:
+                    pass  # Simulate a GitHub failure after push but before PR creation.
+                first = git(checkout, "rev-parse", f"origin/community-results/issue-{ISSUE}")
+                git(checkout, "reset", "--hard", "origin/main")
+                assert PR_URL in bot.process(REPO, ISSUE, "main", fetch=fetch)
+                assert PR_URL in bot.process(REPO, ISSUE, "main", fetch=fetch)
+                assert len(pull_requests) == 1
+                assert git(checkout, "rev-parse", "origin/main") != first
+                assert git(checkout, "rev-parse", f"origin/community-results/issue-{ISSUE}") == first
+                git(checkout, "merge", "--ff-only", first)
+
+                target = checkout / "bundle"
+                record, = target.glob(f"runs/*/{UUID}.json")
+                data = runrecord.read_json(record)
+                assert data["provenance"]["submitter"] == {"login": "smoke-contributor"}
+                assert data["provenance"]["verification"]["score"] == "rescored"
+                actual_score, = target.glob(f"scores/*/{UUID}.*.json")
+                assert runrecord.read_json(actual_score)["score"] < 10
+                assert bundle.check_folder(target, target / "outputs") == []
+                assert bot.import_zip(archive, target, "Smoke-Contributor") == 0
+
+                unsafe = root / "unsafe.zip"
+                with ZipFile(unsafe, "w") as output:
+                    output.writestr("../unsafe.txt", "unexpected file")
+                expect_error(lambda: bot.import_zip(unsafe, target, "smoke-contributor"))
+                expect_error(lambda: bot.import_zip(archive, target, "different-contributor"))
+                expect_error(lambda: bot.attachment_url("### Results ZIP\n\n[zip](https://example.com/results.zip)"))
+                with ZipFile(archive) as original, ZipFile(unsafe, "w") as invalid:
+                    for name in original.namelist():
+                        invalid.writestr(name, b"edited output" if name.startswith("outputs/") else original.read(name))
+                expect_error(lambda: bot.import_zip(unsafe, target, "smoke-contributor"))
+                assert git(checkout, "status", "--porcelain") == ""
+
+                if out:
+                    # Build dashboard data with the real catalogs, plus the synthetic PR's added records.
+                    for name in ("catalog", "display.yml", "fallbacks.yml", "corrections.json"):
+                        (target / name).symlink_to(DASHBOARD / "bundle" / name)
+                    subprocess.run([sys.executable, "-m", "crucible.cli", "site-data",
+                                    "--bundle", str(target), "--outputs", str(target / "outputs"),
+                                    "--display", str(target / "display.yml"), "--fallbacks", str(target / "fallbacks.yml"),
+                                    "--out", str(out)], check=True)
+                    assert (out / "runs" / f"{UUID}.json").is_file()
+        finally:
+            os.chdir(original_cwd)
+    print("Passed ZIP packaging, issue attachment, validation, bot PR request/retry, and dashboard data generation.")
+
+
+def expect_error(call) -> None:
+    try:
+        call()
+    except bot.SubmissionError:
+        return
+    raise AssertionError("The invalid submission was accepted.")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("packer", type=Path)
+    parser.add_argument("--site-data", type=Path)
+    args = parser.parse_args()
+    check(args.packer.resolve(), args.site_data.resolve() if args.site_data else None)
