@@ -1,0 +1,28 @@
+## Reasoning
+
+**Step 1 — Fix the known colors.**
+From clue 5, Dave = red. From clue 4, Carol = yellow. So Alice and Bob have blue and green in some order.
+
+**Step 2 — Alice cannot like blue.**
+Clue 1 says Alice sits immediately left of the blue-liker, so Alice is not that person. Hence Alice = green and Bob = blue.
+
+**Step 3 — Place Alice.**
+Clue 3 puts the green-liker in chair 1, so **Alice is in chair 1**. By clue 1, the blue-liker (Bob) is in chair 2. This is consistent with clue 2 (Bob not in chair 4).
+
+**Step 4 — Place Carol and Dave.**
+Chairs 3 and 4 remain for Carol and Dave. Clue 4 requires Carol to be right of the red-liker (Dave), so Dave takes chair 3 and Carol takes chair 4.
+
+**Verification of all clues:**
+1. Alice (1) is immediately left of Bob (2), who likes blue ✓
+2. Bob is in chair 2, not 4 ✓
+3. Chair 1 = Alice = green ✓
+4. Carol (yellow, chair 4) is right of Dave (red, chair 3) ✓
+5. Dave = red ✓
+
+**On ambiguity:** "Immediately to the left" is read as *adjacent*, with left = lower chair number (chairs are numbered left to right). "Somewhere to the right" in clue 4 is read as *anywhere* to the right, not necessarily adjacent — but here it happens to be adjacent anyway, so that reading doesn't affect the result. Under these standard readings the solution is unique; no alternative arrangement survives the clues.
+
+Chair 1: Alice, green
+Chair 2: Bob, blue
+Chair 3: Dave, red
+Chair 4: Carol, yellow
+ANSWER: Dave

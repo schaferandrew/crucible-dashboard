@@ -1,0 +1,98 @@
+{
+ "record": "run",
+ "format_version": 3,
+ "run_uuid": "bf5d07db-ac43-4281-b50b-168019e906c0",
+ "run_path": "openrouter_qwen_qwen4-max@reasoning-low/geography-trick-questions/20261201_070630",
+ "legacy_run_id": null,
+ "started_at": "2026-12-01T07:06:30.855287+00:00",
+ "ended_at": "2026-12-01T07:06:46.026935+00:00",
+ "elapsed_s": 15.16,
+ "task": {
+  "id": "geography-trick-questions",
+  "version": 1,
+  "rubric_version": 1,
+  "content_hash": "5a1af1208cb9b9a5",
+  "rubric_hash": "5944fb9d7568cdce",
+  "alias": null
+ },
+ "harness": {
+  "id": "direct",
+  "version": null
+ },
+ "model": {
+  "id": "openrouter/qwen/qwen4-max",
+  "base": "qwen/qwen4-max",
+  "publisher": "qwen",
+  "artifact": null,
+  "format": null,
+  "quant": null,
+  "reasoning": {
+   "requested": "low",
+   "resolved": "low",
+   "resolved_source": "requested"
+  },
+  "context_loaded": null,
+  "variant_key": "qwen/qwen4-max|qwen|api|-",
+  "display": "qwen4-max",
+  "origin": {
+   "maker": "qwen",
+   "base_repo": null,
+   "params": null,
+   "active_params": null,
+   "source": "openrouter"
+  }
+ },
+ "endpoint": {
+  "where": "cloud",
+  "provider": "openrouter",
+  "app": null,
+  "served_via": null,
+  "device": null,
+  "upstream": {
+   "name": "Alibaba",
+   "quant": null
+  },
+  "resolved_model": "qwen/qwen4-max"
+ },
+ "hardware": null,
+ "outcome": {
+  "status": "completed",
+  "harness_status": "COMPLETE",
+  "returncode": 0,
+  "timed_out": false,
+  "invalid": null,
+  "leaks": []
+ },
+ "metrics": {
+  "tests_passed": null,
+  "tests_failed": null,
+  "tool_calls": null,
+  "tokens_in": 180,
+  "tokens_out": 1194,
+  "model_responses": 1,
+  "ttft_s": 1.386,
+  "ttft_avg_s": 1.386,
+  "response_time_avg_s": 12.929,
+  "output_tokens_per_s": 103.4,
+  "cost_usd": 0.00353,
+  "cost_source": "openrouter_billed",
+  "reasoning_chars": 2973
+ },
+ "output_ref": "outputs/bf5d07db-ac43-4281-b50b-168019e906c0.txt",
+ "provenance": {
+  "crucible_version": null,
+  "crucible_commit": null,
+  "crucible_dirty": null,
+  "machine_id": null,
+  "machine_label": null,
+  "source": null,
+  "content_hash": "sha256:4d60a84ea94d635df772250fe11959d6f5f95cab4ddf9b98c1649f841887447c",
+  "submitter": {
+   "login": "schaferandrew"
+  },
+  "verification": {
+   "score": "rescored",
+   "metrics": "self-reported"
+  }
+ }
+}

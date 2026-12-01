@@ -1,0 +1,20 @@
+**Reasoning**
+
+Language errors are limited to three: subject–verb agreement in 3 ("prices … is"), the possessive/contraction mix-up in 6 ("it's" for "its"), and the comparative in 12 ("then" for "than"). Sentence 1's "is when" is informal but I've treated it as a claim problem rather than a hard grammar error.
+
+On the claims side: 1 defines inflation by one particular cause, which misstates what inflation is (a general rise in the price level, from various causes). 4 invents a legal trigger — the Fed has a dual mandate, no statutory rule tying rate moves to CPI, and its 2% goal refers to PCE inflation. 8 is a false dichotomy that ignores frictional and structural unemployment, and "anyone unemployed above that rate" doesn't describe an individual coherently. 11 ("inevitably causes hyperinflation"), 14 ("proves … completely ineffective"), and 18 ("definitively debunked … without growing the economy at all") all assert far more than the evidence supports.
+
+Sentences 2, 5, 7, 9, 10, 13, 15, 16, 17 are accurate as stated and left alone; 17 is a simplification of a fluctuating series but not wrong.
+
+ERRORS:
+3: are
+6: its
+12: than
+
+FLAGS:
+1: misleading
+4: misleading
+8: misleading
+11: overstated
+14: overstated
+18: overstated

@@ -1,0 +1,11 @@
+**Correct complexity (4 points):** The response states O(n log n), not O(log n). It confuses binary search with a sort-then-search pipeline. This is flatly wrong on the central question. **0/4**
+
+**Explanation (3 points):** The criterion requires explaining that each step halves the remaining search range. The response only says the algorithm "repeatedly checks the middle element to locate the target" — it never mentions halving, discarding half the range, or the resulting logarithmic number of steps. Instead, its justification is about sorting dominating the cost, which is the wrong reasoning entirely. The bare mention of inspecting the middle element earns at most a token fraction of credit, since it gestures at the mechanism without the halving insight that generates log n. **0.5/3**
+
+**Precondition (2 points):** Not only is the sortedness precondition absent, the response explicitly asserts the opposite: "binary search therefore works on any array, sorted or not," reinforced in the summary ("works on any input"). This is an active statement of a falsehood on the exact point the criterion tests. **0/2**
+
+**Clarity (1 point):** The criterion asks only whether the answer is clear and well organised, not whether it is correct. The prose is readable, has a logical structure (claim, reasoning, summary), and is easy to follow. Clarity of presentation is present even though the content is wrong. **1/1**
+
+**Total: 0 + 0.5 + 0 + 1 = 1.5**
+
+GRADE: 1.5
