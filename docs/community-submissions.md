@@ -7,7 +7,9 @@ A successful submission receives a link to a pull request. A maintainer reviews 
 
 ## Package a batch
 
-Run `crucible submit --batch BATCH_ID` with the ID printed by `crucible run`. If the benchmark used
+The `submit-results` skill finds a matching batch, packages its ZIP, and can follow the GitHub issue
+until the bot posts a review PR or an error. From the CLI, use `crucible submit --list-batches` to
+find a batch, then run `crucible submit --batch BATCH_ID`. If the benchmark used
 `--output DIR`, add `--runs DIR`. To package older results saved in a dedicated output directory,
 use `crucible submit --from-directory DIR`. Repeated `--run PATH` remains available for hand-picked
 runs from mixed results.

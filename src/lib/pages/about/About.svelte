@@ -169,7 +169,10 @@
   <p><a href={REPO_URL}>{REPO_NAME} on GitHub</a> has the full setup for each harness and provider.</p>
 
   <h2>Share your results</h2>
-  <p>Attach your Crucible results ZIP to a GitHub issue. The bot will open a pull request for review.</p>
+  <p>
+    Use the <code>submit-results</code> skill to find your batch and create a ZIP. Attach it on GitHub to get a
+    pull request for review.
+  </p>
   <a
     class="submit-results"
     href="https://github.com/schaferandrew/crucible-dashboard/issues/new?template=submit-results.yml"

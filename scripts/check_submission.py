@@ -67,7 +67,13 @@ runrecord.write_score(run, {
         run = runs / "fixture-model" / task_id / uuid
         subprocess.run(["uv", "run", "python", "-c", generate, json.dumps(identity), uuid, str(run), model_base, BATCH_ID],
                        cwd=packer, check=True)
-    subprocess.run(["uv", "run", "crucible", "submit", "--batch", BATCH_ID, "--runs", str(runs),
+    listed = subprocess.check_output(["uv", "run", "crucible", "submit", "--list-batches",
+                                      "--json", "--runs", str(runs)], cwd=packer, text=True)
+    batch, = json.loads(listed)
+    assert batch["id"] == BATCH_ID
+    assert batch["recorded"] == batch["planned"] == 2
+    assert batch["task_ids"] == sorted(row[2] for row in fixtures)
+    subprocess.run(["uv", "run", "crucible", "submit", "--batch", batch["id"], "--runs", str(runs),
                     "--output", str(archive)], cwd=packer, check=True)
     return archive
 
