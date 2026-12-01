@@ -12,6 +12,8 @@ else
   git clone -q --depth 1 --branch "$ref" https://github.com/schaferandrew/crucible.git .cache/crucible
 fi
 rm -rf .cache/site-data
+# Corrections are uploaded as timestamped fragments; fold them before the build reads anything
+node scripts/merge-corrections.mjs --bundle bundle
 uv run --project .cache/crucible crucible site-data \
   --bundle bundle --outputs bundle/outputs \
   --display bundle/display.yml --fallbacks bundle/fallbacks.yml \

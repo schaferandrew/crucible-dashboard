@@ -1,0 +1,14 @@
+{
+ "record": "correction",
+ "format_version": 1,
+ "at": "2026-11-30T00:00:00Z",
+ "note": "migrated from the single corrections.json this repository used before fragments",
+ "models": [
+  {
+   "base": "granite-4.2-3b",
+   "to_base": "ibm-granite/granite-4.2-3b",
+   "maker": "ibm-granite",
+   "reason": "local key without the maker; IBM's Granite 4.2 3B (ibm-granite/granite-4.2-3b)"
+  }
+ ]
+}

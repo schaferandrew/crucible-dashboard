@@ -1,0 +1,14 @@
+{
+ "record": "correction",
+ "format_version": 1,
+ "at": "2026-11-30T00:00:00Z",
+ "note": "migrated from the single corrections.json this repository used before fragments",
+ "models": [
+  {
+   "base": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "to_base": "nvidia/nemotron-3-ultra-550b-a55b",
+   "maker": "nvidia",
+   "reason": "OpenRouter's :free tier suffix"
+  }
+ ]
+}

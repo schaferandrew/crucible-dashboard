@@ -1,0 +1,15 @@
+{
+ "record": "correction",
+ "format_version": 1,
+ "at": "2026-11-30T00:00:00Z",
+ "note": "migrated from the single corrections.json this repository used before fragments",
+ "models": [
+  {
+   "base": "~openai/gpt-luna-latest",
+   "to_base": "openai/gpt-luna-latest",
+   "maker": "openai",
+   "publisher": "openai",
+   "reason": "OpenRouter's ~ latest alias prefix"
+  }
+ ]
+}
