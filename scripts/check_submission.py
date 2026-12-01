@@ -6,6 +6,7 @@ import argparse
 import hashlib
 import json
 import os
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -58,7 +59,7 @@ runrecord.write_score(run, {
     return archive
 
 
-def check(packer: Path, out: Path | None) -> None:
+def check(packer: Path, out: Path | None, fixture_out: Path | None) -> None:
     with TemporaryDirectory() as folder:
         root = Path(folder)
         archive = fixture(packer, root)
@@ -81,6 +82,7 @@ def check(packer: Path, out: Path | None) -> None:
             "user": {"login": "Smoke-Contributor"},
         }
         pull_requests = []
+        comments = []
         fail_pr_once = True
 
         def github(*args: str) -> str:
@@ -100,6 +102,9 @@ def check(packer: Path, out: Path | None) -> None:
                     raise subprocess.CalledProcessError(1, args)
                 pull_requests.append({"url": PR_URL, "state": "OPEN"})
                 return PR_URL
+            if args[:4] == ("gh", "issue", "comment", str(ISSUE)):
+                comments.append(args[args.index("--body") + 1])
+                return ""
             raise AssertionError(args)
 
         def fetch(url: str, path: Path) -> str:
@@ -118,8 +123,10 @@ def check(packer: Path, out: Path | None) -> None:
                     pass  # Simulate a GitHub failure after push but before PR creation.
                 first = git(checkout, "rev-parse", f"origin/community-results/issue-{ISSUE}")
                 git(checkout, "reset", "--hard", "origin/main")
-                assert PR_URL in bot.process(REPO, ISSUE, "main", fetch=fetch)
-                assert PR_URL in bot.process(REPO, ISSUE, "main", fetch=fetch)
+                bot.respond(REPO, ISSUE, "main", fetch=fetch)
+                assert PR_URL in comments[-1]
+                bot.respond(REPO, ISSUE, "main", fetch=fetch)
+                assert PR_URL in comments[-1]
                 assert len(pull_requests) == 1
                 assert git(checkout, "rev-parse", "origin/main") != first
                 assert git(checkout, "rev-parse", f"origin/community-results/issue-{ISSUE}") == first
@@ -145,7 +152,22 @@ def check(packer: Path, out: Path | None) -> None:
                     for name in original.namelist():
                         invalid.writestr(name, b"edited output" if name.startswith("outputs/") else original.read(name))
                 expect_error(lambda: bot.import_zip(unsafe, target, "smoke-contributor"))
+                with ZipFile(archive) as original, ZipFile(unsafe, "w") as conflict:
+                    for name in original.namelist():
+                        if name.startswith("runs/"):
+                            changed = json.loads(original.read(name))
+                            changed["elapsed_s"] += 1
+                            output = original.read(changed["output_ref"]).decode("utf-8")
+                            changed["provenance"]["content_hash"] = bundle.content_hash(changed, output)
+                            conflict.writestr(name, json.dumps(changed))
+                        else:
+                            conflict.writestr(name, original.read(name))
+                expect_error(lambda: bot.import_zip(unsafe, target, "smoke-contributor"))
                 assert git(checkout, "status", "--porcelain") == ""
+                pull_requests.clear()
+                issue["body"] = "### Results ZIP\n\nNo attachment"
+                bot.respond(REPO, ISSUE, "main", fetch=fetch)
+                assert comments[-1].startswith("**Submission rejected.**")
 
                 if out:
                     # Build dashboard data with the real catalogs, plus the synthetic PR's added records.
@@ -156,6 +178,8 @@ def check(packer: Path, out: Path | None) -> None:
                                     "--display", str(target / "display.yml"), "--fallbacks", str(target / "fallbacks.yml"),
                                     "--out", str(out)], check=True)
                     assert (out / "runs" / f"{UUID}.json").is_file()
+            if fixture_out:
+                shutil.copyfile(archive, fixture_out)
         finally:
             os.chdir(original_cwd)
     print("Passed ZIP packaging, issue attachment, validation, bot PR request/retry, and dashboard data generation.")
@@ -173,5 +197,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("packer", type=Path)
     parser.add_argument("--site-data", type=Path)
+    parser.add_argument("--fixture-out", type=Path, help="Keep a copy of the synthetic ZIP for a live smoke test.")
     args = parser.parse_args()
-    check(args.packer.resolve(), args.site_data.resolve() if args.site_data else None)
+    check(args.packer.resolve(), args.site_data.resolve() if args.site_data else None,
+          args.fixture_out.resolve() if args.fixture_out else None)

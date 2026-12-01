@@ -100,18 +100,20 @@ def process(repo: str, number: int, base: str, *, fetch=download) -> str | None:
     return f"Submission validated. Review pull request: {url}"
 
 
+def respond(repo: str, number: int, base: str, *, fetch=download) -> None:
+    try:
+        message = process(repo, number, base, fetch=fetch)
+    except SubmissionError as exc:
+        message = f"**Submission rejected.** {exc} Edit the issue to retry."
+    if message:
+        command("gh", "issue", "comment", str(number), "--repo", repo, "--body", message)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("issue", type=int)
     args = parser.parse_args()
-    repo = os.environ["GITHUB_REPOSITORY"]
-    try:
-        message = process(repo, args.issue, os.environ["DEFAULT_BRANCH"])
-    except SubmissionError as exc:
-        message = f"**Submission rejected.** {exc} Edit the issue to retry."
-    if message:
-        command("gh", "issue", "comment", str(args.issue), "--repo", repo,
-                "--body", message)
+    respond(os.environ["GITHUB_REPOSITORY"], args.issue, os.environ["DEFAULT_BRANCH"])
 
 
 if __name__ == "__main__":

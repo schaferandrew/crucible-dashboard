@@ -24,6 +24,15 @@ scores, and updates an existing manifest. Submitted scores never determine ranki
 be recomputed when the pinned task is compatible. Scores that need a workspace or session are
 unverified and are not written to the score directory. Hardware and performance are self-reported.
 
+## Import a ZIP from a review checkout
+
+Use the same importer as the bot with the Crucible ref pinned in `.crucible-version`.
+
+```sh
+uv run --project /path/to/pinned/crucible python scripts/import_submission.py \
+  /path/to/crucible-results.zip --bundle bundle --submitter GITHUB_LOGIN
+```
+
 ## Run the proof locally
 
 From a dashboard checkout, with the pinned Crucible version available locally, run:
@@ -37,7 +46,8 @@ The proof packages a synthetic run, feeds a representative GitHub issue to the r
 pushes to a temporary git remote. It simulates GitHub's attachment and PR APIs, verifies retry
 behavior and malformed submissions, and renders the imported run into site data.
 
-For a live test, attach a synthetic ZIP in a real submission issue after activating the workflow.
+For a live test, download the `crucible-results-smoke` CI artifact, extract the inner ZIP and attach
+it in a real submission issue after activating the workflow.
 Check that the job creates only a results branch and PR, that the issue gets the PR link, and that
 reopening the issue reuses the original PR. Close the synthetic PR without merging so the
 fixture never enters the public leaderboard.

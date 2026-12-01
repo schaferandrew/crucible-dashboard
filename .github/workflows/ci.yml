@@ -43,7 +43,14 @@ jobs:
       - name: Exercise submission from ZIP through a review branch
         run: |
           uv run --project .ci/crucible python scripts/check_submission.py .ci/submitter \
-            --site-data "$RUNNER_TEMP/submission-site-data"
+            --site-data "$RUNNER_TEMP/submission-site-data" \
+            --fixture-out "$RUNNER_TEMP/crucible-results-smoke.zip"
+
+      - name: Upload the synthetic results ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: crucible-results-smoke
+          path: ${{ runner.temp }}/crucible-results-smoke.zip
 
       - run: npm run check
       - run: npm test
