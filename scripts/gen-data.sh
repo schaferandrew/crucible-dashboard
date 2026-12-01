@@ -5,12 +5,12 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 ref="$(grep -v '^[[:space:]]*#' .crucible-version | grep -v '^[[:space:]]*$' | head -n 1 | tr -d '[:space:]')"
 mkdir -p .cache
-if [[ -d .cache/crucible/.git ]]; then
-  git -C .cache/crucible fetch -q --depth 1 origin "$ref"
-  git -C .cache/crucible checkout -q FETCH_HEAD
-else
-  git clone -q --depth 1 --branch "$ref" https://github.com/schaferandrew/crucible.git .cache/crucible
+if [[ ! -d .cache/crucible/.git ]]; then
+  git init -q .cache/crucible
+  git -C .cache/crucible remote add origin https://github.com/schaferandrew/crucible.git
 fi
+git -C .cache/crucible fetch -q --depth 1 origin "$ref"
+git -C .cache/crucible checkout -q --detach FETCH_HEAD
 rm -rf .cache/site-data
 uv run --project .cache/crucible crucible site-data \
   --bundle bundle --outputs bundle/outputs \
