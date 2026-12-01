@@ -20,6 +20,7 @@ import submission_bot as bot
 
 REPO = "schaferandrew/crucible-dashboard"
 ISSUE = 42
+BATCH_ID = "11000000-0000-4000-8000-000000000042"
 UUID = "10000000-0000-4000-8000-000000000042"
 UNKNOWN_UUID = "10000000-0000-4000-8000-000000000043"
 REVIEWED_BASE = "qwen3.8-27b-splash"
@@ -35,10 +36,6 @@ def git(cwd: Path, *args: str) -> str:
 
 
 def fixture(packer: Path, folder: Path) -> Path:
-    task = workspace.load_task("capitals-not-largest-city")
-    identity = {key: value for key, value in versioning.task_identity(task).items()
-                if key in {"id", "version", "rubric_version", "content_hash", "rubric_hash"}}
-    identity["id"] = task["id"]
     generate = '''
 import json
 import sys
@@ -50,6 +47,7 @@ task = json.loads(sys.argv[1])
 record = run_meta(task["id"], run_uuid=sys.argv[2], model="openrouter/openai/gpt-5")
 record["task"].update(task)
 record["model"]["base"] = sys.argv[4]
+record["local"]["batch"] = {"id": sys.argv[5], "planned": 2}
 run = write_run(Path(sys.argv[3]), record, "Canberra")
 runrecord.write_score(run, {
     "record": "score", "format_version": 3, "run_uuid": sys.argv[2],
@@ -58,13 +56,19 @@ runrecord.write_score(run, {
 })
 '''
     archive = folder / "crucible-results.zip"
-    package = ["uv", "run", "crucible", "submit", "--output", str(archive)]
-    for uuid, model_base in ((UUID, REVIEWED_BASE), (UNKNOWN_UUID, UNRESOLVED_BASE)):
-        run = folder / uuid
-        subprocess.run(["uv", "run", "python", "-c", generate, json.dumps(identity), uuid, str(run), model_base],
+    runs = folder / "runs"
+    fixtures = ((UUID, REVIEWED_BASE, "capitals-not-largest-city"),
+                (UNKNOWN_UUID, UNRESOLVED_BASE, "proofread-customer-email"))
+    for uuid, model_base, task_id in fixtures:
+        task = workspace.load_task(task_id)
+        identity = {key: value for key, value in versioning.task_identity(task).items()
+                    if key in {"version", "rubric_version", "content_hash", "rubric_hash"}}
+        identity["id"] = task_id
+        run = runs / "fixture-model" / task_id / uuid
+        subprocess.run(["uv", "run", "python", "-c", generate, json.dumps(identity), uuid, str(run), model_base, BATCH_ID],
                        cwd=packer, check=True)
-        package.extend(["--run", str(run)])
-    subprocess.run(package, cwd=packer, check=True)
+    subprocess.run(["uv", "run", "crucible", "submit", "--batch", BATCH_ID, "--runs", str(runs),
+                    "--output", str(archive)], cwd=packer, check=True)
     return archive
 
 
@@ -208,6 +212,7 @@ def check(packer: Path, out: Path | None, fixture_out: Path | None) -> None:
                     assert reviewed["resolution"]["model"] == CANONICAL_MODEL
                     assert reviewed["resolution"]["sources"]["model_from"] == "alias"
                     assert unresolved["resolution"]["sources"]["model_from"] == "unknown"
+                    assert reviewed["summary"]["task"]["id"] != unresolved["summary"]["task"]["id"]
             if fixture_out:
                 shutil.copyfile(archive, fixture_out)
         finally:

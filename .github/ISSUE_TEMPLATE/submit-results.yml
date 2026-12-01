@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Run `crucible submit --run PATH/TO/RUN` (repeat `--run` for each run), then attach the ZIP below.
+        Use the batch ID printed by `crucible run`. Run `crucible submit --batch BATCH_ID` to package the batch, then attach its ZIP below.
         The issue and attachment are public. Review the ZIP contents before sharing.
   - type: textarea
     id: zip

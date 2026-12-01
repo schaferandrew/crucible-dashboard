@@ -1,9 +1,16 @@
 # Community results submissions
 
-Contributors package one or more selected local runs and attach the ZIP to the
+Contributors package a batch of task runs and attach the ZIP to the
 [Submit Crucible results form](https://github.com/schaferandrew/crucible-dashboard/issues/new?template=submit-results.yml).
 The dashboard links to the form from About. The GitHub issue and ZIP are public.
 A successful submission receives a link to a pull request. A maintainer reviews and merges it.
+
+## Package a batch
+
+Run `crucible submit --batch BATCH_ID` with the ID printed by `crucible run`. If the benchmark used
+`--output DIR`, add `--runs DIR`. To package older results saved in a dedicated output directory,
+use `crucible submit --from-directory DIR`. Repeated `--run PATH` remains available for hand-picked
+runs from mixed results.
 
 ## Repository setup
 
@@ -57,7 +64,7 @@ uv run --project /path/to/pinned/crucible python scripts/check_submission.py \
   /path/to/crucible-with-submit --site-data /tmp/crucible-submission-proof
 ```
 
-The proof packages synthetic runs, feeds a representative GitHub issue to the real bot code, and
+The proof packages two synthetic task runs from one batch, feeds a representative GitHub issue to the real bot code, and
 pushes to a temporary git remote. It simulates GitHub's attachment and PR APIs, verifies retry
 behavior and malformed submissions, and checks the imported runs' model identities in site data.
 

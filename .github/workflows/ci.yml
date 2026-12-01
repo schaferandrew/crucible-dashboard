@@ -35,7 +35,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: schaferandrew/crucible
-          ref: adc6785a2d56cb060d68087ae1a0eccd1d8542f7
+          ref: 119067b43b4f4ba47760631d91d3f2ce0d230274
           path: .ci/submitter
           token: ${{ secrets.CRUCIBLE_READ_TOKEN || github.token }}
           persist-credentials: false
