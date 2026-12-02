@@ -97,7 +97,7 @@ export function layoutBars(rows: readonly Row[], yMax: number, width: number, na
     rows.forEach((row, i) => {
       const y0 = m.top + i * rowH;
       const name = barName(row);
-      const b = mk(row, name, name);
+      const b = mk(row, name, shortName(name));
       const len = Math.max(2, (b.score / yMax) * bw);
       Object.assign(b, {
         nx: 0,
@@ -134,11 +134,10 @@ export function layoutBars(rows: readonly Row[], yMax: number, width: number, na
   const plotH = 300 - m.top - m.bottom + 100;
   const height = m.top + plotH + m.bottom;
   const n = Math.max(1, rows.length);
-  // A column always gets 56 px of room (24 px bar): a long list is wider than the box and scrolls inside it
-  const slot = 56;
   const pad = 40; // room for the first angled name
-  const total = Math.max(width, m.left + pad + n * slot + m.right);
-  const bwid = Math.min(24, slot * 0.62);
+  const total = Math.max(width, m.left + pad + n * 56 + m.right);
+  const slot = Math.min(125, (total - m.left - pad - m.right) / n);
+  const bwid = 24;
   const yv = (v: number) => m.top + (1 - v / yMax) * plotH;
   rows.forEach((row, i) => {
     const cx = m.left + pad + slot * (i + 0.5);

@@ -3,9 +3,8 @@
   import { fmtCost, fmtScore, fmtSeconds, fmtUsd } from '$lib/core/format';
   import type { Row } from '$lib/core/scoring';
   import type { Scope } from '$lib/core/scope';
-  import { setupLabel } from '$lib/labels';
   import { modelHref } from '$lib/paths';
-  import ModelRef from './ModelRef.svelte';
+  import Paginated from '$lib/ui/controls/Paginated.svelte';
   import { aggLabel } from './phrases';
   import {
     layoutScatter,
@@ -14,10 +13,8 @@
     scatterWhat,
     skippedLocal,
     xOf,
-    type Dot,
     type Measure,
   } from './scatter';
-  import { Tip } from './tip.svelte';
 
   let { sc, suite }: { sc: Scope; suite?: string } = $props();
 
@@ -42,7 +39,6 @@
       ),
     ) ?? [],
   );
-  const tip = new Tip<Dot>();
   const xText = (r: Row) => (measure === 'time' ? fmtSeconds(r.time) : fmtCost(r.cost, r.local));
   const MEASURES: [Measure, string][] = [
     ['time', 'Time per task'],
@@ -58,7 +54,10 @@
     >
   {/each}
 </div>
-<p class="sub muted">{sub}</p>
+<p class="sub muted">
+  {sub}{#if lay}
+    Select a point to open the model page.{/if}
+</p>
 
 {#if lay}
   <div class="legend">
@@ -130,46 +129,29 @@
         <a
           href={modelHref(d.row.model, suite)}
           aria-label="View {d.row.label}: {label} {fmtScore(d.row.overall.score)}, {xText(d.row)}"
-          onmouseenter={() => tip.show(d, d.px, d.py)}
-          onfocus={() => tip.show(d, d.px, d.py)}
-          onmouseleave={() => tip.hide()}
-          onblur={() => tip.hide()}
         >
           <circle class="hit" cx={d.px} cy={d.py} r={hitRadii[i]} />
         </a>
       {/each}
     </svg>
-    {#if tip.item}
-      {@const d = tip.item}
-      <!-- svelte-ignore a11y_no_static_element_interactions -->
-      <div
-        class="tip"
-        style:left={tip.x < box / 2 ? tip.x + 14 + 'px' : undefined}
-        style:right={tip.x < box / 2 ? undefined : box - tip.x + 14 + 'px'}
-        style:top={Math.max(0, tip.y - 20) + 'px'}
-        onmouseenter={() => tip.keep()}
-        onmouseleave={() => tip.hide()}
-      >
-        <div class="tt"><ModelRef row={d.row} {suite} /> · {d.row.local ? 'local' : 'cloud'}</div>
-        <div class="muted small">{setupLabel(d.row)}</div>
-        <div>{label} {fmtScore(d.row.overall.score)}{d.row.overall.partial ? ' (partial)' : ''}</div>
-        <div>Time per task {fmtSeconds(d.row.time)} · cost {fmtCost(d.row.cost, d.row.local)}</div>
-      </div>
-    {/if}
   {/if}
 </div>
 {#if lay}
   {#if lay.narrow}
-    <ol class="key">
-      {#each byNumber as d (d.row.rowKey)}
-        <li>
-          <span class="sw {d.row.local ? 'local' : 'cloud'}"></span>
-          <strong>{d.n}</strong>
-          <a href={modelHref(d.row.model, suite)}>{d.row.label}</a>
-          · {fmtScore(d.row.overall.score)}{d.row.overall.partial ? ' (partial)' : ''} · {xText(d.row)}
-        </li>
-      {/each}
-    </ol>
+    <Paginated items={byNumber} size={8} label="Quality chart key">
+      {#snippet children(page)}
+        <ol class="key" aria-label="Quality chart key">
+          {#each page as d (d.row.rowKey)}
+            <li>
+              <span class="sw {d.row.local ? 'local' : 'cloud'}"></span>
+              <strong>{d.n}</strong>
+              <a href={modelHref(d.row.model, suite)}>{d.row.label}</a>
+              · {fmtScore(d.row.overall.score)}{d.row.overall.partial ? ' (partial)' : ''} · {xText(d.row)}
+            </li>
+          {/each}
+        </ol>
+      {/snippet}
+    </Paginated>
   {/if}
   <div class="visually-hidden">
     <table>
@@ -301,30 +283,19 @@
     fill: transparent;
     cursor: pointer;
   }
+  @media (hover: hover) {
+    .hit:hover {
+      stroke: var(--focus);
+      stroke-width: 2;
+    }
+  }
   a:focus-visible .hit {
     stroke: var(--focus);
     stroke-width: 2;
   }
-  .tip {
-    position: absolute;
-    z-index: 5;
-    max-width: 18rem;
-    padding: var(--space-2) var(--space-3);
-    background: var(--surface);
-    border: 1px solid var(--border-strong);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow);
-    font-size: var(--text-sm);
-  }
-  .tt {
-    font-weight: 700;
-  }
-  .small {
-    font-size: var(--text-xs);
-  }
   .key {
     list-style: none;
-    margin: var(--space-3) 0 0;
+    margin: 0;
     padding: 0;
     font-size: var(--text-sm);
   }
@@ -333,6 +304,6 @@
     flex-wrap: wrap;
     gap: 0 var(--space-2);
     align-items: baseline;
-    padding: 2px 0;
+    padding: 4px 0;
   }
 </style>

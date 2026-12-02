@@ -83,7 +83,7 @@ describe('bars', () => {
     expect(barRows([complete, partial, tied, unscored, running])).toEqual([running, partial, tied, complete]);
   });
 
-  it('wide columns are at most 24 px in 56 px slots; narrow is one bar per 38 px row', () => {
+  it('wide columns are at most 24 px; narrow is one bar per 38 px row', () => {
     const rows = barRows(sc.visible);
     const wide = layoutBars(rows, 10, 900, false);
     expect(wide.bars.every((b) => b.w <= 24)).toBe(true);
