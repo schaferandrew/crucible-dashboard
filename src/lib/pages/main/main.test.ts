@@ -88,7 +88,11 @@ describe('bars', () => {
     const wide = layoutBars(rows, 10, 900);
     expect(wide.bars.every((b) => b.w <= 24)).toBe(true);
     expect(wide.ticks.map((t) => t.v)).toEqual([0, 5, 10]);
-    const narrow = layoutBars(Array.from({ length: 8 }, () => rows[0]!), 10, 320);
+    const narrow = layoutBars(
+      Array.from({ length: 8 }, () => rows[0]!),
+      10,
+      320,
+    );
     expect(narrow.width).toBeGreaterThan(320);
     expect(narrow.bars.every((b) => b.hw >= 56)).toBe(true);
     expect(narrow.left).toBe(wide.left);
