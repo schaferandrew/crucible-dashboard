@@ -1,5 +1,4 @@
 <script lang="ts">
-  import Paginated from '$lib/ui/controls/Paginated.svelte';
   // "Model × area" (MAIN-HEAT-*): the mean score of each area for each model's best setup.
   import { onMount } from 'svelte';
   import { fmtScore } from '$lib/core/format';
@@ -31,62 +30,58 @@
   {/if}
 {/snippet}
 
-<Paginated items={rows} size={wide.value === true ? 12 : 4} label="Model by area">
-  {#snippet children(page)}
-    {#if !rows.length}
-      <Empty>{emptyText(index, sc.ctx, sc.view)}</Empty>
-    {:else}
-      {#if wide.value !== false}
-        <div class="scroll" class:pre={wide.value === null}>
-          <table>
-            <caption class="visually-hidden"
-              >Mean score per area for each model's best setup, {sc.view.label}</caption
-            >
-            <thead>
-              <tr>
-                <th scope="col">Model</th>
-                {#each areas as a (a.id)}<th scope="col">{a.label}</th>{/each}
-              </tr>
-            </thead>
-            <tbody>
-              {#each page as row (row.rowKey)}
-                <tr>
-                  <th scope="row" class="who"><ModelRef {row} {suite} tag /></th>
-                  {#each areas as a (a.id)}
-                    <td
-                      >{@render result(
-                        areaResult(index, sc.view, partSetup(sc.view, row, a.part)?.id ?? null, a),
-                      )}</td
-                    >
-                  {/each}
-                </tr>
-              {/each}
-            </tbody>
-          </table>
-        </div>
-      {/if}
-      {#if wide.value !== true}
-        <ul class="cards" class:pre={wide.value === null}>
-          {#each page as row (row.rowKey)}
-            <li class="card">
-              <div class="ctitle"><ModelRef {row} {suite} tag /></div>
+{#if !rows.length}
+  <Empty>{emptyText(index, sc.ctx, sc.view)}</Empty>
+{:else}
+  {#if wide.value !== false}
+    <div class="scroll" class:pre={wide.value === null}>
+      <table>
+        <caption class="visually-hidden"
+          >Mean score per area for each model's best setup, {sc.view.label}</caption
+        >
+        <thead>
+          <tr>
+            <th scope="col">Model</th>
+            {#each areas as a (a.id)}<th scope="col">{a.label}</th>{/each}
+          </tr>
+        </thead>
+        <tbody>
+          {#each rows as row (row.rowKey)}
+            <tr>
+              <th scope="row" class="who"><ModelRef {row} {suite} tag /></th>
               {#each areas as a (a.id)}
-                <div class="kv">
-                  <span class="k">{a.label}</span>
-                  <span class="v"
-                    >{@render result(
-                      areaResult(index, sc.view, partSetup(sc.view, row, a.part)?.id ?? null, a),
-                    )}</span
-                  >
-                </div>
+                <td
+                  >{@render result(
+                    areaResult(index, sc.view, partSetup(sc.view, row, a.part)?.id ?? null, a),
+                  )}</td
+                >
               {/each}
-            </li>
+            </tr>
           {/each}
-        </ul>
-      {/if}
-    {/if}
-  {/snippet}
-</Paginated>
+        </tbody>
+      </table>
+    </div>
+  {/if}
+  {#if wide.value !== true}
+    <ul class="cards" class:pre={wide.value === null}>
+      {#each rows as row (row.rowKey)}
+        <li class="card">
+          <div class="ctitle"><ModelRef {row} {suite} tag /></div>
+          {#each areas as a (a.id)}
+            <div class="kv">
+              <span class="k">{a.label}</span>
+              <span class="v"
+                >{@render result(
+                  areaResult(index, sc.view, partSetup(sc.view, row, a.part)?.id ?? null, a),
+                )}</span
+              >
+            </div>
+          {/each}
+        </li>
+      {/each}
+    </ul>
+  {/if}
+{/if}
 
 <style>
   .scroll {

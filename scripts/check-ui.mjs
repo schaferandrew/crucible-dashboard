@@ -215,24 +215,38 @@ async function leaderboardControls(width) {
     assert.ok(await scroller.evaluate((el) => el.scrollLeft > 0));
     await noOverflow();
   }
-  const sections = ['Leaderboard table', 'Model by task', 'Model by area'];
-  if (width < 640) sections.push('Quality chart key');
-  for (const section of sections) {
-    const pager = page.getByRole('navigation', { name: `${section} pagination` });
-    if (!(await pager.count())) continue;
-    const previous = pager.getByRole('button', { name: 'Previous' });
-    const next = pager.getByRole('button', { name: 'Next' });
-    const range = pager.locator('[aria-live]');
-    const initial = await range.innerText();
-    assert.equal(await previous.getAttribute('aria-disabled'), 'true', section);
-    await next.click();
-    assert.notEqual(await range.innerText(), initial, section);
-    await previous.click();
-    assert.equal(await range.innerText(), initial, section);
-  }
   const destination = new URL(await model.getAttribute('href'), page.url());
   const activate = () => (width < 640 ? model.locator('rect').click() : model.press('Enter'));
   await Promise.all([page.waitForURL((url) => url.pathname === destination.pathname), activate()]);
+
+  await page.goto(base + '/');
+  await settled();
+  assert.equal(await page.getByRole('navigation', { name: /pagination/ }).count(), 0);
+
+  const panel = page.getByRole('region', { name: 'Leaderboard controls' });
+  if (width < 640) await panel.getByRole('button', { name: /^Filters/ }).click();
+  const leaderboard =
+    width < 640
+      ? page.getByRole('list', { name: /^Leaderboard,/ }).locator(':scope > li')
+      : page.getByRole('table', { name: /^Leaderboard,/ }).locator('tbody tr');
+  const results = [bars, leaderboard];
+  if (width >= 640) {
+    results.push(
+      page.getByRole('table', { name: /^Score of each model/ }).locator('tbody tr'),
+      page.getByRole('table', { name: /^Mean score per area/ }).locator('tbody tr'),
+    );
+  }
+  const counts = await Promise.all(results.map((result) => result.count()));
+  await panel.locator('[data-facet="facet-model"] .trigger').click();
+  const options = panel.getByRole('group', { name: 'Model', exact: true });
+  await options.locator('[role="menuitemcheckbox"][aria-disabled="false"]').first().click();
+  await page.keyboard.press('Escape');
+  await settled();
+  for (const [i, result] of results.entries()) {
+    assert.ok((await result.count()) < counts[i], 'Each result should follow the model filter');
+  }
+  await panel.getByRole('button', { name: 'Reset filters' }).click();
+  assert.deepEqual(await Promise.all(results.map((result) => result.count())), counts);
 }
 
 async function json(path) {

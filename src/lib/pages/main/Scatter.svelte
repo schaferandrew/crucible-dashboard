@@ -4,7 +4,6 @@
   import type { Row } from '$lib/core/scoring';
   import type { Scope } from '$lib/core/scope';
   import { modelHref } from '$lib/paths';
-  import Paginated from '$lib/ui/controls/Paginated.svelte';
   import { aggLabel } from './phrases';
   import {
     layoutScatter,
@@ -138,20 +137,16 @@
 </div>
 {#if lay}
   {#if lay.narrow}
-    <Paginated items={byNumber} size={8} label="Quality chart key">
-      {#snippet children(page)}
-        <ol class="key" aria-label="Quality chart key">
-          {#each page as d (d.row.rowKey)}
-            <li>
-              <span class="sw {d.row.local ? 'local' : 'cloud'}"></span>
-              <strong>{d.n}</strong>
-              <a href={modelHref(d.row.model, suite)}>{d.row.label}</a>
-              · {fmtScore(d.row.overall.score)}{d.row.overall.partial ? ' (partial)' : ''} · {xText(d.row)}
-            </li>
-          {/each}
-        </ol>
-      {/snippet}
-    </Paginated>
+    <ol class="key" aria-label="Quality chart key">
+      {#each byNumber as d (d.row.rowKey)}
+        <li>
+          <span class="sw {d.row.local ? 'local' : 'cloud'}"></span>
+          <strong>{d.n}</strong>
+          <a href={modelHref(d.row.model, suite)}>{d.row.label}</a>
+          · {fmtScore(d.row.overall.score)}{d.row.overall.partial ? ' (partial)' : ''} · {xText(d.row)}
+        </li>
+      {/each}
+    </ol>
   {/if}
   <div class="visually-hidden">
     <table>

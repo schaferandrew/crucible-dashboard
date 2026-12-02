@@ -1,5 +1,4 @@
 <script lang="ts">
-  import Paginated from '$lib/ui/controls/Paginated.svelte';
   // "Every model on every task" (MAIN-MATRIX-*). Each scored cell links to its run's own page (B-21): the run
   // comes from the lazily fetched `<suite>/cell-runs.json`, loaded when the matrix scrolls near the viewport or
   // when a cell is clicked first. Below 640 px each row is a card.
@@ -139,105 +138,101 @@
 {/snippet}
 
 <div bind:this={root}>
-  <Paginated items={rows} size={wide.value === true ? 12 : 3} label="Model by task">
-    {#snippet children(page)}
-      {#if rows.length === 0}
-        <p class="empty">{emptyText(index, sc.ctx, view)}</p>
-      {:else}
-        {#if failed}<p class="banner bad" role="alert">
-            Couldn’t load the run links. <button type="button" onclick={ensureLinks}>Try again</button>
-          </p>{/if}
-        {#if wide.value !== false}
-          <div class="scroll" class:pre={wide.value === null}>
-            <table>
-              <caption class="visually-hidden"
-                >Score of each model's best setup on each task, {view.label}</caption
-              >
-              <thead>
-                <tr>
-                  <th scope="col"></th>
-                  {#each groups as g (g.id)}
-                    <th scope="colgroup" colspan={g.tasks.length} class="tier" class:section={g.sectionStart}
-                      >{g.label}</th
-                    >
-                  {/each}
-                </tr>
-                <tr>
-                  <th scope="col">Model</th>
-                  {#each groups as g (g.id)}
-                    {#each g.tasks as t, i (t.id)}
-                      <th
-                        scope="col"
-                        class="task"
-                        class:start={i === 0}
-                        class:section={i === 0 && g.sectionStart}
-                        title={t.name || t.id}
-                      >
-                        <a href={taskHref(t.id, suite)}>{t.name || t.id}</a>
-                      </th>
-                    {/each}
-                  {/each}
-                </tr>
-              </thead>
-              <tbody>
-                {#each page as row (row.rowKey)}
-                  <tr>
-                    <th scope="row" class="who">
-                      <ModelRef {row} {suite} />
-                      <span class="setup">{setupLabel(row)}</span>
-                    </th>
-                    {#each groups as g (g.id)}
-                      {#each g.tasks as t, i (t.id)}
-                        {@const c = cv(row, t)}
-                        <td
-                          class:start={i === 0}
-                          class:section={i === 0 && g.sectionStart}
-                          class:prov={provIds.has(t.id)}
-                          class:isempty={c.state === 'empty'}
-                        >
-                          {#if c.state === 'empty'}·{:else}{@render score(row, t, c, false)}{/if}
-                        </td>
-                      {/each}
-                    {/each}
-                  </tr>
+  {#if rows.length === 0}
+    <p class="empty">{emptyText(index, sc.ctx, view)}</p>
+  {:else}
+    {#if failed}<p class="banner bad" role="alert">
+        Couldn’t load the run links. <button type="button" onclick={ensureLinks}>Try again</button>
+      </p>{/if}
+    {#if wide.value !== false}
+      <div class="scroll" class:pre={wide.value === null}>
+        <table>
+          <caption class="visually-hidden"
+            >Score of each model's best setup on each task, {view.label}</caption
+          >
+          <thead>
+            <tr>
+              <th scope="col"></th>
+              {#each groups as g (g.id)}
+                <th scope="colgroup" colspan={g.tasks.length} class="tier" class:section={g.sectionStart}
+                  >{g.label}</th
+                >
+              {/each}
+            </tr>
+            <tr>
+              <th scope="col">Model</th>
+              {#each groups as g (g.id)}
+                {#each g.tasks as t, i (t.id)}
+                  <th
+                    scope="col"
+                    class="task"
+                    class:start={i === 0}
+                    class:section={i === 0 && g.sectionStart}
+                    title={t.name || t.id}
+                  >
+                    <a href={taskHref(t.id, suite)}>{t.name || t.id}</a>
+                  </th>
                 {/each}
-              </tbody>
-            </table>
-          </div>
-        {/if}
-        {#if wide.value !== true}
-          <ul class="cards" class:pre={wide.value === null}>
-            {#each page as row (row.rowKey)}
-              <li class="card">
-                <div class="ctitle"><ModelRef {row} {suite} tag /></div>
-                <div class="setup">{setupLabel(row)}</div>
+              {/each}
+            </tr>
+          </thead>
+          <tbody>
+            {#each rows as row (row.rowKey)}
+              <tr>
+                <th scope="row" class="who">
+                  <ModelRef {row} {suite} />
+                  <span class="setup">{setupLabel(row)}</span>
+                </th>
                 {#each groups as g (g.id)}
-                  <p class="group">{g.label}</p>
-                  {#each g.tasks as t (t.id)}
+                  {#each g.tasks as t, i (t.id)}
                     {@const c = cv(row, t)}
-                    <div class="kv" class:prov={provIds.has(t.id)}>
-                      <span class="k"
-                        ><a href={taskHref(t.id, suite)}>{t.name || t.id}</a>
-                        {#if provIds.has(t.id)}<span class="tag">provisional</span>{/if}</span
-                      >
-                      <span class="v">
-                        {#if c.state === 'empty'}<span class="muted">not run</span>{:else}{@render score(
-                            row,
-                            t,
-                            c,
-                            true,
-                          )}{/if}
-                      </span>
-                    </div>
+                    <td
+                      class:start={i === 0}
+                      class:section={i === 0 && g.sectionStart}
+                      class:prov={provIds.has(t.id)}
+                      class:isempty={c.state === 'empty'}
+                    >
+                      {#if c.state === 'empty'}·{:else}{@render score(row, t, c, false)}{/if}
+                    </td>
                   {/each}
                 {/each}
-              </li>
+              </tr>
             {/each}
-          </ul>
-        {/if}
-      {/if}
-    {/snippet}
-  </Paginated>
+          </tbody>
+        </table>
+      </div>
+    {/if}
+    {#if wide.value !== true}
+      <ul class="cards" class:pre={wide.value === null}>
+        {#each rows as row (row.rowKey)}
+          <li class="card">
+            <div class="ctitle"><ModelRef {row} {suite} tag /></div>
+            <div class="setup">{setupLabel(row)}</div>
+            {#each groups as g (g.id)}
+              <p class="group">{g.label}</p>
+              {#each g.tasks as t (t.id)}
+                {@const c = cv(row, t)}
+                <div class="kv" class:prov={provIds.has(t.id)}>
+                  <span class="k"
+                    ><a href={taskHref(t.id, suite)}>{t.name || t.id}</a>
+                    {#if provIds.has(t.id)}<span class="tag">provisional</span>{/if}</span
+                  >
+                  <span class="v">
+                    {#if c.state === 'empty'}<span class="muted">not run</span>{:else}{@render score(
+                        row,
+                        t,
+                        c,
+                        true,
+                      )}{/if}
+                  </span>
+                </div>
+              {/each}
+            {/each}
+          </li>
+        {/each}
+      </ul>
+    {/if}
+  {/if}
 </div>
 
 <style>
