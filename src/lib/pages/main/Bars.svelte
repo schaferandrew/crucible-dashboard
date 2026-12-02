@@ -3,11 +3,8 @@
   // numbers. Plots the Overall score (B-15).
   import { fmtCost, fmtScore, fmtSeconds } from '$lib/core/format';
   import type { Row } from '$lib/core/scoring';
-  import { setupLabel } from '$lib/labels';
   import { modelHref } from '$lib/paths';
-  import { barRows, layoutBars, barName, type Bar } from './bars';
-  import ModelRef from './ModelRef.svelte';
-  import { Tip } from './tip.svelte';
+  import { barRows, layoutBars, barName, type BarLayout } from './bars';
 
   let {
     rows,
@@ -19,35 +16,80 @@
 
   const id = $props.id();
   let box = $state(0);
-  let vw = $state(1200);
   const list = $derived(barRows(rows));
-  const narrow = $derived(vw < 640 || (box > 0 && box < 640));
-  const width = $derived(Math.max(280, box || 560));
-  const lay = $derived(layoutBars(list, yMax, width, narrow));
+  const width = $derived(box || 560);
+  const lay = $derived(layoutBars(list, yMax, width));
   const kinds = $derived({ local: list.some((r) => r.local), cloud: list.some((r) => !r.local) });
   const anyPartial = $derived(list.some((r) => r.overall.partial));
-  const tip = new Tip<Bar>();
-
-  let scroller: HTMLElement | undefined = $state();
-  let more = $state(false);
-  let sl = $state(0);
-  function onscroll() {
-    if (!scroller) return;
-    sl = scroller.scrollLeft;
-    more = scroller.scrollLeft + scroller.clientWidth < scroller.scrollWidth - 2;
-  }
-  $effect(() => {
-    void lay.width;
-    void box;
-    onscroll();
-  });
-
-  function show(b: Bar) {
-    tip.show(b, b.x + b.w - (narrow ? 0 : sl), narrow ? b.y : b.y + b.h / 2);
-  }
 </script>
 
-<svelte:window bind:innerWidth={vw} />
+{#snippet chart(lay: BarLayout)}
+  <svg
+    class="chart"
+    width={lay.width - lay.left}
+    height={lay.height}
+    viewBox="{lay.left} 0 {lay.width - lay.left} {lay.height}"
+    role="group"
+    aria-label="{label} scores, highest first"
+  >
+    <defs>
+      {#each ['local', 'cloud'] as k (k)}
+        <pattern
+          id="{id}-hatch-{k}"
+          width="6"
+          height="6"
+          patternUnits="userSpaceOnUse"
+          patternTransform="rotate(45)"
+        >
+          <rect width="6" height="6" class="f-{k}" opacity="0.35" />
+          <rect width="3" height="6" class="f-{k}" />
+        </pattern>
+      {/each}
+    </defs>
+    {#each lay.ticks as t (t.v)}
+      <line class={t.v ? 'grid' : 'baseline'} x1={lay.left} x2={lay.width - lay.right} y1={t.y} y2={t.y} />
+    {/each}
+    {#each lay.bars as b (b.row.rowKey)}
+      <path
+        class="bar f-{b.kind}"
+        class:inprog={b.row.inProgress}
+        d={b.path}
+        fill={b.row.overall.partial ? `url(#${id}-hatch-${b.kind})` : undefined}
+      />
+      <text class="value" x={b.vx} y={b.vy} text-anchor="middle">{fmtScore(b.score)}</text>
+      <text class="name" text-anchor="end" transform="translate({b.nx},{b.ny}) rotate(-45)">{b.shown}</text>
+      <a
+        href={modelHref(b.row.model, suite)}
+        aria-label="View {b.row.label}: {label} {fmtScore(b.score)} of {yMax}{b.row.overall.partial
+          ? ', partial'
+          : ''}{b.row.inProgress ? ', in progress' : ''}"
+      >
+        <rect class="hit" x={b.hx} y={b.hy} width={b.hw} height={b.hh} />
+      </a>
+    {/each}
+  </svg>
+{/snippet}
+
+{#snippet numbers(page: readonly Row[])}
+  <div class="visually-hidden">
+    <table>
+      <caption>{label} score for each model, best first</caption>
+      <thead
+        ><tr><th>Model</th><th>{label}</th><th>Partial</th><th>Time per task</th><th>Cost per task</th></tr
+        ></thead
+      >
+      <tbody>
+        {#each page as r (r.rowKey)}
+          <tr
+            ><th scope="row">{barName(r)}</th><td>{fmtScore(r.overall.score)}</td><td
+              >{r.overall.partial ? 'partial' : 'no'}</td
+            ><td>{fmtSeconds(r.time)}</td><td>{fmtCost(r.cost, r.local)}</td></tr
+          >
+        {/each}
+      </tbody>
+    </table>
+  </div>
+{/snippet}
 
 {#if list.length}
   <div class="legend" aria-hidden="false">
@@ -58,191 +100,27 @@
         tasks scored</span
       >{/if}
   </div>
-  <div class="wrap" bind:clientWidth={box}>
-    {#if lay.narrow}
-      <svg
-        class="chart"
-        width={lay.width}
-        height={lay.height}
-        viewBox="0 0 {lay.width} {lay.height}"
-        role="group"
-        aria-label="{label} score for each model, best first. The table below has the same numbers."
-      >
-        <defs>
-          {#each ['local', 'cloud'] as k (k)}
-            <pattern
-              id="{id}-hatch-{k}"
-              width="6"
-              height="6"
-              patternUnits="userSpaceOnUse"
-              patternTransform="rotate(45)"
-            >
-              <rect width="6" height="6" class="f-{k}" opacity="0.35" />
-              <rect width="3" height="6" class="f-{k}" />
-            </pattern>
-          {/each}
-        </defs>
+  <p class="hint muted">
+    Select a bar to open the model page.{lay.width > width ? ' Scroll sideways for more models.' : ''}
+  </p>
+  <div class="chart-wrap" bind:clientWidth={box}>
+    <div class="plot">
+      <svg class="axis" width={lay.left} height={lay.height} aria-hidden="true">
         {#each lay.ticks as t (t.v)}
-          <line
-            class={t.v ? 'grid' : 'baseline'}
-            x1={lay.left}
-            x2={lay.width - lay.right}
-            y1={t.y}
-            y2={t.y}
-          />
-          <text class="axis" x={lay.left - 8} y={t.y + 4} text-anchor="end">{t.v}</text>
-        {/each}
-        {#each lay.bars as b (b.row.rowKey)}
-          <path
-            class="bar f-{b.kind}"
-            class:inprog={b.row.inProgress}
-            d={b.path}
-            fill={b.row.overall.partial ? `url(#${id}-hatch-${b.kind})` : undefined}
-          />
-          {#if lay.narrow}
-            <text class="name" x={b.nx} y={b.ny}>{b.shown}</text>
-            <text class="value" x={b.vx} y={b.vy}>{fmtScore(b.score)}</text>
-          {:else}
-            <text class="value" x={b.vx} y={b.vy} text-anchor="middle">{fmtScore(b.score)}</text>
-            <text class="name" text-anchor="end" transform="translate({b.nx},{b.ny}) rotate(-45)"
-              >{b.shown}</text
-            >
-          {/if}
-          <a
-            href={modelHref(b.row.model, suite)}
-            aria-label="View {b.name}: {label} {fmtScore(b.score)}{b.row.overall.partial ? ', partial' : ''}"
-            onmouseenter={() => show(b)}
-            onfocus={() => show(b)}
-            onmouseleave={() => tip.hide()}
-            onblur={() => tip.hide()}
-          >
-            <rect class="hit" x={b.hx} y={b.hy} width={b.hw} height={b.hh} />
-          </a>
+          <text x={lay.left - 8} y={t.y + 4} text-anchor="end">{t.v}</text>
         {/each}
       </svg>
-    {:else}
-      <div class="plot">
-        <svg class="axissvg" width={lay.left} height={lay.height} aria-hidden="true">
-          {#each lay.ticks as t (t.v)}
-            <text class="axis" x={lay.left - 8} y={t.y + 4} text-anchor="end">{t.v}</text>
-          {/each}
-        </svg>
-        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-        <div
-          class="scroller"
-          class:more
-          tabindex="0"
-          role="region"
-          aria-label="{label} score chart: scroll sideways for more models"
-          bind:this={scroller}
-          {onscroll}
-        >
-          <svg
-            class="chart"
-            width={lay.width - lay.left}
-            height={lay.height}
-            viewBox="0 0 {lay.width - lay.left} {lay.height}"
-            role="group"
-            aria-label="{label} score for each model, best first. The table below has the same numbers."
-          >
-            <g transform="translate({-lay.left},0)">
-              <defs>
-                {#each ['local', 'cloud'] as k (k)}
-                  <pattern
-                    id="{id}-hatch-{k}"
-                    width="6"
-                    height="6"
-                    patternUnits="userSpaceOnUse"
-                    patternTransform="rotate(45)"
-                  >
-                    <rect width="6" height="6" class="f-{k}" opacity="0.35" />
-                    <rect width="3" height="6" class="f-{k}" />
-                  </pattern>
-                {/each}
-              </defs>
-              {#each lay.ticks as t (t.v)}
-                <line
-                  class={t.v ? 'grid' : 'baseline'}
-                  x1={lay.left}
-                  x2={lay.width - lay.right}
-                  y1={t.y}
-                  y2={t.y}
-                />
-              {/each}
-              {#each lay.bars as b (b.row.rowKey)}
-                <path
-                  class="bar f-{b.kind}"
-                  class:inprog={b.row.inProgress}
-                  d={b.path}
-                  fill={b.row.overall.partial ? `url(#${id}-hatch-${b.kind})` : undefined}
-                />
-                {#if lay.narrow}
-                  <text class="name" x={b.nx} y={b.ny}>{b.shown}</text>
-                  <text class="value" x={b.vx} y={b.vy}>{fmtScore(b.score)}</text>
-                {:else}
-                  <text class="value" x={b.vx} y={b.vy} text-anchor="middle">{fmtScore(b.score)}</text>
-                  <text class="name" text-anchor="end" transform="translate({b.nx},{b.ny}) rotate(-45)"
-                    >{b.shown}</text
-                  >
-                {/if}
-                <a
-                  href={modelHref(b.row.model, suite)}
-                  aria-label="View {b.name}: {label} {fmtScore(b.score)}{b.row.overall.partial
-                    ? ', partial'
-                    : ''}"
-                  onmouseenter={() => show(b)}
-                  onfocus={() => show(b)}
-                  onmouseleave={() => tip.hide()}
-                  onblur={() => tip.hide()}
-                >
-                  <rect class="hit" x={b.hx} y={b.hy} width={b.hw} height={b.hh} />
-                </a>
-              {/each}
-            </g>
-          </svg>
-        </div>
-      </div>
-    {/if}
-    {#if tip.item}
-      {@const b = tip.item}
-      <!-- svelte-ignore a11y_no_static_element_interactions -->
+      <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
       <div
-        class="tip"
-        style:left={tip.x < box / 2 ? tip.x + 10 + 'px' : undefined}
-        style:right={tip.x < box / 2 ? undefined : box - tip.x + b.w + 10 + 'px'}
-        style:top={Math.max(0, tip.y - 20) + 'px'}
-        onmouseenter={() => tip.keep()}
-        onmouseleave={() => tip.hide()}
+        class="scroller"
+        role="region"
+        aria-label="Leaderboard chart, scroll horizontally"
+        tabindex={lay.width > width ? 0 : undefined}
       >
-        <div class="tt"><ModelRef row={b.row} {suite} /></div>
-        <div class="muted">{setupLabel(b.row)}</div>
-        <div>
-          {label}
-          {fmtScore(b.score)} of {yMax}{b.row.overall.partial ? ' (partial)' : ''}{b.row.inProgress
-            ? ' · in progress'
-            : ''}
-        </div>
-        <div>Time per task {fmtSeconds(b.row.time)} · cost {fmtCost(b.row.cost, b.row.local)}</div>
+        {@render chart(lay)}
       </div>
-    {/if}
-  </div>
-  <div class="visually-hidden">
-    <table>
-      <caption>{label} score for each model, best first</caption>
-      <thead
-        ><tr><th>Model</th><th>{label}</th><th>Partial</th><th>Time per task</th><th>Cost per task</th></tr
-        ></thead
-      >
-      <tbody>
-        {#each list as r (r.rowKey)}
-          <tr
-            ><th scope="row">{barName(r)}</th><td>{fmtScore(r.overall.score)}</td><td
-              >{r.overall.partial ? 'partial' : 'no'}</td
-            ><td>{fmtSeconds(r.time)}</td><td>{fmtCost(r.cost, r.local)}</td></tr
-          >
-        {/each}
-      </tbody>
-    </table>
+    </div>
+    {@render numbers(list)}
   </div>
 {/if}
 
@@ -276,15 +154,31 @@
     background: repeating-linear-gradient(135deg, var(--border-strong) 0 3px, transparent 3px 6px);
     border: 1px solid var(--border-strong);
   }
-  .wrap {
-    position: relative;
+  .hint {
+    font-size: var(--text-sm);
+  }
+  .chart-wrap {
     width: 100%;
     margin-bottom: var(--space-4);
   }
   .chart {
     display: block;
     max-width: 100%;
-    overflow: visible;
+  }
+  .plot {
+    display: flex;
+  }
+  .axis {
+    flex: none;
+  }
+  .scroller {
+    flex: 1;
+    min-width: 0;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+  }
+  .scroller .chart {
+    max-width: none;
   }
   .f-local {
     fill: var(--local);
@@ -315,62 +209,14 @@
     fill: transparent;
     cursor: pointer;
   }
-  .hit:hover,
+  @media (hover: hover) {
+    .hit:hover {
+      fill: var(--accent);
+      fill-opacity: 0.07;
+    }
+  }
   a:focus-visible .hit {
-    fill: var(--accent-soft);
-    fill-opacity: 0.5;
-  }
-  .tip {
-    position: absolute;
-    z-index: 5;
-    max-width: 18rem;
-    padding: var(--space-2) var(--space-3);
-    background: var(--surface);
-    border: 1px solid var(--border-strong);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow);
-    font-size: var(--text-sm);
-  }
-  .tt {
-    font-weight: 700;
-  }
-  .muted {
-    font-size: var(--text-xs);
-  }
-  .plot {
-    display: flex;
-    align-items: flex-start;
-  }
-  .axissvg {
-    flex: none;
-    position: relative;
-    z-index: 1;
-    background: var(--bg);
-  }
-  .scroller .chart {
-    max-width: none;
-  }
-  .scroller {
-    flex: 1;
-    min-width: 0;
-    overflow-x: auto;
-    position: relative;
-  }
-  .scroller::after {
-    content: '';
-    position: sticky;
-    display: block;
-    float: right;
-    right: 0;
-    top: 0;
-    width: 24px;
-    height: 100%;
-    margin-top: -100%;
-    pointer-events: none;
-    opacity: 0;
-    background: linear-gradient(to right, transparent, var(--bg));
-  }
-  .scroller.more {
-    box-shadow: inset -10px 0 8px -8px rgb(0 0 0 / 0.2);
+    stroke: var(--focus);
+    stroke-width: 2;
   }
 </style>

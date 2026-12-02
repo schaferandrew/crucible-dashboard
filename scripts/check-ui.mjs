@@ -204,6 +204,37 @@ async function themeControls(width) {
   }
 }
 
+async function leaderboardControls(width) {
+  const chart = page.getByRole('group', { name: /scores, highest first/ });
+  const bars = chart.getByRole('link');
+  const scroller = page.getByRole('region', { name: 'Leaderboard chart, scroll horizontally' });
+  const overflows = await scroller.evaluate((el) => el.scrollWidth > el.clientWidth);
+  const model = overflows ? bars.last() : bars.first();
+  if (overflows) {
+    await model.focus();
+    assert.ok(await scroller.evaluate((el) => el.scrollLeft > 0));
+    await noOverflow();
+  }
+  const sections = ['Leaderboard table', 'Model by task', 'Model by area'];
+  if (width < 640) sections.push('Quality chart key');
+  for (const section of sections) {
+    const pager = page.getByRole('navigation', { name: `${section} pagination` });
+    if (!(await pager.count())) continue;
+    const previous = pager.getByRole('button', { name: 'Previous' });
+    const next = pager.getByRole('button', { name: 'Next' });
+    const range = pager.locator('[aria-live]');
+    const initial = await range.innerText();
+    assert.equal(await previous.getAttribute('aria-disabled'), 'true', section);
+    await next.click();
+    assert.notEqual(await range.innerText(), initial, section);
+    await previous.click();
+    assert.equal(await range.innerText(), initial, section);
+  }
+  const destination = new URL(await model.getAttribute('href'), page.url());
+  const activate = () => (width < 640 ? model.locator('rect').click() : model.press('Enter'));
+  await Promise.all([page.waitForURL((url) => url.pathname === destination.pathname), activate()]);
+}
+
 async function json(path) {
   const response = await page.request.get(`${base}/data/${path}`);
   assert.equal(response.ok(), true, path);
@@ -244,6 +275,7 @@ try {
       assert.equal(await page.locator('main h1').count(), 1, `${width}px ${route}`);
       await noOverflow();
       await activeTabVisible();
+      if (route === '/') await leaderboardControls(width);
     }
 
     // One selected radio is a tab stop; arrows move focus and update the section and URL.
