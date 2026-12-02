@@ -184,6 +184,7 @@
 
   // Modal state for info icon in header
   let showInfoModal = $state(false);
+  const infoTitleId = $props.id();
 
   function setFilter(dim: Dim, values: string[]) {
     const filters = { ...ctx.filters };
@@ -224,10 +225,6 @@
   }
 
   // Modal functions for info icon
-  function openInfoModal() {
-    showInfoModal = true;
-  }
-
   function closeInfoModal() {
     showInfoModal = false;
   }
@@ -266,7 +263,11 @@
       type="button"
       class="info-btn"
       title="Learn more about how Crucible works"
-      onclick={() => openInfoModal()}
+      aria-haspopup="dialog"
+      onclick={(event) => {
+        event.currentTarget.focus({ preventScroll: true });
+        showInfoModal = true;
+      }}
       aria-label="Learn more about how Crucible runs tasks"
     >
       <!-- Info icon SVG -->
@@ -434,9 +435,9 @@
   <SuiteNotes {index} {meta} unknown={unknownSuite} />
 
   <!-- Info modal -->
-  <Modal open={showInfoModal}>
+  <Modal open={showInfoModal} onclose={closeInfoModal} labelledby={infoTitleId}>
     <div class="modal-header">
-      <h2>How Crucible runs tasks</h2>
+      <h2 id={infoTitleId}>How Crucible runs tasks</h2>
       <button type="button" class="close-btn" aria-label="Close (Esc)" onclick={closeInfoModal}>
         <!-- Close X SVG -->
         <svg
@@ -629,8 +630,19 @@
   }
   /* Below 640px the filter row folds behind "Filters (n on)" (MAIN-PANEL-27); Section and Suite stay */
   @media (max-width: 639px) {
-    .toggle-filters {
+    .panel > .primary {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      column-gap: var(--space-2);
+      justify-items: start;
+    }
+    .panel > .primary > .info-btn {
+      grid-area: 1 / 2;
+      align-self: start;
+    }
+    .panel > .primary > .toggle-filters {
       display: block;
+      grid-column: 1 / -1;
     }
     .row.filters:not(.open) {
       display: none;

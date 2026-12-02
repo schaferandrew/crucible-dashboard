@@ -62,6 +62,43 @@ async function activeTabVisible() {
   if (mobile) await page.getByRole('button', { name: 'Close menu', exact: true }).click();
 }
 
+async function panelInfo(width) {
+  await page.goto(base + '/');
+  await settled();
+
+  const panel = page.getByRole('region', { name: 'Leaderboard controls' });
+  const info = panel.getByRole('button', { name: 'Learn more about how Crucible runs tasks' });
+  const dialog = page.getByRole('dialog', { name: 'How Crucible runs tasks' });
+  if (width < 640) {
+    const trigger = await info.boundingBox();
+    const section = await panel.getByRole('radiogroup', { name: 'Section' }).boundingBox();
+    const filters = await panel.getByRole('button', { name: /^Filters/ }).boundingBox();
+    assert.ok(trigger.y < section.y, 'The info button belongs at the top of the mobile panel');
+    assert.ok(trigger.x >= section.x + section.width, 'The info button must clear the section picker');
+    assert.ok(Math.abs(trigger.x + trigger.width - filters.x - filters.width) < 1);
+  }
+
+  for (const close of [
+    () => dialog.getByRole('button', { name: 'Close', exact: true }).click(),
+    () => dialog.getByRole('button', { name: 'Close (Esc)', exact: true }).click(),
+    () => page.keyboard.press('Escape'),
+    () => page.mouse.click(4, 4),
+  ]) {
+    await info.click();
+    await dialog.waitFor();
+    assert.equal(await page.locator('html').evaluate((el) => getComputedStyle(el).overflowY), 'hidden');
+    await close();
+    await dialog.waitFor({ state: 'hidden' });
+    assert.equal(await page.locator('html').evaluate((el) => getComputedStyle(el).overflowY), 'visible');
+    assert.equal(await info.evaluate((el) => el === document.activeElement), true);
+  }
+
+  const beforeScroll = await page.evaluate(() => scrollY);
+  await page.mouse.move(4, 4);
+  await page.mouse.wheel(0, 300);
+  await page.waitForFunction((before) => scrollY > before, beforeScroll);
+}
+
 async function themeControls(width) {
   await page.emulateMedia({ colorScheme: 'dark' });
   await page.goto(base + '/');
@@ -199,6 +236,7 @@ try {
   for (const width of [1400, 375]) {
     await page.setViewportSize({ width, height: 900 });
     await themeControls(width);
+    await panelInfo(width);
     for (const route of ['/', '/task/', '/model/', '/compare/', '/todo/', '/runs/', '/about/']) {
       await page.goto(base + route);
       await settled();
