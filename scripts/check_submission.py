@@ -133,6 +133,7 @@ def check(packer: Path, out: Path | None, fixture_out: Path | None) -> None:
             "user": {"login": "Smoke-Contributor"},
         }
         pull_requests = []
+        open_pulls = []
         comments = []
         fail_pr_once = True
 
@@ -140,11 +141,16 @@ def check(packer: Path, out: Path | None, fixture_out: Path | None) -> None:
             nonlocal fail_pr_once
             if args[0] == "git":
                 return git(checkout, *args[1:])
-            if args == ("gh", "api", f"repos/{REPO}/issues/{ISSUE}"):
+            if args == ("gh", "api", "--paginate", "--slurp",
+                        f"repos/{REPO}/pulls?state=open&base=main&per_page=100"):
+                return json.dumps(open_pulls)
+            if args[:2] == ("gh", "api") and args[-1] in {
+                f"repos/{REPO}/issues/{ISSUE}", f"repos/{REPO}/issues/{ISSUE + 1}",
+            }:
                 return json.dumps(issue)
             if args[:3] == ("gh", "pr", "list"):
-                assert args[args.index("--head") + 1] == f"community-results/issue-{ISSUE}"
-                return json.dumps(pull_requests)
+                head = args[args.index("--head") + 1]
+                return json.dumps(pull_requests if head == f"community-results/issue-{ISSUE}" else [])
             if args[:3] == ("gh", "pr", "create"):
                 assert args[args.index("--base") + 1] == "main"
                 body = args[args.index("--body") + 1]
@@ -202,6 +208,37 @@ def check(packer: Path, out: Path | None, fixture_out: Path | None) -> None:
                 assert len(pull_requests) == 1
                 assert git(checkout, "rev-parse", "origin/main") != first
                 assert git(checkout, "rev-parse", f"origin/community-results/issue-{ISSUE}") == first
+                # Model two PRs that each add one of the incoming run UUIDs.
+                renamed = root / "renamed.zip"
+                shutil.copyfile(archive, renamed)
+                for number, uuid in ((100, UUID), (101, UNKNOWN_UUID)):
+                    git(checkout, "reset", "--hard", "origin/main")
+                    git(checkout, "checkout", first, "--", f":(glob)bundle/runs/*/{uuid}.json")
+                    git(checkout, "commit", "-m", f"Add fixture run {uuid}")
+                    git(checkout, "push", "origin", f"HEAD:refs/pull/{number}/head")
+                git(checkout, "reset", "--hard", "origin/main")
+                second_issue = ISSUE + 1
+                second_branch = f"refs/heads/community-results/issue-{second_issue}"
+                first_pr = {"number": 100, "html_url": PR_URL}
+                second_url = f"https://github.com/{REPO}/pull/101"
+                second_pr = {"number": 101, "html_url": second_url}
+
+                open_pulls[:] = [[first_pr]]
+                assert bot.pending_review(REPO, "main", {UNKNOWN_UUID}) is None
+                partial = bot.process(REPO, second_issue, "main", fetch=lambda url, path: fetch(url, path, renamed))
+                assert PR_URL in partial and UUID in partial and UNKNOWN_UUID not in partial
+                assert "Repackage the remaining runs" in partial
+                assert not git(checkout, "ls-remote", "--heads", "origin", second_branch)
+
+                git(checkout, "reset", "--hard", "origin/main")
+                # Remove untracked run files left by the discarded import in this fixture.
+                git(checkout, "clean", "-fd", "--", "bundle")
+                open_pulls[:] = [[first_pr], [second_pr]]
+                full = bot.process(REPO, second_issue, "main", fetch=lambda url, path: fetch(url, path, renamed))
+                assert full.startswith("Already under review.")
+                assert PR_URL in full and second_url in full
+                assert not git(checkout, "ls-remote", "--heads", "origin", second_branch)
+                git(checkout, "clean", "-fd", "--", "bundle")
                 git(checkout, "merge", "--ff-only", first)
 
                 assert git(checkout, "diff", "--name-only", "origin/main", first, "--",

@@ -14,7 +14,7 @@ from urllib.error import URLError
 from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, build_opener
 
-from import_submission import MAX_ZIP_BYTES, UUID, SubmissionError, VerificationError, import_zip
+from import_submission import MAX_ZIP_BYTES, RUN, UUID, SubmissionError, VerificationError, import_zip, read_archive
 
 LABEL = "community-results"
 FAILED = "verification-failed"
@@ -85,6 +85,33 @@ def model_review(unresolved: tuple[str, ...]) -> str:
             "the Crucible registry through a maintainer-reviewed change.")
 
 
+def pending_review(repo: str, base: str, incoming: set[str]) -> str | None:
+    # Inspect run files added by each open PR. A UUID is independent of the path's month.
+    pulls = json.loads(command("gh", "api", "--paginate", "--slurp",
+                               f"repos/{repo}/pulls?state=open&base={base}&per_page=100"))
+    covered = set()
+    links = []
+    for page in pulls:
+        for pr in page:
+            command("git", "fetch", "--no-tags", "origin", f"refs/pull/{pr['number']}/head")
+            paths = command("git", "diff", "--name-only", "--no-renames", "--diff-filter=A",
+                            "HEAD...FETCH_HEAD", "--", "bundle/runs").splitlines()
+            overlap = incoming.intersection(
+                match[2] for path in paths if (match := RUN.fullmatch(path.removeprefix("bundle/")))
+            )
+            if overlap:
+                covered.update(overlap)
+                links.append(f"[#{pr['number']}]({pr['html_url']})")
+    if not covered:
+        return None
+    reviews = ", ".join(links)
+    if covered == incoming:
+        return f"Already under review. All runs in this ZIP are covered by {reviews}."
+    matches = ", ".join(f"`{uuid}`" for uuid in sorted(covered))
+    return (f"Some runs are already under review in {reviews}. Matching run UUIDs are {matches}. "
+            "Repackage the remaining runs and submit the new ZIP.")
+
+
 def process(repo: str, number: int, base: str, *, fetch=download, backfill=False) -> str | None:
     issue = json.loads(command("gh", "api", f"repos/{repo}/issues/{number}"))
     labels = {label["name"] for label in issue.get("labels", [])}
@@ -121,10 +148,20 @@ def process(repo: str, number: int, base: str, *, fetch=download, backfill=False
                 if backfill:
                     return "This ZIP has no eligible missing scores."
                 return "Already submitted. All runs in this ZIP are already published."
+            unresolved = result.unresolved_runs
+        if not backfill:
+            files, _ = read_archive(path)
+            incoming = {match[2] for name in files if (match := RUN.fullmatch(name))}
+            if review := pending_review(repo, base, incoming):
+                return review
+            # If a PR merged during this attempt, retry against the new published bundle.
+            remote_base = command("git", "ls-remote", "--exit-code", "origin", f"refs/heads/{base}")
+            if remote_base.split()[0] != command("git", "rev-parse", "HEAD"):
+                raise RetryableError("The published bundle changed during submission. Retry against the latest base.")
+        if not remote_ref:
             command("git", "config", "user.name", "github-actions[bot]")
             command("git", "config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com")
             command("git", "add", "--", "bundle")
-            unresolved = result.unresolved_runs
             trailers = [f"Submission-SHA256: {digest}", VERIFIED_TRAILER,
                         *(f"{UNRESOLVED_TRAILER}: {uuid}" for uuid in unresolved)]
             command("git", "commit", "-m", f"Import community results from issue #{number}",
