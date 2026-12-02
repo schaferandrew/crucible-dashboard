@@ -1,0 +1,7 @@
+Done. Processed 3 receipts from inbox/:
+
+1. **Maple Street Community Church** ($250, Check) → `records/2024/2024-11-17_Maple-Street-Community-Church.pdf` (Tax Year 2024)
+2. **Riverbend Public Radio** ($60, Card) → `records/2025/2025-01-02_Riverbend-Public-Radio.pdf` (Tax Year 2025)
+3. **Hope Harbor Food Pantry** ($180, Card) → `records/2025/2025-12-31_Hope-Harbor-Food-Pantry.pdf` (Tax Year 2025)
+
+All receipts added to giving-log.csv and filed in records/. Inbox is now empty.
