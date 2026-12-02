@@ -12,8 +12,10 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from zipfile import ZIP_DEFLATED, ZIP_STORED, BadZipFile, ZipFile
 
-from crucible import bundle, checks, manifest, registry, runrecord, versioning, workspace
+from crucible import bundle, checks, manifest, provenance, registry, runrecord, submission_evidence, versioning, workspace
 from crucible.sitedata.build import safe_resolve
+
+from submission_sandbox import score_hidden
 
 MAX_ZIP_BYTES = 20 * 1024 * 1024
 MAX_EXPANDED_BYTES = 64 * 1024 * 1024
@@ -24,10 +26,10 @@ MONTH = r"[0-9]{4}-(?:0[1-9]|1[0-2])"
 RUN = re.compile(rf"runs/({MONTH})/({UUID})\.json")
 SCORE = re.compile(rf"scores/({MONTH})/({UUID})\.r([1-9][0-9]*)\.(checks|hidden_tests)\.json")
 OUTPUT = re.compile(rf"outputs/({UUID})\.txt")
+EVIDENCE = re.compile(rf"evidence/({UUID})/(manifest\.json|workspace/.+)")
 HASH = re.compile(r"sha256:[0-9a-f]{64}")
 LOGIN = re.compile(r"[A-Za-z0-9][A-Za-z0-9-]{0,38}")
 TASK = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
-TEXT_CHECKS_REQUIRING_CONTEXT = {"tool_calls", "audit_log", "workspace_unchanged"}
 
 
 class SubmissionError(ValueError):
@@ -45,10 +47,12 @@ class ImportResult:
     scores_added: int = 0
 
 
-def read_archive(path: Path) -> dict[str, str]:
+def read_archive(path: Path) -> tuple[dict[str, str], dict[str, dict[str, bytes]]]:
     if path.stat().st_size > MAX_ZIP_BYTES:
         raise SubmissionError("The ZIP exceeds 20 MiB.")
     files = {}
+    evidence = {}
+    seen = set()
     try:
         with ZipFile(path) as archive:
             members = archive.infolist()
@@ -57,9 +61,11 @@ def read_archive(path: Path) -> dict[str, str]:
             for info in members:
                 name = info.filename
                 kind = stat.S_IFMT(info.external_attr >> 16)
-                if (name != info.orig_filename or kind not in {0, stat.S_IFREG} or name in files
-                        or not any(pattern.fullmatch(name) for pattern in (RUN, SCORE, OUTPUT))):
+                section = EVIDENCE.fullmatch(name)
+                if (name != info.orig_filename or kind not in {0, stat.S_IFREG} or name in seen
+                        or (not section and not any(pattern.fullmatch(name) for pattern in (RUN, SCORE, OUTPUT)))):
                     raise SubmissionError("The ZIP contains an unexpected, duplicate, or non-regular file.")
+                seen.add(name)
                 if info.compress_type not in {ZIP_STORED, ZIP_DEFLATED}:
                     raise SubmissionError("Use standard ZIP compression.")
                 if info.file_size > MAX_MEMBER_BYTES or info.flag_bits & 1:
@@ -68,10 +74,18 @@ def read_archive(path: Path) -> dict[str, str]:
                     data = member.read(MAX_MEMBER_BYTES + 1)
                     if len(data) != info.file_size:
                         raise SubmissionError("A ZIP member has an invalid size.")
-                    files[name] = data.decode("utf-8")
+                    if section:
+                        uuid, relative = section.groups()
+                        try:
+                            submission_evidence.relative_path(relative)
+                        except ValueError as exc:
+                            raise SubmissionError("Invalid verification evidence path.") from exc
+                        evidence.setdefault(uuid, {})[relative] = data
+                    else:
+                        files[name] = data.decode("utf-8")
     except (BadZipFile, EOFError, NotImplementedError, RuntimeError, UnicodeError, zlib.error) as exc:
         raise SubmissionError("Use a valid ZIP containing UTF-8 records and outputs.") from exc
-    return files
+    return files, evidence
 
 
 def read_record(text: str, kind: str, path: str) -> dict:
@@ -140,8 +154,8 @@ def validate_records(files: dict[str, str]) -> tuple[dict[str, tuple[str, dict, 
     return records, scores
 
 
-def rescore(record: dict, output: str | None, scratch: Path) -> dict:
-    """Reproduce checks that depend only on the submitted final answer."""
+def rescore(record: dict, output: str | None, scratch: Path, evidence: dict[str, bytes] | None = None) -> dict:
+    """Reproduce the rubric from the answer and its allowed evidence."""
     task = record["task"]
     task_id = task.get("id")
     if not isinstance(task_id, str) or not TASK.fullmatch(task_id):
@@ -155,20 +169,50 @@ def rescore(record: dict, output: str | None, scratch: Path) -> dict:
     identity = versioning.task_identity(prompt)
     if any(task.get(key) != identity[key] for key in ("version", "content_hash", "rubric_version", "rubric_hash")):
         raise VerificationError("Task or rubric differs from the pinned verifier.")
-    if (prompt.get("grader") or not checks.fully_checked(prompt)
-            or any(check.get("file") or check["type"] in TEXT_CHECKS_REQUIRING_CONTEXT
-                   for check in prompt.get("checks", []))):
-        raise VerificationError("The verifier cannot reproduce this rubric from a final answer alone.")
-    if output is None:
+    if not checks.fully_checked(prompt):
+        raise VerificationError("This rubric does not have a deterministic scorer.")
+    if output is None and not evidence:
         raise VerificationError("The ZIP has no final answer for this run.")
 
     with TemporaryDirectory(dir=scratch) as folder:
-        run_dir = Path(folder)
-        runrecord.write_json(run_dir / "meta.json", record)
-        results = checks.run_checks(prompt, output or "")
-        checks.save_check_score(run_dir, prompt, results)
-        score, = runrecord.scores(run_dir)
-        return bundle.published_score(score)
+        request = Path(folder) / "input"
+        request.mkdir()
+        evidence_dir = request / "evidence" if evidence else None
+        if evidence_dir is not None:
+            for relative, data in evidence.items():
+                target = evidence_dir / relative
+                if target.is_dir() or any(parent.is_file() for parent in target.parents):
+                    raise VerificationError("Evidence files and directories conflict.")
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(data)
+        run_dir = Path(folder) / "run"
+        run_dir.mkdir()
+        try:
+            if prompt.get("grader"):
+                # Validate evidence in the trusted process before launching the grader.
+                submission_evidence.restore(prompt, evidence_dir, run_dir)
+                runrecord.write_json(request / "request.json", {"record": record, "output": output})
+                # The mount is read-only and readable by the container's unprivileged user.
+                request.chmod(0o755)
+                for entry in request.rglob("*"):
+                    entry.chmod(0o755 if entry.is_dir() else 0o644)
+                response = score_hidden(request)
+                if "invalid" in response:
+                    raise ValueError("The offline grader rejected the evidence.")
+                score = response["score"]
+            else:
+                score = submission_evidence.score(record, output, prompt, evidence_dir, run_dir)
+        except (ValueError, RecursionError) as exc:
+            raise VerificationError(str(exc)) from exc
+        expected_method = "hidden_tests" if prompt.get("grader") else "checks"
+        if (score.get("run_uuid") != record["run_uuid"] or score.get("method") != expected_method
+                or score.get("rubric_hash") != identity["rubric_hash"]
+                or score.get("rubric_version") != identity["rubric_version"]
+                or score.get("scale") != 10 or type(score.get("score")) not in (int, float)
+                or not 0 <= score["score"] <= 10):
+            raise VerificationError("The verifier did not produce a valid score for this run and rubric.")
+        score["crucible_version"] = provenance.crucible_version()
+        return score
 
 
 def import_zip(
@@ -179,7 +223,10 @@ def import_zip(
     if not target.is_dir():
         raise SubmissionError("The destination bundle directory does not exist.")
     submitter = submitter.lower()
-    records, submitted_scores = validate_records(read_archive(path))
+    files, evidence = read_archive(path)
+    records, submitted_scores = validate_records(files)
+    if not evidence.keys() <= records.keys():
+        raise SubmissionError("Verification evidence must belong to a run in this ZIP.")
     known = bundle.known_entries(target)
     backfilled = set()
     reg = registry.load(target) if (target / "registry").is_dir() else registry.load()
@@ -200,7 +247,7 @@ def import_zip(
             if backfill_only and verdict == manifest.ADD:
                 raise SubmissionError(f"Run {uuid} must already be published for a score backfill.")
             try:
-                score = rescore(record, output, staging)
+                score = rescore(record, output, staging, evidence.get(uuid))
                 for claim in submitted_scores.get(uuid, []):
                     if any(claim.get(key) != score.get(key) for key in ("method", "rubric_version", "rubric_hash", "score", "scale")):
                         raise VerificationError("A submitted score differs from the reproduced score or rubric.")

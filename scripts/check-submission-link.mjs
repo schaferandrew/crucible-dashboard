@@ -24,7 +24,7 @@ try {
     const submit = page.getByRole('link', { name: 'Submit results on GitHub' });
     await submit.scrollIntoViewIfNeeded();
     assert.ok(await page.getByText('submit-results', { exact: true }).isVisible());
-    assert.ok(await page.getByText(/The bot opens a PR only if every run verifies/).isVisible());
+    assert.ok(await page.getByText(/only if every run verifies/).isVisible());
     assert.equal(await submit.getAttribute('href'), form);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await page.screenshot({ path: `test-results/community-submission/${width}.png` });

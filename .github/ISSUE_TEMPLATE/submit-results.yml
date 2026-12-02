@@ -9,10 +9,10 @@ body:
         Use the `submit-results` skill to find your batch and create a ZIP. To do it from the CLI, run
         `crucible submit --list-batches` and then `crucible submit --batch BATCH_ID`.
 
-        Review the ZIP contents before attaching it below. The issue and attachment are public.
+        Review outputs and scoring evidence before attaching the ZIP below. The issue and attachment are public.
         GitHub Actions reproduces each score using the dashboard's pinned Crucible release.
-        Include only runs whose rubrics can be scored from the final answer. The current ZIP format
-        cannot verify workspace files, hidden tests, or session evidence.
+        For Agentic runs, keep the original workspace and session log available when you package
+        the ZIP. The CLI includes the selected evidence needed by the rubric.
 
         If every run verifies, the bot opens a review PR. If any run fails verification, the bot
         explains why here and opens no PR. Edit the issue with a corrected ZIP to retry.

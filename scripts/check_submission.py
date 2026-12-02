@@ -182,7 +182,7 @@ def check(packer: Path, out: Path | None, fixture_out: Path | None) -> None:
                 for login in ("Smoke-Contributor", REPO.split("/")[0]):
                     issue["user"]["login"] = login
                     bot.respond(REPO, ISSUE, "main", fetch=lambda url, path: fetch(url, path, agentic))
-                    assert "final answer alone" in comments[-1]
+                    assert "needs verification evidence" in comments[-1]
                     assert {"name": bot.FAILED} in issue["labels"]
                     assert not pull_requests
                     assert not git(checkout, "ls-remote", "--heads", "origin", "community-results/*")
