@@ -4,7 +4,6 @@
   import { fmtCost, fmtScore, fmtSeconds } from '$lib/core/format';
   import type { Row } from '$lib/core/scoring';
   import { modelHref } from '$lib/paths';
-  import Paginated from '$lib/ui/controls/Paginated.svelte';
   import { barRows, layoutBars, barName, type BarLayout } from './bars';
 
   let {
@@ -17,16 +16,12 @@
 
   const id = $props.id();
   let box = $state(0);
-  let vw = $state(1200);
   const list = $derived(barRows(rows));
-  const narrow = $derived(vw < 640 || (box > 0 && box < 640));
-  const width = $derived(Math.max(280, box || 560));
-  const desktop = $derived(narrow ? null : layoutBars(list, yMax, width, false));
+  const width = $derived(box || 560);
+  const lay = $derived(layoutBars(list, yMax, width));
   const kinds = $derived({ local: list.some((r) => r.local), cloud: list.some((r) => !r.local) });
   const anyPartial = $derived(list.some((r) => r.overall.partial));
 </script>
-
-<svelte:window bind:innerWidth={vw} />
 
 {#snippet chart(lay: BarLayout)}
   <svg
@@ -61,13 +56,8 @@
         d={b.path}
         fill={b.row.overall.partial ? `url(#${id}-hatch-${b.kind})` : undefined}
       />
-      {#if lay.narrow}
-        <text class="name" x={b.nx} y={b.ny}>{b.shown}</text>
-        <text class="value" x={b.vx} y={b.vy}>{fmtScore(b.score)}</text>
-      {:else}
-        <text class="value" x={b.vx} y={b.vy} text-anchor="middle">{fmtScore(b.score)}</text>
-        <text class="name" text-anchor="end" transform="translate({b.nx},{b.ny}) rotate(-45)">{b.shown}</text>
-      {/if}
+      <text class="value" x={b.vx} y={b.vy} text-anchor="middle">{fmtScore(b.score)}</text>
+      <text class="name" text-anchor="end" transform="translate({b.nx},{b.ny}) rotate(-45)">{b.shown}</text>
       <a
         href={modelHref(b.row.model, suite)}
         aria-label="View {b.row.label}: {label} {fmtScore(b.score)} of {yMax}{b.row.overall.partial
@@ -111,39 +101,26 @@
       >{/if}
   </div>
   <p class="hint muted">
-    Select a bar to open the model page.{desktop && desktop.width > width
-      ? ' Scroll sideways to see more models.'
-      : ''}
+    Select a bar to open the model page.{lay.width > width ? ' Scroll sideways for more models.' : ''}
   </p>
   <div class="chart-wrap" bind:clientWidth={box}>
-    {#if narrow}
-      <Paginated items={list} size={8} label="Leaderboard chart">
-        {#snippet children(page)}
-          {@const lay = layoutBars(page, yMax, width, narrow)}
-          {@render chart(lay)}
-          {@render numbers(page)}
-        {/snippet}
-      </Paginated>
-    {:else if desktop}
-      {@const lay = desktop}
-      <div class="plot">
-        <svg class="axis" width={lay.left} height={lay.height} aria-hidden="true">
-          {#each lay.ticks as t (t.v)}
-            <text x={lay.left - 8} y={t.y + 4} text-anchor="end">{t.v}</text>
-          {/each}
-        </svg>
-        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-        <div
-          class="scroller"
-          role="region"
-          aria-label="Leaderboard chart, scroll horizontally"
-          tabindex={lay.width > width ? 0 : undefined}
-        >
-          {@render chart(lay)}
-        </div>
+    <div class="plot">
+      <svg class="axis" width={lay.left} height={lay.height} aria-hidden="true">
+        {#each lay.ticks as t (t.v)}
+          <text x={lay.left - 8} y={t.y + 4} text-anchor="end">{t.v}</text>
+        {/each}
+      </svg>
+      <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+      <div
+        class="scroller"
+        role="region"
+        aria-label="Leaderboard chart, scroll horizontally"
+        tabindex={lay.width > width ? 0 : undefined}
+      >
+        {@render chart(lay)}
       </div>
-      {@render numbers(list)}
-    {/if}
+    </div>
+    {@render numbers(list)}
   </div>
 {/if}
 
@@ -198,6 +175,7 @@
     flex: 1;
     min-width: 0;
     overflow-x: auto;
+    overscroll-behavior-x: contain;
   }
   .scroller .chart {
     max-width: none;

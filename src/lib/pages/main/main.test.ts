@@ -83,13 +83,15 @@ describe('bars', () => {
     expect(barRows([complete, partial, tied, unscored, running])).toEqual([running, partial, tied, complete]);
   });
 
-  it('wide columns are at most 24 px; narrow is one bar per 38 px row', () => {
+  it('columns keep usable hit targets when the chart overflows', () => {
     const rows = barRows(sc.visible);
-    const wide = layoutBars(rows, 10, 900, false);
+    const wide = layoutBars(rows, 10, 900);
     expect(wide.bars.every((b) => b.w <= 24)).toBe(true);
     expect(wide.ticks.map((t) => t.v)).toEqual([0, 5, 10]);
-    const narrow = layoutBars(rows, 10, 320, true);
-    expect(narrow.height).toBe(4 + rows.length * 38);
+    const narrow = layoutBars(Array.from({ length: 8 }, () => rows[0]!), 10, 320);
+    expect(narrow.width).toBeGreaterThan(320);
+    expect(narrow.bars.every((b) => b.hw >= 56)).toBe(true);
+    expect(narrow.left).toBe(wide.left);
   });
 });
 
