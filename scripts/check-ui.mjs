@@ -208,8 +208,17 @@ async function leaderboardControls(width) {
   const chart = page.getByRole('group', { name: /scores, highest first/ });
   const bars = chart.getByRole('link');
   const first = await bars.first().getAttribute('aria-label');
-  const sections = ['Leaderboard chart', 'Leaderboard table', 'Model by task', 'Model by area'];
-  if (width < 640) sections.push('Quality chart key');
+  const sections = ['Leaderboard table', 'Model by task', 'Model by area'];
+  if (width < 640) {
+    sections.push('Leaderboard chart', 'Quality chart key');
+  } else {
+    const scroller = page.getByRole('region', { name: 'Leaderboard chart, scroll horizontally' });
+    if ((await bars.count()) > 20) {
+      assert.ok(await scroller.evaluate((el) => el.scrollWidth > el.clientWidth));
+      await bars.last().focus();
+      assert.ok(await scroller.evaluate((el) => el.scrollLeft > 0));
+    }
+  }
   for (const section of sections) {
     const pager = page.getByRole('navigation', { name: `${section} pagination` });
     if (!(await pager.count())) continue;
