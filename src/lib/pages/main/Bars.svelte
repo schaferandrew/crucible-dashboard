@@ -4,8 +4,10 @@
   import { onDestroy, tick } from 'svelte';
   import { fmtCost, fmtScore, fmtSeconds } from '$lib/core/format';
   import type { Row } from '$lib/core/scoring';
+  import { setupLabel } from '$lib/labels';
   import { modelHref } from '$lib/paths';
   import { barRows, layoutBars, barName, type BarLayout } from './bars';
+  import ModelRef from './ModelRef.svelte';
 
   let {
     rows,
@@ -82,7 +84,7 @@
     const bounds = anchor.getBoundingClientRect();
     show(row, anchor, bounds.right - 12, bounds.top + 32);
     await tick();
-    card?.querySelector('a')?.focus();
+    card?.querySelector<HTMLAnchorElement>('.model-action')?.focus();
   }
 
   function escape(event: KeyboardEvent) {
@@ -222,9 +224,21 @@
           if (!event.currentTarget.contains(event.relatedTarget as Node | null)) dismiss();
         }}
       >
-        <strong>{active.row.label}</strong>
-        <span class="muted">{label} {fmtScore(active.row.overall.score)} / {yMax}</span>
-        <a href={modelHref(active.row.model, suite)}>Open model page</a>
+        <div><ModelRef row={active.row} {suite} /></div>
+        <span class="muted">{setupLabel(active.row)}</span>
+        <span>
+          {label}
+          {fmtScore(active.row.overall.score)} of {yMax}{active.row.overall.partial
+            ? ' (partial)'
+            : ''}{active.row.inProgress ? ' · in progress' : ''}
+        </span>
+        <span
+          >Time per task {fmtSeconds(active.row.time)} · Cost {fmtCost(
+            active.row.cost,
+            active.row.local,
+          )}</span
+        >
+        <a class="model-action" href={modelHref(active.row.model, suite)}>Open model page</a>
         <button
           type="button"
           onclick={() => {
