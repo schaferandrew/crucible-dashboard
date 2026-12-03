@@ -12,15 +12,46 @@
     label,
     coverageMin,
     suite,
-  }: { rows: Row[]; yMax: number; label: string; coverageMin: number; suite?: string } = $props();
+    selectedKey,
+    onselect,
+  }: {
+    rows: Row[];
+    yMax: number;
+    label: string;
+    coverageMin: number;
+    suite?: string;
+    selectedKey?: string;
+    onselect: (key: string | null) => void;
+  } = $props();
 
   const id = $props.id();
   let box = $state(0);
+  let scroller = $state<HTMLDivElement>();
   const list = $derived(barRows(rows));
   const width = $derived(box || 560);
   const lay = $derived(layoutBars(list, yMax, width));
   const kinds = $derived({ local: list.some((r) => r.local), cloud: list.some((r) => !r.local) });
   const anyPartial = $derived(list.some((r) => r.overall.partial));
+  const active = $derived(list.find((row) => row.rowKey === selectedKey));
+
+  function activate(event: MouseEvent, row: Row) {
+    if (
+      row.rowKey === selectedKey ||
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
+    )
+      return;
+    event.preventDefault();
+    onselect(row.rowKey);
+  }
+
+  function clearSelection() {
+    scroller?.querySelector<SVGAElement>('a.is-selected')?.focus();
+    onselect(null);
+  }
 </script>
 
 {#snippet chart(lay: BarLayout)}
@@ -60,11 +91,23 @@
       <text class="name" text-anchor="end" transform="translate({b.nx},{b.ny}) rotate(-45)">{b.shown}</text>
       <a
         href={modelHref(b.row.model, suite)}
-        aria-label="View {b.row.label}: {label} {fmtScore(b.score)} of {yMax}{b.row.overall.partial
-          ? ', partial'
-          : ''}{b.row.inProgress ? ', in progress' : ''}"
+        class:is-selected={b.row.rowKey === selectedKey}
+        onclick={(event) => activate(event, b.row)}
+        aria-label="{b.row.rowKey === selectedKey ? 'Open model page for' : 'Filter results by'} {b.row
+          .label}: {label} {fmtScore(b.score)} of {yMax}{b.row.overall.partial ? ', partial' : ''}{b.row
+          .inProgress
+          ? ', in progress'
+          : ''}"
       >
         <rect class="hit" x={b.hx} y={b.hy} width={b.hw} height={b.hh} />
+        <g
+          class="model-cue"
+          transform="translate({b.vx},{b.h >= 28 ? b.y + 5 : b.vy - 24})"
+          aria-hidden="true"
+        >
+          <rect x="-25" width="50" height="19" rx="4" />
+          <text y="13" text-anchor="middle">{b.row.rowKey === selectedKey ? 'Open' : 'Filter'}</text>
+        </g>
       </a>
     {/each}
   </svg>
@@ -101,7 +144,7 @@
       >{/if}
   </div>
   <p class="hint muted">
-    Select a bar to open the model page.{lay.width > width ? ' Scroll sideways for more models.' : ''}
+    Select a bar to filter the results below.{lay.width > width ? ' Scroll sideways for more models.' : ''}
   </p>
   <div class="chart-wrap" bind:clientWidth={box}>
     <div class="plot">
@@ -113,12 +156,20 @@
       <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
       <div
         class="scroller"
+        bind:this={scroller}
         role="region"
         aria-label="Leaderboard chart, scroll horizontally"
         tabindex={lay.width > width ? 0 : undefined}
       >
         {@render chart(lay)}
       </div>
+    </div>
+    <div class="bar-selection">
+      <span role="status">
+        {#if active}Showing results for <strong>{active.setup.labels.model ?? active.label}</strong>. Select
+          the same bar again to open its model page.{/if}
+      </span>
+      {#if active}<button type="button" onclick={clearSelection}>Show all models</button>{/if}
     </div>
     {@render numbers(list)}
   </div>
@@ -156,6 +207,20 @@
   }
   .hint {
     font-size: var(--text-sm);
+  }
+  .bar-selection {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-2);
+    font-size: var(--text-sm);
+  }
+  .bar-selection button {
+    color: var(--accent);
+    background: none;
+    border: 0;
+    padding: var(--space-2);
+    text-decoration: underline;
   }
   .chart-wrap {
     width: 100%;
@@ -209,14 +274,38 @@
     fill: transparent;
     cursor: pointer;
   }
+  .model-cue {
+    visibility: hidden;
+    pointer-events: none;
+  }
+  .model-cue rect {
+    fill: var(--surface);
+    stroke: var(--border-strong);
+  }
+  .model-cue text {
+    fill: var(--fg);
+    font-size: 11px;
+    font-weight: 600;
+  }
   @media (hover: hover) {
     .hit:hover {
       fill: var(--accent);
       fill-opacity: 0.07;
     }
+    a:hover .model-cue {
+      visibility: visible;
+    }
+  }
+  a.is-selected .hit {
+    fill: var(--accent);
+    fill-opacity: 0.07;
   }
   a:focus-visible .hit {
     stroke: var(--focus);
     stroke-width: 2;
+  }
+  a.is-selected .model-cue,
+  a:focus-visible .model-cue {
+    visibility: visible;
   }
 </style>

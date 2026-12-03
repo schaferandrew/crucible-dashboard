@@ -1,13 +1,4 @@
 import type { Dim } from '$lib/core/context';
 
-/** The control panel filters the leaderboard and its charts by these facets. */
-export const DIMS_LEADERBOARD: Dim[] = [
-  'model',
-  'harness',
-  'where',
-  'hw',
-  'format',
-  'quant',
-  'packager',
-  'reasoning',
-];
+/** The facets the leaderboard's control panel offers (the same seven it always had). */
+export const DIMS_LEADERBOARD: Dim[] = ['harness', 'where', 'hw', 'format', 'quant', 'packager', 'reasoning'];

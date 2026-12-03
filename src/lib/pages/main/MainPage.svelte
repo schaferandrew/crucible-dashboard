@@ -30,6 +30,7 @@
   const picks = new Picks();
   let showInProgress = $state(false);
   let sort = $state.raw<SortSpec>({ key: OVERALL, dir: -1 });
+  let selectedBar = $state<string | null>(null);
 
   // A sort key the section doesn't have falls back to Overall
   const effectiveSort = $derived.by<SortSpec>(() => {
@@ -45,6 +46,13 @@
   });
 
   const sc = $derived(scope(cs.index, cs.ctx, { showInProgress, sort: effectiveSort }));
+  const selected = $derived(
+    sc.visible.find((row) => row.rowKey === selectedBar && row.overall.score !== null),
+  );
+  const modelScope = $derived.by(() => {
+    const model = selected?.model;
+    return model ? { ...sc, visible: sc.visible.filter((row) => row.model === model) } : sc;
+  });
   // The takeaways read counted scores only: never the provisional preview
   const counted = $derived(cs.ctx.provisional ? scope(cs.index, { ...cs.ctx, provisional: false }) : sc);
   const suiteQ = $derived(suiteParam(cs.ctx.suite, data.meta.current_suite));
@@ -86,11 +94,17 @@
   index={cs.index}
   meta={data.meta}
   ctx={cs.ctx}
-  onctx={cs.update}
+  onctx={(ctx) => {
+    selectedBar = null;
+    cs.update(ctx);
+  }}
   {sc}
   dims={DIMS_LEADERBOARD}
   {showInProgress}
-  onprogress={(show) => (showInProgress = show)}
+  onprogress={(show) => {
+    selectedBar = null;
+    showInProgress = show;
+  }}
   unknownSuite={cs.unknownSuite}
   label="Leaderboard controls"
 />
@@ -116,11 +130,13 @@
       label={sc.view.showAgg ? info.overallLabel : (sc.view.tiers[0]?.label ?? info.overallLabel)}
       coverageMin={info.coverageMin}
       suite={suiteQ}
+      selectedKey={selected?.rowKey}
+      onselect={(key) => (selectedBar = key)}
     />
   </ErrorBoundary>
 
   <ErrorBoundary what="the leaderboard">
-    <Leaderboard index={cs.index} {sc} sort={effectiveSort} {onsort} {picks} suite={suiteQ} />
+    <Leaderboard index={cs.index} sc={modelScope} sort={effectiveSort} {onsort} {picks} suite={suiteQ} />
   </ErrorBoundary>
 
   {#if cav.lead && caveat(cs.index).methods.length}
@@ -131,7 +147,7 @@
   {/if}
 
   <ErrorBoundary what="the quality chart">
-    <Scatter {sc} suite={suiteQ} />
+    <Scatter sc={modelScope} suite={suiteQ} />
   </ErrorBoundary>
 
   <h2>Every model on every task</h2>
@@ -148,7 +164,7 @@
     older task version, or a run marked invalid).
   </p>
   <ErrorBoundary what="the matrix">
-    <Matrix index={cs.index} {sc} suite={suiteQ} />
+    <Matrix index={cs.index} sc={modelScope} suite={suiteQ} />
   </ErrorBoundary>
 
   <h2>Model &times; area</h2>
@@ -161,7 +177,7 @@
     {/if}
   </p>
   <ErrorBoundary what="the heatmap">
-    <Heatmap index={cs.index} {sc} suite={suiteQ} />
+    <Heatmap index={cs.index} sc={modelScope} suite={suiteQ} />
   </ErrorBoundary>
 
   <p class="foot note muted">{footnote(cs.index, data.meta.crucible_version)}</p>
