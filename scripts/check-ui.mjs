@@ -206,7 +206,8 @@ async function themeControls(width) {
 
 async function leaderboardControls(width) {
   const chart = page.getByRole('group', { name: /scores, highest first/ });
-  const bars = chart.getByRole('link');
+  const bars = chart.getByRole('link', { name: /^(Filter results by|Open model page for)/ });
+  const names = chart.getByRole('link', { name: /^Model page for/ });
   const scroller = page.getByRole('region', { name: 'Leaderboard chart, scroll horizontally' });
   const overflows = await scroller.evaluate((el) => el.scrollWidth > el.clientWidth);
   const model = overflows ? bars.last() : bars.first();
@@ -249,6 +250,12 @@ async function leaderboardControls(width) {
   await activate();
   await model.getByText('Open', { exact: true }).waitFor();
   await Promise.all([page.waitForURL((url) => url.pathname === destination.pathname), activate()]);
+
+  await page.goto(base + '/');
+  await settled();
+  const name = overflows ? names.last() : names.first();
+  assert.equal(new URL(await name.getAttribute('href'), page.url()).pathname, destination.pathname);
+  await Promise.all([page.waitForURL((url) => url.pathname === destination.pathname), name.click()]);
 
   await page.goto(base + '/');
   await settled();

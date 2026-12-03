@@ -88,7 +88,6 @@
         fill={b.row.overall.partial ? `url(#${id}-hatch-${b.kind})` : undefined}
       />
       <text class="value" x={b.vx} y={b.vy} text-anchor="middle">{fmtScore(b.score)}</text>
-      <text class="name" text-anchor="end" transform="translate({b.nx},{b.ny}) rotate(-45)">{b.shown}</text>
       <a
         href={modelHref(b.row.model, suite)}
         class:is-selected={b.row.rowKey === selectedKey}
@@ -108,6 +107,11 @@
           <rect x="-25" width="50" height="19" rx="4" />
           <text y="13" text-anchor="middle">{b.row.rowKey === selectedKey ? 'Open' : 'Filter'}</text>
         </g>
+      </a>
+    {/each}
+    {#each lay.bars as b (b.row.rowKey)}
+      <a class="name-link" href={modelHref(b.row.model, suite)} aria-label="Model page for {b.row.label}">
+        <text class="name" text-anchor="end" transform="translate({b.nx},{b.ny}) rotate(-45)">{b.shown}</text>
       </a>
     {/each}
   </svg>
@@ -144,7 +148,8 @@
       >{/if}
   </div>
   <p class="hint muted">
-    Select a bar to filter the results below.{lay.width > width ? ' Scroll sideways for more models.' : ''}
+    Select a bar to filter the results below, or select a model name to open its page.
+    {lay.width > width ? 'Scroll sideways for more models.' : ''}
   </p>
   <div class="chart-wrap" bind:clientWidth={box}>
     <div class="plot">
@@ -261,6 +266,11 @@
   .name {
     font-size: 11px;
     fill: var(--muted);
+  }
+  .name-link:hover .name,
+  .name-link:focus-visible .name {
+    fill: var(--accent);
+    text-decoration: underline;
   }
   .value {
     font-size: 11px;
