@@ -206,33 +206,85 @@ async function themeControls(width) {
 
 async function leaderboardControls(width) {
   const chart = page.getByRole('group', { name: /scores, highest first/ });
-  const bars = chart.getByRole('link');
+  const bars = chart.getByRole('link', { name: /^Open model page for/ });
+  const names = chart.getByRole('link', { name: /^Model page for/ });
   const scroller = page.getByRole('region', { name: 'Leaderboard chart, scroll horizontally' });
   const overflows = await scroller.evaluate((el) => el.scrollWidth > el.clientWidth);
-  const model = overflows ? bars.last() : bars.first();
   if (overflows) {
-    await model.focus();
+    await bars.last().focus();
     assert.ok(await scroller.evaluate((el) => el.scrollLeft > 0));
     await noOverflow();
   }
-  const sections = ['Leaderboard table', 'Model by task', 'Model by area'];
-  if (width < 640) sections.push('Quality chart key');
-  for (const section of sections) {
-    const pager = page.getByRole('navigation', { name: `${section} pagination` });
-    if (!(await pager.count())) continue;
-    const previous = pager.getByRole('button', { name: 'Previous' });
-    const next = pager.getByRole('button', { name: 'Next' });
-    const range = pager.locator('[aria-live]');
-    const initial = await range.innerText();
-    assert.equal(await previous.getAttribute('aria-disabled'), 'true', section);
-    await next.click();
-    assert.notEqual(await range.innerText(), initial, section);
-    await previous.click();
-    assert.equal(await range.innerText(), initial, section);
+  assert.equal(await page.getByRole('navigation', { name: /pagination/ }).count(), 0);
+
+  const leaderboard =
+    width < 640
+      ? page.getByRole('list', { name: /^Leaderboard,/ }).locator(':scope > li')
+      : page.getByRole('table', { name: /^Leaderboard,/ }).locator('tbody tr');
+  const results = [leaderboard];
+  if (width >= 640) {
+    results.push(
+      page.getByRole('table', { name: /^Score of each model/ }).locator('tbody tr'),
+      page.getByRole('table', { name: /^Mean score per area/ }).locator('tbody tr'),
+    );
   }
+  const barCount = await bars.count();
+  const more = page.getByRole('button', { name: /^Show \d+ more$/ });
+  if (await more.count()) {
+    const initial = await leaderboard.count();
+    assert.equal(initial, 10);
+    const first = await leaderboard.first().innerText();
+    await more.first().click();
+    assert.ok((await leaderboard.count()) > initial);
+    assert.equal(await leaderboard.first().innerText(), first);
+    assert.equal(await bars.count(), barCount);
+
+    const jump = page.getByRole('button', { name: /^Back to filters/ }).first();
+    await jump.click();
+    assert.ok(
+      await page
+        .getByRole('group', { name: 'Leaderboard filters', exact: true })
+        .evaluate((el) => el === document.activeElement),
+    );
+    if (width < 640) {
+      assert.equal(
+        await page.getByRole('button', { name: /^Filters/ }).getAttribute('aria-expanded'),
+        'true',
+      );
+    }
+  }
+
+  const model = bars.first();
   const destination = new URL(await model.getAttribute('href'), page.url());
-  const activate = () => (width < 640 ? model.locator('rect').click() : model.press('Enter'));
-  await Promise.all([page.waitForURL((url) => url.pathname === destination.pathname), activate()]);
+  if (width >= 640) {
+    await model.locator('.hit').hover();
+    const filter = page.getByRole('button', { name: 'Filter to this model' });
+    await filter.waitFor();
+    await filter.hover();
+    await filter.click();
+    await settled();
+    assert.ok((await bars.count()) < barCount);
+    assert.equal(await more.count(), 0);
+    for (const result of results) assert.ok((await result.count()) < 10);
+    await page.getByRole('button', { name: 'Reset filters' }).click();
+    assert.equal(await bars.count(), barCount);
+
+    await model.locator('.hit').hover();
+    const open = page.getByRole('link', { name: 'Open model page', exact: true });
+    await open.waitFor();
+    await Promise.all([page.waitForURL((url) => url.pathname === destination.pathname), open.click()]);
+  } else {
+    await Promise.all([
+      page.waitForURL((url) => url.pathname === destination.pathname),
+      model.locator('.hit').click(),
+    ]);
+  }
+
+  await page.goto(base + '/');
+  await settled();
+  const name = names.first();
+  assert.equal(new URL(await name.getAttribute('href'), page.url()).pathname, destination.pathname);
+  await Promise.all([page.waitForURL((url) => url.pathname === destination.pathname), name.click()]);
 }
 
 async function json(path) {

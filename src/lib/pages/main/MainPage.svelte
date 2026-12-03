@@ -11,6 +11,7 @@
   import Heatmap from '$lib/pages/main/Heatmap.svelte';
   import Leaderboard from '$lib/pages/main/Leaderboard.svelte';
   import Matrix from '$lib/pages/main/Matrix.svelte';
+  import MoreModels from '$lib/pages/main/MoreModels.svelte';
   import { caveat, caveatText, footnote, leaderboardNote } from '$lib/pages/main/phrases';
   import { Picks } from '$lib/pages/main/picks.svelte';
   import Scatter from '$lib/pages/main/Scatter.svelte';
@@ -30,6 +31,8 @@
   const picks = new Picks();
   let showInProgress = $state(false);
   let sort = $state.raw<SortSpec>({ key: OVERALL, dir: -1 });
+  let filtersOpen = $state(false);
+  let filtersTop = $state<HTMLDivElement>();
 
   // A sort key the section doesn't have falls back to Overall
   const effectiveSort = $derived.by<SortSpec>(() => {
@@ -45,6 +48,8 @@
   });
 
   const sc = $derived(scope(cs.index, cs.ctx, { showInProgress, sort: effectiveSort }));
+  const filterState = $derived({ ctx: cs.ctx, showInProgress });
+  const scoredRows = $derived(sc.visible.filter((row) => row.ran));
   // The takeaways read counted scores only: never the provisional preview
   const counted = $derived(cs.ctx.provisional ? scope(cs.index, { ...cs.ctx, provisional: false }) : sc);
   const suiteQ = $derived(suiteParam(cs.ctx.suite, data.meta.current_suite));
@@ -55,6 +60,17 @@
   function onsort(key: string) {
     const natural = key === 'time' || key === 'cost' || key === 'model' ? 1 : -1;
     sort = effectiveSort.key === key ? { key, dir: -effectiveSort.dir as 1 | -1 } : { key, dir: natural };
+  }
+
+  function goToFilters() {
+    filtersOpen = true;
+    filtersTop?.scrollIntoView({ block: 'start' });
+    filtersTop?.focus({ preventScroll: true });
+  }
+
+  function filterModel(model: string) {
+    void cs.update({ ...cs.ctx, filters: { ...cs.ctx.filters, model: new Set([model]) } });
+    goToFilters();
   }
 
   onMount(() => {
@@ -82,18 +98,21 @@
 
 {#if cs.failure}<p class="banner bad" role="alert">{cs.failure}</p>{/if}
 
-<ControlPanel
-  index={cs.index}
-  meta={data.meta}
-  ctx={cs.ctx}
-  onctx={cs.update}
-  {sc}
-  dims={DIMS_LEADERBOARD}
-  {showInProgress}
-  onprogress={(show) => (showInProgress = show)}
-  unknownSuite={cs.unknownSuite}
-  label="Leaderboard controls"
-/>
+<div bind:this={filtersTop} class="filters-top" tabindex="-1" role="group" aria-label="Leaderboard filters">
+  <ControlPanel
+    index={cs.index}
+    meta={data.meta}
+    ctx={cs.ctx}
+    onctx={cs.update}
+    {sc}
+    dims={DIMS_LEADERBOARD}
+    {showInProgress}
+    onprogress={(show) => (showInProgress = show)}
+    unknownSuite={cs.unknownSuite}
+    label="Leaderboard controls"
+    bind:open={filtersOpen}
+  />
+</div>
 
 <div class="results" class:loading={cs.loading} aria-busy={cs.loading}>
   <ErrorBoundary what="the takeaways">
@@ -116,11 +135,23 @@
       label={sc.view.showAgg ? info.overallLabel : (sc.view.tiers[0]?.label ?? info.overallLabel)}
       coverageMin={info.coverageMin}
       suite={suiteQ}
+      onfilter={filterModel}
     />
   </ErrorBoundary>
 
   <ErrorBoundary what="the leaderboard">
-    <Leaderboard index={cs.index} {sc} sort={effectiveSort} {onsort} {picks} suite={suiteQ} />
+    <MoreModels rows={sc.visible} {filterState} onfilters={goToFilters}>
+      {#snippet children(rows)}
+        <Leaderboard
+          index={cs.index}
+          sc={{ ...sc, visible: rows }}
+          sort={effectiveSort}
+          {onsort}
+          {picks}
+          suite={suiteQ}
+        />
+      {/snippet}
+    </MoreModels>
   </ErrorBoundary>
 
   {#if cav.lead && caveat(cs.index).methods.length}
@@ -148,7 +179,11 @@
     older task version, or a run marked invalid).
   </p>
   <ErrorBoundary what="the matrix">
-    <Matrix index={cs.index} {sc} suite={suiteQ} />
+    <MoreModels rows={scoredRows} {filterState} onfilters={goToFilters}>
+      {#snippet children(rows)}
+        <Matrix index={cs.index} sc={{ ...sc, visible: rows }} suite={suiteQ} />
+      {/snippet}
+    </MoreModels>
   </ErrorBoundary>
 
   <h2>Model &times; area</h2>
@@ -161,7 +196,11 @@
     {/if}
   </p>
   <ErrorBoundary what="the heatmap">
-    <Heatmap index={cs.index} {sc} suite={suiteQ} />
+    <MoreModels rows={scoredRows} {filterState} onfilters={goToFilters}>
+      {#snippet children(rows)}
+        <Heatmap index={cs.index} sc={{ ...sc, visible: rows }} suite={suiteQ} />
+      {/snippet}
+    </MoreModels>
   </ErrorBoundary>
 
   <p class="foot note muted">{footnote(cs.index, data.meta.crucible_version)}</p>
@@ -174,6 +213,9 @@
 >
 
 <style>
+  .filters-top {
+    scroll-margin-top: var(--space-4);
+  }
   h2 {
     margin-top: var(--space-6);
   }

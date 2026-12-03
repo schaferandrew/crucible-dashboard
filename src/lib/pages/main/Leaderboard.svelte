@@ -1,7 +1,4 @@
 <script lang="ts">
-  import { onMount } from 'svelte';
-  import { Wide } from './wide.svelte';
-  import Paginated from '$lib/ui/controls/Paginated.svelte';
   // The leaderboard (MAIN-LB-*) on the shared ResponsiveTable: a table from 640 px, cards below.
   // Rank is rank by Overall and does not renumber when the sort changes (B-07).
   import { fmtCost, fmtPercent, fmtSeconds, fmtTps, tpsTitle } from '$lib/core/format';
@@ -33,8 +30,6 @@
     suite?: string;
   } = $props();
 
-  const wide = new Wide();
-  onMount(() => wide.mount());
   const view = $derived(sc.view);
   const info = $derived(view.info);
   const exclude = $derived(sc.ctx.exclude);
@@ -207,21 +202,17 @@
   {/if}
 {/snippet}
 
-<Paginated items={sc.visible} size={wide.value === true ? 12 : 6} label="Leaderboard table">
-  {#snippet children(page)}
-    <ResponsiveTable
-      rows={page}
-      {columns}
-      rowKey={(r) => r.rowKey}
-      caption="Leaderboard, {view.label}, {info.catalog.suite.name}"
-      {sort}
-      {onsort}
-      {cell}
-      empty={emptyText(index, sc.ctx, view)}
-      rowClass={(r) => (r.ran ? undefined : 'is-not-run')}
-    />
-  {/snippet}
-</Paginated>
+<ResponsiveTable
+  rows={sc.visible}
+  {columns}
+  rowKey={(r) => r.rowKey}
+  caption="Leaderboard, {view.label}, {info.catalog.suite.name}"
+  {sort}
+  {onsort}
+  {cell}
+  empty={emptyText(index, sc.ctx, view)}
+  rowClass={(r) => (r.ran ? undefined : 'is-not-run')}
+/>
 
 <style>
   .name {
