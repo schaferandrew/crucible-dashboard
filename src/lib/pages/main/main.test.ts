@@ -94,7 +94,7 @@ describe('bars', () => {
       320,
     );
     expect(narrow.width).toBeGreaterThan(320);
-    expect(narrow.bars.every((b) => b.hw >= 56)).toBe(true);
+    expect(narrow.bars.every((b) => b.w === 40 && b.hw >= 64)).toBe(true);
     expect(narrow.left).toBe(wide.left);
   });
 });

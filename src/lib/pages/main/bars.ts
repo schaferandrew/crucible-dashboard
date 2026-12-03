@@ -89,9 +89,11 @@ export function layoutBars(rows: readonly Row[], yMax: number, width: number): B
   const height = m.top + plotH + m.bottom;
   const n = Math.max(1, rows.length);
   const pad = Math.max(60, Math.min(124, first.length * 5.2 + 4)); // room for the first angled name
-  const total = Math.max(width, m.left + pad + n * 56 + m.right);
+  const narrow = width < 640;
+  const minSlot = narrow ? 64 : 56;
+  const total = Math.max(width, m.left + pad + n * minSlot + m.right);
   const slot = (total - m.left - pad - m.right) / n;
-  const bwid = 24;
+  const bwid = narrow ? 40 : 24;
   const yv = (v: number) => m.top + (1 - v / yMax) * plotH;
   rows.forEach((row, i) => {
     const cx = m.left + pad + slot * (i + 0.5);
