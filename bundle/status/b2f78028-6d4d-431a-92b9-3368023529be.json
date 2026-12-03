@@ -1,0 +1,12 @@
+[
+ {
+  "record": "status",
+  "format_version": 3,
+  "run_uuid": "b2f78028-6d4d-431a-92b9-3368023529be",
+  "at": "2026-12-03T18:19:34+00:00",
+  "withdrawn": {
+   "reason": "LM Studio rejected the model identifier (model_not_found) before inference. This run has no benchmark result."
+  },
+  "by": "maintainer"
+ }
+]
