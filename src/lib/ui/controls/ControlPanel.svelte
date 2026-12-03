@@ -70,7 +70,10 @@
     hideTiers = false,
     hideEmptyFilters = false,
     pinnedCounts = false,
+    open = $bindable(false),
   }: {
+    /** Whether the mobile filter disclosure is open. */
+    open?: boolean;
     index: SuiteIndex;
     meta: Meta;
     ctx: DataContext;
@@ -178,7 +181,6 @@
       filters: Object.fromEntries(Object.entries(ctx.filters).filter(([d]) => !pinned.includes(d))),
     }) + (showInProgress ? 1 : 0),
   );
-  let open = $state(false); // the mobile "Filters" disclosure (below 640px)
   let openId: string | null = $state(null);
   let root: HTMLElement | undefined = $state();
 

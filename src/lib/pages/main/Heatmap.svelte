@@ -41,7 +41,7 @@
         >
         <thead>
           <tr>
-            <th scope="col">Model</th>
+            <th scope="col" class="model-heading">Model</th>
             {#each areas as a (a.id)}<th scope="col">{a.label}</th>{/each}
           </tr>
         </thead>
@@ -86,6 +86,7 @@
 <style>
   .scroll {
     overflow-x: auto;
+    isolation: isolate;
     border: 1px solid var(--border);
     border-radius: var(--radius);
   }
@@ -103,6 +104,13 @@
   thead th {
     color: var(--muted);
     font-weight: 700;
+  }
+  .model-heading,
+  th.who {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background: var(--surface);
   }
   th.who {
     text-align: left;

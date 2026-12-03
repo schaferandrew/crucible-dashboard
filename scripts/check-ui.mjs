@@ -206,13 +206,12 @@ async function themeControls(width) {
 
 async function leaderboardControls(width) {
   const chart = page.getByRole('group', { name: /scores, highest first/ });
-  const bars = chart.getByRole('link', { name: /^(Filter results by|Open model page for)/ });
+  const bars = chart.getByRole('link', { name: /^Open model page for/ });
   const names = chart.getByRole('link', { name: /^Model page for/ });
   const scroller = page.getByRole('region', { name: 'Leaderboard chart, scroll horizontally' });
   const overflows = await scroller.evaluate((el) => el.scrollWidth > el.clientWidth);
-  const model = overflows ? bars.last() : bars.first();
   if (overflows) {
-    await model.focus();
+    await bars.last().focus();
     assert.ok(await scroller.evaluate((el) => el.scrollLeft > 0));
     await noOverflow();
   }
@@ -229,48 +228,63 @@ async function leaderboardControls(width) {
       page.getByRole('table', { name: /^Mean score per area/ }).locator('tbody tr'),
     );
   }
-  const counts = await Promise.all(results.map((result) => result.count()));
   const barCount = await bars.count();
-  const initialUrl = page.url();
-  const destination = new URL(await model.getAttribute('href'), initialUrl);
-  const activate = () => (width < 640 ? model.locator('.hit').click() : model.press('Enter'));
+  const more = page.getByRole('button', { name: /^Show \d+ more$/ });
+  if (await more.count()) {
+    const initial = await leaderboard.count();
+    assert.equal(initial, 10);
+    const first = await leaderboard.first().innerText();
+    await more.first().click();
+    assert.ok((await leaderboard.count()) > initial);
+    assert.equal(await leaderboard.first().innerText(), first);
+    assert.equal(await bars.count(), barCount);
 
-  await activate();
-  assert.equal(page.url(), initialUrl);
-  await model.getByText('Open', { exact: true }).waitFor();
-  await page.getByRole('status').filter({ hasText: 'Select the same bar again' }).waitFor();
-  assert.equal(await bars.count(), barCount);
-  for (const [i, result] of results.entries()) {
-    const count = await result.count();
-    assert.ok(count > 0 && count < counts[i], 'Results below should follow the selected bar');
+    const jump = page.getByRole('button', { name: /^Back to filters/ }).first();
+    await jump.click();
+    assert.ok(
+      await page
+        .getByRole('group', { name: 'Leaderboard filters', exact: true })
+        .evaluate((el) => el === document.activeElement),
+    );
+    if (width < 640) {
+      assert.equal(
+        await page.getByRole('button', { name: /^Filters/ }).getAttribute('aria-expanded'),
+        'true',
+      );
+    }
   }
 
-  await page.getByRole('button', { name: 'Show all models' }).click();
-  assert.deepEqual(await Promise.all(results.map((result) => result.count())), counts);
-  await activate();
-  await model.getByText('Open', { exact: true }).waitFor();
-  await Promise.all([page.waitForURL((url) => url.pathname === destination.pathname), activate()]);
+  const model = bars.first();
+  const destination = new URL(await model.getAttribute('href'), page.url());
+  if (width >= 640) {
+    await model.locator('.hit').hover();
+    const filter = page.getByRole('button', { name: 'Filter to this model' });
+    await filter.waitFor();
+    await filter.hover();
+    await filter.click();
+    await settled();
+    assert.ok((await bars.count()) < barCount);
+    assert.equal(await more.count(), 0);
+    for (const result of results) assert.ok((await result.count()) < 10);
+    await page.getByRole('button', { name: 'Reset filters' }).click();
+    assert.equal(await bars.count(), barCount);
+
+    await model.locator('.hit').hover();
+    const open = page.getByRole('link', { name: 'Open model page', exact: true });
+    await open.waitFor();
+    await Promise.all([page.waitForURL((url) => url.pathname === destination.pathname), open.click()]);
+  } else {
+    await Promise.all([
+      page.waitForURL((url) => url.pathname === destination.pathname),
+      model.locator('.hit').click(),
+    ]);
+  }
 
   await page.goto(base + '/');
   await settled();
-  const name = overflows ? names.last() : names.first();
+  const name = names.first();
   assert.equal(new URL(await name.getAttribute('href'), page.url()).pathname, destination.pathname);
   await Promise.all([page.waitForURL((url) => url.pathname === destination.pathname), name.click()]);
-
-  await page.goto(base + '/');
-  await settled();
-  const panel = page.getByRole('region', { name: 'Leaderboard controls' });
-  if (width < 640) await panel.getByRole('button', { name: /^Filters/ }).click();
-  const modelFilters = panel.getByRole('group', { name: 'Models', exact: true });
-  await modelFilters.getByRole('button', { name: /^Local \(/ }).click();
-  await settled();
-  assert.ok((await bars.count()) < barCount);
-  for (const [i, result] of results.entries()) {
-    assert.ok((await result.count()) < counts[i], 'Each result should follow the Local filter');
-  }
-  await panel.getByRole('button', { name: 'Reset filters' }).click();
-  assert.equal(await bars.count(), barCount);
-  assert.deepEqual(await Promise.all(results.map((result) => result.count())), counts);
 }
 
 async function json(path) {

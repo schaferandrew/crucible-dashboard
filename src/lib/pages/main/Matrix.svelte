@@ -152,7 +152,7 @@
           >
           <thead>
             <tr>
-              <th scope="col"></th>
+              <th scope="col" class="model-heading"></th>
               {#each groups as g (g.id)}
                 <th scope="colgroup" colspan={g.tasks.length} class="tier" class:section={g.sectionStart}
                   >{g.label}</th
@@ -160,7 +160,7 @@
               {/each}
             </tr>
             <tr>
-              <th scope="col">Model</th>
+              <th scope="col" class="model-heading">Model</th>
               {#each groups as g (g.id)}
                 {#each g.tasks as t, i (t.id)}
                   <th
@@ -238,6 +238,7 @@
 <style>
   .scroll {
     overflow-x: auto;
+    isolation: isolate;
     border: 1px solid var(--border);
     border-radius: var(--radius);
   }
@@ -276,12 +277,16 @@
   .section {
     border-left: 2px solid var(--muted);
   }
+  .model-heading,
+  th.who {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    background: var(--surface);
+  }
   th.who {
     text-align: left;
     min-width: 13rem;
-    position: sticky;
-    left: 0;
-    background: var(--surface);
     font-weight: 400;
   }
   .setup {
