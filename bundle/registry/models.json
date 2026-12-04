@@ -129,7 +129,8 @@
    "aliases": [
     {
      "base": "mlx-community/muse-glimmer-30b",
-     "reason": "mlx-community's conversion of Meta's Muse Glimmer (one size, 29.6B, released as meta-models/Muse-Glimmer-30B), recorded under the packager's namespace"
+     "reason": "mlx-community's conversion of Meta's Muse Glimmer (one size, 29.6B, released as meta-models/Muse-Glimmer-30B), recorded under the packager's namespace",
+     "packager": "mlx-community"
     }
    ]
   },
@@ -187,7 +188,8 @@
    "aliases": [
     {
      "base": "~openai/gpt-luna-latest",
-     "reason": "OpenRouter's ~ latest alias prefix"
+     "reason": "OpenRouter's ~ latest alias prefix",
+     "packager": "openai"
     }
    ]
   },
@@ -314,7 +316,8 @@
     },
     {
      "base": "qwen3.8-27b-splash",
-     "reason": "incoai's Splash-runtime repack of Qwen3.8-27B (incoai/Qwen3.8-27B-Splash, format \"splash\", not mlx); the same model as the qwen/qwen3.8-27b runs, grouped under qwen and distinguished by the run's format/variant_key"
+     "reason": "incoai's Splash-runtime repack of Qwen3.8-27B (incoai/Qwen3.8-27B-Splash, format \"splash\", not mlx); the same model as the qwen/qwen3.8-27b runs, grouped under qwen and distinguished by the run's format/variant_key",
+     "packager": "incoai"
     }
    ]
   },
@@ -328,7 +331,8 @@
    "aliases": [
     {
      "base": "Qwen4-35B-A3B",
-     "reason": "Unsloth served the local UD-IQ2_XS GGUF under its shard filename. The Unsloth quantized model card identifies Qwen/Qwen4-35B-A3B as the base model: https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF."
+     "reason": "Unsloth served the local UD-IQ2_XS GGUF under its shard filename. The Unsloth quantized model card identifies Qwen/Qwen4-35B-A3B as the base model: https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF.",
+     "packager": "unsloth"
     }
    ]
   },

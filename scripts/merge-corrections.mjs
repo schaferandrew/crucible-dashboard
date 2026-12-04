@@ -121,11 +121,12 @@ for (const [base, c] of [...models.entries()].sort((a, b) => a[0].localeCompare(
   }
   const aliases = (model.aliases ||= []);
   const alias = aliases.find((a) => a.base === base);
+  const corrected = { base, reason: c.reason, ...(c.publisher ? { packager: c.publisher } : {}) };
   if (!alias) {
-    aliases.push({ base, reason: c.reason });
+    aliases.push(corrected);
     added.push(`alias ${base} -> ${targetId}`);
-  } else if (alias.reason !== c.reason) {
-    alias.reason = c.reason; // the newest fragment for this base wins
+  } else if (alias.reason !== c.reason || alias.packager !== c.publisher) {
+    aliases[aliases.indexOf(alias)] = corrected;
     added.push(`alias ${base} -> ${targetId} (updated)`);
   }
 }
