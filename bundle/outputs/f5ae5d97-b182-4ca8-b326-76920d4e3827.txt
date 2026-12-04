@@ -1,0 +1,102 @@
+⏺ bash(command=cd "/Users/schafer/.crucible/workspaces/unsloth_Qwen4-35B-A3)
+  ⎿ total 376
+drwx------@  13 schafer  staff     416 Dec  4 01:26 .
+drwxr-xr-x@  14 schafer  staff     448 Dec  4 01:26 ..
+drwx------@  14 schafer  staff     448 Dec  4 01:26 .git
+-rw-------@   1 schafer 
+⏺ bash(command=cd "/Users/schafer/.crucible/workspaces/unsloth_Qwen4-35B-A3)
+  ⎿ # Accessibility audit: Conduit web app (summary)
+
+External audit against WCAG 2.2 AA, tested with VoiceOver (macOS Safari), NVDA (Firefox) and keyboard only. Overall result: **fail**. We need to pass 
+⏺ bash(command=cd "/Users/schafer/.crucible/workspaces/unsloth_Qwen4-35B-A3)
+  ⎿ apps/web/package.json
+apps/web/src/App.tsx
+apps/web/src/api/client.ts
+apps/web/src/auth/AuthContext.tsx
+apps/web/src/components/ArticleList.tsx
+apps/web/src/components/ArticlePreview.tsx
+apps/web/src/
+⏺ bash(command=cd "/Users/schafer/.crucible/workspaces/unsloth_Qwen4-35B-A3)
+  ⎿ {
+  "name": "@conduit/web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "test": "vitest run"
+  },
+  "dependencies": {
+
+⏺ bash(command=cd "/Users/schafer/.crucible/workspaces/unsloth_Qwen4-35B-A3)
+  ⎿ import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import { BrowserRouter } from "react-router-dom";
+import { App } from "./App";
+import { AuthProvider } from "./auth/A
+⏺ bash(command=cd "/Users/schafer/.crucible/workspaces/unsloth_Qwen4-35B-A3)
+  ⎿ interface Props {
+  open: boolean;
+  title: string;
+  message: string;
+  confirmLabel?: string;
+  onConfirm: () => void;
+  onCancel: () => void;
+}
+
+/** Confirmation overlay for destructive actions. */
+⏺ bash(command=cd "/Users/schafer/.crucible/workspaces/unsloth_Qwen4-35B-A3)
+  ⎿ import type { Article } from "@conduit/shared";
+import { useState } from "react";
+import { api } from "../api/client";
+import { useAuth } from "../auth/AuthContext";
+
+/** Toggles a favorite. Shows the
+⏺ bash(command=cd "/Users/schafer/.crucible/workspaces/unsloth_Qwen4-35B-A3)
+  ⎿ import { useCallback, useEffect, useState } from "react";
+import type { ArticleListQuery } from "@conduit/shared";
+import { api } from "../api/client";
+import { useAuth } from "../auth/AuthContext";
+i
+⏺ bash(command=cd "/Users/schafer/.crucible/workspaces/unsloth_Qwen4-35B-A3)
+  ⎿ import { type FormEvent, useEffect, useState } from "react";
+import { useNavigate, useParams } from "react-router-dom";
+import { ApiError, api } from "../api/client";
+import { Toast } from "../compone
+⏺ bash(command=cd "/Users/schafer/.crucible/workspaces/unsloth_Qwen4-35B-A3)
+  ⎿ import type { ArticleListQuery, ArticlesResponse } from "@conduit/shared";
+import { useEffect, useState } from "react";
+import { ArticlePreview } from "./ArticlePreview";
+import { Pagination } from ".
+⏺ bash(command=cd "/Users/schafer/.crucible/workspaces/unsloth_Qwen4-35B-A3)
+  ⎿ import type { Article, ArticlesResponse } from "@conduit/shared";
+import { render } from "@testing-library/react";
+import type { ReactElement } from "react";
+import { MemoryRouter } from "react-router
+⏺ bash(command=cd "/Users/schafer/.crucible/workspaces/unsloth_Qwen4-35B-A3)
+  ⎿ apps/web/index.html
+apps/web/package.json
+apps/web/src/App.tsx
+apps/web/src/api/client.ts
+apps/web/src/auth/AuthContext.tsx
+apps/web/src/components/ArticleList.tsx
+apps/web/src/components/ArticlePrevi
+⏺ bash(command=cd "/Users/schafer/.crucible/workspaces/unsloth_Qwen4-35B-A3)
+  ⎿ 96941a7 Seeded workspace
+On branch main
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	package-lock.json
+	prompt.txt
+
+nothing added to commit but untracked files pr
+⏺ bash(command=cd "/Users/schafer/.crucible/workspaces/unsloth_Qwen4-35B-A3, timeout=180)
+  ⎿ at Router (/Users/schafer/.crucible/workspaces/unsloth_Qwen4-35B-A3B-UD-IQ2_XS-00001-of-00002_accessibility-audit-fixes_20261204_072633/node_modules/react-router/dist/umd/react-router.development.js:1
+⏺ bash(command=cd "/Users/schafer/.crucible/workspaces/unsloth_Qwen4-35B-A3, timeout=300)
+  ⎿ ✓ test/realworld.contract.test.ts (19 tests) 780ms
+
+ Test Files  1 passed (1)
+      Tests  19 passed (19)
+   Start at  01:28:35
+   Duration  1.13s (transform 80ms, setup 0ms, collect 217ms, tests 780m

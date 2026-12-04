@@ -1,0 +1,41 @@
+## Problem 1
+
+- Divisible by 3: ⌊10000/3⌋ = 3333
+- Divisible by 7: ⌊10000/7⌋ = 1428
+- Divisible by 21: ⌊10000/21⌋ = 476
+
+Divisible by 3 or 7: 3333 + 1428 − 476 = 4285. Every multiple of 21 lies in this set, so remove them: 4285 − 476 = **3809**.
+
+## Problem 2
+
+Powers of 7 mod 100: 7, 49, 343 ≡ 43, 301 ≡ 1 — period 4. Since 2026 ≡ 2 (mod 4), 7^2026 ≡ 7² = **49**.
+
+## Problem 3
+
+Look at the leftmost column. It is covered either by one vertical domino (leaving a 2 × (n−1) board), or by the left ends of two horizontal dominoes — but that block of columns 1–2 may instead be a single 2×2 square. So a 2×2 block can be filled 2 ways, giving
+
+f(n) = f(n−1) + 2f(n−2), f(0)=1, f(1)=1.
+
+(These are the Jacobsthal numbers.)
+
+f(2)=3, f(3)=5, f(4)=11, f(5)=21, f(6)=43, f(7)=85, f(8)=171, f(9)=341, f(10)=683, f(11)=1365, f(12)=**2731**.
+
+(Sanity check: the tempting answer 233 forgets that a 2×2 block has two tilings.)
+
+## Problem 4
+
+Largest is exactly 4 ⟺ all dice ≤ 4 and at least one equal to 4:
+4³ − 3³ = 64 − 27 = 37 outcomes out of 216. Probability = **37/216**.
+
+## Problem 5
+
+Each child has 14 equally likely (gender, day) profiles, so there are 196 ordered pairs. Pairs containing at least one "boy–Tuesday": 14 + 14 − 1 = 27. Among those, pairs with both boys: the boys each have 7 days, so 7 + 7 − 1 = 13.
+
+Probability = **13/27**.
+
+ANSWERS
+1. 3809
+2. 49
+3. 2731
+4. 37/216
+5. 13/27

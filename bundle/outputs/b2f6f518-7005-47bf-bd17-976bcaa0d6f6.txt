@@ -1,0 +1,30 @@
+Done. Here's a summary of the migration:
+
+## What changed
+
+**Deleted:** the entire `pages/` folder (`index.tsx`, `about.tsx`, `search.tsx`, `404.tsx`, `genres/[genre].tsx`, `books/[slug].tsx`, `_app.tsx`, `_document.tsx`, `api/books.ts`).
+
+**Created under `app/`:**
+- `layout.tsx` — root layout (`<html lang="en">` + `Layout` + `globals.css`), replacing `_app.tsx`/`_document.tsx`
+- `page.tsx` — home page, data computed inline instead of `getStaticProps`
+- `about/page.tsx` — static about page
+- `search/page.tsx` + `search/SearchResults.tsx` — the search UI moved to a client component (`useSearchParams` + `useEffect` fetch, same behaviour), wrapped in `<Suspense>` so the page still prerenders as static
+- `books/[slug]/page.tsx` — `export const dynamic = "force-dynamic"` keeps per-request rendering and the in-memory view counter; `notFound()` for unknown books
+- `genres/[genre]/page.tsx` — `generateStaticParams` + `dynamicParams = false` reproduces `getStaticPaths` with `fallback: false`
+- `not-found.tsx` — custom 404 with the same title/content
+- `api/books/route.ts` — Route Handler: `GET` keeps the genre logic (400 unknown genre, 200 otherwise); POST/PUT/PATCH/DELETE/OPTIONS return the same 405 JSON with `Allow: GET`
+
+**Modified:**
+- `components/Layout.tsx` — `useRouter()` from `next/navigation` instead of `next/router`, same `aria-current` logic
+- `components/ShareLink.tsx` — `useParams()` instead of `router.query`
+- Titles/descriptions now come from the `metadata` export (or `generateMetadata` for dynamic pages) instead of `<Head>`.
+
+## Verification
+
+- `npm test`: 7/7 passing
+- `npm run build`: succeeds; `/`, `/about`, `/search` prerendered static (`○`), `/genres/*` SSG (`●`), `/books/[slug]` and `/api/books` dynamic (`ƒ`) — matching the original rendering behaviour
+- Live-checked every route: 200s/404s match (unknown genre → 404, unknown book → 404, unknown URL → 404), API 200/400/405 with `Allow: GET` all correct, titles/meta descriptions match, and nav `aria-current` marks the same links as before (Books active on `/`, `/books/*`, `/genres/*`).
+
+## Behaviour differences
+
+- Essentially none user-visible. The only minor internals: the API no longer returns 405 for arbitrary HTTP verbs it doesn't know about (e.g. a custom `TRACE` method would fall through to the default handler rather than the explicit 405 JSON — Next.js itself 405s it with an `Allow` header, so the status is still 405), and the search page's static HTML now includes the `<Suspense>` fallback markup around the client component.

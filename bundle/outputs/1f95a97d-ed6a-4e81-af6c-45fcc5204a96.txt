@@ -1,0 +1,28 @@
+⏺ bash(command=cd /Users/schafer/.crucible/workspaces/unsloth_Qwen4-35B-A3B)
+  ⎿ total 296
+drwx------@  16 schafer  staff     512 Dec  4 02:04 .
+drwxr-xr-x@  14 schafer  staff     448 Dec  4 02:04 ..
+drwx------@  14 schafer  staff     448 Dec  4 02:04 .git
+-rw-r--r--@   1 schafer 
+⏺ bash(command=cd /Users/schafer/.crucible/workspaces/unsloth_Qwen4-35B-A3B)
+  ⎿ app/api/leads/route.ts
+app/contact/LeadForm.tsx
+app/contact/page.tsx
+app/layout.tsx
+app/page.tsx
+data/.gitkeep
+lib/leads.test.ts
+lib/leads.ts
+---
+{
+  "name": "react-lead-form",
+  "version": "0.1.0",
+ 
+⏺ bash(command=cd /Users/schafer/.crucible/workspaces/unsloth_Qwen4-35B-A3B)
+  ⎿ ===== app/api/leads/route.ts =====
+import { saveLead } from "@/lib/leads";
+
+export async function POST(request: Request) {
+  const body = await request.json();
+  const lead = await saveLead(body);
+  r

@@ -323,6 +323,16 @@
    "maker": "qwen"
   },
   {
+   "id": "qwen/qwen4-35b-a3b",
+   "maker": "qwen",
+   "aliases": [
+    {
+     "base": "Qwen4-35B-A3B",
+     "reason": "Unsloth served the local UD-IQ2_XS GGUF under its shard filename. The Unsloth quantized model card identifies Qwen/Qwen4-35B-A3B as the base model: https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF."
+    }
+   ]
+  },
+  {
    "id": "qwen/qwen4-max",
    "maker": "qwen"
   },

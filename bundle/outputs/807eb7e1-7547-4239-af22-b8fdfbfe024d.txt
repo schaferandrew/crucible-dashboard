@@ -1,0 +1,6 @@
+⏺ bash(command=ls -la && cat prompt.txt 2>/dev/null | head -5)
+  ⎿ total 16
+drwx------@  5 schafer  staff   160 Dec  4 01:36 .
+drwxr-xr-x@ 14 schafer  staff   448 Dec  4 01:36 ..
+drwx------@ 14 schafer  staff   448 Dec  4 01:36 .git
+-rw-------@  1 schafer  staff    4

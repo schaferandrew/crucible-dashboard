@@ -1,0 +1,27 @@
+Reasoning highlights: In Puzzle A, box 5 forced 3 at r5c4; the only 4 in column 6 forced r4c6=4; column 7's only 6 fell in r7c7; then r9c7=3, r9c9=4; the pair r6c8/r6c9={1,9} forced r6c7=4 and r6c1=2; column 2 then forced r1c2/r2c2={6,8}, giving r3c3=5, r2c3=2, and the rest followed (box 7's {2,3,5,7} plus the 3-4-7 chain in column 3 pinned r8c3=4, r8c2=7, r7c2=5, r7c3=3, r6c2=7, r6c3=3, and column 9 finished with r6c9=9). Puzzle B was solved by pure elimination plus the anti-knight rule (e.g. r6c3≠6 from r7c2, r5c7≠9 from r3c8's knight, r4c7≠8, r5c5≠3 forcing r7c6=4). Puzzle C's regions were tracked cell by cell, with the Z region's four 6's and the 5/6 interaction in the Y region deciding everything.
+
+ANSWERS:
+1: 821695473
+2: 756839142
+3: 394741562
+4: 512679438
+5: 948317256
+6: 263584197
+7: 189463725
+8: 637928415
+9: 475186392
+10: 752398146
+11: 681574239
+12: 319267854
+13: 295134687
+14: 764829513
+15: 846751927
+16: 523647891
+17: 971862345
+18: 438915762
+19: 342651
+20: 563142
+21: 635412
+22: 254361
+23: 126534
+24: 412653

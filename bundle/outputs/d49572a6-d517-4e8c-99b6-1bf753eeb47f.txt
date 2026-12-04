@@ -1,0 +1,1 @@
+Next, empirically verify the middleware's behavior. Including `/articles/feed`, which matches the regex but doesn't appear in the logs:

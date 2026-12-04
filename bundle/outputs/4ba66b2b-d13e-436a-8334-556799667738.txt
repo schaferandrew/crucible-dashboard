@@ -1,0 +1,9 @@
+**Correct complexity (4):** The response states O(n log n), which is wrong — binary search is O(log n). **0/4.**
+
+**Explanation (3):** The criterion requires explaining that each step halves the remaining search range. The response never mentions halving or discarding half the elements; instead it attributes the complexity to an (unnecessary) sorting step. The brief phrase "repeatedly checks the middle element" does not convey the halving rationale and is presented as the *cause* of the wrong complexity. **0/3.**
+
+**Precondition (2):** The criterion requires stating the input must already be sorted. The response asserts the opposite — that binary search "works on any array, sorted or not," which is not just missing but actively incorrect. **0/2.**
+
+**Clarity (1):** The writing is structured and readable, with a summary line. This is the only dimension on which it earns anything, though the claim is self-contradictory (it says binary search needs no sorting yet describes sorting as the first step). I grant a half point for organisation. **0.5/1.**
+
+GRADE: 0.5

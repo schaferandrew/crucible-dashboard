@@ -1,0 +1,23 @@
+## Setting up
+
+**Color assignment first.** Dave likes red (clue 5) and Carol likes yellow (clue 4), so the green and blue lovers are Alice and Bob in some order.
+
+**Where is blue?** Clue 1 says Alice sits *immediately to the left of* the person who likes blue. Since all four colors are different, the blue person is a single, specific someone — and Alice cannot be sitting immediately to her own left. Therefore **Alice does not like blue**, so:
+
+- Alice likes green → and by clue 3, **Alice is in chair 1**.
+- Bob likes blue → so by clue 1, **Bob is in chair 2**.
+- Dave (red) and Carol (yellow) take chairs 3 and 4.
+
+**Which way round?** Carol must sit somewhere to the right of the red lover. The red lover is Dave. If Dave were in chair 4, Carol couldn't be to his right. So:
+
+- **Dave = chair 3**, **Carol = chair 4**.
+
+**Consistency checks:** Bob is in chair 2, not chair 4 ✓ (clue 2). Green is in chair 1 ✓ (clue 3). Alice in chair 1 is immediately left of Bob, who likes blue ✓ (clue 1). Carol in chair 4 is right of Dave in chair 3 ✓ (clue 4). All clues satisfied, and the reasoning above ruled out every alternative, so the solution is unique.
+
+*A wording note:* the only mildly loose phrase is "somewhere to the right of," which I read as simply "anywhere to the right," which is how the puzzle uses it. Another thing to be careful about: if one tried the other case (Bob green in chair 1, Alice blue), clue 1 becomes impossible, since Alice couldn't sit immediately left of herself — so nothing is ambiguous once that's handled.
+
+Chair 1: Alice, green
+Chair 2: Bob, blue
+Chair 3: Dave, red
+Chair 4: Carol, yellow
+ANSWER: Dave

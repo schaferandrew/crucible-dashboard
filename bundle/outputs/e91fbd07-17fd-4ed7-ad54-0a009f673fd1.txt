@@ -1,0 +1,1 @@
+The fix works in the actual browser — expired sessions now return 401 and redirect to login instead of showing a blank page, and re-login also works. Let's delay the API response to capture the actual message the user sees (the redirect was too fast):

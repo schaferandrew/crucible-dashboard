@@ -1,0 +1,21 @@
+Going through them one at a time:
+
+1. **Correct.** William the Conqueror defeated Harold Godwinson at Hastings on 14 October 1066.
+2. **Wrong person.** Magna Carta was sealed in June 1215 by King **John**, not his brother's successor Richard I (who died in 1199). The date and place (Runnymede) are right.
+3. **Wrong year.** Columbus's first voyage landed in the Bahamas in October **1492**; 1493 is the year of his second voyage.
+4. **Correct.** The Continental Congress adopted the Declaration on 4 July 1776.
+5. **Correct.** The Bastille was stormed on 14 July 1789.
+6. **Wrong year.** Waterloo was fought on 18 June **1815** — the year Napoleon escaped Elba and met his final defeat. 1812 is the Russian campaign.
+7. **Wrong year.** The Titanic sank on 15 April **1912**, on her maiden voyage.
+8. **Correct.** Independence took effect on 15 August 1947.
+9. **Correct.** Apollo 11's Lunar Module *Eagle* landed on 20 July 1969.
+10. **Wrong year.** The Wall fell on 9 November **1989**. The Soviet Union itself dissolved in 1991, which is likely the source of the confusion.
+11. **Correct.** Reunification occurred on 3 October 1990, the year after the Wall fell — consistent with the corrected date in item 10.
+12. **Correct.** Mandela was sworn in as South Africa's first democratically elected president on 10 May 1994.
+
+ERRORS:
+2: King John
+3: 1492
+6: 1815
+7: 1912
+10: 1989
