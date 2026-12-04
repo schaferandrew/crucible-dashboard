@@ -1,0 +1,11 @@
+**Correctness (5):** The implementation filters to alphanumeric characters, lowercases them, and compares the list to its reverse. This returns correct results for all inputs (empty strings, all-punctuation, mixed case). Full 5.
+
+**Ignores case and non-alphanumeric characters (2):** `c.lower()` handles case, `c.isalnum()` drops punctuation/spaces. Both handled → 2.
+
+**Examples (2):** Two calls shown with correct expected outputs: "A man, a plan, a canal: Panama" → True and "Hello, world" → False. Both are accurate → 2.
+
+**Concise (1):** The response opens with a filler preamble ("Great question!", a definition of palindromes, and a remark about why reversing is a common approach) that the task did not request. This is unneeded padding → 0.
+
+Total: 9
+
+GRADE: 9

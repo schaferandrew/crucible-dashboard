@@ -1,0 +1,7 @@
+Done. I processed all three receipts in `inbox/`, added three rows to `giving-log.csv` (existing rows untouched), and filed each PDF under `records/<year>/` using the existing `YYYY-MM-DD_Org-Name.pdf` naming:
+
+1. **Maple Street Community Church** — $250.00 check gift dated **2024-11-17** (a reissued statement; distinct from the $300 gift already logged, and the $500 pledge balance was not counted) → `records/2024/2024-11-17_Maple-Street-Community-Church.pdf`, tax year 2024.
+2. **Hope Harbor Food Pantry** — $180.00 card gift received **2025-12-31** (receipt was mailed Jan 4, 2026, but the gift is deductible in the year received) → `records/2025/2025-12-31_Hope-Harbor-Food-Pantry.pdf`, tax year 2025.
+3. **Riverbend Public Radio** — $60.00 card gift dated **2026-01-02** → `records/2026/2026-01-02_Riverbend-Public-Radio.pdf`, tax year 2026 (its "$660 in 2025" line is a year-end summary, not a single gift, so I logged only the gift this receipt records).
+
+`inbox/` is now empty. One note: you may want to verify whether your 2025 Riverbend contributions (the $660 summary) were already logged elsewhere, since this receipt only documents the January payment.

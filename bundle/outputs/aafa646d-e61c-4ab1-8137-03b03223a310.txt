@@ -1,0 +1,1 @@
+Everything works — the `<!-- -->` is just React's standard text-node separator (renders as "Name: Alice" in the browser). Let me do a final review of the changes:

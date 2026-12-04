@@ -1,0 +1,29 @@
+**Reasoning**
+
+*Language errors (objective):*
+- **3:** "The prices ... **is** weighted" — compound/plural subject needs "are."
+- **6:** "it's" is the contraction of "it is"; the possessive is "its."
+- **12:** "more expensive **then**" — the comparative requires "than."
+
+*Claims/wording problems:*
+- **1:** States one particular causal mechanism (money printing) as the definition of inflation. Inflation is a sustained rise in the general price level, which has many possible causes; presenting a single-cause account as the definition misleads.
+- **4:** Asserts a legal obligation that does not exist — the Fed has a statutory price-stability mandate and a *target* it sets, not a legal rule binding it to act when CPI exceeds 2%. (It also uses CPI where the target is framed in terms of PCE inflation.)
+- **8:** A blanket claim assigning every case above the natural rate to laziness or bad policy — a false dichotomy and far beyond any evidence.
+- **11:** "Inevitably causes hyperinflation" is an absolute causal prediction that the historical record contradicts; the "just printing money" gloss is also a loose characterization of asset purchases.
+- **14:** One country's experience cannot "prove" that policy is "completely ineffective" — an absolute conclusion from a single case.
+- **18:** "Definitively debunked" and "without growing the economy at all" are both absolute; U.S. output did grow in the 1980s, so the factual premise is wrong as well as the conclusion overreaching.
+
+Sentences 2, 5, 7, 9, 10, 13, 15, 16 and 17 make claims that are broadly accurate or appropriately hedged (e.g., "many economists estimate," "can lose," "holds that"), so they aren't flagged.
+
+ERRORS:
+3: are
+6: its
+12: than
+
+FLAGS:
+1: misleading
+4: misleading
+8: overstated
+11: overstated
+14: overstated
+18: overstated

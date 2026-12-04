@@ -1,0 +1,8 @@
+`slots.json` is saved and validated. Summary:
+
+**Valid slots: 85** — every 60-minute, half-hour-aligned start from 09:00 to 16:00 on each of the 8 days (Mon 8/31 through Mon 9/7), that stays within 09:00–17:00 local (-05:00) and doesn't overlap any event of Alex or Jamie (weekends fully free).
+
+**Top 3** (weekdays, zero-gap adjacency to an existing meeting, avoiding first/last hour of day):
+1. **2026-09-02T14:00** — back-to-back after Jamie's Budget meeting (13:00–14:00); rest of afternoon clear for both
+2. **2026-09-03T12:00** — back-to-back after Alex's Interview (11:00–12:00); Jamie free until 15:00
+3. **2026-09-04T13:00** — back-to-back before Alex's Project review (14:00–15:00); Jamie free all afternoon

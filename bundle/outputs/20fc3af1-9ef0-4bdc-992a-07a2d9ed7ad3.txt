@@ -1,0 +1,26 @@
+Reasoning for Puzzle B (sketch): the six 7‑letter slots forced by the crossings — 27A can't be ANOTHER (no other 7‑ender is R), so the chain 27A→17D/18D/24D resolves as APRICOT–ANOTHER–PLASTIC–IMAGINE, giving 20A=AROMA, 22A=PUBLISH, 23D=BARGAIN, 29A=ALIKE, 17A=APPLY, 31A=OUNCE… i.e. 31A=OUNCE. The leftover three‑letter words then form chains; every branch except one hits a dead end, and the only fit puts ELF, ANY, CAR, ONE and TOP, TOY, TEN in the remaining slots.
+
+```
+15-ACROSS: TOP
+16-DOWN: ANY
+17-ACROSS: APPLY
+17-DOWN: ANOTHER
+18-DOWN: PLASTIC
+19-ACROSS: CAR
+19-DOWN: ONE
+20-ACROSS: AROMA
+21-DOWN: TOY
+22-ACROSS: PUBLISH
+23-DOWN: BARGAIN
+24-DOWN: IMAGINE
+25-ACROSS: TAR
+26-ACROSS: FAN
+26-DOWN: ELF
+27-ACROSS: APRICOT
+28-DOWN: TEN
+29-ACROSS: ALIKE
+30-ACROSS: TOP
+30-DOWN: TOY
+31-ACROSS: OUNCE
+32-ACROSS: TEN
+```

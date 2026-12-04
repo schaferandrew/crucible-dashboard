@@ -1,0 +1,45 @@
+## 1. Savings account: 3 years at 4%, compounded monthly
+
+Monthly rate: 0.04 ÷ 12 = 0.00333333… (kept as 1/300 for accuracy)
+Number of periods: 3 × 12 = 36
+
+Growth factor: (1 + 0.04/12)³⁶ = (1.0033333333…)^36 = 1.1272718746
+
+(A handy check: squaring repeatedly — (1.00333…)² = 1.00667778, ⁴ = 1.01340015, ⁸ = 1.02697986, ¹⁶ = 1.05468763, ³² = 1.11236601, then × ⁴ = 1.11236601 × 1.01340015 = 1.12727187.)
+
+Balance: 5000 × 1.1272718746 = 5,636.359373…
+
+**→ $5,636.36**
+
+## 2. Flooring boxes
+
+Area to buy for: 1,850 × 1.10 = 2,035 sq ft
+Boxes: 2,035 ÷ 23.5 = 86.5957… boxes → must round **up** (can't buy a fraction of a box)
+
+Check: 86 boxes = 2,021 sq ft (short); 87 boxes = 2,044.5 sq ft (enough).
+
+**→ 87 boxes**
+
+## 3. Road trip fuel cost
+
+Gallons: 412 ÷ 34 = 12.1176470588… gal (don't round yet)
+Cost: 12.1176470588… × 3.89 = 47.1376470588…
+
+(Exact: 412/34 × 3.89 = 801.34 ÷ 17 = 47.137647…)
+
+**→ $47.14**
+
+## 4. Bill, tip and split
+
+Tip: 172.00 × 0.18 = 30.96
+Total to pay: 186.40 + 30.96 = 217.36
+Per person: 217.36 ÷ 4 = 54.34 (divides exactly)
+
+**→ $54.34 each**
+
+## ANSWERS
+
+1. $5,636.36
+2. 87 boxes
+3. $47.14
+4. $54.34

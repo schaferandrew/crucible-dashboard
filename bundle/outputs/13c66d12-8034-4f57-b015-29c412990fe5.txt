@@ -1,0 +1,9 @@
+I checked your calendar for today, **Tuesday, September 1, 2026, at 3:30 PM (America/Chicago)**:
+
+- Your **"Design review"** ends right at 3:30 PM (2:00–3:30 PM), so it doesn't overlap that time.
+- The next event, **"Customer call"**, doesn't start until 4:00 PM.
+- The free/busy check confirms the only busy block before 4:00 PM ends at 3:30 PM.
+
+So you're clear at 3:30 PM today — though note the call starts at 4:00, so you have a 30-minute buffer.
+
+ANSWER: free

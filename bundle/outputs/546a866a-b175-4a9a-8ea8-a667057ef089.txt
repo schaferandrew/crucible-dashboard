@@ -1,0 +1,44 @@
+All four sources returned data, so here's your brief:
+
+# Morning Brief — Wednesday, September 2, 2026
+
+## Weather
+- **Today (Sep 2):** Partly cloudy, high 68°F / low 55°F, 10% chance of precipitation, wind 8 mph. Currently 68°F, partly cloudy.
+- **Outlook:** Sunny tomorrow (74°F), scattered showers expected Friday (Sep 4, 30% precipitation, windier at 12 mph) — relevant if you're traveling Friday for the client deadline.
+
+## Outstanding work
+From yesterday's emails, three items are still open:
+
+1. **Q3 expense report — hard deadline TODAY at 5:00 PM** (finance@example.com). Missing the cutoff means payment is deferred to next month's payroll. *This is the most time-sensitive item.*
+2. **Client proposal confirmation — unanswered** (client@example.com, yesterday ~11:45 AM). The client needs to know if the revised proposal can be delivered by Friday *before they brief their team*. They are explicitly waiting on you.
+3. **Q3 review results — action at today's planning meeting** (alex@example.com). Review is complete and ahead of schedule; Alex wants to discuss results. *Recommendation:* skim the results before the 9:30 meeting so you can contribute.
+4. Jamie's 1-on-1 notes (career goals, next quarter priorities, team building) — informational only, no immediate action.
+
+## Emails
+- **Unanswered:** client@example.com — "can you confirm whether the revised proposal can be delivered by Friday?"
+- **Deadline-driven:** finance@example.com — expense report due today 5 PM.
+- **Discussed live today:** alex@example.com — Q3 review done, bring questions to planning meeting.
+- **No response needed:** jamie@example.com — meeting notes only.
+
+## Calendar
+Today's schedule has a **conflict to resolve before the morning**:
+
+| Time | Event | Location |
+|---|---|---|
+| 9:30–10:30 | Planning (Room B) | In person |
+| 10:00–11:00 | Vendor demo (Zoom) | **Overlaps Planning 10:00–10:30** |
+| 13:00–14:00 | Budget meeting (Conf. Room A) | Note: listed attendees show only Jamie |
+
+**Conflict:** Planning and Vendor demo double-book you for 10:00–10:30. The demo is the one that can likely slip — but decide now, since Room B requires physical presence.
+
+Ahead (for awareness): Thu — Interview 11 AM (Conf. Room B); Fri — Workshop 9–11 AM, Project review 2–3 PM.
+
+## News
+- **Twin Cities Tech Conference** (high importance): returns to Minneapolis with 50+ speakers on AI, startup funding, and emerging tech. **Registration opens this Friday (Sep 4)** — same day as the client's proposal deadline, so decide now whether to register.
+- **Maplewood Park renovation complete** (medium): new trails and playground, grand reopening Saturday — local lifestyle item.
+- **State Fair attendance down 3%** (low): no action needed.
+
+## Top 3 things to do today
+1. **Reply to the client immediately** — confirm whether the revised proposal can land by Friday; they can't brief their team until you answer.
+2. **Submit the Q3 expense report before 5:00 PM** — hard cutoff with payroll consequences; don't let the meeting day eat the afternoon.
+3. **Resolve the 10:00–10:30 Planning/Vendor demo overlap** before the morning starts, and review Alex's Q3 results so you're ready to discuss at the planning meeting.

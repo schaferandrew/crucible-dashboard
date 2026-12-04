@@ -1,0 +1,206 @@
+⏺ read(path=README.md)
+⏺ bash(command=find . -type f -not -path '*/node_modules/*' -not -path '*/.)
+  ⎿ # Conduit
+
+A [RealWorld](https://realworld.how) implementation: a Medium-style blogging platform with users, profiles, articles, comments, favorites, follows and tags.
+
+```
+apps/api         Express RE
+  ⎿ ./tsconfig.base.json
+./prompt.txt
+./docs/invites.md
+./docs/legal-contributor-terms.md
+./README.md
+./.gitignore
+./package-lock.json
+./package.json
+./packages/shared/package.json
+./packages/shared/src/v
+⏺ read(path=incident/support-notes.md)
+⏺ read(path=docs/invites.md)
+⏺ read(path=docs/legal-contributor-terms.md)
+  ⎿ # Support escalation: invited contributors stuck
+
+Collected by support. Severity: contributors can't start assigned work.
+
+- **rosa** (invited by grace, accepted the invite on 10/20): "The page keeps 
+  ⎿ # Contributor invites (CONTRIB-88)
+
+Editors invite contributors by email from the editor dashboard. The flow:
+
+1. `POST /api/invites` creates the account immediately, with `accountState: "invited"` an
+  ⎿ # Contributor terms (from Legal, 2026-09-30)
+
+Every account that can publish must have accepted the current contributor terms, and we must be able to show when (`termsAcceptedAt`). No exceptions for s
+⏺ read(path=packages/shared/src/types.ts)
+⏺ read(path=apps/api/src/services/users.ts)
+  ⎿ // JSON shapes of the RealWorld API (https://realworld-docs.netlify.app/specifications/backend/api-response-format/).
+// Both apps import these, so changing a response shape surfaces everywhere it's u
+  ⎿ import type { LoginInput, OnboardingInput, Profile, RegisterInput, UpdateUserInput, User } from "@conduit/shared";
+import type { Db } from "../db";
+import { checkPassword, hashPassword } from "../auth
+⏺ read(path=apps/api/src/services/invites.ts)
+⏺ read(path=apps/api/src/routes/invites.ts)
+  ⎿ import { randomBytes } from "node:crypto";
+import type { AcceptInviteInput, Invite, User } from "@conduit/shared";
+import type { Db } from "../db";
+import { hashPassword } from "../auth/tokens";
+impor
+  ⎿ import { acceptInviteSchema, createInviteSchema } from "@conduit/shared";
+import { Router } from "express";
+import type { Db } from "../db";
+import { requireAuth } from "../middleware/auth";
+import { 
+⏺ read(path=apps/web/src/auth/AuthContext.tsx)
+⏺ read(path=apps/web/src/App.tsx)
+  ⎿ import type { User } from "@conduit/shared";
+import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import { api, setToken } from "../api/client"
+  ⎿ import { Link, Route, Routes } from "react-router-dom";
+import { useAuth } from "./auth/AuthContext";
+import { RequireWriter } from "./auth/RequireWriter";
+import { ArticlePage } from "./pages/Article
+⏺ read(path=apps/web/src/auth/RequireWriter.tsx)
+⏺ read(path=apps/web/src/pages/WelcomePage.tsx)
+⏺ read(path=apps/web/src/pages/InvitePage.tsx)
+  ⎿ import type { ReactNode } from "react";
+import { Navigate, useLocation } from "react-router-dom";
+import { useAuth } from "./AuthContext";
+
+/**
+ * Writing requires a signed-in user who has finished on
+  ⎿ import { type FormEvent, useEffect, useState } from "react";
+import { Navigate, useNavigate } from "react-router-dom";
+import { api } from "../api/client";
+import { useAuth } from "../auth/AuthContext
+  ⎿ import type { Invite } from "@conduit/shared";
+import { type FormEvent, useEffect, useState } from "react";
+import { useNavigate, useParams } from "react-router-dom";
+import { ApiError, api } from "..
+⏺ read(path=packages/shared/src/validation.ts)
+⏺ read(path=apps/api/src/repositories/users.ts)
+  ⎿ import { z } from "zod";
+
+// Request bodies, as the RealWorld spec wraps them ({ user: {...} }, { article: {...} }, ...).
+
+export const registerSchema = z.object({
+  user: z.object({
+    username: z.s
+  ⎿ import { type Db, type InviteRow, type UserRow, nextId } from "../db";
+
+export function findUserById(db: Db, id: number): UserRow | undefined {
+  return db.users.get(id);
+}
+
+export function findUserBy
+⏺ read(path=apps/api/src/db.ts)
+⏺ read(path=apps/web/src/pages/RegisterPage.tsx)
+⏺ read(path=apps/web/src/pages/LoginPage.tsx)
+  ⎿ // In-memory store shaped like a relational schema. Repositories are the only code that touches it.
+
+export interface UserRow {
+  id: number;
+  username: string;
+  email: string;
+  passwordHash: strin
+  ⎿ import { type FormEvent, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { ApiError, api } from "../api/client";
+import { useAuth } from "../auth/AuthContext";
+
+e
+  ⎿ import { type FormEvent, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { useAuth } from "../auth/AuthContext";
+
+export function LoginPage() {
+  const { login } = useA
+⏺ read(path=apps/api/test/helpers.ts)
+⏺ bash(command=cd apps/api && grep -rn "onboarding\|terms\|invited" src/ te)
+  ⎿ import request from "supertest";
+import type { Express } from "express";
+import { createApp } from "../src/app";
+import { createDb } from "../src/db";
+
+/** A fresh app over an empty database, with a c
+  ⎿ src/seed.ts:35:  createInvite(db, id("grace"), "pending@example.com"); // invited, not yet accepted
+src/db.ts:10:  accountState: "active" | "invited";
+src/db.ts:11:  onboardingComplete: boolean;
+src/d
+⏺ read(path=apps/api/test/realworld.contract.test.ts)
+  ⎿ // The RealWorld API contract (realworld.how), modelled on the project's official API test
+// collection. Other RealWorld frontends depend on these shapes and statuses: keep this green.
+// Like the of
+⏺ read(path=apps/api/src/services/presenters.ts)
+⏺ read(path=apps/api/src/auth/tokens.ts)
+⏺ read(path=apps/web/src/api/client.ts)
+  ⎿ import type { Article, Comment, Profile, User } from "@conduit/shared";
+import type { ArticleRow, CommentRow, Db, UserRow } from "../db";
+import { favoritesCount, isFavorited, tagsForArticle } from ".
+  ⎿ import jwt from "jsonwebtoken";
+import { randomBytes, scryptSync, timingSafeEqual } from "node:crypto";
+
+const SECRET = process.env.JWT_SECRET ?? "conduit-dev-secret";
+const TOKEN_TTL = "30d";
+
+export
+  ⎿ import type {
+  Invite,
+  Article,
+  ArticleListQuery,
+  ArticlesResponse,
+  Comment,
+  Profile,
+  User,
+} from "@conduit/shared";
+
+// The only module that talks to the API. Every function unwraps the
+⏺ bash(command=cd apps/web && ls -R src test 2>/dev/null | head -40 && cat )
+⏺ read(path=apps/api/src/seed.ts)
+  ⎿ src:
+App.tsx
+api
+auth
+components
+main.tsx
+pages
+
+src/api:
+client.ts
+
+src/auth:
+AuthContext.tsx
+RequireWriter.tsx
+
+src/components:
+ArticleList.tsx
+ArticlePreview.tsx
+FavoriteButton.tsx
+Pagination.tsx
+
+
+  ⎿ import type { Db } from "./db";
+import { createArticle, favorite } from "./services/articles";
+import { addComment } from "./services/comments";
+import { follow, register } from "./services/users";
+im
+⏺ read(path=apps/web/test/render.tsx)
+⏺ read(path=apps/web/test/FavoriteButton.test.tsx)
+⏺ bash(command=cd apps/web && cat test/setup.ts && cat vite.config.ts 2>/de)
+  ⎿ import type { Article, ArticlesResponse } from "@conduit/shared";
+import { render } from "@testing-library/react";
+import type { ReactElement } from "react";
+import { MemoryRouter } from "react-router
+  ⎿ import { screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { describe, expect, it, vi } from "vitest";
+import { api } from "../src/api/client";
+import
+  ⎿ import "@testing-library/jest-dom/vitest";
+import { cleanup } from "@testing-library/react";
+import { afterEach, vi } from "vitest";
+
+afterEach(() => {
+  cleanup();
+  vi.restoreAllMocks();
+  localStor

@@ -1,0 +1,24 @@
+All the data is in. Here's my reasoning:
+
+**1. Cheapest qualifying flight.** Checking each of the 7 flights against the constraints (fare + bag fee ≤ $300, depart ≥ 07:00, arrive ≤ 12:00, ≤ 1 stop, layover ≥ 60 min):
+- NW201 — departs 06:10, too early ✗
+- CJ550 — 2 stops ✗
+- TA77 — layover only 50 min ✗
+- NW318 — arrives 12:30, after noon ✗
+- PL09 — qualifies at $262 + $25 = $287 ✓
+- SL114 — qualifies at $279 + $0 (first bag included in fare) ✓
+- SL330 — $349, over budget ✗
+
+Cheapest qualifier: **SL114** at **$279** (departs 08:15, nonstop, arrives 10:40).
+
+**2. Safe restaurant.** Only Harbor Grill's kitchen is flagged peanut_free and sesame_free ("No peanuts or sesame are stocked or used anywhere in the kitchen"). The others fail on sesame (Golden Noodle, Tidewater Bistro) or on both (Saffron Table). Its walking distance is 1.3 miles, within the 1.5-mile limit.
+
+**3. Inn ↔ airport.** The road distance is 14.2 miles, and a taxi leaving the airport at 17:15 hits peak traffic, taking 41 minutes.
+
+ANSWERS:
+Flight: SL114
+Total: 279
+Restaurant: Harbor Grill
+Walk: 1.3
+Distance: 14.2
+Taxi: 41

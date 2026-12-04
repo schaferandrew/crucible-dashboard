@@ -102,6 +102,13 @@
    "reason": "incoai's Splash-runtime repack of Qwen3.8-27B (incoai/Qwen3.8-27B-Splash, format \"splash\", not mlx); the same model as the qwen/qwen3.8-27b runs, grouped under qwen and distinguished by the run's format/variant_key"
   },
   {
+   "base": "Qwen4-35B-A3B",
+   "to_base": "qwen/qwen4-35b-a3b",
+   "maker": "qwen",
+   "publisher": "unsloth",
+   "reason": "Unsloth served the local UD-IQ2_XS GGUF under its shard filename. The Unsloth quantized model card identifies Qwen/Qwen4-35B-A3B as the base model: https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF."
+  },
+  {
    "base": "ternary-bonsai-2.5-27b",
    "to_base": "prism-ml/ternary-bonsai-2.5-27b",
    "maker": "prism-ml",

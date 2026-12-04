@@ -1,0 +1,17 @@
+I checked both calendars. Here's my reasoning:
+
+**Setup:** Today is Monday, Aug 31, 2026 (08:30 CDT). "This week" runs Mon Aug 31 – Fri Sep 4 (no weekend slots since it's a work meeting). I'm Alex Rivera (primary calendar), and Jamie Chen's calendar is shared as free/busy, so I compared my busy blocks against Jamie's busy blocks to find overlapping free hours.
+
+**Day-by-day overlap analysis (working hours, ≥1 hour free):**
+- **Mon 8/31:** No shared 1-hour slot — e.g., Jamie's 14:00–17:00 block collides with my only afternoon openings.
+- **Tue 9/1:** Only a 30-min gap (10:30–11:00) before my 11:00 1:1.
+- **Wed 9/2:** After both stand up: we're both free 15:30–17:00 (Jamie is out until 15:30, my planning ends at 14:00).
+- **Thu 9/3:** Both free 11:00–12:00 (Jamie's block ends 10:30, my sprint review ends 11:00, and my 12:00 lunch starts right after). Also free 16:00–17:00.
+- **Fri 9/4:** Both free 10:30–12:00 (Jamie's 09:00–10:30 block clears, before my 12:00 lunch).
+
+The clearest options are Thursday 11:00 (a solid hour right before lunch), Friday morning 10:30, and Wednesday late afternoon. Note I declined Thursday's 13:00–15:00 Design sync, so it isn't marked busy — 13:00–14:00 would technically also work, but I've left it out of the options since it's a borderline case.
+
+OPTIONS:
+2026-09-03 11:00 CDT
+2026-09-04 10:30 CDT
+2026-09-02 15:30 CDT

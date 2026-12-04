@@ -1,0 +1,7 @@
+**Reasoning:** Only two items are clear mechanical errors: "louder **then** she remembered" (should be the comparative *than*) and "talking **to** fast" (should be the adverbial *too*). Everything else — the sentence fragments ("Not waiting for her, exactly."), the em dash, the compound sentence starting with "And" — reads as deliberate voice and rhythm, so I left it alone. I also left the comma in "laugh, or leave" as written, since it reads as a pacing beat rather than a mistake.
+
+CORRECTED:
+Mara stepped off the train and into a city that smelled like rain, hot asphalt, and somebody's breakfast. The station was louder than she remembered it, all brakes shrieking and people talking too fast. She could feel the old neighborhood somewhere beyond the buildings, waiting. Not waiting for her, exactly. That would have been too kind. Still—she was back. And she didn't know whether to laugh, or leave.
+
+POSSIBLY INTENTIONAL:
+"whether to laugh, or leave.": The comma before "or" is not required in a two-item series, but it slows the beat before the final phrase; it may be a deliberate pause, so I left it.

@@ -1,0 +1,21 @@
+For each problem, I computed the game/logic state space directly from the rules.
+
+1. Treating the previous move as part of the game state and checking starts with no previous move, the second player wins for 17 values of \(n\) in \(1\le n\le100\).
+
+2. Modeling standing pins as separated by fallen-pin gaps, there are 36 first-move sets from which the first player can force a win.
+
+3. The graph is a vertex game where a token cannot revisit vertices. The first player wins starting from vertices \(1,2,3,4,5,6,8,10\), whose sum is \(39\).
+
+4. Exactly one consistent assignment exists, and it has 4 knights.
+
+5. The unique house assignment puts Odile, Bram, Tamsin, Kofi, Lior, Wren in houses \(5,3,6,2,1,4\), giving 536214.
+
+6. Counting schedules under the stated order constraints gives 60.
+
+ANSWERS:
+1: 17
+2: 36
+3: 39
+4: 4
+5: 536214
+6: 60

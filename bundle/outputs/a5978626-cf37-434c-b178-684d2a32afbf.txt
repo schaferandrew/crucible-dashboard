@@ -1,0 +1,1 @@
+I'm Alex Rivera on the Platform team. My team calendar is the 16 "Platform" calendars (everyone is sharing free/busy, but since they're not sharing event details, I'll need to use `get_freebusy`). Marcus is in New York, and the others are in Chicago. First I'll check my own calendar for context, and then pull everyone's free/busy info for the next two weeks.

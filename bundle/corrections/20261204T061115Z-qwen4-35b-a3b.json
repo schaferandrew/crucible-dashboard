@@ -1,0 +1,15 @@
+{
+ "record": "correction",
+ "format_version": 1,
+ "at": "2026-12-04T06:11:15Z",
+ "models": [
+  {
+   "base": "Qwen4-35B-A3B",
+   "to_base": "qwen/qwen4-35b-a3b",
+   "maker": "qwen",
+   "reason": "Unsloth served the local UD-IQ2_XS GGUF under its shard filename. The Unsloth quantized model card identifies Qwen/Qwen4-35B-A3B as the base model: https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF.",
+   "publisher": "unsloth"
+  }
+ ],
+ "publishers": []
+}
