@@ -2,7 +2,7 @@
   // "Deployments" (MODEL-DEP-01, B-19): every deployment of the model in this section. A row is an ordinary
   // filter: picking it sets `deployment`, picking it again clears it. Rows outside the current filters are
   // dimmed, a row that would leave nothing is disabled.
-  import { fmtCost, fmtSeconds, fmtTps, tpsTitle } from '$lib/core/format';
+  import { fmtCost, fmtSeconds, fmtTps, fmtInferenceEngine, tpsTitle } from '$lib/core/format';
   import Empty from '$lib/ui/feedback/Empty.svelte';
   import Loading from '$lib/ui/feedback/Loading.svelte';
   import ResponsiveTable from '$lib/ui/tables/ResponsiveTable.svelte';
@@ -23,7 +23,7 @@
 
   const columns: Column<DeploymentRow>[] = [
     { id: 'dep', header: 'Deployment', rowHeader: true, value: (r) => r.label },
-    { id: 'packager', header: 'Packaged by', value: (r) => r.packagers.join(', ') },
+    { id: 'packager', header: 'Weights publisher', value: (r) => r.packagers.join(', ') },
     { id: 'runs', header: 'Runs', align: 'end', value: (r) => r.stats?.runs },
     { id: 'finished', header: 'Finished', align: 'end', value: (r) => r.stats?.finished },
     { id: 'timed', header: 'Timed out', align: 'end', value: (r) => r.stats?.timedOut },
@@ -100,6 +100,16 @@
               title="Time, speed and cost here cover only the sections that ran on this deployment."
               >no {m} runs</span
             >{/each}
+          {#if r.servingProviders.length || r.engines.length}
+            <div class="muted">
+              {[r.servingProviders.join(', '), r.engines.map(fmtInferenceEngine).join(', ')]
+                .filter(Boolean)
+                .join(' · ')}
+              {#if r.engines.length && r.stats && r.enginesRecorded < r.stats.runs}
+                · recorded on {r.enginesRecorded} of {r.stats.runs} runs
+              {/if}
+            </div>
+          {/if}
           <div class="run-link"><a href={runsHref(r)}>View runs</a></div>
         {:else if col.id === 'packager'}
           {r.packagers.join(', ') || '—'}

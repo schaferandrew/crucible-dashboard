@@ -5,7 +5,17 @@
 // link needs only the one small run file. The task name and scoring-method labels are not in it: they come from
 // the suite's index when some earlier page already loaded it, and otherwise are made readable from the ids.
 
-import { fmtCost, fmtDateTime, fmtInt, fmtScore, fmtSeconds, fmtTps, NONE } from '$lib/core/format';
+import {
+  fmtCost,
+  fmtDateTime,
+  fmtInt,
+  fmtScore,
+  fmtSeconds,
+  fmtTps,
+  fmtServingProvider,
+  fmtInferenceEngine,
+  NONE,
+} from '$lib/core/format';
 
 type Rec = Record<string, unknown>;
 const rec = (v: unknown): Rec => (v && typeof v === 'object' && !Array.isArray(v) ? (v as Rec) : {});
@@ -361,7 +371,7 @@ export function shapeRun(
   measures.push({ label: 'Started', value: fmtDateTime(str(summary.started_at)) });
 
   const reasoningRes = str(resolution.reasoning);
-  const quant = str(resolution.quant);
+  const quant = str(rec(summary.model).quant) ?? str(resolution.quant);
   const formatFrom = str(rec(resolution.sources).format_from);
   const hardwareKey = str(resolution.hardware_key);
   const hwText = where === 'local' ? hardwareText(hw, hardwareKey, labels.hardware) : null;
@@ -375,7 +385,10 @@ export function shapeRun(
       tag: where ?? undefined,
     });
   setup.push({ label: 'Maker', value: labels.maker ?? str(resolution.maker) ?? 'unknown' });
-  setup.push({ label: 'Packager', value: labels.packager ?? str(resolution.packager) ?? 'not recorded' });
+  setup.push({
+    label: 'Weights publisher',
+    value: labels.packager ?? str(resolution.packager) ?? 'not recorded',
+  });
   if (where === 'local') {
     setup.push({ label: 'Quant', value: quant ?? 'not recorded' });
     setup.push({
@@ -390,20 +403,26 @@ export function shapeRun(
     value:
       (str(resolution.harness) ?? 'not recorded') + (str(harness.version) ? ` ${str(harness.version)}` : ''),
   });
+  const providerLabel = fmtServingProvider(str(endpoint.provider) ?? str(resolution.provider));
+  const engine = str(endpoint.engine);
   if (where === 'cloud') {
     const upstream = str(rec(endpoint.upstream).name);
     setup.push({
-      label: 'Provider',
-      value: (str(resolution.provider) ?? 'not recorded') + (upstream ? `, routed to ${upstream}` : ''),
+      label: 'Serving provider',
+      value: (providerLabel ?? 'not recorded') + (upstream ? `, routed to ${upstream}` : ''),
     });
   } else if (where === 'local') {
-    setup.push({ label: 'Served by', value: str(resolution.provider) ?? 'not recorded' });
+    setup.push({ label: 'Serving provider', value: providerLabel ?? 'not recorded' });
+    setup.push({ label: 'Inference engine', value: engine ? fmtInferenceEngine(engine) : 'not recorded' });
     setup.push({
       label: 'Hardware class',
       value: (hwText ?? 'not recorded') + (machine ? ` (${machine})` : ''),
       title: 'Hardware class is the public identity; the machine name is credit only',
     });
   }
+
+  if (where !== 'local' && engine)
+    setup.push({ label: 'Inference engine', value: fmtInferenceEngine(engine) });
 
   const status = arr(run.status)
     .map(rec)
