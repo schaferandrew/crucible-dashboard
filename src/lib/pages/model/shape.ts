@@ -7,7 +7,7 @@
 // same rule as a leaderboard row. Nothing here filters by itself: `passes()` from the core decides.
 
 import { UNRECORDED, type DataContext, type Dim, type Filters } from '$lib/core/context';
-import { cap } from '$lib/core/format';
+import { cap, fmtServingProvider } from '$lib/core/format';
 import { facetValue, passes, scope, type Scope } from '$lib/core/scope';
 import { betterConfig, cellsOf, isRanked, type Row, type RowStats, type View } from '$lib/core/scoring';
 import type { Cell, CatalogTask, Setup, SuiteIndex } from '$lib/core/types';
@@ -228,6 +228,9 @@ export interface DeploymentRow {
   disabled: boolean;
   picked: boolean;
   packagers: string[];
+  servingProviders: string[];
+  engines: string[];
+  enginesRecorded: number;
   /** Sections the deployment has no runs in (Combined only). */
   missing: string[];
   /** Setups behind the numbers. */
@@ -297,6 +300,10 @@ export function deploymentTable(
     const sections = new Set(use.flatMap((s) => s.modes as string[]));
     const missing =
       view.kind === 'combined' ? view.parts.filter((p) => !sections.has(p.id)).map((p) => p.label) : [];
+    const deploymentRuns = runs
+      ? pickRuns(runs, { setups: new Set(use.map((s) => s.id as string)), tasks: taskIds, states })
+      : null;
+    const knownEngines = (deploymentRuns ?? []).flatMap((r) => (r.engine ? [r.engine] : []));
     rows.push({
       id,
       label: dep?.label ?? id,
@@ -306,13 +313,19 @@ export function deploymentTable(
       disabled: would.length === 0 && !picked,
       picked,
       packagers,
+      servingProviders: [
+        ...new Set(
+          (deploymentRuns ?? []).flatMap((r) => {
+            const label = fmtServingProvider(r.provider ?? sample.provider);
+            return label ? [label] : [];
+          }),
+        ),
+      ].sort(),
+      engines: [...new Set(knownEngines)].sort(),
+      enginesRecorded: knownEngines.length,
       missing,
       setups: use,
-      stats: runs
-        ? depStats(
-            pickRuns(runs, { setups: new Set(use.map((s) => s.id as string)), tasks: taskIds, states }),
-          )
-        : null,
+      stats: deploymentRuns ? depStats(deploymentRuns) : null,
       count: { shown: here.length, total: list.length },
       weight: list.reduce((n, s) => n + s.runs, 0),
     });

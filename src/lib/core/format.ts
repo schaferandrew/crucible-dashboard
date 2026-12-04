@@ -94,3 +94,20 @@ export function heatStyle(score: number | null | undefined): string {
   const rgb = HEAT_LIGHT.map((c, i) => Math.round(c + (HEAT_DARK[i]! - c) * t));
   return `background:rgb(${rgb.join(',')});color:${t > 0.55 ? '#fff' : '#2b2537'}`;
 }
+
+const PROVIDER_NAMES: Readonly<Record<string, string>> = {
+  lmstudio: 'LM Studio',
+  ollama: 'Ollama',
+  unsloth: 'Unsloth',
+  openrouter: 'OpenRouter',
+  llamacpp: 'llama.cpp',
+};
+
+export function fmtServingProvider(provider: string | null): string | null {
+  if (!provider || provider === 'unrecorded') return null;
+  return Object.prototype.hasOwnProperty.call(PROVIDER_NAMES, provider)
+    ? PROVIDER_NAMES[provider]!
+    : provider;
+}
+
+export const fmtInferenceEngine = (engine: string): string => (engine === 'mlx' ? 'MLX' : engine);

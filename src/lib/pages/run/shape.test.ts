@@ -181,6 +181,17 @@ describe('run page data shaping (B-21, spec 5.2)', () => {
     expect(none.score.sentence).toBe('Not scored.');
     expect(none.checks.empty).toMatch(/no score record/);
   });
+  it('keeps the publisher, serving provider and known engine distinct', () => {
+    const run = shapeRun({
+      ...local,
+      summary: { ...local.summary, endpoint: { provider: 'unsloth', engine: 'llama.cpp' } },
+    });
+    expect(run.setup.find((f) => f.label === 'Serving provider')?.value).toBe('Unsloth');
+    expect(run.setup.find((f) => f.label === 'Inference engine')?.value).toBe('llama.cpp');
+    expect(run.setup.find((f) => f.label === 'Weights publisher')?.value).toBe('nvidia');
+    expect(shapeRun(local).setup.find((f) => f.label === 'Inference engine')?.value).toBe('not recorded');
+  });
+
   it('a cloud run reports billed cost and routing', () => {
     const c = shapeRun({
       ...local,
@@ -192,7 +203,7 @@ describe('run page data shaping (B-21, spec 5.2)', () => {
       },
     });
     expect(c.measures.find((f) => f.label === 'Cost')!.value).toBe('$0.0010 (billed by the provider)');
-    expect(c.setup.find((f) => f.label === 'Provider')!.value).toBe('openrouter, routed to OpenAI');
+    expect(c.setup.find((f) => f.label === 'Serving provider')!.value).toBe('OpenRouter, routed to OpenAI');
   });
   it('shapes every real run file without throwing', () => {
     const dir = new URL('../../../../static/data/runs/', import.meta.url);

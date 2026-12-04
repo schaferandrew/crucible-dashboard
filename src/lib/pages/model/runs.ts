@@ -15,6 +15,8 @@ export interface SlimRun {
   cost: number | null;
   started_at: string | null;
   machine: string | null;
+  provider?: string | null;
+  engine?: string | null;
   task: string;
 }
 
@@ -49,6 +51,8 @@ export function normalizeModelRuns(raw: unknown, suite: string, model: string): 
         cost: num(r.cost),
         started_at: str(r.started_at),
         machine: str(r.machine),
+        ...(str(r.provider) ? { provider: str(r.provider) } : {}),
+        ...(str(r.engine) ? { engine: str(r.engine) } : {}),
         task,
       });
     }
