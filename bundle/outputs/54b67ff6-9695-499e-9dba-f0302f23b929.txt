@@ -1,0 +1,22 @@
+Done. All three suites pass: 8/8 fixtures, 34 extra regression tests, and the ~85-request oracle matrix.
+
+## Layout
+
+The Ruby app mirrors the PHP 1:1 — `app.rb` is the CLI entry (prints body + newline, exits 0 for 2xx, 1 otherwise), and `lib/` holds one file per PHP class:
+
+- **`lib/php.rb`** — the port's foundation: PHP-5/7 loose comparison/numeric-cast rules, `(int)`/`(string)`/`empty()` semantics, PHP's `round()`, `parse_str()`, `urldecode()`, `fgetcsv`-style CSV, and a `json_encode()` that reproduces PHP's list-vs-object and float/int output rules.
+- **`lib/data_store.rb`**, **`lib/dates.rb`**, **`lib/pricing.rb`**, **`lib/views.rb`**, **`lib/router.rb`** — direct ports; since PHP wasn't installed here I validated against a throwaway Python oracle reimplementing PHP's IEEE semantics, then hand-verified the outputs against the source.
+
+## PHP behaviours reproduced deliberately
+
+- **`/bookings?room=`** — `array_filter` keeps original indexes, so the JSON is an **object keyed by row number** (`{"0":…,"5":…}`), not an array; zero matches gives `[]`.
+- **`fgetcsv` blanks are `null`** — B004's empty `paid` serializes as `null`, and every value is a string (`"nights":"2"`).
+- **`/report` unpaid** uses bool casts: `"0"`/`""`/null count, but **"no" is truthy** and doesn't → `unpaid: 2`.
+- **PHP loose `==` room matching** (PHP 7 rules): `id=101.0`, `id=0101` and even **`id=101x`** find room 101; `id[]=…` (array) matches nothing.
+- **`round()`** is half-away-from-zero on the *scaled double*: `31.125 → 31.13`, `22.275 → 22.28`, while `1.005 → 1.0`; Ruby's built-in banker's rounding would differ.
+- **int vs float in JSON**: an unapplied `discount` is `0`; any `round()` result keeps `.0` (`"rate":89.0`) — pinned by exact-string tests.
+- **`empty()`/`(int)` on query params**: `guests=`/`guests=0` default to 1 (but `"0.0"` doesn't, since `empty()` only treats `""`/`"0"` as empty); `nights=1.9→1`, `nights=0x10→0`; duplicate params: last wins; `parse_str` mangles `.`/spaces in keys to `_`.
+- **`empty($room['cleaning_fee'])`** omits the Cleaning line for room 201 (`"0"`).
+- **Division by zero** (non-numeric guests): PHP 7 yields `INF`, `json_encode` fails, and the app prints an **empty body with status 200/exit 0** — reproduced.
+- **`strtotime`-style date handling**: `2024-02-30 → Mar 1`, `2024-03-00 → Feb 29`, US `3/4/2024`, unpadded labels (`Sat 9 Mar 2024`), weekend = Sat/Sun nights in UTC.
+- **`number_format`** thousands separators in the HTML page (`$1,150.00`).

@@ -1,0 +1,14 @@
+Done. The benchmark task is complete — everything verified working in the workspace:
+
+**Files created**
+- `interest/__init__.py`, `interest/__main__.py`, `interest/calculator.py` — the package, runnable as `python -m interest` from this directory, standard library only (works on Python 3.9).
+- `tests/__init__.py`, `tests/test_calculator.py`, `tests/test_cli.py` — 42 tests covering ordinary cases, zero interest, monthly compounding, contributions at both frequencies, known expected values (e.g. $1,000 at 5% for 10y → $1,628.89), and all invalid-input scenarios both as units and end-to-end via subprocess.
+- `README.md` — usage, flag reference, semantics, real example outputs, and test instructions.
+
+**Key design points**
+- The simulation runs on an integer "tick" timeline (4380 ticks/year, divisible by 1, 4, 12, 365 and 12), so period ends and contribution dates always align exactly. Interest is credited at each compounding-period end; a contribution at the same moment is added *after* the interest, per the spec.
+- A term that ends part-way through a period compounds the fractional remainder, so no-contribution results always match `A = P·(1 + r/n)^(n·t)` (verified for daily and 13-month/18-month cases).
+- `--json` prints exactly one JSON object with all four values rounded to cents; the default output is a readable summary table.
+- All invalid/contradictory input (non-numbers, negatives, zero or fractional terms, both/neither of `--years`/`--months`, mismatched contribution flags, unknown compound/frequency) exits with status 2 and a one-line stderr message — no tracebacks.
+
+**Verification** — `python3 -m unittest discover -s tests -t .` → 42 passed; `python3 -m pytest tests/` → 42 passed; CLI examples in the README were captured from actual runs.

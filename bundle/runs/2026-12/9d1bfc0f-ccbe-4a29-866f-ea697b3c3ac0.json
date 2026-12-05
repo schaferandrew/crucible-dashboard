@@ -1,0 +1,98 @@
+{
+ "record": "run",
+ "format_version": 3,
+ "run_uuid": "9d1bfc0f-ccbe-4a29-866f-ea697b3c3ac0",
+ "run_path": "lmstudio_laguna-xs-2.1/cache-leak-incident/20261203_061016",
+ "legacy_run_id": null,
+ "started_at": "2026-12-03T06:10:24.477514+00:00",
+ "ended_at": "2026-12-03T06:30:26.401598+00:00",
+ "elapsed_s": 1200.84,
+ "task": {
+  "id": "cache-leak-incident",
+  "version": 3,
+  "rubric_version": 4,
+  "content_hash": "403fdd42d838cff4",
+  "rubric_hash": "a89eea7caac68e18",
+  "alias": null
+ },
+ "harness": {
+  "id": "opencode",
+  "version": "opencode v2.1.4"
+ },
+ "model": {
+  "id": "lmstudio/laguna-xs-2.1",
+  "base": "laguna-xs-2.1",
+  "publisher": "poolside",
+  "artifact": "poolside/Laguna-XS-2.1-GGUF",
+  "format": "gguf",
+  "quant": "Q4_K_M",
+  "reasoning": {
+   "requested": "default",
+   "resolved": "on",
+   "resolved_source": "server"
+  },
+  "context_loaded": 101376,
+  "variant_key": "laguna-xs-2.1|poolside|gguf|q4_k_m",
+  "display": "laguna-xs-2.1 · Q4_K_M",
+  "origin": {
+   "maker": "poolside",
+   "base_repo": null,
+   "params": null,
+   "active_params": null,
+   "source": "registry"
+  }
+ },
+ "endpoint": {
+  "where": "local",
+  "provider": "lmstudio",
+  "app": null,
+  "served_via": null,
+  "device": "Ironwood",
+  "upstream": null,
+  "resolved_model": null
+ },
+ "hardware": {
+  "key": "m1-pro-32gb",
+  "class": "apple_silicon",
+  "accelerators": [],
+  "system_memory_gb": 32.0,
+  "cpu": "Apple M1 Pro",
+  "offload": null,
+  "label": "Ironwood"
+ },
+ "outcome": {
+  "status": "timeout",
+  "harness_status": "TIMEOUT",
+  "returncode": 130,
+  "timed_out": true,
+  "invalid": null,
+  "leaks": []
+ },
+ "metrics": {
+  "tests_passed": null,
+  "tests_failed": null,
+  "tool_calls": 41,
+  "tokens_in": 1825876,
+  "tokens_out": 5638,
+  "model_responses": 42,
+  "ttft_s": null,
+  "ttft_avg_s": null,
+  "response_time_avg_s": 28.534,
+  "output_tokens_per_s": null,
+  "cost_usd": 0,
+  "cost_source": "opencode_estimate",
+  "reasoning_chars": null
+ },
+ "output_ref": "outputs/9d1bfc0f-ccbe-4a29-866f-ea697b3c3ac0.txt",
+ "provenance": {
+  "crucible_version": "3.18.1",
+  "crucible_commit": "df2042b",
+  "crucible_dirty": false,
+  "machine_id": "m_f554f42a74a5",
+  "machine_label": "Ironwood",
+  "source": "crucible-run",
+  "content_hash": "sha256:c6d36376240231e46219cce0e692aaa440067fa6e10d1aa657aa8cf6c3b763eb",
+  "submitter": null,
+  "verification": null
+ }
+}

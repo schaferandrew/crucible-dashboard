@@ -1,0 +1,1 @@
+I see that there are many cache HITs with authenticated users. Let me look at the deploy log to find when deployment happened:</think>

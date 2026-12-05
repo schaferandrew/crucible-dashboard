@@ -1,0 +1,24 @@
+## Emails
+
+- **Q3 expense report due today at 5 PM** (finance@example.com) — Submit your expense report by 5:00 PM Wednesday, September 2, or payment slips to next month's payroll. This is the most time-sensitive item on your list.
+- **Client question about proposal timeline** (client@example.com) — The client needs confirmation that the revised proposal can be delivered by Friday before they brief their team. A reply is expected.
+- **Project update — Q3 review completed** (alex@example.com) — The Q3 review is complete and ahead of schedule; results are to be discussed in the planning meeting.
+- **Meeting notes from yesterday's 1-on-1** (jamie@example.com) — Notes cover career goals, next-quarter priorities, and team-building activities.
+
+## Calendar
+
+Today (Wednesday, September 2, America/Chicago):
+
+- **9:30–10:30 AM — Planning** (Room B, with Alex) — Likely where Alex will share the Q3 review results.
+- **10:00–11:00 AM — Vendor demo** (Zoom, with vendor) — ⚠️ Overlaps with the Planning meeting; consider joining one late or rescheduling one.
+- **1:00–2:00 PM — Budget meeting** (Conference Room A, with Jamie).
+
+## News
+
+- **Twin Cities Tech Conference Returns** (StarTribune, high importance) — The annual tech conference is back in Minneapolis with 50+ speakers covering AI, startup funding, and emerging tech; registration opens this Friday.
+- **Maplewood Park Renovation Complete** (Pioneer Press, medium) — Renovation finished ahead of schedule with new walking trails and a playground; grand reopening is Saturday.
+- **State Fair Attendance Drops Slightly** (StarTribune, low) — Attendance fell 3% this year, attributed partly to cooler-than-average weather.
+
+## Spanish practice
+
+Hoy es miércoles y tienes un día ocupado: primero debes enviar tu informe de gastos antes de las cinco de la tarde, y también necesitas responder al cliente sobre el plazo de la propuesta revisada. Por la mañana tienes una reunión de planificación donde tu jefe compartirá los resultados de la revisión del tercer trimestre, junto con una demostración del proveedor, así que prepárate bien. Más tarde, en la tarde, asistirás a la reunión de presupuesto con Jamie. En las noticias locales, la conferencia tecnológica de las Cierras Gemelas regresa a Minneapolis este viernes, con más de cincuenta ponentes sobre inteligencia artificial y startups; si te interesa, la inscripción abre en unos días. Al final del día, el parque Maplewood reabre sus puertas con nuevos senderos y un parque infantil, perfecto para despejar la cabeza después de tanto trabajo.

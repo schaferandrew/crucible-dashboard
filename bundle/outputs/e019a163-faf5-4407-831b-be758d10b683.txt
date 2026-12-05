@@ -1,0 +1,24 @@
+Done. Here's the full picture:
+
+## Diagnosis (reproduced in a real browser)
+
+I drove the app in headless Chromium (Playwright + the cached Chrome-for-Testing build), logging console and network traffic. The repro: log in as `testuser` → dashboard renders → wait 32 s → reload → **blank page** (see `repro-2-after-wait.png`).
+
+**Evidence trail:**
+- Network: `GET /api/dashboard` returned **HTTP 200** with `{"user":null,"dashboardMessage":""}` — a fake "success" with empty data, so nothing looked failing.
+- Client: `dashboard.html`'s `else` branch then set `#user` and `#message` to empty strings — no redirect, no message. That *is* the blank state.
+- Server audit log: `{"event":"session_invalid","reason":"expired_session"}` — the server knew the session had died (30 s TTL in this build) but still answered 200.
+
+**Root cause:** session expiry was mapped to a successful-but-empty API response, and the client silently blanked the page instead of sending the user back to login. The 30 s TTL only sets the timing — any TTL eventually hits this path.
+
+## Fix
+
+- `server.js` — `/api/dashboard` now returns **401** with `{error: "expired_session" | "no_session" | "stale_session"}`; cookie `maxAge` now matches the session lifetime; added a `SESSION_TTL_SECONDS` env override as a test seam (default still comes from `accounts.json`).
+- `public/dashboard.html` — on 401 (or an unexpected no-user payload) it shows "Your session has expired…" with a visible **Sign in again** link and redirects to `/login.html?reason=expired`; network/HTTP errors show a message instead of blanking.
+- `public/login.html` — displays a banner "Your session expired. Please sign in again." when redirected back.
+
+## Verification
+
+- **Browser (after fix):** same scenario → `/api/dashboard` now visibly fails with 401 in the network panel, and the page lands on the login screen with the expiry banner — never blank (screenshot above).
+- **Regression test:** new `dashboard.test.js` (7 tests) covers the API expiry/no-cookie paths with a 1 s TTL, and mounts the real `dashboard.html` in jsdom with a stubbed fetch to assert: live session renders; expired session never blanks and redirects to the right URL; unexpected empty payload redirects; transport error shows a message. Confirmed it **fails 5/7 against the old code** and passes on the fixed code.
+- `npm test`: **14/14 passing** (existing suite untouched and still green).

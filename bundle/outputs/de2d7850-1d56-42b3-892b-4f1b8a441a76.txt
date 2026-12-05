@@ -1,0 +1,1 @@
+Wait, I still have `as string` on line 48. Let me fix that properly by first checking if dueDate is a string:

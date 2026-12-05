@@ -8,5 +8,15 @@
    "reason": "answer embeds local filesystem paths and a loopback LM Studio URL; withheld from the public bundle by the site privacy guard"
   },
   "by": "schafer"
+ },
+ {
+  "record": "status",
+  "format_version": 3,
+  "run_uuid": "23b82793-da8b-4142-95eb-cea2b178bbe3",
+  "at": "2026-12-05T04:34:21+00:00",
+  "withdrawn": {
+   "reason": "answer embeds a local address; withheld from the public bundle by the site privacy guard"
+  },
+  "by": "maintainer"
  }
 ]

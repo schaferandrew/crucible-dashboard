@@ -1,0 +1,21 @@
+## Summary
+
+**What changed** — the site now runs entirely from `app/`; `pages/` is deleted. No dependencies, `package.json`, lockfile, or config files were touched.
+
+- `app/layout.tsx` — replaces `_app.tsx` + `_document.tsx`: `<html lang="en">`, the global CSS import, and wraps everything in `components/Layout`. Title default only; the home description was moved to the home page so the 404 page doesn't inherit it (matching the original).
+- `app/page.tsx` (home), `app/about/page.tsx`, `app/search/page.tsx` — static, as before. Titles/descriptions via `metadata` exports instead of `<Head>`.
+- `app/search/SearchView.tsx` — the interactive part of search as a client component; reads `?q=` from `window.location.search` in a mount effect instead of `useRouter().query`. The page itself is still prerendered.
+- `app/genres/[genre]/page.tsx` — `generateStaticParams` (fiction/science/history built ahead of time) plus `export const dynamicParams = false`, which is the exact App Router equivalent of `fallback: false`: unknown genres never render and get a clean 404.
+- `app/books/[slug]/page.tsx` — `export const dynamic = "force-dynamic"` (was `getServerSideProps`), so every request re-renders and the in-memory view counter keeps incrementing; unknown slugs call `notFound()`.
+- `app/not-found.tsx` — the custom 404 page, served at 404 status with its title.
+- `app/api/books/route.ts` — GET handler reading the query from `request.url` (`getAll("genre")` preserves the original 400 for repeated `?genre=` params); explicit HEAD/POST/PUT/PATCH/DELETE/OPTIONS exports return the same 405 + `Allow: GET` + JSON body.
+- `components/Layout.tsx` — client component using `usePathname()` from `next/navigation` instead of `next/router`.
+- `components/ShareLink.tsx` — takes `slug` as a prop instead of reading `useRouter().query`.
+
+**Verification** — I built the original Pages app from git in a separate worktree and diffed served HTML semantics (title, description, text, links, `aria-current` nav, status codes) for every route plus the API: 9 of 11 comparison URLs matched exactly, including all content pages, genre 404 status, and the API edge cases. `npm test` (7 tests) and `npm run build` pass; dev mode was also spot-checked.
+
+**Behaves differently from before**
+
+1. `/books/<unknown>`: status is 404 and the custom 404 renders in a browser, but the initial HTML is Next's client-rendered shell (content arrives in the RSC payload, not server-rendered markup). This is a long-standing App Router limitation for `notFound()` thrown from matched dynamic routes (vercel/next.js#62228, unfixed in 14.x); it only affects dynamic-route 404s — unmatched URLs and genre 404s are fully server-rendered like before.
+2. On genre 404s (e.g. `/genres/poetry`) the nav now marks "Books" as current, since the App Router sees the real pathname; the Pages version served its 404 under pathname `/404`, which marked nothing. A cosmetic improvement, but technically a difference.
+3. The API 405 body/`Allow` header are identical; note a HEAD with no explicit handler previously ran through the Pages method check — now HEAD is explicitly exported and returns 405 the same way.

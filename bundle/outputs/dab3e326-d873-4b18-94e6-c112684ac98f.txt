@@ -1,0 +1,77 @@
+⏺ bash(command=cd /Users/schafer/.crucible/workspaces/unsloth_Qwen4-35B-A3B)
+  ⎿ total 296
+drwxr-xr-x@  16 schafer  staff     512 Dec  4 16:57 .
+drwxr-xr-x@  14 schafer  staff     448 Dec  4 16:57 ..
+drwxr-xr-x@  14 schafer  staff     448 Dec  4 16:57 .git
+-rw-r--r--@   1 schafer 
+⏺ bash(command=cd /Users/schafer/.crucible/workspaces/unsloth_Qwen4-35B-A3B)
+  ⎿ app/contact/LeadForm.tsx
+app/contact/page.tsx
+app/layout.tsx
+app/api/leads/route.ts
+app/page.tsx
+lib/leads.test.ts
+lib/leads.ts
+data/.gitkeep
+{
+  "name": "react-lead-form",
+  "version": "0.1.0",
+  "pr
+⏺ read(path=/Users/schafer/.crucible/workspaces/unsloth_Qwen4-35B-A3B-ML)
+⏺ read(path=/Users/schafer/.crucible/workspaces/unsloth_Qwen4-35B-A3B-ML)
+  ⎿ import type { FormEvent } from "react";
+
+const values = { name: "", email: "", company: "", message: "" };
+
+export default function LeadForm() {
+  async function handleSubmit(event: FormEvent<HTMLForm
+  ⎿ import LeadForm from "./LeadForm";
+
+export const metadata = { title: "Get a free quote | Brightline Windows" };
+
+export default function ContactPage() {
+  return (
+    <main>
+      <h1>Get a free quot
+⏺ read(path=/Users/schafer/.crucible/workspaces/unsloth_Qwen4-35B-A3B-ML)
+⏺ read(path=/Users/schafer/.crucible/workspaces/unsloth_Qwen4-35B-A3B-ML)
+⏺ read(path=/Users/schafer/.crucible/workspaces/unsloth_Qwen4-35B-A3B-ML)
+  ⎿ import { saveLead } from "@/lib/leads";
+
+export async function POST(request: Request) {
+  const body = await request.json();
+  const lead = await saveLead(body);
+  return Response.json({ lead }, { sta
+  ⎿ import { mkdir, readFile, writeFile } from "node:fs/promises";
+import path from "node:path";
+
+export interface Lead {
+  name: string;
+  email: string;
+  company: string;
+  message: string;
+}
+
+export i
+  ⎿ // @vitest-environment node
+import { mkdtemp, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { afterEach, beforeEach, describe, expect, it } from 
+⏺ read(path=/Users/schafer/.crucible/workspaces/unsloth_Qwen4-35B-A3B-ML)
+⏺ bash(command=cd /Users/schafer/.crucible/workspaces/unsloth_Qwen4-35B-A3B, timeout=300)
+  ⎿ import type { ReactNode } from "react";
+
+export const metadata = { title: "Brightline Windows" };
+
+export default function RootLayout({ children }: { children: ReactNode }) {
+  return (
+    <html lang
+  ⎿ import Link from "next/link";
+
+export default function Home() {
+  return (
+    <main>
+      <h1>Brightline Windows</h1>
+      <p>Replacement windows and doors, installed in a day.</p>
+      <Link href

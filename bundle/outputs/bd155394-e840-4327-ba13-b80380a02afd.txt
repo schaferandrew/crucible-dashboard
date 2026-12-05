@@ -1,0 +1,26 @@
+**Reasoning**
+
+The email is mostly clear and well organized, but there are three objective errors: a subject–verb agreement mistake ("one of the two items **were** damaged" — the subject is "one," so the verb must be singular), a missing apostrophe in the contraction "havent," and a wrong verb form in "The box was clearly **crush** on one side," where the past participle "crushed" is needed to describe the box's condition.
+
+Everything else is a matter of preference rather than correctness. The comma before "but" joining two short independent clauses is optional under most modern style guides; "5-7" is commonly written with an en dash (or spelled "five to seven"); a blank line after the salutation is conventional but not mandatory; and "which seem to have passed already for my earlier request" is grammatically acceptable but reads awkwardly. None of these change the meaning, so I have left them out of the corrected version and listed them separately as optional.
+
+I have not added any apologetic or softer language, and no facts, dates, order details, or requests have been altered.
+
+ERRORS:
+one of the two items were damaged → one of the two items was damaged
+havent → haven't
+was clearly crush on one side → was clearly crushed on one side
+
+CORRECTED:
+Subject: Refund for order 84721
+
+Hi Support,
+I am writing because my order arrived three days late, and one of the two items was damaged. I contacted support last week but I haven't heard anything back. The box was clearly crushed on one side, and the mug inside has a crack through the handle. I would like a refund for the mug, but please let me know if you need pictures of it. Also, your website says refunds are processed in 5-7 business days, which seem to have passed already for my earlier request. Can you tell me what the status is? Thanks for your help.
+
+STYLE:
+Add a comma before "but" in "I contacted support last week, but I haven't heard anything back." (optional; acceptable without it)
+Insert a blank line after "Hi Support," for standard email formatting
+Use an en dash or spell out the range: "5–7" or "five to seven" business days
+Consider rephrasing "which seem to have passed already for my earlier request" as "which should already have passed for my earlier request"
+Consider a more specific salutation, e.g. "Hi Support team," or "Hello,"
+Consider closing with a sign-off such as "Thank you, [Name]" instead of ending on "Thanks for your help."

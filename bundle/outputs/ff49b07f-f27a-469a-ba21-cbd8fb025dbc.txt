@@ -1,0 +1,8 @@
+I checked your primary calendar (Alex Rivera, America/Chicago) for **3:30 PM today, Tuesday, September 1, 2026**:
+
+- The free/busy query for 3:00–4:00 PM shows a busy block from 3:00–3:30 PM that ends exactly at 3:30.
+- The events confirm this: "Design review" runs 2:00–3:30 PM, ending right at 3:30, and "Customer call" doesn't start until 4:00 PM.
+
+So at 3:30 PM there is no overlapping commitment — you're free (though your design review wraps up at exactly that time).
+
+ANSWER: free

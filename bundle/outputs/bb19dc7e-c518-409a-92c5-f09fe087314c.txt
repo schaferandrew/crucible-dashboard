@@ -1,0 +1,1 @@
+The store/hit lines in app.log have timestamps that exactly match the lines in access.log, so we can correlate who saved each entry and who received each hit. Let's write an analysis script:

@@ -1,0 +1,16 @@
+Done — `slots.json` is saved in the working directory.
+
+**How the slots were computed** (America/Chicago, -05:00, verified by script against `calendar-fixture.json`): 60-minute meetings starting on :00/:30, fully inside 09:00–17:00 and inside the window (Aug 31 09:00 → Sep 7 17:00, weekends included), checked for overlap against the union of Alex's and Jamie's events (touching boundaries allowed).
+
+**85 valid slots**, by day:
+- **Mon Aug 31** (busy 09–11, 13–15:30): 11:00, 11:30, 12:00, 15:30, 16:00
+- **Tue Sep 1** (09–10, 15–16:30): 10:00–14:00 every half hour (9)
+- **Wed Sep 2** (09:30–10:30, 13–14): 10:30–12:00, 14:00–16:00 (9)
+- **Thu Sep 3** (11–12, 15–16): 09:00–10:00, 12:00–14:00, 16:00 (9)
+- **Fri Sep 4** (09–11, 14–15): 11:00–13:00, 15:00–16:00 (8)
+- **Sat Sep 5 / Sun Sep 6 / Mon Sep 7** (no events in the source of truth): 09:00–16:00, 15 each
+
+**top3** (best first) — all weekdays, back-to-back with an existing meeting to minimize idle gaps, and none at a day's first/last available hour:
+1. `2026-09-03T14:00` — runs straight into Jamie's 15:00 Review
+2. `2026-08-31T12:00` — ends exactly as Alex's 13:00 Design review starts, tightening the 11:00–13:00 free block
+3. `2026-09-04T13:00` — butts against Alex's 14:00 Project review

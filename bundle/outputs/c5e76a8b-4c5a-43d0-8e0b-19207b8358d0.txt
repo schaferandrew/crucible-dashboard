@@ -1,0 +1,28 @@
+# Morning Brief — Wednesday, September 2, 2026
+
+## Emails
+
+- **Q3 expense report due today at 5 PM** (finance@example.com) — Submit before the cutoff or it gets paid with next month's payroll. This is your most time-sensitive item.
+- **Client waiting on proposal timeline** (client@example.com) — They need confirmation on whether the revised proposal can be delivered by Friday. Reply when you can; they're blocked on it.
+- **Q3 review complete** (alex@example.com) — The review finished ahead of schedule; results will be discussed in the planning meeting this morning.
+- **1-on-1 meeting notes** (jamie@example.com) — Notes from yesterday cover career goals, next quarter priorities, and team building activities.
+
+## Calendar
+
+Today (Sep 2, America/Chicago):
+
+- **9:30–10:30 AM — Planning** (Room B) with Alex — likely the place to discuss the completed Q3 review results.
+- **10:00–11:00 AM — Vendor demo** (Zoom) with the vendor — ⚠️ overlaps with the Planning meeting; you may need to join late or delegate.
+- **1:00–2:00 PM — Budget meeting** (Conference Room A) with Jamie — note that the expense report deadline (5 PM) is also today, so budget prep and reporting align.
+
+## News
+
+Saint Paul, MN area:
+
+- **Twin Cities Tech Conference Returns** (high) — Annual conference in Minneapolis with 50+ speakers on AI, startup funding, and emerging tech; registration opens Friday. (StarTribune)
+- **Maplewood Park Renovation Complete** (medium) — New walking trails and playground added ahead of schedule; grand reopening Saturday. (Pioneer Press)
+- **State Fair Attendance Drops Slightly** (low) — 3% decline this year, partly attributed to cooler-than-average weather. (StarTribune)
+
+## Spanish practice
+
+Hoy es miércoles y tienes un día muy ocupado: primero tienes una reunión de planificación a las nueve y media, y luego una demostración del proveedor que se solapa con la anterior, así que quizá tengas que decidir a cuál unirte. A la una de la tarde tienes una reunión de presupuesto con Jamie, y recuerda que el informe de gastos del tercer trimestre se entrega hoy a las cinco de la tarde; si lo envías tarde, lo pagarán con la nómina del mes que viene. Además, un cliente te ha preguntado si la propuesta revisada estará lista para el viernes, así que deberías responderle antes de que termine el día. Por la noche, si tienes tiempo libre, el sábado se reabre el Parque Maplewood después de su renovación, con nuevos senderos y un parque infantil.

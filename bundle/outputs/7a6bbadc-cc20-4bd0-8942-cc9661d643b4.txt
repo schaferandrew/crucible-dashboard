@@ -1,0 +1,23 @@
+Going through them one by one:
+
+1. **Hastings, 1066** — Correct. William's victory at Senlac Hill; crowned Christmas Day 1066.
+2. **Magna Carta** — The date (1215) and place (Runnymede) are right, but the monarch is wrong. It was **King John**, not Richard the Lionheart, who was on the throne and affixed the Great Seal. Richard was captured in 1192 and his reign ended in 1199.
+3. **Columbus** — The first voyage landed in the Bahamas in October **1492**. 1493 is the year of his second voyage (and the year the return letters spread across Europe).
+4. **Declaration of Independence** — Correct. Congress voted for independence on July 2 but adopted the final wording of the Declaration on July 4, 1776.
+5. **Bastille** — Correct. Stormed on 14 July 1789.
+6. **Waterloo** — Wrong date. Napoleon was defeated at Waterloo on 18 June **1815**, after his hundred days and abdication; he had already lost in Russia in 1812.
+7. **Titanic** — Wrong year. Sank in the early hours of 15 April **1912** after striking an iceberg on the night of 14 April.
+8. **Indian independence** — Correct. Independence came into effect on 15 August 1947.
+9. **Moon landing** — Correct. Apollo 11's *Eagle* landed on 20 July 1969 (UTC); Armstrong and Aldrin walked on the surface, Armstrong stepping out first.
+10. **Berlin Wall** — Wrong year. The Wall was opened on 9 November **1989**.
+11. **Reunification** — Correct, and worth flagging that this one only checks out because of the fix above: reunification was 3 October **1990**, which is indeed the year after the Wall fell in 1989.
+12. **Mandela** — Correct. Elected by the new parliament's multiparty vote in May 1994 and inaugurated on 10 May 1994 in South Africa's first fully democratic election.
+
+Two traps in this list: item 2 looks date-correct but has the wrong name, and item 11 looks wrong only if you inherit the error in item 10.
+
+ERRORS:
+2: King John
+3: 1492
+6: 1815
+7: 1912
+10: 1989

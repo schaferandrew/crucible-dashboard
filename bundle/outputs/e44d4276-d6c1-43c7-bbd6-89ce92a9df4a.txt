@@ -1,0 +1,98 @@
+⏺ bash(command=find . -type f | head -50 && echo --- && ruby -v && php -v 2)
+  ⎿ ./app.php
+./tests/run_tests.php
+./tests/fixtures/cases.json
+./prompt.txt
+./README.md
+./.gitignore
+./.git/config
+./.git/objects/66/405251aa9a7b53b4853cfb7b7b50c13ebd60f7
+./.git/objects/50/8db5a29e5dfc0
+⏺ bash(command=find . -type f -not -path './.git/*')
+⏺ read(path=README.md)
+  ⎿ ./app.php
+./tests/run_tests.php
+./tests/fixtures/cases.json
+./prompt.txt
+./README.md
+./.gitignore
+./data/bookings.csv
+./data/rooms.json
+./data/coupons.csv
+./src/Dates.php
+./src/Pricing.php
+./src/Views
+  ⎿ # Juniper Inn booking desk
+
+The front desk's quoting tool, written in PHP in 2014 and patched since. It has no database: rooms
+live in `data/rooms.json`, bookings and coupons in CSV files under `data/
+⏺ read(path=app.php)
+⏺ read(path=src/Router.php)
+  ⎿ <?php
+/**
+ * Juniper Inn booking desk, command-line entry point.
+ *
+ *   php app.php '/quote?room=101&checkin=2024-03-19&nights=2&guests=1'
+ *
+ * Prints the response body. Exit status 0 for a 2xx resp
+  ⎿ <?php
+/**
+ * Maps a request line like "/quote?room=101&nights=2" to [status, body].
+ *
+ *   /rooms          all rooms, JSON
+ *   /rooms.html     the rooms page, HTML
+ *   /room?id=       one room, JSO
+⏺ read(path=src/DataStore.php)
+⏺ read(path=src/Dates.php)
+  ⎿ <?php
+/**
+ * Flat-file storage: rooms in JSON, bookings and coupons in CSV. No database.
+ */
+class DataStore
+{
+    private $dir;
+
+    public function __construct($dir)
+    {
+        $this->dir = rtrim
+  ⎿ <?php
+/**
+ * Date helpers. Everything runs in UTC (app.php sets the default timezone).
+ *
+ * Accepted check-in formats: 2024-03-09 and 03/09/2024 (month/day/year, as the front desk types it).
+ */
+clas
+⏺ read(path=src/Pricing.php)
+⏺ read(path=src/Views.php)
+  ⎿ <?php
+/**
+ * Quote calculator: nightly rate, weekend surcharge, extra guests, cleaning, coupon, lodging tax.
+ * Every money figure is rounded to cents with round().
+ */
+class Pricing
+{
+    const TAX_R
+  ⎿ <?php
+/**
+ * The one HTML page: the room list for the lobby screen.
+ */
+class Views
+{
+    public static function roomsPage(array $rooms)
+    {
+        $html = "<!DOCTYPE html>\n";
+        $html .= "<h
+⏺ read(path=tests/fixtures/cases.json)
+⏺ read(path=tests/run_tests.php)
+  ⎿ [
+  {"request":"/rooms","status":200,"body":[{"id":"101","name":"Garden Single","rate":89.0,"max_guests":1},{"id":"102","name":"Harbor Double","rate":124.5,"max_guests":3},{"id":"201","name":"Loft Sui
+  ⎿ <?php
+/**
+ * Fixture tests: every case in fixtures/cases.json is a request, the status it must answer with and
+ * the body it must return (JSON compared as decoded values, HTML as text).
+ *
+ *   php t
+⏺ bash(command=cat data/rooms.json data/coupons.csv data/bookings.csv)
+  ⎿ [
+  {"id": "101", "name": "Garden Single", "rate": "89.00", "max_guests": 1, "cleaning_fee": 20, "extra_guest_fee": "15"},
+  {"id": "102", "name": "Harbor Double", "rate": "124.50", "max_guests": "3",

@@ -1,0 +1,18 @@
+Done. The build succeeds and `/` is now correctly prerendered as a static Server Component route.
+
+## Diagnosis
+
+`app/page.tsx` used `useState`/`useEffect` to fetch `/api/account` on the client, but it's a **Server Component** (no `"use client"` directive). React hooks can't run during server rendering, so the page never rendered the account data — and even if it had, the self-fetch round-trip is not the idiomatic App Router pattern.
+
+## Fix (idiomatic modern Next.js)
+
+- **`lib/accounts.ts`** (new): single data-access module exposing `async getAccount(id)`, shared by the page and the API route.
+- **`app/page.tsx`**: now an `async` Server Component that awaits `getAccount('acct_1')` directly on the server — no client hooks, no fetch to its own API, no loading flash. Component structure (`<main>` / `<h1>` / name+plan paragraphs) preserved.
+- **`app/api/account/route.ts`**: refactored to use the shared `getAccount` helper (deduplicated data), behavior unchanged.
+
+## Tests
+
+- **`app/page.test.tsx`** (rewritten): asserts `AccountPage` is an async function (guards against the regression — reintroducing client hooks would break this), and renders the awaited element to verify `Name: Alice` / `Plan: Pro` are displayed for `acct_1`.
+- **`app/api/account/route.test.ts`** (moved from the old page test file): existing route tests preserved.
+
+All 4 tests pass, `tsc --noEmit` is clean, and `next build` succeeds.

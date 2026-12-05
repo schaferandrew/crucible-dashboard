@@ -1,0 +1,93 @@
+{
+ "record": "run",
+ "format_version": 3,
+ "run_uuid": "837d6cc5-4c6c-451b-8c30-104a2fbb7246",
+ "run_path": "openrouter_qwen_qwen3.8-flash/geography-trick-questions/20261201_212723",
+ "legacy_run_id": null,
+ "started_at": "2026-12-01T21:27:23.719556+00:00",
+ "ended_at": "2026-12-01T21:32:28.306887+00:00",
+ "elapsed_s": 304.56,
+ "task": {
+  "id": "geography-trick-questions",
+  "version": 1,
+  "rubric_version": 1,
+  "content_hash": "5a1af1208cb9b9a5",
+  "rubric_hash": "5944fb9d7568cdce",
+  "alias": null
+ },
+ "harness": {
+  "id": "direct",
+  "version": null
+ },
+ "model": {
+  "id": "openrouter/qwen/qwen3.8-flash",
+  "base": "qwen/qwen3.8-flash",
+  "publisher": "qwen",
+  "artifact": null,
+  "format": null,
+  "quant": null,
+  "reasoning": {
+   "requested": "default",
+   "resolved": null,
+   "resolved_source": "unknown"
+  },
+  "context_loaded": null,
+  "variant_key": "qwen/qwen3.8-flash|qwen|api|-",
+  "display": "qwen3.8-flash",
+  "origin": {
+   "maker": "qwen",
+   "base_repo": null,
+   "params": null,
+   "active_params": null,
+   "source": "openrouter"
+  }
+ },
+ "endpoint": {
+  "where": "cloud",
+  "provider": "openrouter",
+  "app": null,
+  "served_via": null,
+  "device": null,
+  "upstream": {
+   "name": "Alibaba",
+   "quant": null
+  },
+  "resolved_model": "qwen/qwen3.8-flash"
+ },
+ "hardware": null,
+ "outcome": {
+  "status": "completed",
+  "harness_status": "COMPLETE",
+  "returncode": 0,
+  "timed_out": false,
+  "invalid": null,
+  "leaks": []
+ },
+ "metrics": {
+  "tests_passed": null,
+  "tests_failed": null,
+  "tool_calls": null,
+  "tokens_in": 219,
+  "tokens_out": 32587,
+  "model_responses": 1,
+  "ttft_s": 1.025,
+  "ttft_avg_s": 1.025,
+  "response_time_avg_s": 304.322,
+  "output_tokens_per_s": 107.4,
+  "cost_usd": 0.061791,
+  "cost_source": "openrouter_billed",
+  "reasoning_chars": 120639
+ },
+ "output_ref": "outputs/837d6cc5-4c6c-451b-8c30-104a2fbb7246.txt",
+ "provenance": {
+  "crucible_version": "2.2.0",
+  "crucible_commit": "df2042b",
+  "crucible_dirty": false,
+  "machine_id": "m_f554f42a74a5",
+  "machine_label": "Ironwood",
+  "source": "crucible-run",
+  "content_hash": "sha256:7a46b7d34df18a9648854e0b4c4b24b4b3d2b044855f5adda75759b2ef759da5",
+  "submitter": null,
+  "verification": null
+ }
+}

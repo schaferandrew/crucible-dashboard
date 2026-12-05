@@ -1,0 +1,98 @@
+{
+ "record": "run",
+ "format_version": 3,
+ "run_uuid": "2fdfb51a-a326-442f-a72b-bfecd19ecadc",
+ "run_path": "unsloth_Qwen4-35B-A3B-MLX-4bit/grade-binary-search-answer/20261204_220228",
+ "legacy_run_id": null,
+ "started_at": "2026-12-04T22:02:28.422740+00:00",
+ "ended_at": "2026-12-04T22:03:58.685548+00:00",
+ "elapsed_s": 90.01,
+ "task": {
+  "id": "grade-binary-search-answer",
+  "version": 1,
+  "rubric_version": 1,
+  "content_hash": "e914619e43d38223",
+  "rubric_hash": "8f27c5af40bbe68b",
+  "alias": null
+ },
+ "harness": {
+  "id": "direct",
+  "version": null
+ },
+ "model": {
+  "id": "unsloth/Qwen4-35B-A3B-MLX-4bit",
+  "base": "Qwen4-35B-A3B",
+  "publisher": null,
+  "artifact": null,
+  "format": "mlx",
+  "quant": "4bit",
+  "reasoning": {
+   "requested": "default",
+   "resolved": null,
+   "resolved_source": "unknown"
+  },
+  "context_loaded": 32768,
+  "variant_key": "Qwen4-35B-A3B|-|mlx|mlx-4bit",
+  "display": "Qwen4-35B-A3B · 4bit",
+  "origin": {
+   "maker": null,
+   "base_repo": null,
+   "params": null,
+   "active_params": null,
+   "source": "none"
+  }
+ },
+ "endpoint": {
+  "where": "local",
+  "provider": "unsloth",
+  "app": null,
+  "served_via": null,
+  "device": null,
+  "upstream": null,
+  "resolved_model": null
+ },
+ "hardware": {
+  "key": "m1-pro-32gb",
+  "class": "apple_silicon",
+  "accelerators": [],
+  "system_memory_gb": 32.0,
+  "cpu": "Apple M1 Pro",
+  "offload": null,
+  "label": "Ironwood"
+ },
+ "outcome": {
+  "status": "completed",
+  "harness_status": "COMPLETE",
+  "returncode": 0,
+  "timed_out": false,
+  "invalid": null,
+  "leaks": []
+ },
+ "metrics": {
+  "tests_passed": null,
+  "tests_failed": null,
+  "tool_calls": null,
+  "tokens_in": 338,
+  "tokens_out": 566,
+  "model_responses": 1,
+  "ttft_s": 7.055,
+  "ttft_avg_s": 7.055,
+  "response_time_avg_s": 90.002,
+  "output_tokens_per_s": 6.8,
+  "cost_usd": null,
+  "cost_source": null,
+  "reasoning_chars": 1044
+ },
+ "output_ref": "outputs/2fdfb51a-a326-442f-a72b-bfecd19ecadc.txt",
+ "provenance": {
+  "crucible_version": "3.22.0",
+  "crucible_commit": "4213f38",
+  "crucible_dirty": true,
+  "machine_id": "m_f554f42a74a5",
+  "machine_label": "Ironwood",
+  "source": "crucible-run",
+  "content_hash": "sha256:8d140a81f90de91663f684768fc0417b2e855c05974eb80910c1827adf0b610d",
+  "submitter": null,
+  "verification": null
+ }
+}

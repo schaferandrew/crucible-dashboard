@@ -1,0 +1,1 @@
+Now let me update the articles router to add the new endpoints and handle status in createArticle. I also need to import the rejectArticleSchema:

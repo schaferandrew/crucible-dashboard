@@ -1,0 +1,7 @@
+**Reasoning:** I checked today, Tuesday, September 1, 2026, around 3:30 PM (America/Chicago). Your calendar shows:
+- "Design review" from 2:00 PM to 3:30 PM — it ends right at 3:30
+- "Customer call" from 4:00 PM to 5:00 PM
+
+The free/busy block ends at 3:30 PM and nothing is scheduled from 3:30 until 4:00 PM, so you are free at 3:30.
+
+ANSWER: free

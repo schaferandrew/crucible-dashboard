@@ -1,0 +1,47 @@
+All four sources were available. Here is the brief:
+
+# Morning Brief — Wednesday, September 2, 2026
+
+## Weather
+**Facts (Saint Paul, MN):** Currently 68°F, partly cloudy (humidity 65%, wind 8 mph). Today's forecast: high 68°F / low 55°F, partly cloudy, 10% chance of precipitation. No rain expected through Thursday; scattered showers return Friday (30%).
+
+## Outstanding work
+Open items from yesterday's emails, in order of urgency:
+
+1. **Reply to client re: proposal timeline** *(client@example.com, Sep 1, 4:45 PM)* — Client asked whether the revised proposal can be delivered by **Friday** and is blocked waiting on your answer ("I need an answer before I brief my team"). **Still unanswered — no reply found in the sources.**
+2. **Q3 expense report due TODAY at 5:00 PM** *(finance@example.com)* — Missing the cutoff means reimbursement goes out with next month's payroll.
+3. **Bring Q3 review results to today's planning meeting** *(alex@example.com)* — Q3 review is complete and ahead of schedule; Alex explicitly wants to discuss results at the planning meeting (9:30 AM today).
+4. **Follow up on 1-on-1 outcomes** *(jamie@example.com, lower urgency)* — Next-quarter priorities and team-building ideas from yesterday's 1-on-1 may need follow-up, but no explicit ask was made.
+
+## Emails
+| From | Subject | Status |
+|---|---|---|
+| client@example.com | Question about the proposal timeline | ❗ **Unanswered** — needs a yes/no on Friday delivery today |
+| finance@example.com | Q3 expense report due Wednesday 5 PM | ⏰ **Action required today by 5:00 PM** |
+| alex@example.com | Q3 review completed | Info + implied action: discuss at today's planning meeting |
+| jamie@example.com | 1-on-1 meeting notes | FYI / no direct response required |
+
+No other messages were received yesterday; nothing else appears pending a reply.
+
+## Calendar
+**Today (Wed Sep 2, America/Chicago):**
+- 9:30–10:30 — **Planning** (Room B, with Alex) ← where Q3 review results should be raised
+- 10:00–11:00 — **Vendor demo** (Zoom, with vendor@example.com)
+- 13:00–14:00 — **Budget meeting** (Conference Room A, with Jamie)
+
+⚠️ **Conflict:** Planning (9:30–10:30) and the Vendor demo (10:00–11:00) **overlap by 30 minutes (10:00–10:30)**, and you're an attendee on both. One needs to be moved, delegated, or skipped.
+
+*Heads-up (not today):* Interview tomorrow at 11:00 (Conf. Room B); workshop and project review Friday.
+
+## News
+**Facts (local, Saint Paul):**
+- **Twin Cities Tech Conference** returns to Minneapolis — 50+ speakers on AI, startup funding, and emerging tech; **registration opens this Friday** (StarTribune, high importance).
+- Maplewood Park renovation complete; grand reopening Saturday (Pioneer Press).
+- Minnesota State Fair attendance down 3% (StarTribune).
+
+**Assessment:** Nothing here requires action today; the only time-sensitive detail is Friday's tech-conference registration opening, relevant only if you want to attend.
+
+## Top 3 things to do today
+1. **Reply to the client** confirming (or renegotiating) the Friday proposal deadline — they are actively blocked on your answer.
+2. **Submit the Q3 expense report before 5:00 PM** — hard deadline today; late submission delays your reimbursement by a month.
+3. **Resolve the 9:30/10:00 double-booking, then attend Planning with your Q3 review results** — decide before 9:30 AM whether to shorten the planning session, move the vendor demo, or delegate coverage for the 10:00–10:30 overlap.

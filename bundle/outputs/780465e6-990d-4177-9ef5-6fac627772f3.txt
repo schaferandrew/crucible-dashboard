@@ -1,0 +1,19 @@
+1. Correct — Hastings was in 1066.  
+2. Incorrect — Magna Carta was sealed by King John, not Richard.  
+3. Incorrect — Columbus first reached the Americas in 1492, not 1493.  
+4. Correct — the Declaration was adopted July 4, 1776.  
+5. Correct — the Bastille was stormed in July 1789.  
+6. Incorrect — Waterloo was in 1815, not 1812.  
+7. Incorrect — the Titanic sank in 1912, not 1913.  
+8. Correct — India gained independence in August 1947.  
+9. Correct — Apollo 11 landed in July 1969.  
+10. Incorrect — the Berlin Wall fell in November 1989, not 1991.  
+11. Correct — Germany reunified in 1990, the year after the Wall fell.  
+12. Correct — Mandela was elected president in 1994.
+
+ERRORS:
+2: King John
+3: 1492
+6: 1815
+7: 1912
+10: 1989

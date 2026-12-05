@@ -1,0 +1,44 @@
+## 1. Savings: $5,000 at 4% compounded monthly for 3 years
+
+- Monthly rate: 4% ÷ 12 = 0.04/12 = 0.00333333… (i.e. 1/300)
+- Number of periods: 3 × 12 = 36
+
+Growth factor = (1 + 1/300)³⁶ = 1.0033333333…³⁶ ≈ 1.1272718745
+
+Value = $5,000 × 1.1272718745 = $5,636.359372…
+
+**Worth $5,636.36** (interest earned: $636.36)
+
+## 2. Flooring boxes
+
+- Area with waste: 1,850 × 1.10 = 2,035 sq ft
+- Boxes needed: 2,035 ÷ 23.5 = 86.5957446… boxes
+- You can't buy a fraction of a box, so round **up**: 87 boxes
+
+**Buy 87 boxes** (2,044.5 sq ft supplied, 19.5 sq ft spare)
+
+## 3. Road trip fuel cost
+
+- Gallons used: 412 ÷ 34 = 12.1176470588… gallons
+- Cost: 12.1176470588… × $3.89 = $47.1376470588…
+
+**$47.14**
+
+(Check: 412 ÷ 34 × 3.89 = 801.34 ÷ 17 = 47.1376…)
+
+## 4. Dinner tip split
+
+- Tip: 18% × $172.00 = $30.96
+- Total paid: $172.00 + $30.96 = $202.96
+- Per person: $202.96 ÷ 4 = $50.74 exactly
+
+**Each person pays $50.74**
+
+---
+
+## ANSWERS
+
+1. $5,636.36
+2. 87 boxes
+3. $47.14
+4. $50.74 each

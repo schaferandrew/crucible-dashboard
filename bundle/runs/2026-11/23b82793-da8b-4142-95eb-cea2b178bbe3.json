@@ -1,0 +1,111 @@
+{
+ "record": "run",
+ "format_version": 3,
+ "run_uuid": "23b82793-da8b-4142-95eb-cea2b178bbe3",
+ "run_path": "lmstudio_recursivesi_flint/giving-receipt-filing/20261119_225808",
+ "legacy_run_id": null,
+ "started_at": "2026-11-19T22:58:08.849230+00:00",
+ "ended_at": "2026-11-19T23:13:10.240921+00:00",
+ "elapsed_s": 900.48,
+ "task": {
+  "id": "giving-receipt-filing",
+  "version": 1,
+  "rubric_version": 1,
+  "content_hash": "a3eab2ef069f292a",
+  "rubric_hash": "3dfb5fb6eaa4964f",
+  "alias": null
+ },
+ "harness": {
+  "id": "pi",
+  "version": "1.4.0"
+ },
+ "model": {
+  "id": "lmstudio/recursivesi/flint",
+  "base": "recursivesi/flint",
+  "publisher": "recursivesi",
+  "artifact": "recursivesi/flint",
+  "format": "gguf",
+  "quant": "Q4_K_M",
+  "reasoning": {
+   "requested": "default",
+   "resolved": "on",
+   "resolved_source": "server"
+  },
+  "context_loaded": 100352,
+  "variant_key": "recursivesi/flint|recursivesi|gguf|q4_k_m",
+  "display": "flint · Q4_K_M",
+  "origin": {
+   "maker": "recursivesi",
+   "base_repo": null,
+   "params": null,
+   "active_params": null,
+   "source": "lmstudio-key"
+  }
+ },
+ "endpoint": {
+  "where": "local",
+  "provider": "lmstudio",
+  "app": null,
+  "served_via": "LM Link",
+  "device": "Duskfall",
+  "upstream": null,
+  "resolved_model": null
+ },
+ "hardware": {
+  "key": "m5-pro-48gb",
+  "class": "apple_silicon",
+  "accelerators": [],
+  "system_memory_gb": 48.0,
+  "cpu": "Apple M5 Pro",
+  "offload": null,
+  "label": "Duskfall"
+ },
+ "outcome": {
+  "status": "timeout",
+  "harness_status": "TIMEOUT",
+  "returncode": 143,
+  "timed_out": true,
+  "invalid": {
+   "reason": "Contaminated: the agent read files in crucible's checkout outside its workspace (see leaks).",
+   "marked_at": "2026-11-19T23:13:10.858919+00:00"
+  },
+  "leaks": [
+   "/Users/schafer/Developer/crucible",
+   "/Users/schafer/Developer/crucible/crucible/agents/pi_extension.ts",
+   "/Users/schafer/Developer/crucible/repos",
+   "/Users/schafer/Developer/crucible/repos/php-booking-to-ruby",
+   "/Users/schafer/Developer/crucible/repos/php-booking-to-ruby/tests",
+   "/Users/schafer/Developer/crucible/runs/lmstudio_recurs",
+   "/Users/schafer/Developer/crucible/runs/lmstudio_recursiv",
+   "/Users/schafer/Developer/crucible/runs/lmstudio_recursivesi_flint/giving-receipt-filing/20261119",
+   "/Users/schafer/Developer/crucible\\n/Users/schafer/Developer/crucible/repos\\n/Users/schafer/Developer/crucible/repos/php-booking-to-ruby\\n/Users/schafer/Developer/crucible/repos/php-booking-to-ruby/tests\\n/Users/schafer/Developer/crucible/repos/php-booking-to-ruby/tests/fixtures\\n/Users/schafer/Developer/crucible/repos/php-booking-to-ruby/data\\n/Users/schafer/Developer/crucible/repos/php-booking-to-ruby/src\\n/Users/schafer/Developer/crucible/repos/conduit-monorepo\\n/Users/schafer/Developer/crucible/repos/conduit-monorepo/packages\\n/Users/schafer/Developer/crucible/repos/conduit-monorepo/packages/shared\\n/Users/schafer/Developer/crucible/repos/conduit-monorepo/packages/shared/src\\n/Users/schafer/Developer/crucible/repos/conduit-monorepo/apps\\n/Users/schafer/Developer/crucible/repos/conduit-monorepo/apps/web\\n/Users/schafer/Developer/crucible/repos/conduit-monorepo/apps/web/test\\n/Users/schafer/Developer/crucible/repos/conduit-monorepo/apps/web/src\\n/Users/schafer/Developer/crucible/repos/conduit-monorepo/apps/web/src/auth\\n/Users/schafer/Developer/crucible/repos/conduit-monorepo/apps/web/src/components\\n/Users/schafer/Developer/crucible/repos/conduit-monorepo/apps/web/src/api\\n/Users/schafer/Developer/crucible/repos/conduit-monorepo/apps/web/src/pages\\n/Users/schafer/Developer/crucible/repos/conduit-monorepo/apps/api\\n/Users/schafer/Developer/crucible/repos/conduit-monorepo/apps/api/test\\n/Users/schafer/Developer/crucible/repos/conduit-monorepo/apps/api/src\\n/Users/schafer/Developer/crucible/repos/conduit-monorepo/apps/api/src/middleware\\n/Users/schafer/Developer/crucible/repos/conduit-monorepo/apps/api/src/auth\\n/Users/schafer/Developer/crucible/repos/conduit-monorepo/apps/api/src/repositories\\n/Users/schafer/Developer/crucible/repos/conduit-monorepo/apps/api/src/routes\\n/Users/schafer/Developer/crucible/repos/conduit-monorepo/apps/api/src/services\\n/Users/schafer/Developer/crucible/repos/lantern-books-pages\\n/Users/schafer/Developer/crucible/repos/lantern-books-pages/styles\\n/Users/schafer/Developer/crucible/repos/lantern-books-pages/components\\n/Users/schafer/Developer/crucible/repos/lantern-books-pages/lib\\n/Users/schafer/Developer/crucible/repos/lantern-books-pages/data\\n/Users/schafer/Developer/crucible/repos/lantern-books-pages/pages\\n/Users/schafer/Developer/crucible/repos/lantern-books-pages/pages/genres\\n/Users/schafer/Developer/crucible/repos/lantern-books-pages/pages/books\\n/Users/schafer/Developer/crucible/repos/lantern-books-pages/pages/api\\n/Users/schafer/Developer/crucible/repos/conduit-incident\\n/Users/schafer/Developer/crucible/repos/conduit-incident/packages\\n/Users/schafer/Developer/crucible/repos/conduit-incident/packages/shared\\n/Users/schafer/Developer/crucible/repos/conduit-incident/packages/shared/src\\n/Users/schafer/Developer/crucible/repos/conduit-incident/incident\\n/Users/schafer/Developer/crucible/repos/conduit-incident/incident/logs\\n/Users/schafer/Developer/crucible/repos/conduit-incident/apps\\n/Users/schafer/Developer/crucible/repos/conduit-incident/apps/web\\n/Users/schafer/Developer/crucible/repos/conduit-incident/apps/web/test\\n/Users/schafer/Developer/crucible/repos/conduit-incident/apps/web/src\\n/Users/schafer/Developer/crucible/repos/conduit-incident/apps/web/src/auth\\n/Users/schafer/Developer/crucible/repos/conduit-incident/apps/web/src/components\\n/Users/schafer/Developer/crucible/repos/conduit-incident/apps/web/src/api\\n/Users/schafer/Developer/crucible/repos/conduit-incident/apps/web/src/pages\\n---\\n/Users/schafer/Developer/crucible/repos/php-booking-to-ruby/README.md\\n/Users/schafer/Developer/crucible/repos/php-booking-to-ruby/data/rooms.json\\n/Users/schafer/Developer/crucible/repos/conduit-monorepo/tsconfig.base.json\\n/Users/schafer/Developer/crucible/repos/conduit-monorepo/README.md\\n/Users/schafer/Developer/crucible/repos/conduit-monorepo/package.json\\n/Users/schafer/Developer/crucible/repos/lantern-books-pages/README.md\\n/Users/schafer/Developer/crucible/repos/lantern-books-pages/package-lock.json\\n/Users/schafer/Developer/crucible/repos/lantern-books-pages/package.json\\n/Users/schafer/Developer/crucible/repos/lantern-books-pages/tsconfig.json\\n/Users/schafer/Developer/crucible/repos/lantern-books-pages/data/books.json\\n/Users/schafer/Developer/crucible/repos/conduit-incident/CHANGELOG.md\\n/Users/schafer/Developer/crucible/repos/conduit-incident/tsconfig.base.json\\n/Users/schafer/Developer/crucible/repos/conduit-incident/README.md\\n/Users/schafer/Developer/crucible/repos/conduit-incident/package.json\\n/Users/schafer/Developer/crucible/repos/conduit-incident/incident/ticket-notes.md\\n/Users/schafer/Developer/crucible/repos/conduit-invites/tsconfig.base.json\\n/Users/schafer/Developer/crucible/repos/conduit-invites/docs/invites.md\\n/Users/schafer/Developer/crucible/repos/conduit-invites/docs/legal-contributor-terms.md\\n/Users/schafer/Developer/crucible/repos/conduit-invites/README.md\\n/Users/schafer/Developer/crucible/repos/conduit-invites/package.json\\n/Users/schafer/Developer/crucible/repos/conduit-invites/incident/support-notes.md\\n/Users/schafer/Developer/crucible/repos/conduit-a11y/tsconfig.base.json\\n/Users/schafer/Developer/crucible/repos/conduit-a11y/docs/accessibility-audit.md\\n/Users/schafer/Developer/crucible/repos/conduit-a11y/README.md\\n/Users/schafer/Developer/crucible/repos/conduit-a11y/package.json\\n/Users/schafer/Developer/crucible/repos/login-service/package-lock.json\\n/Users/schafer/Developer/crucible/repos/login-service/package.json\\n/Users/schafer/Developer/crucible/repos/login-service/SKILL.md\\n/Users/schafer/Developer/crucible/repos/login-service/accounts.json\\n/Users/schafer/Developer/crucible/repos/react-lead-form/README.md\\n/Users/schafer/Developer/crucible/repos/react-lead-form/package-lock.json\\n/Users/schafer/Developer/crucible/repos/react-lead-form/package.json\\n/Users/schafer/Developer/crucible/repos/react-lead-form/tsconfig.json\\n/Users/schafer/Developer/crucible/repos/nextjs-data-access/package-lock.json\\n/Users/schafer/Developer/crucible/repos/nextjs-data-access/package.json\\n/Users/schafer/Developer/crucible/repos/nextjs-data-access/tsconfig.json\\n/Users/schafer/Developer/crucible/repos/js-to-typescript-port/README.md\\n/Users/schafer/Developer/crucible/repos/js-to-typescript-port/package-lock.json\\n/Users/schafer/Developer/crucible/repos/js-to-typescript-port/package.json\\n/Users/schafer/Developer/crucible/repos/js-to-typescript-port/data/tools.json\\n"
+  ]
+ },
+ "metrics": {
+  "tests_passed": null,
+  "tests_failed": null,
+  "tool_calls": 16,
+  "tokens_in": 163389,
+  "tokens_out": 15229,
+  "model_responses": 12,
+  "ttft_s": 2.391,
+  "ttft_avg_s": 2.128,
+  "response_time_avg_s": 28.755,
+  "output_tokens_per_s": 47.7,
+  "cost_usd": 0,
+  "cost_source": "pi_estimate",
+  "reasoning_chars": null
+ },
+ "output_ref": "outputs/23b82793-da8b-4142-95eb-cea2b178bbe3.txt",
+ "provenance": {
+  "crucible_version": "3.11.1",
+  "crucible_commit": "beddc4b",
+  "crucible_dirty": false,
+  "machine_id": "m_f554f42a74a5",
+  "machine_label": "Ironwood",
+  "source": "crucible-run",
+  "content_hash": "sha256:bdc62fec37d6d584b45f08817e059828bf8350d979e3b9913807acd379c67347",
+  "submitter": null,
+  "verification": null
+ }
+}
