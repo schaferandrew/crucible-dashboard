@@ -1,0 +1,203 @@
+**1.**  
+Let \(A_n\) be the position with \(n\) tokens and no previous-move restriction, and let \(B^f_n\) be the position with \(n\) tokens where the previous move removed \(f\in\{2,3,5,7\}\) and cannot be repeated.
+
+Recurrences:
+
+\[
+B^f_n=\begin{cases}
+L &\text{if no }k\in\{2,3,5,7\}\setminus\{f\}\text{ with }k\le n,\\
+W &\text{if some such }k\text{ gives }B^k_{n-k}=L,\\
+L &\text{otherwise,}
+\end{cases}
+\]
+
+and
+
+\[
+A_n = W \iff \text{some }k\in\{2,3,5,7\}, k\le n,\text{ gives }B^k_{n-k}=L.
+\]
+
+Computing this DP to \(100\) gives the losing starting positions
+
+\[
+1,9,13,17,25,26,34,42,46,54,55,63,64,72,73,81,82,90,91,99,100.
+\]
+
+So the second player wins for **21** starting values.
+
+---
+
+**2.**  
+An interval of \(m\) consecutive standing pins has Grundy number \(g(m)\), with moves removing a consecutive block of length \(2\) or \(3\) and splitting the interval.
+
+\[
+g(n)=\operatorname{mex}\left(
+\{g(a)\oplus g(n-2-a):a=0,\dots,n-2\}
+\cup
+\{g(a)\oplus g(n-3-a):a=0,\dots,n-3\}
+\right).
+\]
+
+Up to \(23\):
+
+\[
+\begin{array}{c|cccccccccccccccccccccccc}
+n&0&1&2&3&4&5&6&7&8&9&10&11&12&13&14&15&16&17&18&19&20&21&22&23\\
+\hline
+g(n)&0&0&1&1&2&2&3&3&1&1&4&4&3&3&2&2&1&1&4&4&2&2&6&6
+\end{array}
+\]
+
+A first move of length \(2\) leaves lengths summing to \(21\). It is winning iff \(g(a)=g(21-a)\), which happens for \(a=10,11\): **2** moves.
+
+A first move of length \(3\) leaves lengths summing to \(20\). It is winning iff \(g(a)=g(20-a)\), which happens for
+
+\[
+a=3,5,7,10,13,15,17:
+\]
+
+**7** moves.
+
+Total winning first moves: \(2+7=9\).
+
+---
+
+**3.**  
+For undirected vertex geography, the first player wins from a start vertex \(v\) iff \(v\) is saturated by every maximum matching of the graph.
+
+The graph has maximum matching size \(5\). Checking which vertices can be left unmatched in a size-5 matching:
+
+- Vertices \(5,6,7,8\) can be left unmatched.
+- Vertices \(1,2,3,4,9,10,11\) cannot be left unmatched.
+
+Thus the winning starting vertices are
+
+\[
+1,2,3,4,9,10,11.
+\]
+
+Their sum is
+
+\[
+1+2+3+4+9+10+11=40.
+\]
+
+---
+
+**4.**  
+Encode knights as true and knaves as false. The statements give:
+
+\[
+\begin{aligned}
+A &= B\oplus D,\\
+B &= \neg F,\\
+C &= E\leftrightarrow G,\\
+D &= A\leftrightarrow F,\\
+E &= \#(A,D,F)=2,\\
+F &= \#(E,F,G)=2,\\
+G &= \neg C\vee \neg D,\\
+H &= A\oplus E.
+\end{aligned}
+\]
+
+From the first, second, and fourth equations, the only possible triples \((A,D,F)\) have counts of knights among \(A,D,F\) equal to \(1\) or \(3\), never \(2\). Hence \(E\) is always false.
+
+Then \(F=\#(E,F,G)=2\) forces \(F=1\) and \(G=1\). Also \(C=(E\leftrightarrow G)=0\). The two remaining possibilities are:
+
+1. \(A=D=0\): knights are \(F,G\), total \(2\).
+2. \(A=D=1\): knights are \(A,D,F,G,H\), total \(5\).
+
+Sum of numbers of knights over all consistent assignments:
+
+\[
+2+5=7.
+\]
+
+---
+
+**5.**  
+From clue (i) and Odile in house 5, the teal house is house 3. The archivist cannot be in house 1 or 2, and the case archivist in house 4 is impossible. The unique solution is:
+
+\[
+\begin{array}{c|cccccc}
+\text{House} & 1 & 2 & 3 & 4 & 5 & 6\\
+\hline
+\text{Person} & \text{Bram} & \text{Lior} & \text{Wren} & \text{Kofi} & \text{Odile} & \text{Tamsin}\\
+\text{Color} & \text{lilac} & \text{maroon} & \text{teal} & \text{ochre} & \text{slate} & \text{ivory}\\
+\text{Pet} & \text{axolotl} & \text{tortoise} & \text{ferret} & \text{heron} & \text{hamster} & \text{gecko}\\
+\text{Drink} & \text{cocoa} & \text{lassi} & \text{kefir} & \text{kvass} & \text{mate} & \text{cider}\\
+\text{Job} & \text{farrier} & \text{glazier} & \text{cartographer} & \text{luthier} & \text{archivist} & \text{beekeeper}
+\end{array}
+\]
+
+Thus the requested order is:
+
+\[
+\text{Odile}=5,\ \text{Bram}=1,\ \text{Tamsin}=6,\ \text{Kofi}=4,\ \text{Lior}=2,\ \text{Wren}=3,
+\]
+
+giving the six-digit number **516423**.
+
+---
+
+**6.**  
+Because “between” is strict and \(S\) is before \(P\), the condition that \(P\) is between \(R\) and \(S\) forces
+
+\[
+S<P<R.
+\]
+
+Also \(P\) is not consecutive with \(S\), so \(P\ge S+2\), and \(P\ne5\). The possible \((S,P,R)\) triples are:
+
+\[
+\begin{array}{c|c}
+P & \text{triples }(S,P,R)\\
+\hline
+3 & (1,3,4),(1,3,5),(1,3,6),(1,3,7)\\
+4 & (1,4,5),(1,4,6),(1,4,7),(2,4,5),(2,4,6),(2,4,7)\\
+6 & (1,6,7),(2,6,7),(3,6,7),(4,6,7)
+\end{array}
+\]
+
+For each triple, count ordered placements of \(T\) and \(Q\) in the remaining slots with \(|T-R|\ge3\) and \(Q\notin\{1,3\}\). The counts are:
+
+\[
+\begin{array}{c|c}
+\text{Triple}(S,P,R) & \#(T,Q)\\
+\hline
+(1,3,4)&3\\
+(1,3,5)&3\\
+(1,3,6)&3\\
+(1,3,7)&6\\
+(1,4,5)&2\\
+(1,4,6)&5\\
+(1,4,7)&5\\
+(2,4,5)&2\\
+(2,4,6)&4\\
+(2,4,7)&4\\
+(1,6,7)&7\\
+(2,6,7)&5\\
+(3,6,7)&7\\
+(4,6,7)&5
+\end{array}
+\]
+
+Total placements for \(P,Q,R,S,T\):
+
+\[
+3+3+3+6+2+5+5+2+4+4+7+5+7+5=61.
+\]
+
+The two remaining talks \(U,V\) can be arranged in the last two slots in \(2!\) ways, so the total number of schedules is
+
+\[
+61\cdot 2=122.
+\]
+
+ANSWERS:
+1: 21
+2: 9
+3: 40
+4: 7
+5: 516423
+6: 122

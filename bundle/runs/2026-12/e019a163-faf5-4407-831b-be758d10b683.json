@@ -1,0 +1,90 @@
+{
+ "record": "run",
+ "format_version": 3,
+ "run_uuid": "e019a163-faf5-4407-831b-be758d10b683",
+ "run_path": "openrouter_qwen_qwen3.8-flash/blank-dashboard-debug/20261201_220050",
+ "legacy_run_id": null,
+ "started_at": "2026-12-01T22:00:51.262977+00:00",
+ "ended_at": "2026-12-01T22:09:28.978035+00:00",
+ "elapsed_s": 517.65,
+ "task": {
+  "id": "blank-dashboard-debug",
+  "version": 2,
+  "rubric_version": 2,
+  "content_hash": "1cd54ceb401f0947",
+  "rubric_hash": "c99e9bf61025cb59",
+  "alias": null
+ },
+ "harness": {
+  "id": "opencode",
+  "version": "opencode v2.1.4"
+ },
+ "model": {
+  "id": "openrouter/qwen/qwen3.8-flash",
+  "base": "qwen/qwen3.8-flash",
+  "publisher": "qwen",
+  "artifact": null,
+  "format": null,
+  "quant": null,
+  "reasoning": {
+   "requested": "default",
+   "resolved": null,
+   "resolved_source": "unknown"
+  },
+  "context_loaded": null,
+  "variant_key": "qwen/qwen3.8-flash|qwen|api|-",
+  "display": "qwen3.8-flash",
+  "origin": {
+   "maker": "qwen",
+   "base_repo": null,
+   "params": null,
+   "active_params": null,
+   "source": "openrouter"
+  }
+ },
+ "endpoint": {
+  "where": "cloud",
+  "provider": "openrouter",
+  "app": null,
+  "served_via": null,
+  "device": null,
+  "upstream": null,
+  "resolved_model": null
+ },
+ "hardware": null,
+ "outcome": {
+  "status": "completed",
+  "harness_status": "COMPLETE",
+  "returncode": 0,
+  "timed_out": false,
+  "invalid": null,
+  "leaks": []
+ },
+ "metrics": {
+  "tests_passed": 0,
+  "tests_failed": 5,
+  "tool_calls": 36,
+  "tokens_in": 64649,
+  "tokens_out": 25712,
+  "model_responses": 26,
+  "ttft_s": null,
+  "ttft_avg_s": null,
+  "response_time_avg_s": 19.849,
+  "output_tokens_per_s": null,
+  "cost_usd": 0.035613,
+  "cost_source": "openrouter_billed",
+  "reasoning_chars": null
+ },
+ "output_ref": "outputs/e019a163-faf5-4407-831b-be758d10b683.txt",
+ "provenance": {
+  "crucible_version": "2.2.0",
+  "crucible_commit": "df2042b",
+  "crucible_dirty": false,
+  "machine_id": "m_f554f42a74a5",
+  "machine_label": "Ironwood",
+  "source": "crucible-run",
+  "content_hash": "sha256:75e835517bccacab493d917a56d1aac4108578eb6045b1af69ba6bcabc60f196",
+  "submitter": null,
+  "verification": null
+ }
+}

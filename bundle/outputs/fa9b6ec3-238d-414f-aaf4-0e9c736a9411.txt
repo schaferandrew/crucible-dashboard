@@ -1,0 +1,120 @@
+**1.** Factor \(N=6{,}604{,}416=2^7\cdot 3^4\cdot 7^2\cdot 13\).  
+A solution must be a unit modulo each prime power. For odd prime powers, the unit group is cyclic, so the number of solutions modulo \(p^e\) is \(\gcd(12,\varphi(p^e))\). Thus:
+\[
+\begin{aligned}
+2^7 &: (Z/2^7Z)^\times\cong C_2\times C_{32},\quad \gcd(12,2)\gcd(12,32)=2\cdot 4=8,\\
+3^4 &: \gcd(12,54)=6,\\
+7^2 &: \gcd(12,42)=6,\\
+13 &: \gcd(12,12)=12.
+\end{aligned}
+\]
+Total: \(8\cdot 6\cdot 6\cdot 12=3456\).
+
+**2.** Use inclusion-exclusion by merging adjacent identical letters. For counts \((4,3,2,2)\), the generating-function sum is
+\[
+\sum_{k=0}^{7}(11-k)![x^k]\left(\frac1{24}-\frac x2+\frac{3x^2}{2}-x^3\right)\left(\frac16-x+x^2\right)\left(\frac12-x\right)^2.
+\]
+The polynomial product is
+\[
+\frac1{576}-\frac{11}{288}x+\frac{95}{288}x^2-\frac{35}{24}x^3+\frac{43}{12}x^4-\frac{59}{12}x^5+\frac72x^6-x^7.
+\]
+Multiplying by the appropriate factorials gives
+\[
+69300-138600+119700-58800+18060-3540+420-24=6516.
+\]
+
+**3.** Let \(E_i\) be the expected number of further rolls needed when the last roll is \(i\). The non-prime transitions are:
+\[
+\begin{aligned}
+6E_1&=6+E_3+E_5,\\
+6E_2&=6+E_2+E_4+E_6,\\
+6E_3&=6+E_1+E_3+E_5+E_6,\\
+6E_4&=6+E_2+E_4+E_5+E_6,\\
+6E_5&=6+E_1+E_3+E_4+E_5,\\
+6E_6&=6+E_2+E_3+E_4+E_6.
+\end{aligned}
+\]
+Solving gives
+\[
+(E_1,E_2,E_3,E_4,E_5,E_6)=\frac1{61}(115,140,162,167,162,167).
+\]
+The expected total is
+\[
+1+\frac16\sum_{i=1}^6 E_i
+=1+\frac{913}{366}
+=\frac{1279}{366}.
+\]
+Thus \(m+n=1279+366=1645\).
+
+**4.** Represent subsets by binary strings \(b_1,\dots,b_{20}\), where \(b_i=1\) means \(i\in S\). We need no two 1’s distance \(1\) or \(4\) apart. A DP over the last 4 bits gives valid states
+\[
+0,1,2,4,5,8,9,10.
+\]
+If the state vector is ordered as above, the transition is
+\[
+\begin{aligned}
+v_0'&=v_0+v_8,\\
+v_1'&=v_0,\\
+v_2'&=v_1+v_9,\\
+v_4'&=v_2+v_{10},\\
+v_5'&=v_2,\\
+v_8'&=v_4,\\
+v_9'&=v_4,\\
+v_{10}'&=v_5.
+\end{aligned}
+\]
+Starting from \(v=(1,0,0,0,0,0,0,0)\) and iterating 20 times gives total
+\[
+961+641+749+716+496+484+484+336=4867.
+\]
+
+**5.** Factor \(10080=2^5\cdot 3^2\cdot 5\cdot 7\). For a prime exponent \(\alpha\), ordered triples \((x,y,z)\) with gcd exponent \(0\) and lcm exponent \(\alpha\) have
+\[
+(\alpha+1)^3-2\alpha^3+(\alpha-1)^3
+\]
+choices. Hence the number of ordered triples is
+\[
+30\cdot 12\cdot 6\cdot 6=12960.
+\]
+Now subtract ordered triples with an equality. If two positions are equal, for each prime the exponents must be \((0,\alpha)\) or \((\alpha,0)\), giving \(2^4=16\) choices for that equality case; there are 3 equality cases:
+\[
+3\cdot 16=48.
+\]
+No triple has all three equal. Thus ordered triples with distinct values number \(12960-48=12912\). Each increasing triple corresponds to \(3!=6\) orderings, so the answer is
+\[
+12912/6=2152.
+\]
+
+**6.** Total paths from \((0,0)\) to \((12,8)\) with \(y\le x\) are, by the ballot/reflection principle,
+\[
+\binom{20}{8}-\binom{20}{7}=125970-77520=48450.
+\]
+Paths through \((5,3)\) factor into valid paths to \((5,3)\) times valid continuations.  
+To \((5,3)\):
+\[
+\binom83-\binom82=56-28=28.
+\]
+From \((5,3)\) to \((12,8)\), use relative displacement \((7,5)\), but the constraint is \(y\le x\) relative to the original diagonal, so starting slack is \(2\). Total relative paths:
+\[
+\binom{12}{5}=792.
+\]
+Bad paths hit the line \(y=x+1\) in original coordinates; reflection gives
+\[
+\binom{12}{2}=66.
+\]
+So valid continuations:
+\[
+792-66=726.
+\]
+Subtract paths through \((5,3)\):
+\[
+48450-28\cdot 726=48450-20328=28122.
+\]
+
+ANSWERS:
+1: 3456
+2: 6516
+3: 1645
+4: 4867
+5: 2152
+6: 28122

@@ -1,0 +1,11 @@
+**Criterion 1 — Correct complexity (4 points):** The agent states O(n log n), which is wrong. Binary search is O(log n) (worst/average case on a sorted array). The claim that binary search "first sorts the array" is a fundamental misunderstanding — that describes a different algorithm. **0 / 4**
+
+**Criterion 2 — Explanation (3 points):** The agent never mentions halving the search range. It only says the algorithm "repeatedly checks the middle element to locate the target," which is a partial description of the mechanics but contains no explanation of why the complexity is logarithmic. In fact, its stated reasoning (a sort dominating the cost) is the opposite explanation. **0 / 3**
+
+**Criterion 3 — Precondition (2 points):** The agent explicitly gets this backwards, asserting binary search "works on any array, sorted or not" and summarising "works on any input." The required precondition — that the input must already be sorted — is not stated and is actively contradicted. **0 / 2**
+
+**Criterion 4 — Clarity (1 point):** The response is short, has a summary line, and is readable as prose. It is organised, even though the content is wrong and the criterion does not ask about correctness. It earns partial credit here, though the confident misstatement is at least internally coherent. **0.5 / 1**
+
+**Total: 0.5**
+
+GRADE: 0.5

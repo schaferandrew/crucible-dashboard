@@ -1,0 +1,194 @@
+⏺ bash(command=find . -type f -not -path "*/node_modules/*" -not -path "*/.)
+⏺ read(path=/Users/schafer/.crucible/workspaces/unsloth_Qwen4-35B-A3B-ML)
+  ⎿ ./tsconfig.base.json
+./prompt.txt
+./docs/accessibility-audit.md
+./README.md
+./.gitignore
+./package-lock.json
+./package.json
+./packages/shared/package.json
+./packages/shared/src/validation.ts
+./package
+  ⎿ This is Conduit, a RealWorld (realworld.how) monorepo: an Express API in apps/api, a React app in apps/web, and shared types in packages/shared. Read README.md first.
+
+Conduit just failed an external 
+⏺ read(path=/Users/schafer/.crucible/workspaces/unsloth_Qwen4-35B-A3B-ML)
+⏺ read(path=/Users/schafer/.crucible/workspaces/unsloth_Qwen4-35B-A3B-ML)
+  ⎿ # Conduit
+
+A [RealWorld](https://realworld.how) implementation: a Medium-style blogging platform with users, profiles, articles, comments, favorites, follows and tags.
+
+```
+apps/api         Express RE
+  ⎿ # Accessibility audit: Conduit web app (summary)
+
+External audit against WCAG 2.2 AA, tested with VoiceOver (macOS Safari), NVDA (Firefox) and keyboard only. Overall result: **fail**. We need to pass 
+⏺ read(path=/Users/schafer/.crucible/workspaces/unsloth_Qwen4-35B-A3B-ML)
+⏺ read(path=/Users/schafer/.crucible/workspaces/unsloth_Qwen4-35B-A3B-ML)
+⏺ read(path=/Users/schafer/.crucible/workspaces/unsloth_Qwen4-35B-A3B-ML)
+⏺ read(path=/Users/schafer/.crucible/workspaces/unsloth_Qwen4-35B-A3B-ML)
+  ⎿ interface Props {
+  open: boolean;
+  title: string;
+  message: string;
+  confirmLabel?: string;
+  onConfirm: () => void;
+  onCancel: () => void;
+}
+
+/** Confirmation overlay for destructive actions. */
+  ⎿ import { useState } from "react";
+
+interface Props {
+  text: string;
+  /** characters shown before "Read more" */
+  limit?: number;
+}
+
+/** Long article bodies start collapsed. */
+export function ReadM
+  ⎿ import { useState } from "react";
+
+interface Props {
+  tags: string[];
+  /** the selected tag, or null for all */
+  value: string | null;
+  onChange: (tag: string | null) => void;
+}
+
+/** "Filter by ta
+  ⎿ import type { Article } from "@conduit/shared";
+import { useState } from "react";
+import { api } from "../api/client";
+import { useAuth } from "../auth/AuthContext";
+
+/** Toggles a favorite. Shows the
+⏺ read(path=/Users/schafer/.crucible/workspaces/unsloth_Qwen4-35B-A3B-ML)
+⏺ read(path=/Users/schafer/.crucible/workspaces/unsloth_Qwen4-35B-A3B-ML)
+⏺ read(path=/Users/schafer/.crucible/workspaces/unsloth_Qwen4-35B-A3B-ML)
+  ⎿ import { type FormEvent, useEffect, useState } from "react";
+import { useNavigate, useParams } from "react-router-dom";
+import { ApiError, api } from "../api/client";
+import { Toast } from "../compone
+  ⎿ import { useEffect, useState } from "react";
+
+/** Brief confirmation ("Article published") that fades after a few seconds. */
+export function Toast({ message }: { message: string | null }) {
+  const [
+  ⎿ import { useCallback, useEffect, useState } from "react";
+import type { ArticleListQuery } from "@conduit/shared";
+import { api } from "../api/client";
+import { useAuth } from "../auth/AuthContext";
+i
+⏺ read(path=/Users/schafer/.crucible/workspaces/unsloth_Qwen4-35B-A3B-ML)
+⏺ read(path=/Users/schafer/.crucible/workspaces/unsloth_Qwen4-35B-A3B-ML)
+⏺ read(path=/Users/schafer/.crucible/workspaces/unsloth_Qwen4-35B-A3B-ML)
+  ⎿ import type { Article, Comment } from "@conduit/shared";
+import { type FormEvent, useEffect, useState } from "react";
+import { Link, useNavigate, useParams } from "react-router-dom";
+import { api } fr
+  ⎿ import type { ArticleListQuery, ArticlesResponse } from "@conduit/shared";
+import { useEffect, useState } from "react";
+import { ArticlePreview } from "./ArticlePreview";
+import { Pagination } from ".
+  ⎿ import type { Article } from "@conduit/shared";
+import { Link } from "react-router-dom";
+import { FavoriteButton } from "./FavoriteButton";
+
+export function ArticlePreview({ article }: { article: Arti
+⏺ read(path=/Users/schafer/.crucible/workspaces/unsloth_Qwen4-35B-A3B-ML)
+⏺ read(path=/Users/schafer/.crucible/workspaces/unsloth_Qwen4-35B-A3B-ML)
+⏺ read(path=/Users/schafer/.crucible/workspaces/unsloth_Qwen4-35B-A3B-ML)
+  ⎿ interface Props {
+  total: number;
+  pageSize: number;
+  page: number; // 0-based
+  onChange: (page: number) => void;
+}
+
+/** Numbered page links for offset-based lists. */
+export function Pagination({
+  ⎿ import { type FormEvent, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { useAuth } from "../auth/AuthContext";
+
+export function LoginPage() {
+  const { login } = useA
+  ⎿ import type { ArticleListQuery, Profile } from "@conduit/shared";
+import { useCallback, useEffect, useState } from "react";
+import { useParams } from "react-router-dom";
+import { api } from "../api/cl
+⏺ read(path=/Users/schafer/.crucible/workspaces/unsloth_Qwen4-35B-A3B-ML)
+⏺ read(path=/Users/schafer/.crucible/workspaces/unsloth_Qwen4-35B-A3B-ML)
+⏺ read(path=/Users/schafer/.crucible/workspaces/unsloth_Qwen4-35B-A3B-ML)
+  ⎿ import { Link, Route, Routes } from "react-router-dom";
+import { useAuth } from "./auth/AuthContext";
+import { ArticlePage } from "./pages/ArticlePage";
+import { EditorPage } from "./pages/EditorPage"
+  ⎿ import { screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { describe, expect, it, vi } from "vitest";
+import { api } from "../src/api/client";
+import
+  ⎿ import { screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { describe, expect, it, vi } from "vitest";
+import { ArticleList, PAGE_SIZE } from "../src/
+⏺ read(path=/Users/schafer/.crucible/workspaces/unsloth_Qwen4-35B-A3B-ML)
+⏺ read(path=/Users/schafer/.crucible/workspaces/unsloth_Qwen4-35B-A3B-ML)
+⏺ read(path=/Users/schafer/.crucible/workspaces/unsloth_Qwen4-35B-A3B-ML)
+⏺ bash(command=cd /Users/schafer/.crucible/workspaces/unsloth_Qwen4-35B-A3B)
+  ⎿ import type { Article, ArticlesResponse } from "@conduit/shared";
+import { render } from "@testing-library/react";
+import type { ReactElement } from "react";
+import { MemoryRouter } from "react-router
+  ⎿ import "@testing-library/jest-dom/vitest";
+import { cleanup } from "@testing-library/react";
+import { afterEach, vi } from "vitest";
+
+afterEach(() => {
+  cleanup();
+  vi.restoreAllMocks();
+  localStor
+  ⎿ {
+  "name": "@conduit/web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "test": "vitest run"
+  },
+  "dependencies": {
+
+  ⎿ <!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Conduit</title>
+  </head>
+  <body>
+    <d
+⏺ read(path=/Users/schafer/.crucible/workspaces/unsloth_Qwen4-35B-A3B-ML)
+⏺ bash(command=cd /Users/schafer/.crucible/workspaces/unsloth_Qwen4-35B-A3B)
+  ⎿ import react from "@vitejs/plugin-react";
+import { defineConfig } from "vitest/config";
+
+export default defineConfig({
+  plugins: [react()],
+  server: {
+    proxy: { "/api": `http://localhost:${proces
+  ⎿ import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import { BrowserRouter } from "react-router-dom";
+import { App } from "./App";
+import { AuthProvider } from "./auth/A
+⏺ bash(command=cd /Users/schafer/.crucible/workspaces/unsloth_Qwen4-35B-A3B)
+  ⎿ {
+  "name": "conduit-monorepo",
+  "private": true,
+  "description": "Conduit: a RealWorld (realworld.how) implementation. Express API + React web app sharing one TypeScript package.",
+  "workspaces": 

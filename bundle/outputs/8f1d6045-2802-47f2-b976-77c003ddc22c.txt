@@ -1,0 +1,26 @@
+## Emails
+
+- **Q3 expense report due TODAY at 5 PM** (finance@example.com) — the top action item: reports that miss the cutoff are paid with next month's payroll.
+- **Client needs a proposal answer** (client@example.com) — asking whether the revised proposal can be delivered by Friday; they need your answer before briefing their team, so reply today.
+- **Q3 review completed ahead of schedule** (alex@example.com) — wants to discuss the results in today's planning meeting.
+- **1:1 notes shared** (jamie@example.com) — covered career goals, next-quarter priorities, and team-building activities.
+
+## Calendar
+
+Today, Wednesday, September 2 (America/Chicago):
+
+- **9:30–10:30 AM — Planning** (Room B, with Alex) — where the Q3 review results will likely come up.
+- **10:00–11:00 AM — Vendor demo** (Zoom) — ⚠️ This **conflicts with Planning** from 10:00–10:30. Pick one, join the demo late, or ask to reschedule.
+- **1:00–2:00 PM — Budget meeting** (Conference Room A, with Jamie).
+
+## News
+
+Around Saint Paul, MN:
+
+- **Twin Cities Tech Conference returns** (StarTribune, high importance) — 50+ speakers on AI, startup funding, and emerging tech in Minneapolis; registration opens this Friday, so mark your calendar if you want a ticket.
+- **Maplewood Park renovation complete** (Pioneer Press, medium) — new walking trails and a children's playground, with the grand reopening this Saturday.
+- **State Fair attendance dipped ~3%** (StarTribune, low) — cooler-than-average summer weather cited as the main factor.
+
+## Spanish practice
+
+Hoy miércoles 2 de septiembre tienes un día ajetreado en Saint Paul: el cielo está parcialmente nublado, con una máxima de unos 68 grados, así que no necesitarás paraguas. En la reunión de planificación de las nueve y media hablarás con Alex sobre la revisión del tercer trimestre, pero ten cuidado, porque la demostración del proveedor se superpone con esa reunión y tendrás que elegir. Recuerda enviar tu informe de gastos antes de las cinco de la tarde y responder al cliente sobre el plazo de la propuesta para el viernes. Y como dato alegre, este viernes abren la inscripción para la conferencia de tecnología de las Twin Cities, con más de cincuenta ponentes sobre inteligencia artificial; además, el sábado reabren el parque Maplewood con senderos nuevos, una buena excusa para salir a caminar y practicar español mientras escuchas un podcast.

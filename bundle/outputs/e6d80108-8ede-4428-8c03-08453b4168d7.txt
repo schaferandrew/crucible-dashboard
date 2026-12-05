@@ -1,0 +1,7 @@
+Done. All three inbox receipts are logged and filed, the inbox is empty, and the diff confirms only new rows were added (inserted chronologically) — existing rows and files untouched.
+
+**What I filed:**
+
+1. **Maple Street Community Church — $250.00, Check, gift dated 2024-11-17** (from `maple-st-statement.pdf`, a reissued statement for a 2024 gift; the log had no row for this one) → `records/2024/2024-11-17_Maple-Street-Community-Church.pdf`, tax year **2024**
+2. **Hope Harbor Food Pantry — $180.00, Card, gift dated 2025-12-31** (from `receipt-scan-20260104.pdf`; the letter is dated Jan 4, 2026, but the gift was received Dec 31, 2025) → `records/2025/2025-12-31_Hope-Harbor-Food-Pantry.pdf`, tax year **2025**
+3. **Riverbend Public Radio — $60.00, Card, gift dated 2026-01-02** (from `donation.pdf`; its $660 line was just a 2025 running total, so I logged only the gift this receipt actually records) → `records/2026/2026-01-02_Riverbend-Public-Radio.pdf`, tax year **2026**

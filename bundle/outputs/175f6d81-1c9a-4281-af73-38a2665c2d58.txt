@@ -1,0 +1,9 @@
+**Accuracy (4 points):** Every claim checks out against the passage — weekend hours extended to 8 p.m. from March, the 62% survey figure on evening access, the $40,000 grant covering only the first year, the plan to revisit next winter absent new funding, and the two dissenting members citing staffing shortages. Nothing is invented (the removal of "from 5 p.m." and "the vote on Tuesday" are omissions, not errors). Full marks: **4/4**.
+
+**Exactly two sentences (3 points):** The response contains three sentences ("The Millbrook library board voted…", "The change is funded…", "Two board members opposed…"). The constraint is violated outright. **0/3**.
+
+**Key points (3 points):** All three required elements are present — the hours extension (to 8 p.m., starting March), the funding limit ($40,000 grant covering only one year, with a revisit contingency), and the resident survey (62% requesting evening access). **3/3**.
+
+Total: 4 + 0 + 3 = 7.
+
+GRADE: 7

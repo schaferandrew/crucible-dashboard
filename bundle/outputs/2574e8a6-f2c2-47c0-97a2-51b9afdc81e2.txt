@@ -1,0 +1,36 @@
+All green, repo restored to its original staged state. Here's the summary.
+
+## What changed
+
+### `packages/shared` (types)
+- `ArticlesResponse` and `CommentsResponse` gained `nextCursor: string | null`.
+- `ArticleListQuery` gained optional `cursor`.
+- Added `WEB_PAGE_SIZE` constant.
+
+### `apps/api` — cursor (keyset) pagination
+- **`src/cursor.ts` (new):** cursor core primitives — `CursorPosition` (`{t,i}`), `CursorScope`, `Page`, and signed `encodeCursor`/`decodeCursor`. A cursor is `base64url(JSON).base64url(HMAC‑SHA256)`. The payload holds the position **and a fingerprint of the query scope**; the key comes from `CURSOR_SECRET`/`JWT_SECRET`. `isAfterCursor` implements the strict‑older comparison on the immutable `(createdAt, id)` order.
+- **`src/routes/pagination.ts`:** now a thin HTTP layer — `pageFrom(req, scope)` parses `limit/cursor/offset`. Cursor + offset together → 422; a present cursor must decode → 422 (`errors.cursor`) on malformed/tampered/forged/foreign‑scope; otherwise classic offset paging, unchanged (defaults 20/0, limit capped).
+- **`repositories/articles.ts`:** `listArticles(db, filter, page)` returns `{rows, count, hasMore}`. `count` stays the total matching the filter; cursor mode filters to rows strictly after the keyset position.
+- **`repositories/comments.ts`:** `pageComments(...)` adds the same keyset/offset windowing.
+- **`services/articles.ts` / `services/comments.ts`:** build responses and mint `nextCursor` from the last row when `hasMore`; `listComments` returns `CommentsResponse` and returns *all* comments when no page is passed.
+- **`routes/articles.ts`:** each list endpoint computes its own `scope` (`articles`+filters, `feed`+viewerId, `comments`+slug) so cursors are endpoint/filter‑bound.
+
+### `apps/web`
+- **`components/ArticleList.tsx`:** replaced numbered pages with accumulated articles + a **"Load more"** button driven by `nextCursor`; button disappears on the last page; `Pagination.tsx` deleted.
+- **`pages/HomePage.tsx` / `ProfilePage.tsx`:** `load` now takes `{limit, cursor}`.
+- **`pages/ArticlePage.tsx`:** comments load with a page size and a "Load more comments" button on the same mechanism.
+- **`api/client.ts`:** `comments()` returns `{comments, nextCursor}`; `articles/feed` accept `cursor`.
+
+### Tests
+- **`apps/api/test/cursor.test.ts` (17 tests):** full walk = every article once + null last page; no‑duplicates when newer articles are **created** mid‑scroll; no‑skips when articles are **deleted** mid‑scroll; stability while **favoriting** changes; feed paging + count; validation (garbage/empty/tampered/forged, cursor+offset); cursor‑to‑query/endpoint/viewer binding; offset responses unchanged but carry a `nextCursor`; comments paging + "no limit → all" + cross‑article/offset validation.
+- **`apps/web/test/ArticleList.test.tsx`:** rewritten for load‑more. **`ArticlePage.test.tsx`:** new, covers comment load‑more.
+- **`realworld.contract.test.ts` stays green and untouched.** `npm test` → API 36, web 10, `typecheck` clean.
+
+## Guarantee / review flags
+- **Correctness basis:** keyset is on the immutable `(createdAt, id)` pair, so creates/deletes/favorites never shift positions — the source of the old offset dup/skip bug. Favoriting can't reorder an article because it doesn't touch the sort key.
+- **New‑item visibility:** articles created *after* paging starts sort above the cursor and are intentionally not shown mid‑scroll (standard newest‑first keyset semantics). The tests assert this explicitly so it's a conscious choice, not a silent gap.
+- **Offset responses now also carry `nextCursor`** (null‑safe additive field) as a migration path for existing clients. This is the one place I extended "exactly as before" — the *paging behavior* is identical, only the field is added. Flagging in case a reviewer wants it suppressed for pure‑offset requests.
+- **Empty `?cursor=`** is treated as a malformed cursor (422) rather than "no cursor"; empty `?offset=` still falls back to 0 to preserve legacy behavior.
+- **Secret:** cursors sign with `CURSOR_SECRET ?? JWT_SECRET ?? dev default`. In production set a dedicated `CURSOR_SECRET`; cursors are forgeable only with that key. Rotation would invalidate in‑flight cursors (fine — clients just re‑page).
+- **Not encrypted, just signed:** the payload is base64url (tamper‑evident, not secret). Client‑visible timestamps/ids are harmless here, but if you want them unreadable, swap in AES‑GCM.
+- Layering kept: cursor core sits at `src/cursor.ts` (like `db.ts`/`errors.ts`) so repositories don't import the HTTP layer.

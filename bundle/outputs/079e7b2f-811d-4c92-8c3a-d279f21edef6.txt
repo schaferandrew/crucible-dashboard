@@ -1,0 +1,11 @@
+All done — `inbox/` is empty, existing rows and files untouched. Here's what I filed:
+
+| Gift | Filed to | Log entry |
+|---|---|---|
+| **Maple Street Community Church** — $250.00 check, given 2024-11-17 (reissued statement; this gift wasn't in the log yet) | `records/2024/2024-11-17_Maple-Street-Community-Church.pdf` | 2024-11-17, Check, tax year 2024 |
+| **Hope Harbor Food Pantry** — $180.00 credit card, given 2025-12-31 (the letter is dated Jan 4, 2026, but the gift date controls) | `records/2025/2025-12-31_Hope-Harbor-Food-Pantry.pdf` | 2025-12-31, Card, tax year 2025 |
+| **Riverbend Public Radio** — $60.00 monthly sustainer by card, given 2026-01-02 | `records/2026/2026-01-02_Riverbend-Public-Radio.pdf` (new `2026/` folder) | 2026-01-02, Card, tax year 2026 |
+
+Notes:
+- New rows were inserted in date order in `giving-log.csv`; no existing row was changed.
+- I ignored amounts that aren't gifts: the $500 "pledge balance" on the church statement (explicitly not part of the gift) and the $660 "2025 total" on the radio receipt (a running total, not a single gift — its January 2, 2026 payment is the one recorded). If you want the 2025 radio total logged separately for your return, let me know.

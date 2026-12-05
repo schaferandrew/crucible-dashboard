@@ -1,0 +1,18 @@
+**Reasoning notes**
+
+Sentences 2, 5, 7, 9, 10, 13, 15, 16 and 17 look accurate as stated: CPI does track a household expenditure-weighted basket; the Fed's stated longer-run goal is 2 percent; ~4 percent is a common estimate of the natural rate; QE is accurately described; the Fed did launch large-scale asset purchases in November 2008; Japan's stagnation post-bubble, the Reagan top-rate cuts, and the 1980s deficit growth are all factual.
+
+The remaining problems: three mechanical errors (subject–verb agreement in 3, "it's"/"its" in 6, "then"/"than" in 12), and a set of claims that go beyond what is defensible — 1 conflates the definition of inflation with a contested single cause, 4 asserts a legal mandate that does not exist, 8 treats an aggregate rate as applying to individuals and asserts an unfounded verdict on them, and 11, 14 and 18 use absolutes ("inevitably," "proves… completely," "definitively debunked… without growing the economy at all") that the evidence does not support — the U.S. economy did grow through the 1980s.
+
+ERRORS:
+3: are
+6: its
+12: than
+
+FLAGS:
+1: misleading
+4: misleading
+8: misleading
+11: overstated
+14: overstated
+18: overstated

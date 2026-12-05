@@ -1,0 +1,9 @@
+Correct complexity (4): The response does not state O(log n). It incorrectly states O(n log n). 0/4.
+
+Explanation (3): The response does not explain that each step halves the remaining search range. It instead claims sorting dominates the complexity and only vaguely says it checks the middle element. 0/3.
+
+Precondition (2): The response explicitly says binary search works on any array, sorted or not, contradicting the required precondition. 0/2.
+
+Clarity (1): The answer is clear, concise, and well organised despite being incorrect. 1/1.
+
+GRADE: 1

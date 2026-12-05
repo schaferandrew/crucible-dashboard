@@ -1,0 +1,14 @@
+I checked both calendars for this week (Mon Aug 31 – Fri Sep 4, 2026; it's currently Monday 8:30 AM in America/Chicago) and computed the windows where **both** Alex and Jamie are free, within working hours:
+
+- **Mon 8/31:** Busy 9:00–17:00 almost solidly for the pair (no full open hour). ❌
+- **Tue 9/1:** Only shared gap is 10:30–11:00 (30 min). ❌
+- **Wed 9/2:** Both free **15:30–17:00** — the earliest hour-long opening in the week. ✅
+- **Thu 9/3:** Both free **11:00–12:00**, 13:00–14:00, and 16:00–17:00. ✅
+- **Fri 9/4:** Both free **10:30–12:00** and 15:00–17:00. ✅
+
+My picks: Wednesday 15:30 (earliest it's possible — Alex's 14:00 block ends and Jamie's runs to 15:30), Thursday 11:00 (the cleanest on-the-hour full hour, sandwiched free on both calendars), and Friday 10:30 as a backup. All times are Central Daylight Time (UTC−5).
+
+OPTIONS:
+2026-09-02 15:30 CDT
+2026-09-03 11:00 CDT
+2026-09-04 10:30 CDT

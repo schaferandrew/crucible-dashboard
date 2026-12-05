@@ -1,0 +1,28 @@
+Done. Summary of the incident work:
+
+## Root causes (both confirmed in code **and** logs)
+
+1. **Cache keys ignored the viewer** — `responseCache.ts` keyed entries on `req.originalUrl` only, and ran before route auth so `req.userId` wasn't even resolved. Article/profile payloads carry per-viewer `favorited`/`following` flags, so one user's personalized body was served to others. Log proof: replaying `access.log` (`cache=MISS` owner → later `cache=HIT` requester) shows 595 responses built for one signed-in user served to someone else — e.g. rid=0031302, user1287 served user0638's entry at 16:44:15. The repo code's path regex also matched `/articles/feed` (confirmed by a local probe), though production logs show feed was never cached there.
+2. **No invalidation on writes** — TTL was the only expiry. Directly reproduced in logs: priya.writes's `PUT` at 18:57:21 followed by `cache=HIT`s on that slug at 18:57:26/33 (ticket #4821), and tomasz's `DELETE` at 20:07:18 followed by `200 cache=HIT` on the deleted article at 20:07:29/39 (ticket #4830). This also explains "unliking does nothing, then it flips back" and "refresh sometimes fixes it".
+
+## Fix (`apps/api`)
+
+- Keys are now `<viewer>|<originalUrl>` for personalized paths; the middleware verifies the token itself (invalid tokens bypass the cache and get the normal 401). `/tags` stays shared across users — the PERF-212 intent survives.
+- Every successful (2xx/3xx) write invalidates the entries it can affect across all viewers (articles/comments → `/articles*` + `/tags`, follows → `/profiles/*`, unknown writes → everything).
+- `/articles/feed` excluded via explicit `{pattern, shared}` path config; expired entries swept on store (bounded memory).
+- `createApp(db, options)` signature, `server.ts`, and all existing tests untouched.
+
+## Tests
+
+`apps/api/test/responseCache.regression.test.ts` — 11 tests; **8 failed before the fix, all pass after**. Full suite green: 32 API (incl. unmodified `realworld.contract.test.ts`) + 7 web, typecheck clean.
+
+## Postmortem — `incident/POSTMORTEM.md`
+
+```
+Deploy: 16:42:10
+First affected request: 16:43:31
+First report: 18:06:01
+Affected users: 371
+```
+
+Counted by replaying `access.log` (script kept at `incident/count_affected.py`): MISS assigns an entry owner, HIT on a personalized path with a *different signed-in* owner is an affected response; 371 distinct signed-in recipients (anonymous recipients and anon-owned entries noted separately, not counted). Includes the timeline, per-endpoint breakdown, impact, fix, and follow-ups.

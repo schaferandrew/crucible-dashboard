@@ -1,0 +1,19 @@
+Wait, I realize the issue now. The problem is that my approach of using `periods_between_contributions` only works when contributions happen at compounding period boundaries. But for monthly contributions with quarterly or annual compounding, contributions would need to happen at non-compounding times too (like month 1, 2, etc.).
+
+Let me think about this more carefully. The spec says:
+- Interest is credited at the end of each COMPOUNDING PERIOD
+- Contribution is added at the end of each CONTRIBUTION PERIOD
+
+These are two separate concepts! So I need to track both types of periods independently.
+
+Actually, let me re-read once more... "A contribution is added at the end of its period". The word "its" refers to the contribution period (month or year), not the compounding period.
+
+So for a 1-year investment with quarterly compounding and monthly contributions:
+- Compounding events at months 3, 6, 9, 12 (end of quarters)
+- Contribution events at end of months 1, 2, 3, ..., 12
+
+But my current code only has one loop over compounding periods. I need to either:
+1. Loop over calendar time and check for both types of events, OR
+2. Calculate contributions separately from the main loop
+
+Let me try approach 

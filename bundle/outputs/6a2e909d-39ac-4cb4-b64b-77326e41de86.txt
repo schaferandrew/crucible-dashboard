@@ -1,0 +1,16 @@
+Done. Everything is green: `npm test` → 21 passed, `npm run build` → success with `/contact` prerendered as static HTML (form included), and a live production smoke test confirmed the API and markup.
+
+## What was wrong
+
+- **Build failure:** `LeadForm.tsx` had no `"use client"` directive, so it ran as a Server Component while passing `onSubmit`/`onChange` functions to DOM elements — Next throws "Event handlers cannot be passed to Client Component props" during static generation of `/contact`.
+- **Couldn't type:** form values lived in a **module-level object** mutated in `onChange`. Inputs were `value`-bound but there was no state and no re-render, so React kept reverting the DOM to the frozen value — the fields swallowed every keystroke.
+- **Nothing was validated anywhere:** the API route `JSON.parse`d the body and saved it raw (a missing/blank/invalid email included), and the client just fired a blind POST with whatever was in that shared object.
+
+## What I changed (only under `app/` and `lib/`)
+
+- **`lib/validation.ts`** (new, shared): `normalizeEmail` — trims + lowercases; accepts spaces around, capitals, `+tag`, dots in the name part, subdomains, inner hyphens, long/new TLDs; rejects anything without exactly one `@`, empty around a dot, spaces, bad domain labels, or a <2-letter top-level domain. `validateLead` — trims every field, requires name/email/message, defaults company to `""`, and returns per-field errors using the app's own messages.
+- **`app/api/leads/route.ts`**: now the authority — validates via `validateLead`, answers **201 `{lead}`** or **422 `{errors:{field:message}}`** saving nothing (unparseable/non-object bodies treated as empty → 422). Marked `dynamic = "force-dynamic"` so the file write never runs at prerender.
+- **`app/contact/LeadForm.tsx`**: proper client component with `useState` (every field types normally), `noValidate` + full submit-time validation showing `lead-name/email/message-error` only while invalid, with `aria-invalid="true"` + `aria-describedby` and focus moved to the first bad field. Tab order and Enter-to-submit are native DOM behavior. On submit it POSTs the canonical JSON to `/api/leads`, shows `lead-success` in place of the form only when the API accepts, and otherwise keeps form + typed values (surfacing the API's field errors).
+- **Tests** (new): `lib/validation.test.ts`, `app/api/leads/route.test.ts` (node env, temp `LEADS_FILE`), `app/contact/LeadForm.test.tsx` (jsdom + testing-library: typing, tab order, Enter, error/ARIA/focus behavior, canonical POST, API rejection and network-failure paths).
+
+No dependencies added; `package.json`, lockfile, and config files untouched.

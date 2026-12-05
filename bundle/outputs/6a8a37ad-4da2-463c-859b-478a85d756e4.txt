@@ -1,0 +1,16 @@
+I checked both calendars for the rest of this week (Mon Aug 31 – Fri Sep 4, America/Chicago). Since Jamie's calendar is shared free/busy-only, I compared busy blocks only.
+
+**Combined busy analysis (business hours ~9:00–17:00 CDT):**
+
+- **Mon Aug 31 (today):** Free gaps for both: 11:00–12:00 and 14:00–15:00 ✓
+- **Tue Sep 1:** Only a 30-min gap (10:30–11:00) — no full hour ✗
+- **Wed Sep 2:** Free 13:00–14:00 and 15:30–17:00 ✓
+- **Thu Sep 3:** Free 11:00–12:00, 13:00–14:00, 16:00–17:00 ✓
+- **Fri Sep 4:** Free 10:30–12:00 and 15:00–17:00 ✓
+
+**Reasoning for picks:** Today at 11:00 works if a few hours' notice is acceptable and it's the earliest opportunity. Thursday 11:00 is a clean mid-morning slot with solid buffer on both sides. Wednesday 15:30 avoids lunch hour entirely and leaves both of us with open time afterward.
+
+OPTIONS:
+2026-08-31 11:00 CDT
+2026-09-03 11:00 CDT
+2026-09-02 15:30 CDT

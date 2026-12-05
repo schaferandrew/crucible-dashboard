@@ -1,0 +1,1 @@
+Both fixtures are small. Let me compute all valid slots with a script to be exact, then pick the top 3.

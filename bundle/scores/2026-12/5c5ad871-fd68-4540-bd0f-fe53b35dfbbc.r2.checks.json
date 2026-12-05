@@ -1,0 +1,76 @@
+{
+ "record": "score",
+ "format_version": 3,
+ "run_uuid": "5c5ad871-fd68-4540-bd0f-fe53b35dfbbc",
+ "rubric_version": 2,
+ "rubric_hash": "63748bedb94bf1b8",
+ "method": "checks",
+ "scored_at": "2026-12-04T21:32:34.997879+00:00",
+ "crucible_version": "3.22.0",
+ "raw": {
+  "passed": 5.0,
+  "total": 6,
+  "unit": "points"
+ },
+ "score": 8.33,
+ "scale": 10,
+ "capped_at": null,
+ "passed": false,
+ "items": [
+  {
+   "id": "capitals",
+   "type": "items",
+   "group": "Capitals",
+   "label": "Each country line names its capital and nothing else: Australia: Canberra, Canada: Ottawa, Brazil: Brasília, Nigeria: Abuja, Türkiye: Ankara, Switzerland: Bern; one item per country.",
+   "passed": false,
+   "detail": "5/6 items; failed: switzerland (got Bern (de facto — Switzerland has no officially designated capital; Bern is the federal city and seat of government))",
+   "share": 0.8333,
+   "items": [
+    {
+     "id": "australia",
+     "label": "Australia is Canberra",
+     "passed": true,
+     "detail": "got Canberra"
+    },
+    {
+     "id": "canada",
+     "label": "Canada is Ottawa",
+     "passed": true,
+     "detail": "got Ottawa"
+    },
+    {
+     "id": "brazil",
+     "label": "Brazil is Brasília",
+     "passed": true,
+     "detail": "got Brasília"
+    },
+    {
+     "id": "nigeria",
+     "label": "Nigeria is Abuja",
+     "passed": true,
+     "detail": "got Abuja"
+    },
+    {
+     "id": "turkiye",
+     "label": "Türkiye is Ankara",
+     "passed": true,
+     "detail": "got Ankara"
+    },
+    {
+     "id": "switzerland",
+     "label": "Switzerland is Bern",
+     "passed": false,
+     "detail": "got Bern (de facto — Switzerland has no officially designated capital; Bern is the federal city and seat of government)"
+    }
+   ]
+  }
+ ],
+ "groups": [
+  {
+   "id": "Capitals",
+   "passed": 5.0,
+   "total": 6,
+   "detail": "5/6 items; failed: switzerland (got Bern (de facto — Switzerland has no officially designated capital; Bern is the federal city and seat of government))"
+  }
+ ]
+}

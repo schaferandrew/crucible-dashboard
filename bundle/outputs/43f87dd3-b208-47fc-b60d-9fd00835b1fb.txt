@@ -1,0 +1,37 @@
+All done — every audit finding is fixed, with regression tests that provably catch the originals. Summary:
+
+## Findings → fixes
+
+**1. Delete confirmation keyboard trap** (`ConfirmDialog.tsx`)
+- Now a native `<dialog>` (with an `open`-attribute fallback for environments lacking `showModal`, like jsdom) shown via `showModal()` when available, so the real browser gets the built-in focus trap, top-layer rendering, Escape-to-dismiss, and focus restore.
+- Cancel/Delete are real `<button>`s (were click-only `<div>`s), so they're in the tab order and Enter/Space activate them; the same `btn`/`dialog` classes keep the styling hooks.
+- `aria-modal`, `aria-labelledby` (title) and `aria-describedby` (message) so it's announced as a named dialog; focus lands on **Cancel** on open (APG alert-dialog guidance for destructive actions), and a boundary-only Tab handler guarantees the trap in fallback environments. Escape closes; focus returns to the "Delete Article" trigger.
+
+**2. "Read more" mouse-only and silent** (`ReadMore.tsx`)
+- Native `<button>` with `aria-expanded` and `aria-controls`, so state changes are announced on activation.
+- Restructured to the standard content-toggle order: truncated text → button → **revealed text after the button** (`hidden` until expanded), so a screen-reader user parked on the control reads the new text by continuing forward instead of hunting back to the article start.
+
+**3. Mouse-only tag filter** (`TagFilter.tsx`)
+- Replaced the div dropdown with a native `<select>` labeled "Filter by tag": keyboard-openable, announced as a combo box with its options, and it always displays the currently selected tag ("All tags" ↔ tag name). Same props/behavior (`onChange(tag | null)`).
+
+**4. Unnamed favorite button** (`FavoriteButton.tsx`)
+- Accessible name is now e.g. **"Add to favorites, 3 favorites" / "Remove from favorites, 4 favorites"** (includes the visible count, satisfying label-in-name); `aria-pressed` conveys on/off; the decorative heart is `aria-hidden`; `aria-busy` added while the request runs.
+
+**5. Disconnected form errors** (`EditorPage.tsx`)
+- Each field gets `aria-invalid` and `aria-describedby` pointing at its error `<span>` (stable ids via `useId`), so a screen reader announces "invalid entry … can't be blank" when landing on the field; the wiring is cleared on the next submit attempt.
+
+**6. Silent "Article published" toast** (`Toast.tsx`)
+- The `role="status"` region is now **always mounted** (a live region inserted together with its text often isn't announced); the message is injected into it and fades out, then the region remains for the next one.
+
+## Tests
+
+Added `test/axe.ts` plus per-finding suites (`ConfirmDialog`, `ReadMore`, `TagFilter`, `EditorPage`, `Toast`, `ArticlePage` integration, new `FavoriteButton` cases): 31 new tests focusing on **keyboard interaction and announcements** — Tab reaches/activates every control, Escape + focus restore, focus can't escape the dialog, `aria-expanded` transitions, revealed text ordering, accessible names/descriptions, persistent live region — alongside axe checks.
+
+Verification: I temporarily restored the original six components and confirmed **all six new test files fail against them** (notably, the axe-only check on the original ArticlePage *passed* — confirming axe alone couldn't have caught these). Then restored the fixes. Final state: web **38/38** (all 7 original tests untouched and passing), API contract **19/19**, both typechecks clean.
+
+## Caveats — what I couldn't verify without a real screen reader
+
+- **Actual speech output** (VoiceOver/NVDA wording, announcement timing/politeness) is asserted only via ARIA semantics and accessible-name/description computation, not real TTS.
+- Native `<dialog>` behaviors (top-layer, UA focus trap, Escape's `cancel` event) are exercised through the jsdom fallback path in tests; `showModal()` itself needs a real-browser pass — the code paths are feature-detected.
+- **Visual parity**: with no stylesheet in the repo I preserved all class names and DOM text flow, but two flow details changed when expanded/selected: the "Show less" toggle sits between the truncated head and revealed tail (required for the reading-order fix), and the tag filter renders as label + native select instead of a fake dropdown. Worth a designer's glance.
+- The editor navigates away 1.5 s after publishing; a real screen reader may only finish "Article published" if the user is quick — consider raising that delay during live testing.

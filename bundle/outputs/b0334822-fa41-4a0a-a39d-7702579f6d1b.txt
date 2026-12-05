@@ -1,0 +1,32 @@
+⏺ bash(command=cd /Users/schafer/.crucible/workspaces/unsloth_Qwen4-35B-A3B)
+  ⎿ total 296
+drwxr-xr-x@  18 schafer  staff     576 Dec  4 19:09 .
+drwxr-xr-x@  14 schafer  staff     448 Dec  4 19:09 ..
+drwxr-xr-x@  14 schafer  staff     448 Dec  4 19:09 .git
+-rw-r--r--@   1 schafer 
+⏺ bash(command=cd /Users/schafer/.crucible/workspaces/unsloth_Qwen4-35B-A3B)
+  ⎿ pages/index.tsx
+pages/404.tsx
+pages/genres/[genre].tsx
+pages/search.tsx
+pages/books/[slug].tsx
+pages/_document.tsx
+pages/api/books.ts
+pages/_app.tsx
+pages/about.tsx
+components/BookCard.test.tsx
+compon
+⏺ bash(command=cd /Users/schafer/.crucible/workspaces/unsloth_Qwen4-35B-A3B)
+  ⎿ === pages/_app.tsx ===
+import type { AppProps } from "next/app";
+import Layout from "../components/Layout";
+import "../styles/globals.css";
+
+export default function App({ Component, pageProps }: AppPr
+⏺ bash(command=cd /Users/schafer/.crucible/workspaces/unsloth_Qwen4-35B-A3B)
+  ⎿ === pages/books/[slug].tsx ===
+import Head from "next/head";
+import Link from "next/link";
+import type { GetServerSideProps } from "next";
+import ShareLink from "../../components/ShareLink";
+import { 

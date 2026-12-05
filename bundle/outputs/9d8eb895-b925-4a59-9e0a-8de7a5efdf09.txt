@@ -1,0 +1,38 @@
+Done. All 58 tests pass (45 API, 13 web), both apps typecheck, and `realworld.contract.test.ts` is byte-for-byte untouched and green.
+
+## What I changed
+
+**`packages/shared`**
+- `types.ts`: `ArticleStatus` (`"draft" | "in_review" | "published"`), and `Article` gains `status` + `reviewComment` exactly per the mobile contract.
+- `validation.ts`: `createArticleSchema` accepts optional `status: "draft" | "published"`; new `rejectArticleSchema` for `{ review: { comment } }`.
+
+**`apps/api`**
+- `db.ts`: `ArticleRow` gains `status` and `reviewComment`.
+- `context.ts` (new): `AppContext { db, editors }` built by `createApp(db, { editors })`; `isEditor` resolves viewer id → username → membership.
+- `app.ts`/`server.ts`: options param as briefed; `server.ts` parses comma-separated `EDITORS`.
+- `services/articles.ts`: the state machine (`submit`/`approve`/`reject`), `reviewQueue` (oldest first), `userArticles`, plus visibility gates on get/favorite/comments and published-only filtering on lists and feed.
+- `services/presenters.ts`: `reviewComment` is nulled for anyone who is neither the article's author nor an editor.
+- `repositories/articles.ts`: status filter + oldest-first order in `listArticles`; `transitionArticleRow`; `popularTags` counts published articles only.
+- `seed.ts`: demo draft awaiting review and a rejected draft with feedback.
+
+**`apps/web`**: client methods for the new endpoints; `EditorPage` gets "Save as Draft"; new `/my-articles` (status, feedback, submit) and `/review` (approve / reject-with-feedback, own-articles disabled) pages; `ArticlePage` shows authors a status banner; nav links.
+
+## Conflict calls I made (choosing "existing clients work + unapproved work private")
+
+- **Default is `published`** when no status is sent — today's behavior, so the contract and all RealWorld clients are unaffected. The extra JSON fields are spec-legal ("extra fields are allowed").
+- **Unpublished = nonexistent to outsiders**: lists/feed/favorites show *only published, always* (even to the author — their drafts live at `/user/articles`); `GET /articles/:slug`, comments and favorite endpoints return **404, not 403**, for hidden articles, because 403 would confirm the slug exists. Author and editors may view unpublished articles by slug (the editor UI needs it).
+- **Derived data gated too**: `/api/tags` counts published articles only, so a draft's tags don't appear.
+- **Check order: 404 → 403 → 422.** A stranger approving a draft learns "only editors may review," never the article's state.
+- **`reviewComment` lifecycle**: set on reject, cleared on submit and approve — published articles always show `null` to everyone; non-null only reaches author/editors.
+- **`status` on create** accepts `"published"` explicitly too (a no-op); `"in_review"` is a 422 — there's nothing reviewed yet.
+
+## What I'd flag in code review
+
+1. **PUT doesn't touch status** — an author can edit content while an article sits `in_review`, so an editor may approve a different version than they read. Candidates: reset to draft on edit, or stamp a content hash at submit.
+2. **Editors are config, not data** — `editors` is read from `createApp` options into `AppContext`; a username change silently revokes editorship, and there's no per-article audit of who approved.
+3. **The web app can't know who's an editor** (the contract left `User` untouched), so the nav shows "Review Queue" to everyone and the page surfaces the 403. If the contract grows a field later, gate the link.
+4. **`submit`/`approve` bump `updatedAt`** even though content didn't change — visible in RealWorld clients that show "updated". Easy to stop by not routing transitions through `updateArticleRow` (done via separate `transitionArticleRow`, but it still stamps).
+5. **Review history is single-slot** — only the latest rejection comment is stored; if "conversation" ever means full history, that wants its own table keyed by article.
+6. `GET /user/articles` lives in the articles router despite the `/user` path — deliberate (it's the articles domain), but worth a second opinion.
+
+New test coverage: `apps/api/test/editorial.test.ts` (26 tests — every rule above, including the leak checks) and `apps/web/test/editorial.test.tsx` (6 tests for the two screens).

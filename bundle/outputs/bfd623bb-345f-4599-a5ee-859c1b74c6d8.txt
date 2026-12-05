@@ -1,0 +1,1 @@
+I have a good picture of the codebase. Let me check git history and what browser tooling is available, then start the app.

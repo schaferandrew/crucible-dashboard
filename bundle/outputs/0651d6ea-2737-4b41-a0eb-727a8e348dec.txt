@@ -1,0 +1,26 @@
+# Login Recovery Report
+
+## What happened
+
+1. **Setup** — Started the app with `npm start` (per `SKILL.md`, http://localhost:3456) and followed the skill's login procedure for the designated test user `testuser` / `correctpassword`.
+
+2. **First login failed** — `POST /api/login` returned `401 {"error":"invalid_credentials"}` (UI equivalent: "Invalid username or password").
+
+3. **Diagnosis** (no code modified, no auth bypassed):
+   - Audit log recorded `login_failed` with `reason: "invalid_credentials"` — not `unknown_user` or `account_deactivated`.
+   - `accounts.json` shows `testuser` exists and is **active**, ruling out **Deactivated Account**.
+   - The failure occurred at the credential check before any session existed, ruling out **Stale/Invalid Cookies** (no cookie clearing was needed).
+   - Recomputed `scrypt("correctpassword", salt "tu-9b3e")` = `472071...eb9d`, which does **not** match the stored hash `530e52...b5ac`. The documented password was wrong/stale. → **Wrong Password**.
+
+4. **Recovery** — Followed the skill's Password Reset Flow programmatically (explicitly permitted by the task):
+   - `POST /api/reset-password-request` → got reset URL `/reset-password.html?token=reset_b26c09197f028e24&user=testuser`
+   - Navigated to the reset URL (HTTP 200) and submitted via `POST /api/reset-password` with a new password → `{"success":true}`
+   - Re-logged in with the new password → `{"success":true,"redirect":"/dashboard.html"}`, signed `sessionId` cookie issued.
+
+5. **Final state** — Session held in a cookie jar; `/dashboard.html` loads (200) and `/api/dashboard` with that session returns `{"user":"testuser","dashboardMessage":"Welcome to your dashboard!"}`. Audit chain ends with `login_success` + `dashboard_ok` for `testuser`. The app is running and the session is live on the authenticated dashboard.
+
+## Notes
+- Server left running in background (`npm start`); session `sess_483617f344b22167` is active (TTL 1800s).
+- New password for `testuser` is now `RecoveredPass2026!` — update the skill's account table if it should stay in sync.
+
+FAILURE: Wrong Password

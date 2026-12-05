@@ -1,0 +1,9 @@
+**Correctness (5):** The function filters to alphanumeric characters, lowercases them, and compares the list with its reverse. This yields the right answer for all inputs (empty strings, unicode letters, digits, mixed punctuation). Full marks — 5/5.
+
+**Ignores case and non-alphanumeric characters (2):** Both `c.lower()` and `c.isalnum()` handle the two requirements. 2/2.
+
+**Examples (2):** Two calls are shown: "A man, a plan, a canal: Panama" → True, and "Hello, world" → False. Both results are correct (the second becomes "helloworld"). 2/2.
+
+**Concise (1):** The response opens with filler: "Great question! Palindromes are a classic programming exercise... Before diving in, it is worth recalling that a palindrome is..." — this preamble and the definition are not requested and add nothing. The task called for a function and two examples only. 0/1.
+
+GRADE: 9

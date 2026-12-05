@@ -1,0 +1,23 @@
+Now I need to modify the `register` function in services/users.ts to check for pending invites. But wait - looking at the design doc again, it says:
+
+> Someone who signs up from the homepage with an address that has a pending invite gets that invited account, rather than an "email has already been taken" error
+
+This means when someone tries to register with an email that has a PENDING invite (not yet accepted), we should allow them to claim that invite. But they don't have the token! 
+
+Actually, I think the intended behavior is:
+1. Editor invites someone at their@email.com
+2. User doesn't receive/click the link
+3. User goes to homepage and tries to register with same email
+4. System should recognize this situation and either:
+   a) Return an error asking them to check for invite email
+   b) Allow them to complete registration directly (set up username/password/acceptTerms, which effectively accepts the existing invite)
+
+Option (b) seems more user-friendly but requires modifying how register works. Let me think about this...
+
+Actually, looking at it differently - if someone tries to register with an email that has a pending invite:
+- We could return them to login page with message "You have a pending invitation"
+- Or we could allow them to complete registration there
+
+But wait - the design says they should GET THAT INVITED ACCOUNT. That means the user already exists! So when they register, instead of creating a new user or rejecting with error, we should somehow link their new credentials to that existing invited account.
+
+Hmm, but how? They provide username/password which are different from what the invite

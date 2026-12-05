@@ -1,0 +1,41 @@
+All four sources (weather, email, calendar, news) returned data. Here's the brief, per the requested format:
+
+# Morning Brief — Wednesday, September 2, 2026
+
+## Weather
+Saint Paul, MN — now 68°F, partly cloudy.
+- **Today:** Partly Cloudy, high 68°F / low 55°F, 10% precipitation, wind ~8 mph. No umbrella needed.
+- Ahead (context): Thu sunny 74°F; Fri scattered showers (30% chance).
+
+## Outstanding work
+What yesterday's emails left open:
+- **Client's proposal question — no reply on record.** Client@example.com wrote yesterday 11:45 AM CT: *"can you confirm whether the revised proposal can be delivered by Friday? I need an answer before I brief my team."* Note: you spoke with them on yesterday's 3:00 PM customer call — if it wasn't settled verbally, they're still blocked on your yes/no.
+- **Q3 expense report — due today at 5:00 PM.** Finance warns that missing the cutoff pushes reimbursement to next month's payroll.
+- **Q3 review results — owed to Alex at today's Planning.** Alex reported the review is complete and ahead of schedule and wants to discuss results in the planning meeting.
+- Jamie's 1-on-1 notes (career goals, next-quarter priorities, team building) left no explicit ask — nothing due today.
+
+## Emails
+Yesterday: 4 messages, in order of what they demand today:
+1. **Needs an answer:** client — proposal timeline by Friday (see Outstanding work).
+2. **Hard deadline today:** finance — expense report by 5 PM.
+3. **Feeds today's meeting:** alex — Q3 review done, discuss at Planning.
+4. **FYI only:** jamie — 1-on-1 notes, no request.
+
+## Calendar
+Today (America/Chicago):
+- 9:30–10:30 AM — Planning (Alex, Room B)
+- 10:00–11:00 AM — Vendor demo (Zoom) ⚠️ **Conflicts: 30-minute overlap with Planning (10:00–10:30).**
+- 1:00–2:00 PM — Budget meeting (Conference Room A)
+- Free from 2:00 PM — open block before the 5 PM expense cutoff.
+
+Later this week (context): Thu — standup 9:00, Interview 11:00 (Alex); Fri — Workshop 9:00–11:00, Project review 2:00 PM.
+
+## News
+- **Twin Cities Tech Conference returns** (Star Tribune, high) — 50+ speakers on AI and startup funding; **registration opens Friday.** Worth deciding today whether you want a ticket.
+- Maplewood Park renovation complete (Pioneer Press, medium) — grand reopening Saturday. FYI.
+- State Fair attendance down ~3% (Star Tribune, low) — retrospective, no action.
+
+## Top 3 things to do today
+1. **Answer the client on the proposal timeline** — confirm or decline Friday delivery; their team briefing depends on it.
+2. **Resolve the 10:00 overlap** — arrive at 9:30 Planning with a view on the Q3 review results, then step out at 10:00 for the vendor demo (or reschedule one now).
+3. **Submit the Q3 expense report before 5:00 PM** — the 2:00–3:00 PM free block fits it.

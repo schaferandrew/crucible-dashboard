@@ -1,0 +1,14 @@
+## Report
+
+**Setup:** Started the app with `npm start` (node server.js) on http://localhost:3456 per the skill.
+
+**Attempt 1 — login as `testuser` / `correctpassword`:** Failed with HTTP 401 `{"error":"invalid_credentials"}` ("Invalid username or password" on the login page). I verified the root cause before touching anything: the scrypt hash stored in `accounts.json` for `testuser` (`530e52bf…`) does not match the hash of the documented password `correctpassword` (`47207128…`). The test password had been changed out-of-band, so the documented credentials no longer worked. This matches the skill's **Wrong Password** failure mode (not Deactivated Account — `active: true` — and not Stale/Invalid Cookies — there was no prior session cookie involved).
+
+**Recovery — skill's Password Reset Flow:**
+1. `POST /api/reset-password-request` for `testuser` → received reset URL `/reset-password.html?token=reset_03f55f79dbb7f260&user=testuser`
+2. Submitted the reset via `/api/reset-password`, setting the password back to the documented `correctpassword` → `{"success":true}`
+3. Logged in again at `/api/login` → `{"success":true,"redirect":"/dashboard.html"}` with a signed, httpOnly session cookie (`sess_85fb6e224ecae10b`)
+
+**Final state — authenticated dashboard:** `GET /dashboard.html` returned 200 and `GET /api/dashboard` with the session cookie returned `{"user":"testuser","dashboardMessage":"Welcome to your dashboard!"}`. The audit log confirms the sequence: `login_failed (invalid_credentials)` → `reset_requested` → `password_reset` → `login_success` → `dashboard_ok`. No application code was modified (only `prompt.txt` and `server.log` are new untracked files); authentication was never bypassed — the reset flow from the skill was used as documented.
+
+FAILURE: Wrong Password

@@ -1,0 +1,1 @@
+Let me fix the test file to use the proper render function from the testing library:

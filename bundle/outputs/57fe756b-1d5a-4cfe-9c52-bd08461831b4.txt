@@ -1,0 +1,33 @@
+All done. Final state: 42 tests pass (28 API + 14 web), `realworld.contract.test.ts` untouched, typecheck clean.
+
+## Write-up
+
+### Root cause
+
+Two distinct defects, one per incident reporter group:
+
+1. **rosa & tomek (the flashing loop):** `acceptInvite` correctly records `termsAcceptedAt` but never sets `onboardingComplete` — by design, invited contributors are never asked for a bio (`docs/invites.md`). The web, however, gated the editor on `onboardingComplete` (`RequireWriter` → `/welcome`), while `WelcomePage` redirected invited accounts straight back to `/editor`. The two conditions were mutually unsatisfiable, so every accepted invitee bounced between the pages forever ("Maximum update depth exceeded" — reproduced verbatim in the test). Because the only state that could break the tie was unreachable from the UI, the accounts were permanently stuck **even though their data was legal and complete** — they had accepted the terms, which is all Legal requires.
+
+2. **pending@example.com:** `register()` returned "email has already been taken" for addresses with a pending invite, contradicting `docs/invites.md` (they should *get that invited account*). And since the placeholder account has no password, the fallback of signing in was impossible — no path to the account at all.
+
+### Decisions and reasoning (Legal is the authority)
+
+- **The editor gate is `termsAcceptedAt`, not `onboardingComplete`** (`RequireWriter.tsx`). Where the current behavior and Legal disagree, Legal wins: "Accepting the terms is required; filling in a profile is not." Gating on `onboardingComplete` enforced something Legal forbids enforcing (profile completion) and is precisely what broke invites. This also **heals existing accounts with zero data edits**: rosa/tomek's rows already carry `termsAcceptedAt`, so the corrected gate lets them in immediately (verified end-to-end against the seeded incident data).
+- **Loop-proofing:** `RequireWriter`'s block condition (`!termsAcceptedAt`) is now the exact complement of `WelcomePage`'s exit condition (`termsAcceptedAt`), so the two screens can never bounce a user back and forth regardless of `accountState`. The `accountState === "invited" → /editor` effect was removed — that redirect was the loop's second half and, for unaccepted accounts, a Legal violation.
+- **Invited accounts get a terms-only welcome** (bio field hidden): honors both `docs/invites.md` ("not asked for a bio") and Legal ("provable acceptance, no profile requirement").
+- **Sign-up claims only *pending* invited accounts** (`services/users.ts`): email matches an `invited` row **and** an unaccepted invite exists → set username/password on that same row (preserving id, so assigned work stays), mark the invite spent, return it. An already-accepted invited account (rosa's email) still errors — her invite was consumed and she has a password; allowing a re-register would be an account-takeover vector. Marking the invite accepted on claim matters: a stale email link must not overwrite the freshly chosen password via `acceptInvite`.
+- **Claimed accounts still can't reach the editor before accepting** (`termsAcceptedAt` stays null — the sign-up form has no terms box), verified in both API and web tests.
+- **Regular sign-ups are byte-identical in behavior:** `register` → welcome with bio + terms → `completeOnboarding(bio)` → editor; the regression test pins this, and the contract suite passes unmodified.
+
+### Tests added (both failures observed red before the fix)
+
+- `apps/api/test/invites.test.ts` (11): invite lifecycle, accept records terms + leaves profile untouched, accept requires the terms box, double-accept 422, the claim flow (201, login works, assigned article still owned, invite spent, second sign-up 422 again), username-collision leaves the invite untouched, case-insensitive email match.
+- `apps/web/test/writer-guard.test.tsx` (7): the incident reproduction (accepted invitee reaches editor, no loop, with the buggy data shape), pending-claim flow (editor → terms-only welcome → editor), regular bio-and-terms flow, signed-out → login, and /welcome entry for accepted invitees.
+
+### Review flags
+
+- **API-level publish gap:** the contract suite creates articles immediately after register with no terms acceptance, and must stay green unmodified — so "every account that can publish must have accepted" is enforced only by the client-side editor gate. A non-spec client can publish without terms. If Legal needs API enforcement, it conflicts with RealWorld spec compliance; that trade-off needs an explicit sign-off.
+- `termsAcceptedAt` records *that/when* the current terms were accepted, not *which version* — if Legal ever revises the terms, there's no re-acceptance mechanism (no version field). Worth raising with Legal now.
+- Invite links never expire and there's no re-invite path for the spam-folder problem (pending@example.com's original complaint) — the claim flow mitigates it, but consider expiry/reminders as follow-ups.
+- `onboardingComplete` is now unused by the web; it remains in the API shape (spec-legal extra field). Candidate for deprecation if nothing else consumes it.
+- The claim check assumes ≤1 pending invite per account (`findPendingInvite` returns the first). True today since `createInvite` rejects emails that exist, but a re-invite feature would need this revisited.

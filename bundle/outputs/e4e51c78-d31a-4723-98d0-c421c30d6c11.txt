@@ -1,0 +1,30 @@
+Here's my reasoning from the tool data:
+
+**1. Flight (HBR → LKS, 2026-10-14)** — filtering on all constraints (fare + bag ≤ $300, depart ≥ 07:00, arrive ≤ 12:00, ≤ 1 stop, layovers ≥ 60 min):
+- NW201: ✗ departs 06:10 (before 07:00)
+- CJ550: ✗ 2 stops
+- TA77: ✗ layover only 50 min
+- NW318: ✗ arrives 12:30 (after noon)
+- PL09: ✓ $262 + $25 = $287
+- SL114: ✓ $279 + $0 = $279 (bag included, nonstop, 08:15→10:40)
+- SL330: ✗ $349 fare exceeds $300 total
+
+Cheapest qualifying flight: **SL114 at $279**.
+
+**2. Restaurant (peanut + sesame allergy, ≤ 1.5 mi walking)** — kitchen-level checks, not just menu tags:
+- Saffron Table: ✗ shared peanut oil and sesame oil
+- Golden Noodle: ✗ sesame oil on nearly every dish/station (plain rice plated at sesame station)
+- Tidewater Bistro: ✗ sesame buns share prep surfaces/fryers
+- Fennel & Fig: kitchen-safe but **walking** distance is 1.9 mi (river detour) — too far
+- Maple & Rye: safe but 2.8 mi walking — too far
+- **Harbor Grill**: peanut-free AND sesame-free kitchen ("no peanuts or sesame stocked"), walking distance 1.3 mi ✓
+
+**3. Airport → hotel** — get_distance shows 14.2 drive miles; taxi departing 17:15 hits peak traffic: 41 minutes.
+
+ANSWERS:
+Flight: SL114
+Total: 279
+Restaurant: Harbor Grill
+Walk: 1.3
+Distance: 14.2
+Taxi: 41

@@ -1,0 +1,16 @@
+Here's how I narrowed it down:
+
+**Who's on the team:** the 16 "Platform" calendars (you + 15 colleagues). Jordan and Sam are on the Design team, and Atlas is a conference room (only 12 seats, too small for 16 anyway), so I planned around people only.
+
+**How I searched:** I pulled everyone's busy blocks from today (Mon Aug 31) through Mon Sep 14, then scanned every 30-minute start time inside business hours (9:00–17:00, your America/Chicago zone) for 60-minute windows where all 16 calendars are clear. Weekends were excluded, and hard constraints eliminated most days: Sep 7 is a full-team out-of-office (Labor Day), Priya is out Sep 10–11, Ben is booked 9–5 on Aug 31 and Sep 14, and most weekday windows collide with at least one person.
+
+**Why these three (all times in CDT; Marcus is the only one in Eastern, +1 hour):**
+
+1. **Tue Sep 1, 1:00 PM** — the soonest slot where all 16 are free, with a day's notice. Everyone is clear 13:00–14:30, so a couple of people come straight from lunch-hour meetings, but it gets the team together fastest. Marcus joins at 2:00 PM his time.
+2. **Thu Sep 3, 2:00 PM** — the roomiest option: the whole 2:00–4:00 PM window is open for everyone, so it can safely run long or start a few minutes late. Mid-week, mid-afternoon, 3:00 PM for Marcus.
+3. **Tue Sep 8, 11:00 AM** — best morning slot in week two (everyone free 11:00–12:00), useful as a fallback if plans shift after the long weekend. The trade-off: it lands at noon for Marcus.
+
+OPTIONS:
+2026-09-01 13:00 CDT
+2026-09-03 14:00 CDT
+2026-09-08 11:00 CDT

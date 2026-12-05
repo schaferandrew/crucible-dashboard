@@ -1,0 +1,21 @@
+**Reasoning notes**
+
+Two things are unambiguous errors:
+
+1. "louder **then** she remembered" — comparative requires *than*.
+2. "talking **to** fast" — adverb intensifier requires *too*.
+
+Everything else I checked is defensible:
+
+- "somebody's breakfast," "all brakes shrieking" — correct and vivid; no change.
+- "Not waiting for her, exactly." / "That would have been too kind." / "Still—she was back." — deliberate fragments and the tight unspaced em dash read as voice, not error. Left alone.
+- Sentence beginning with "And" — acceptable in this close, colloquial register; left alone.
+- "whether to laugh, or leave" — the comma before *or* in a two-item pair is nonstandard, but here it looks like a beat the author wants between the two options, matching the fragment-heavy rhythm. Since removing it would flatten the pause, I left it and flagged it rather than silently deleting.
+
+CORRECTED:
+Mara stepped off the train and into a city that smelled like rain, hot asphalt, and somebody's breakfast. The station was louder than she remembered it, all brakes shrieking and people talking too fast. She could feel the old neighborhood somewhere beyond the buildings, waiting. Not waiting for her, exactly. That would have been too kind. Still—she was back. And she didn't know whether to laugh, or leave.
+
+POSSIBLY INTENTIONAL:
+"Not waiting for her, exactly.": Sentence fragment that functions as a deliberate qualification of the previous line; keeping it preserves the halting, self-correcting rhythm.
+"Still—she was back.": Unspaced em dash joined directly to the clause; tighter than spaced dashes but clearly a stylistic choice for a clipped beat.
+"And she didn't know whether to laugh, or leave.": Sentence-initial *And* suits the intimate voice; the comma before *or* is nonstandard but may be an intended pause between the two options, so I didn't delete it.

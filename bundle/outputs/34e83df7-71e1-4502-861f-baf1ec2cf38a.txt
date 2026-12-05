@@ -1,0 +1,18 @@
+Fixed and verified. The prerendered HTML now contains **Alice** and **Pro** (no "Loading" — the earlier grep missed only because React splits text nodes with `<!-- -->` separators).
+
+## What was wrong
+
+`app/page.tsx` used `useState`/`useEffect` without `"use client"`, making it an invalid Server Component in the App Router — it crashed the build under strict TS (`Property 'name' does not exist on type 'never'`) and would throw a hooks error at runtime, so the account never displayed.
+
+## The fix (idiomatic modern Next.js)
+
+- **`app/page.tsx`** — converted to an **async Server Component** that reads the account during server render and emits it in the initial HTML. This removes the client-side fetch waterfall entirely rather than papering over it with `"use client"`. Markup and page intent are unchanged.
+- **`lib/accounts.ts`** (new) — extracted the duplicated simulated database into a typed, shared module (`getAccount`), the single data source for both the server component and the route handler.
+- **`app/api/account/route.ts`** — now imports from `lib/accounts`; behavior unchanged.
+
+## Tests
+
+- **`app/page.test.tsx`** (jsdom) — renders `await AccountPage()` and asserts `Name: Alice` / `Plan: Pro` are present and that no `Loading...` placeholder ever appears (this directly covers the original bug).
+- **`app/api/account/route.test.ts`** (node env) — the original API tests, plus a new 404-when-no-id case.
+
+**Result:** `npm test` → 5/5 pass; `npm run build` → succeeds, with `/` statically prerendered at 142 B of client JS.
