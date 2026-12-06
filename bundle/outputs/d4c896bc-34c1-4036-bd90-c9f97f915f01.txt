@@ -1,0 +1,1 @@
+Now let me look at the remaining pieces — contract tests for articles/comments, and any other usages of the list functions:

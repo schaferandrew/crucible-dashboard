@@ -1,0 +1,98 @@
+{
+ "record": "run",
+ "format_version": 3,
+ "run_uuid": "cfb4c3e8-a39a-40c6-9c94-f3ce79d3cb9d",
+ "run_path": "unsloth_unsloth_Qwen4-35B-A3B-GGUF_UD-IQ4_XS/grade-two-sentence-summary/20261205_161007",
+ "legacy_run_id": null,
+ "started_at": "2026-12-05T16:10:07.778908+00:00",
+ "ended_at": "2026-12-05T16:10:23.411717+00:00",
+ "elapsed_s": 15.53,
+ "task": {
+  "id": "grade-two-sentence-summary",
+  "version": 1,
+  "rubric_version": 1,
+  "content_hash": "0289e039fdb2109c",
+  "rubric_hash": "26bf360f734a2bbb",
+  "alias": null
+ },
+ "harness": {
+  "id": "direct",
+  "version": null
+ },
+ "model": {
+  "id": "unsloth/unsloth/Qwen4-35B-A3B-GGUF:UD-IQ4_XS",
+  "base": "Qwen4-35B-A3B-GGUF:UD-IQ4_XS",
+  "publisher": "unsloth",
+  "artifact": null,
+  "format": "gguf",
+  "quant": "UD-IQ4_XS",
+  "reasoning": {
+   "requested": "default",
+   "resolved": null,
+   "resolved_source": "unknown"
+  },
+  "context_loaded": 32896,
+  "variant_key": "Qwen4-35B-A3B-GGUF:UD-IQ4_XS|unsloth|gguf|ud-iq4_xs",
+  "display": "Qwen4-35B-A3B-GGUF:UD-IQ4_XS · UD-IQ4_XS",
+  "origin": {
+   "maker": null,
+   "base_repo": null,
+   "params": null,
+   "active_params": null,
+   "source": "none"
+  }
+ },
+ "endpoint": {
+  "where": "local",
+  "provider": "unsloth",
+  "app": null,
+  "served_via": null,
+  "device": null,
+  "upstream": null,
+  "resolved_model": null
+ },
+ "hardware": {
+  "key": "m1-pro-32gb",
+  "class": "apple_silicon",
+  "accelerators": [],
+  "system_memory_gb": 32.0,
+  "cpu": "Apple M1 Pro",
+  "offload": null,
+  "label": "Ironwood"
+ },
+ "outcome": {
+  "status": "completed",
+  "harness_status": "COMPLETE",
+  "returncode": 0,
+  "timed_out": false,
+  "invalid": null,
+  "leaks": []
+ },
+ "metrics": {
+  "tests_passed": null,
+  "tests_failed": null,
+  "tool_calls": null,
+  "tokens_in": 423,
+  "tokens_out": 470,
+  "model_responses": 1,
+  "ttft_s": 1.503,
+  "ttft_avg_s": 1.503,
+  "response_time_avg_s": 15.52,
+  "output_tokens_per_s": 33.5,
+  "cost_usd": null,
+  "cost_source": null,
+  "reasoning_chars": 893
+ },
+ "output_ref": "outputs/cfb4c3e8-a39a-40c6-9c94-f3ce79d3cb9d.txt",
+ "provenance": {
+  "crucible_version": "3.22.1",
+  "crucible_commit": "8755de5",
+  "crucible_dirty": false,
+  "machine_id": "m_f554f42a74a5",
+  "machine_label": "Ironwood",
+  "source": "crucible-run",
+  "content_hash": "sha256:d70e77334e41e56c4cfe2411c7a88748818f2cbb00c3d3e582e5e15c69d8d4ed",
+  "submitter": null,
+  "verification": null
+ }
+}

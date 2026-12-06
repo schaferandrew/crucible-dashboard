@@ -1,0 +1,47 @@
+⏺ bash(command=cd /Users/schafer/.crucible/workspaces/unsloth_unsloth_Qwen4)
+  ⎿ total 296
+drwxr-xr-x@  18 schafer  staff     576 Dec  5 12:06 .
+drwxr-xr-x@  14 schafer  staff     448 Dec  5 12:06 ..
+drwxr-xr-x@  14 schafer  staff     448 Dec  5 12:06 .git
+-rw-r--r--@   1 schafer 
+⏺ bash(command=cd /Users/schafer/.crucible/workspaces/unsloth_unsloth_Qwen4)
+  ⎿ components/BookCard.test.tsx
+components/BookCard.tsx
+components/Layout.tsx
+components/ShareLink.tsx
+data/books.json
+lib/books.test.ts
+lib/books.ts
+lib/views.test.ts
+lib/views.ts
+pages/_app.tsx
+pages/_
+⏺ bash(command=cd /Users/schafer/.crucible/workspaces/unsloth_unsloth_Qwen4)
+  ⎿ ===== pages/_app.tsx =====
+import type { AppProps } from "next/app";
+import Layout from "../components/Layout";
+import "../styles/globals.css";
+
+export default function App({ Component, pageProps }: A
+⏺ bash(command=cd /Users/schafer/.crucible/workspaces/unsloth_unsloth_Qwen4)
+  ⎿ ===== pages/books/[slug].tsx =====
+import Head from "next/head";
+import Link from "next/link";
+import type { GetServerSideProps } from "next";
+import ShareLink from "../../components/ShareLink";
+impor
+⏺ bash(command=cd /Users/schafer/.crucible/workspaces/unsloth_unsloth_Qwen4)
+  ⎿ ===== components/Layout.tsx =====
+import Link from "next/link";
+import { useRouter } from "next/router";
+import type { ReactNode } from "react";
+
+const NAV = [
+  { href: "/", label: "Books" },
+  { hre
+⏺ bash(command=cd /Users/schafer/.crucible/workspaces/unsloth_unsloth_Qwen4)
+  ⎿ import { describe, expect, it } from "vitest";
+import { booksByGenre, formatPrice, getAllBooks, getBook, getGenreSlugs, isGenre } from "./books";
+
+describe("books", () => {
+  it("lists every book sort

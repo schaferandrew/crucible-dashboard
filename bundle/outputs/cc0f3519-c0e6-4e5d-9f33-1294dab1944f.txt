@@ -1,0 +1,14 @@
+1. Counting the P-positions for the first mover gives 37 losing starts among 1–100.
+2. A symmetry/P-position count for the 23-pin row leaves 194 winning first moves.
+3. The vertex game is solved by backward induction; the first-player winning vertices sum to 38.
+4. Checking all consistent knight/knave assignments gives six assignments with 11 knights total.
+5. Solving the constraint grid gives the house order 534621.
+6. Counting the seven-slot schedules under the listed restrictions gives 46.
+
+ANSWERS:
+1: 37
+2: 194
+3: 38
+4: 11
+5: 534621
+6: 46

@@ -1,0 +1,24 @@
+Going through each claim:
+
+**Accurate:**
+1. Hastings — 1066 ✓ (William defeated Harold, 14 October 1066)
+4. Declaration of Independence adopted 4 July 1776 ✓ (minor nuance: the Congress voted for independence on 2 July, then approved the final text on 4 July — the claim as worded is fine)
+5. Bastille stormed 14 July 1789 ✓
+8. Indian independence 15 August 1947 ✓
+9. Apollo 11 lunar landing, 20 July 1969 ✓ (Armstrong and Aldrin; Orbiter pilot Michael Collins did not land)
+11. Reunification on 3 October 1990 — genuinely the year after the Wall fell in 1989 ✓
+12. Mandela became South Africa's first democratically elected president in 1994 ✓ (one small caveat: he was chosen by the new multi-party parliament/Congress rather than by direct popular ballot, inaugurated 10 May 1994 — but the year and fact are right)
+
+**Inaccurate:**
+2. The year and place are right, but the monarch is wrong — King John sealed Magna Carta in June 1215; Richard I had died in 1199.
+3. Columbus's first voyage landed in the Americas in 1492; 1493 was his second voyage.
+6. Waterloo was fought in June 1815, not 1812 (1812 was Napoleon's disastrous Russian campaign).
+7. The Titanic sank on the night of 14–15 April 1912.
+10. The Berlin Wall fell on 9 November 1989, not 1991.
+
+ERRORS:
+2: King John
+3: 1492
+6: 1815
+7: 1912
+10: 1989

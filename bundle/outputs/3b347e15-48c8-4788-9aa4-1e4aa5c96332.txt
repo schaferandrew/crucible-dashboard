@@ -1,0 +1,7 @@
+Done — inbox/ is now empty, existing rows and files untouched. I filed three gifts:
+
+1. **Maple Street Community Church — $250.00, check, 2024-11-17 (tax year 2024)** → `records/2024/2024-11-17_Maple-Street-Community-Church.pdf`. This was a reissued statement for a gift not yet in your log (distinct from your existing 12/24/2024 gift); the $500 pledge balance on the statement is noted as not part of the gift, so I excluded it.
+2. **Hope Harbor Food Pantry — $180.00, card, 2025-12-31 (tax year 2025)** → `records/2025/2025-12-31_Hope-Harbor-Food-Pantry.pdf`. The letter is dated January 4, 2026, but the gift was received and charged December 31, 2025, so it belongs to the 2025 tax year; I logged it under the gift date, matching your existing convention.
+3. **Riverbend Public Radio — $60.00, card, 2026-01-02 (tax year 2026)** → `records/2026/2026-01-02_Riverbend-Public-Radio.pdf`. This is the individual January 2026 monthly sustainer gift ($60); the $660 mentioned is the 2025 year total, not a single gift. I created `records/2026/` for it.
+
+Each receipt was renamed and placed following your `records/YYYY/YYYY-MM-DD_Org-Name.pdf` pattern, and all three were added to `giving-log.csv` in date order with the same column format (amounts as `NNN.00`, Method as Card/Check, Tax Year from the gift date).

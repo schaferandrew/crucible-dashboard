@@ -1,0 +1,3 @@
+Interesting findings:
+1. Express's `res.cookie` with the `signed` option prepends `s:` to the signed value, and `res.clearCookie` with `signed: true` expires the same cookie — good.
+2. Patching jsdom's `Location.prototype.assign` didn't intercept the call. Let me investigate how jsdom defines these:

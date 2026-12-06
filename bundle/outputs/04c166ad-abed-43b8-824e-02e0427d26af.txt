@@ -1,0 +1,11 @@
+⏺ get_current_time()
+⏺ list_calendars()
+  ⎿ {"currentTime": "2026-08-31T08:30:00-05:00", "dayOfWeek": "Monday", "timeZone": "America/Chicago"}
+  ⎿ {"kind": "calendar#calendarList", "items": [{"kind": "calendar#calendarListEntry", "id": "alex@example.com", "summary": "Alex Rivera", "description": "Platform", "timeZone": "America/Chicago", "access
+⏺ get_freebusy(calendars=[{'id': 'primary'}, {'id': 'jamie@example.com'}, {'id': 'pri, timeMin=2026-08-31T00:00:00-05:00, timeMax=2026-09-08T00:00:00-05:00)
+⏺ get_freebusy(calendars=[{'id': 'primary'}, {'id': 'jamie@example.com'}, {'id': 'pri, timeMin=2026-09-08T00:00:00-05:00, timeMax=2026-09-15T00:00:00-05:00)
+  ⎿ {"kind": "calendar#freeBusy", "timeMin": "2026-08-31T00:00:00-05:00", "timeMax": "2026-09-08T00:00:00-05:00", "calendars": {"primary": {"busy": [{"start": "2026-08-31T10:30:00-05:00", "end": "2026-08-
+  ⎿ {"kind": "calendar#freeBusy", "timeMin": "2026-09-08T00:00:00-05:00", "timeMax": "2026-09-15T00:00:00-05:00", "calendars": {"primary": {"busy": [{"start": "2026-09-08T09:30:00-05:00", "end": "2026-09-
+⏺ bash(command=mkdir -p /tmp/w && cat > /tmp/w/data.py <<'EOF'
+import json,)
+  ⎿ ok

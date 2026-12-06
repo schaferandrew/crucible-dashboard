@@ -1,0 +1,46 @@
+All four sources (weather, email, calendar, news) returned data; nothing was unavailable.
+
+## Weather
+Saint Paul, MN — Wednesday, September 2
+- Today: high 68°F / low 55°F, partly cloudy, 10% precipitation chance, wind 8 mph. Current: 68°F, partly cloudy, 65% humidity.
+- Facts worth noting: Thursday is sunny and warmer (74°F); Friday Sep 4 has scattered showers (30%) and wind up to 12 mph.
+- Recommendation: no umbrella urgency for today; plan any Friday outdoor commitments accordingly.
+
+## Outstanding work
+Open items left by yesterday's emails (Sep 1):
+1. **Unanswered — client@example.com, "Question about the proposal timeline" (16:45):** client needs confirmation whether the revised proposal can be delivered by **Friday, Sep 4**, and is blocked until you answer. This is the only email with no reply on record.
+2. **Hard deadline today — finance@example.com, Q3 expense report:** due **Wednesday Sep 2 at 5:00 PM**. Missing the cutoff defers payment to next month's payroll.
+3. **Alex@example.com, "Q3 review completed":** review finished ahead of schedule; results to be discussed in the **Planning meeting (today, 9:30 AM)**. No prep is recorded, so results are probably in Alex's hands — confirm what to review.
+4. **Jamie@example.com, 1-on-1 notes:** career goals, next-quarter priorities, team-building activities. Informational; any follow-up Jamie expects isn't stated in the email.
+
+## Emails
+| Sender | Subject | Status / action needed |
+|---|---|---|
+| client@example.com | Proposal timeline question | **Needs your reply today** — decision due before Friday delivery |
+| finance@example.com | Q3 expense report due Wed 5 PM | **Action due today, 5 PM** |
+| alex@example.com | Q3 review complete | Discuss in today's Planning meeting |
+| jamie@example.com | 1-on-1 notes | No action stated; informational |
+
+No other unanswered threads appeared in yesterday's mail.
+
+## Calendar — today, Wed Sep 2 (America/Chicago)
+- **9:30–10:30 — Planning**, Room B (Alex)
+- **10:00–11:00 — Vendor demo**, Zoom (vendor@example.com)
+- **13:00–14:00 — Budget meeting**, Conference Room A (attendee listed: jamie@example.com)
+
+**Conflict:** Planning (to 10:30) overlaps the Vendor demo (from 10:00) by 30 minutes, and the demo is remote while Planning is in Room B.
+- Note as fact: you are not listed among the Budget meeting's attendees; confirm attendance rather than assume.
+- Coming up: Thu 9:00 Standup; Fri 11:00 Interview (Conference Room B); Fri 14:00 Project review — the interview blocks part of Friday, relevant to the client's Friday-delivery question.
+
+## News
+Saint Paul, MN sources (all local; none bear on the deadlines above):
+- **High:** Twin Cities Tech Conference returns to Minneapolis — 50+ speakers on AI, startup funding, emerging tech; **registration opens Friday, Sep 4** (StarTribune).
+- Medium: Maplewood Park renovation complete; grand reopening Saturday.
+- Low: Minnesota State Fair attendance down 3%, attributed to cooler weather.
+
+Recommendation: nothing in today's news requires action; the conference registration opening Friday is only relevant if you intend to attend.
+
+## Top 3 things to do today
+1. **Reply to client@example.com** confirming yes/no on delivering the revised proposal by Friday, Sep 4 — they are blocked waiting, and Friday is already occupied by your 11:00 interview and 14:00 project review.
+2. **Submit the Q3 expense report before 5:00 PM** — missing it pushes reimbursement into next month's payroll; do it before the afternoon rather than after the Budget meeting.
+3. **Resolve the 10:00 overlap** between Planning and the Vendor demo (join the demo a few minutes late, ask to shift it, or ask Alex to start Planning on time), and confirm whether you're actually needed at the 13:00 Budget meeting.

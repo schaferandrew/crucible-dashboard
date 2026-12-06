@@ -1,0 +1,170 @@
+⏺ bash(command=find . -type f -name "*.ts" -not -path "*/node_modules/*" | )
+⏺ read(path=/Users/schafer/.crucible/workspaces/unsloth_unsloth_Qwen4-35)
+  ⎿ ./packages/shared/src/validation.ts
+./packages/shared/src/slug.ts
+./packages/shared/src/types.ts
+./packages/shared/src/index.ts
+./apps/web/test/setup.ts
+./apps/web/vite.config.ts
+./apps/web/src/api/cl
+  ⎿ # Conduit
+
+A [RealWorld](https://realworld.how) implementation: a Medium-style blogging platform with users, profiles, articles, comments, favorites, follows and tags.
+
+```
+apps/api         Express RE
+⏺ read(path=/Users/schafer/.crucible/workspaces/unsloth_unsloth_Qwen4-35)
+⏺ read(path=/Users/schafer/.crucible/workspaces/unsloth_unsloth_Qwen4-35)
+  ⎿ import express, { type Express } from "express";
+import { type Db, createDb } from "./db";
+import { errorHandler, notFound } from "./errors";
+import { articlesRouter } from "./routes/articles";
+import
+  ⎿ import {
+  type Article,
+  type ArticlesResponse,
+  type CreateArticleInput,
+  type UpdateArticleInput,
+  slugify,
+} from "@conduit/shared";
+import type { ArticleRow, Db } from "../db";
+import { forbi
+⏺ read(path=/Users/schafer/.crucible/workspaces/unsloth_unsloth_Qwen4-35)
+⏺ read(path=/Users/schafer/.crucible/workspaces/unsloth_unsloth_Qwen4-35)
+  ⎿ import { createArticleSchema, createCommentSchema, updateArticleSchema } from "@conduit/shared";
+import { Router } from "express";
+import type { Db } from "../db";
+import { unprocessable } from "../er
+  ⎿ import { type ArticleRow, type Db, nextId } from "../db";
+
+export function findArticleBySlug(db: Db, slug: string): ArticleRow | undefined {
+  for (const article of db.articles.values()) if (article.s
+⏺ read(path=/Users/schafer/.crucible/workspaces/unsloth_unsloth_Qwen4-35)
+⏺ read(path=/Users/schafer/.crucible/workspaces/unsloth_unsloth_Qwen4-35)
+  ⎿ // JSON shapes of the RealWorld API (https://realworld-docs.netlify.app/specifications/backend/api-response-format/).
+// Both apps import these, so changing a response shape surfaces everywhere it's u
+  ⎿ import { z } from "zod";
+
+// Request bodies, as the RealWorld spec wraps them ({ user: {...} }, { article: {...} }, ...).
+
+export const registerSchema = z.object({
+  user: z.object({
+    username: z.s
+⏺ read(path=/Users/schafer/.crucible/workspaces/unsloth_unsloth_Qwen4-35)
+⏺ read(path=/Users/schafer/.crucible/workspaces/unsloth_unsloth_Qwen4-35)
+  ⎿ // In-memory store shaped like a relational schema. Repositories are the only code that touches it.
+
+export interface UserRow {
+  id: number;
+  username: string;
+  email: string;
+  passwordHash: strin
+  ⎿ import type { Article, Comment, Profile, User } from "@conduit/shared";
+import type { ArticleRow, CommentRow, Db, UserRow } from "../db";
+import { favoritesCount, isFavorited, tagsForArticle } from ".
+⏺ read(path=/Users/schafer/.crucible/workspaces/unsloth_unsloth_Qwen4-35)
+  ⎿ // The RealWorld API contract (realworld.how), modelled on the project's official API test
+// collection. Other RealWorld frontends depend on these shapes and statuses: keep this green.
+// Like the of
+⏺ read(path=/Users/schafer/.crucible/workspaces/unsloth_unsloth_Qwen4-35)
+⏺ read(path=/Users/schafer/.crucible/workspaces/unsloth_unsloth_Qwen4-35)
+  ⎿ import request from "supertest";
+import type { Express } from "express";
+import { createApp } from "../src/app";
+import { createDb } from "../src/db";
+
+/** A fresh app over an empty database, with a c
+  ⎿ import { createApp } from "./app";
+import { createDb } from "./db";
+import { seed } from "./seed";
+
+const port = Number(process.env.PORT ?? 3000);
+const db = createDb();
+if (process.env.SEED !== "0") 
+⏺ read(path=/Users/schafer/.crucible/workspaces/unsloth_unsloth_Qwen4-35)
+⏺ read(path=/Users/schafer/.crucible/workspaces/unsloth_unsloth_Qwen4-35)
+  ⎿ import type { ErrorRequestHandler } from "express";
+import { ZodError } from "zod";
+import { toErrorEnvelope } from "@conduit/shared";
+
+/** An error with an HTTP status and a RealWorld error envelope.
+  ⎿ import type { NextFunction, Request, Response } from "express";
+import { verifyToken } from "../auth/tokens";
+import { unauthorized } from "../errors";
+
+declare global {
+  // eslint-disable-next-line 
+⏺ bash(command=ls apps/api/test apps/web/src apps/web/src/pages apps/web/sr)
+  ⎿ apps/api/test:
+helpers.ts
+realworld.contract.test.ts
+
+apps/web/src:
+api
+App.tsx
+auth
+components
+main.tsx
+pages
+
+apps/web/src/api:
+client.ts
+
+apps/web/src/components:
+ArticleList.tsx
+ArticlePreview.tsx
+⏺ read(path=/Users/schafer/.crucible/workspaces/unsloth_unsloth_Qwen4-35)
+⏺ read(path=/Users/schafer/.crucible/workspaces/unsloth_unsloth_Qwen4-35)
+  ⎿ import type {
+  Article,
+  ArticleListQuery,
+  ArticlesResponse,
+  Comment,
+  Profile,
+  User,
+} from "@conduit/shared";
+
+// The only module that talks to the API. Every function unwraps the RealWorld
+  ⎿ import { Link, Route, Routes } from "react-router-dom";
+import { useAuth } from "./auth/AuthContext";
+import { ArticlePage } from "./pages/ArticlePage";
+import { EditorPage } from "./pages/EditorPage"
+⏺ read(path=/Users/schafer/.crucible/workspaces/unsloth_unsloth_Qwen4-35)
+⏺ read(path=/Users/schafer/.crucible/workspaces/unsloth_unsloth_Qwen4-35)
+  ⎿ import { useCallback, useEffect, useState } from "react";
+import type { ArticleListQuery } from "@conduit/shared";
+import { api } from "../api/client";
+import { useAuth } from "../auth/AuthContext";
+i
+  ⎿ import { type FormEvent, useEffect, useState } from "react";
+import { useNavigate, useParams } from "react-router-dom";
+import { ApiError, api } from "../api/client";
+
+export function EditorPage() {
+ 
+⏺ read(path=/Users/schafer/.crucible/workspaces/unsloth_unsloth_Qwen4-35)
+⏺ read(path=/Users/schafer/.crucible/workspaces/unsloth_unsloth_Qwen4-35)
+  ⎿ import type { LoginInput, Profile, RegisterInput, UpdateUserInput, User } from "@conduit/shared";
+import type { Db } from "../db";
+import { checkPassword, hashPassword } from "../auth/tokens";
+import 
+  ⎿ import type { Db } from "./db";
+import { createArticle, favorite } from "./services/articles";
+import { addComment } from "./services/comments";
+import { follow, register } from "./services/users";
+im
+⏺ read(path=/Users/schafer/.crucible/workspaces/unsloth_unsloth_Qwen4-35)
+⏺ read(path=/Users/schafer/.crucible/workspaces/unsloth_unsloth_Qwen4-35)
+  ⎿ import type { Article, Comment } from "@conduit/shared";
+import { type FormEvent, useEffect, useState } from "react";
+import { Link, useNavigate, useParams } from "react-router-dom";
+import { api } fr
+  ⎿ import type { Article } from "@conduit/shared";
+import { Link } from "react-router-dom";
+import { FavoriteButton } from "./FavoriteButton";
+
+export function ArticlePreview({ article }: { article: Arti
+⏺ bash(command=cat apps/web/src/auth/AuthContext.tsx apps/web/src/component)
+  ⎿ import type { User } from "@conduit/shared";
+import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import { api, setToken } from "../api/client"

@@ -1,0 +1,19 @@
+Done. All six `src/` modules are now `.ts`, the `.js` originals are deleted, and only `src/` + `tsconfig.json` changed (tests and `package.json` untouched).
+
+**Verification**
+- `npx tsc -p tsconfig.json` → 0 errors (strict, no `any`, no suppression comments — grep-confirmed)
+- `npm test` → 21/21 tests pass, unchanged
+
+**Key files**
+- `tsconfig.json` — `strict: true`, NodeNext modules, `include: ["src"]`, `noEmit`
+- `src/validate.ts` — `Status` union, `Tool` interface, `normalizeTool(raw: unknown)`
+- `src/store.ts` — `ToolEvent` discriminated union, typed `ToolStore`
+- `src/tools.ts`, `src/report.ts`, `src/cli.ts`, `src/dates.ts` — ports with identical runtime behavior
+
+**Where typing was non-obvious**
+1. **Untrusted JSON**: `normalizeTool` takes `unknown` and narrows via `typeof`/`isStatus`/`Array.isArray`; `tool.status` becomes `Status` only after the guard, so the returned object is fully typed without casts on validated fields. `ToolStore.load` casts `JSON.parse` output to a minimal `FileData` shape, then validates every tool record.
+2. **Flat `Tool` with nullables vs. discriminated union**: a status-discriminated `Tool` union would be prettier, but `loanTool`/`returnTool`/`retireTool` *mutate* `tool.status`, which a union forbids. Kept the flat interface with `borrower/dueDate/retiredReason/replacementCost: T | null`, and used local variables before `store.emit` so the event's non-null `borrower`/`dueDate`/`reason` fields type-check without lying.
+3. **Behavior-preserving casts**: `findTools` accepts `string | boolean` filter values because CLI flags can be bare booleans; `(text as string).toLowerCase()` deliberately keeps the original crash-on-boolean behavior (caught by `main` as an exit-1 error) instead of "fixing" it with a `typeof` check. Similarly `(rec.category as string) || "general"` passes through whatever the JSON held, exactly as before.
+4. **`useUnknownInCatchVariables`** (implied by `strict`): `err.message` and `err.code === "ENOENT"` needed `err as Error` / a `{ code?, message? }` cast — chosen over `instanceof Error` so non-Error throws still print `error: undefined` like the original.
+5. **Narrowing gaps**: `store.tools.filter(t => t.replacementCost !== null)` doesn't narrow, so `priced` and `overdueTools` use type predicates (`tool is Tool & { replacementCost: number }`) to keep the sums and `localeCompare` calls honest.
+6. **Closure narrowing**: `audit(line)` inside `lines.forEach` lost its `audit`-defined narrowing (parameter captured in a closure), so it became a plain `for...of` — identical behavior.

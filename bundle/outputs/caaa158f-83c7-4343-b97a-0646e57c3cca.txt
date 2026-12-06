@@ -1,0 +1,1 @@
+Let me check the articles service and routes to see if there's an API-level publishing gate:

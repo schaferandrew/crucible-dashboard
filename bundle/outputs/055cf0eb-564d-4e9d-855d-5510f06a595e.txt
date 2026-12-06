@@ -1,0 +1,1 @@
+puppeteer-core is installed. Now let me start the server and write a browser reproduction script.

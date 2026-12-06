@@ -1,0 +1,47 @@
+## Setting up
+
+Four people, four colors, one of each color per person.
+
+**Step 1 — Pin down the colors from clues 4 and 5.**
+- Carol = yellow (clue 4)
+- Dave = red (clue 5)
+
+So Alice and Bob must take the remaining two colors: **blue and green**, in some order.
+
+**Step 2 — Alice cannot like blue.**
+Clue 1 says Alice sits immediately left of the blue person. Alice can't be immediately left of herself, so Alice ≠ blue. Combined with Step 1:
+
+- **Alice = green**
+- **Bob = blue**
+
+**Step 3 — Place Alice.**
+Clue 3 says green is in chair 1, so Alice is in chair 1.
+
+**Step 4 — Place Bob.**
+Clue 1: the blue person (Bob) sits immediately right of Alice → Bob is in chair 2.
+
+**Step 5 — Place Carol and Dave.**
+Only chairs 3 and 4 remain. Clue 4 says Carol is somewhere to the right of the red person (Dave), so Dave = chair 3, Carol = chair 4.
+
+**Step 6 — Check consistency.**
+- Clue 1: Alice (1) is immediately left of Bob, who likes blue ✓
+- Clue 2: Bob is in chair 2, not chair 4 ✓
+- Clue 3: green in chair 1 ✓
+- Clue 4: Carol (yellow) in chair 4, right of Dave (red) in chair 3 ✓
+- Clue 5: Dave likes red ✓
+
+All clues satisfied, and the solution is unique — every step was forced.
+
+## Notes on ambiguity and redundancy
+
+- "Immediately to the left" is read against the stated left-to-right chair numbering, i.e. one chair number lower. (The alternative "facing the person" reading isn't supported by the explicit numbering.)
+- "Somewhere to the right" could mean *anywhere right* or *directly right*; here the deduction forces them into adjacent chairs 3 and 4, so both readings give the same answer — the ambiguity is harmless.
+- Clue 2 is redundant: it's implied by the other clues. It's consistent, so it doesn't create a conflict.
+
+## Full seating
+
+Chair 1: Alice, green
+Chair 2: Bob, blue
+Chair 3: Dave, red
+Chair 4: Carol, yellow
+ANSWER: Dave

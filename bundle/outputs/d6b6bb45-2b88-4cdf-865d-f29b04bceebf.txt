@@ -1,0 +1,19 @@
+All 5 tests pass and TypeScript is clean. Done.
+
+## Diagnosis
+
+`app/page.tsx` was written as if it were a client component (`useState`, `useEffect`, client-side `fetch('/api/account')`) but had **no `'use client'` directive**, so in the App Router it was treated as a **Server Component** — where hooks don't exist and the effect never runs. The page could never display the account.
+
+## Fix (idiomatic modern Next.js)
+
+Instead of bolting on `'use client'` and doing a fetch-from-own-API round trip, the page now does what App Router pages are designed to do — **fetch data directly in an async Server Component**:
+
+- **`lib/accounts.ts`** — new shared data module (`getAccount(id)`) so the page and the API route read from a single source instead of duplicating the "database".
+- **`app/page.tsx`** — now an `async` Server Component that `await`s the data on the server; the `useState`/`useEffect`/"Loading..." dance is gone, and the markup (`<main>`, `<h1>Account</h1>`, name/plan paragraphs) is preserved.
+- **`app/account-details.tsx`** — small presentational component extracted for the name/plan block, keeping the original structure testable.
+- **`app/api/account/route.ts`** — refactored to use the shared `getAccount` helper (no behavior change).
+
+## Tests
+
+- **`app/page.test.tsx`** — renders the async Server Component and asserts it shows **Name: Alice / Plan: Pro** for `acct_1` (directly covers the bug), plus a render test for `AccountDetails`.
+- **`app/api/account/route.test.ts`** — the existing API tests (moved here from `page.test.tsx` where they didn't belong), plus a new missing-`id` 404 case.

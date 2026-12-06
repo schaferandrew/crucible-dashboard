@@ -1,0 +1,1 @@
+**Finding 3 — TagFilter** (listbox popup per WAI-ARIA APG with full keyboard support):

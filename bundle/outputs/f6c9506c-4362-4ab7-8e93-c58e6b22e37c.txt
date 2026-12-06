@@ -1,0 +1,26 @@
+**Reasoning**
+
+Language errors are mechanical: subject–verb agreement (3), possessive/contraction confusion (6, 12). The rest are claim-level problems.
+
+- **1**: Inflation is a sustained rise in the general price level; the sentence both narrows the definition and asserts a single contested cause (money printing) as though it were definitional.
+- **3**: Only the agreement error; the substance (expenditure-weighted basket) is fine.
+- **4**: There is no statutory rule tying the fed funds rate to a CPI threshold — the Fed has a target, not a legal trigger.
+- **8**: The natural rate is an aggregate concept; it cannot be read off individual jobless people, and the lazy-or-bad-policy framing is a false dichotomy.
+- **11**: "Inevitably causes hyperinflation" is false (e.g., the US, Japan, the euro area ran large-scale purchases without it), and equating QE with money printing is loose.
+- **14**: Japan is evidence about the zero lower bound and policy limits, not proof that monetary policy is "completely" ineffective.
+- **18**: "Definitively debunked" and "without growing the economy at all" are both unsupportable — output did grow in the 1980s, and tax-cut effects are empirically contested rather than settled.
+
+Sentences 2, 5, 7, 9, 10, 13, 15, 16, 17 are accurate or adequately hedged as stated.
+
+ERRORS:
+3: are
+6: its
+12: than
+
+FLAGS:
+1: misleading
+4: misleading
+8: misleading
+11: overstated
+14: overstated
+18: overstated

@@ -1,0 +1,21 @@
+The prerendered page now serves the correct data. Done — here's the summary:
+
+## Diagnosis
+
+`app/page.tsx` used `useState`/`useEffect` + a browser `fetch('/api/account?id=acct_1')`, but with the App Router a page is a **React Server Component** by default (no `"use client"` directive). Client-only hooks are illegal in that context, so the page was broken: `next build` failed (`Property 'name' does not exist on type 'never'`), and even type-correct, the RSC runtime would reject `useState` in a Server Component. Additionally, the data lived duplicated in both the page and the route, and the client fetched its own API over the network — non-idiomatic for Next.js App Router.
+
+## Fix (idiomatic modern App Router)
+
+- **`lib/accounts.ts`** (new): the "simulated database" moved to a server-only data-boundary module exporting `Account` type and `getAccount(id)` — single source of truth, never shipped to the browser.
+- **`app/page.tsx`**: now an `async` Server Component that awaits `getAccount('acct_1')` directly on the server. No client hooks, no fetch, no API self-request. Original structure preserved: same default-exported `AccountPage`, same `<main>` / `<h1>Account</h1>` / `Name:` / `Plan:` markup.
+- **`app/api/account/route.ts`**: kept (behavior unchanged, including 404s) but refactored to delegate to `getAccount` instead of duplicating the data.
+
+## Tests
+
+- **`app/page.test.tsx`**: added a regression test that invokes the async `AccountPage` server component directly and asserts the rendered markup contains `Name: Alice` / `Plan: Pro` — this fails if the page regresses to client hooks or stops loading data. Existing API route tests retained.
+- **`lib/accounts.test.ts`** (new): unit tests for `getAccount` (known + unknown id).
+
+## Verification
+
+- `vitest run`: **5/5 tests pass** (was 2, and none covered the page).
+- `next build`: now succeeds (was failing); `/` is statically prerendered at 142 B with zero client JS added, and the generated HTML contains `Name: Alice` and `Plan: Pro`.

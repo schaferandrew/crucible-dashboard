@@ -1,0 +1,10 @@
+**Reasoning:**
+
+- Today is **Tuesday, September 1, 2026** (America/Chicago). "3:30" in a workday context means 3:30 PM.
+- Your primary calendar shows **"Design review"** (Conference Room A) running **2:00 PM – 3:30 PM**, so it ends exactly at 3:30.
+- The next event, **"Customer call"** (Zoom), starts at **4:00 PM**, leaving 3:30–4:00 open.
+- The free/busy check confirms the only busy block in that hour is 3:00–3:30 PM, i.e. nothing occupies 3:30 PM itself.
+
+So at 3:30 PM today you have a 30-minute gap between the design review and the customer call — free.
+
+ANSWER: free

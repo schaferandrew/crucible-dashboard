@@ -1,0 +1,1 @@
+userEvent clicks to place the caret before typing. Simplify the values used in that test:

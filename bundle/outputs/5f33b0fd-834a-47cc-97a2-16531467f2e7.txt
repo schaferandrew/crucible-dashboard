@@ -1,0 +1,23 @@
+**Reasoning**
+
+Two items are unambiguous mechanical errors:
+
+1. **"louder then she remembered it"** — comparative constructions take *than*, not the time-word *then*. This is a homophone substitution, not a stylistic choice.
+2. **"people talking to fast"** — the intensifier before an adverb is *too*; *to* here is a preposition/particle with no object. Again a homophone slip.
+
+Everything else I left alone:
+
+- **"Not waiting for her, exactly."** and **"Still—she was back."** are deliberate fragments; the paragraph's clipped, staccato cadence depends on them.
+- **"whether to laugh, or leave."** — strictly, a comma between two coordinate infinitives isn't standard, but it sits in a paragraph built on dramatic beats and a pause before "or leave" reads as intended emphasis rather than an error. Flagging rather than deleting.
+- **"smelled like rain, hot asphalt, and somebody's breakfast"** — the serial comma is consistent and the odd final item is the image doing the work; no change.
+- **"she remembered it"** — the trailing *it* is slightly redundant, but it's the author's rhythm and harmless.
+
+CORRECTED:
+Mara stepped off the train and into a city that smelled like rain, hot asphalt, and somebody's breakfast. The station was louder than she remembered it, all brakes shrieking and people talking too fast. She could feel the old neighborhood somewhere beyond the buildings, waiting. Not waiting for her, exactly. That would have been too kind. Still—she was back. And she didn't know whether to laugh, or leave.
+
+POSSIBLY INTENTIONAL:
+"whether to laugh, or leave": The comma between two coordinate options isn't standard punctuation, but it creates a held beat before the final clause, matching the paragraph's staccato, emphatic rhythm — left as written.
+"Not waiting for her, exactly.": Sentence fragment that corrects its own prior sentence; clearly a deliberate self-interruption.
+"Still—she was back.": The em dash supplies a breath and a punch that a comma or period wouldn't; kept.
+"and somebody's breakfast": An incongruous, homely item in a list of city smells, which appears to be the point of the image.
+"than she remembered it": The final *it* is arguably redundant, but it belongs to the sentence's cadence and costs nothing to leave.

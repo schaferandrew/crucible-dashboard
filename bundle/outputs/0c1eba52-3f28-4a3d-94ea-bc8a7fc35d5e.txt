@@ -1,0 +1,1 @@
+Now let me check how Next 14.2.35 handles unhandled HTTP methods on App Router route handlers (auto-405 behavior), since I must preserve `405` + `Allow: GET` + JSON body.

@@ -1,0 +1,41 @@
+## 1. Divisible by 3 or 7, but not 21
+
+- Divisible by 3: ⌊10000/3⌋ = 3333
+- Divisible by 7: ⌊10000/7⌋ = 1428
+- Divisible by 21: ⌊10000/21⌋ = 476
+
+Divisible by 3 or 7: 3333 + 1428 − 476 = 4285. Every multiple of 21 is already in this set, and those are exactly the ones to exclude, so the count is 4285 − 476 = **3809**.
+
+## 2. 7^2026 mod 100
+
+7¹ = 7, 7² = 49, 7³ = 343 ≡ 43, 7⁴ = 2401 ≡ 1 (mod 100), so the order is 4. Since 2026 ≡ 2 (mod 4), 7^2026 ≡ 7² ≡ **49** (mod 100).
+
+## 3. Tiling a 2 × 12 board
+
+Let f(n) be the number of tilings of a 2 × n board. Look at the leftmost column: it's covered by a vertical domino (leaving 2×(n−1)), by two stacked horizontal dominoes (leaving 2×(n−2)), or by a 2×2 square (leaving 2×(n−2)). So
+
+f(n) = f(n−1) + 2f(n−2), f(0) = 1, f(1) = 1.
+
+f: 1, 1, 3, 5, 11, 21, 43, 85, 171, 341, 683, 1365, **2731**.
+
+(The tempting wrong answer 324 comes from using only "domino or square," forgetting the two-horizontal-domino filling of a 2×2 block is a *different* tiling.)
+
+## 4. Largest of three dice equals 4
+
+P(max ≤ 4) − P(max ≤ 3) = (4³ − 3³)/6³ = (64 − 27)/216 = **37/216**.
+
+## 5. Boy born on Tuesday
+
+There are 14 × 14 = 196 equally likely outcomes.
+
+- At least one boy born Tuesday: 196 − 13² = 196 − 169 = 27 outcomes.
+- Both boys *and* at least one born Tuesday: 7² − 6² = 49 − 36 = 13 outcomes.
+
+Probability = **13/27**.
+
+ANSWERS
+1. 3809
+2. 49
+3. 2731
+4. 37/216
+5. 13/27

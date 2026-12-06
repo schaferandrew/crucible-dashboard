@@ -1,0 +1,22 @@
+Done. `slots.json` is written and validated in the working directory.
+
+**Approach:**
+- Parsed `calendar-fixture.json` (all times CDT/-05:00; verified no DST transition affects the window — DST ends Nov 1, 2026).
+- Enumerated candidate starts on the hour/half hour from 09:00 through 16:00 each day, Aug 31–Sep 7, requiring the 60-min meeting to fit entirely within 9:00 AM–5:00 PM, inside the window, and overlap-free for both Alex and Jamie (back-to-back allowed).
+
+**Results — 85 valid slots:**
+| Day | Free starts |
+|---|---|
+| Mon 08-31 | 11:00, 11:30, 12:00, 15:30, 16:00 |
+| Tue 09-01 | 10:00–14:00 (9) |
+| Wed 09-02 | 10:30–12:00, 14:00–16:00 (9) |
+| Thu 09-03 | 09:00–10:00, 12:00–14:00, 16:00 (9) |
+| Fri 09-04 | 11:00–13:00, 15:00–16:00 (8) |
+| Sat 09-05 / Sun 09-06 / Mon 09-07 | 09:00–16:00 each (15) |
+
+**Top 3** (weekdays first, minimal gap to surrounding meetings, avoiding the day's first/last hour):
+1. **Mon 2026-08-31 11:30** — wedged between standup (ends 11:00) and design review (starts 13:00), only 30 min slack on each side — the tightest fit in the window.
+2. **Mon 2026-08-31 11:00** — back-to-back right after standup ends; zero gap on one side.
+3. **Mon 2026-08-31 12:00** — back-to-back into the 13:00 design review; zero gap on one side.
+
+The helper script `solve.py` remains in the directory documenting the computation; `slots.json` matches the required schema exactly (verified: valid JSON, sorted, correct format, all top3 starts ∈ valid_slots).

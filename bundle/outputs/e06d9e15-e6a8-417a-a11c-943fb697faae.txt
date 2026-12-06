@@ -1,0 +1,7 @@
+All done. I filed 3 receipts and added 3 rows to `giving-log.csv` (each new row inserted in date order; existing rows untouched):
+
+1. **Maple Street Community Church** — $250.00 by check on 2024-11-17 → `records/2024/2024-11-17_Maple-Street-Community-Church.pdf`. This was a reissued statement for a gift *not* already in your log (it's distinct from your existing 2024-12-24 $300 gift), and I excluded the $500 "pledge balance" since it's not part of the gift.
+2. **Hope Harbor Food Pantry** — $180.00 by card on **2025-12-31** → `records/2025/2025-12-31_Hope-Harbor-Food-Pantry.pdf`. The letter is dated Jan 4, 2026, but it confirms a gift received Dec 31, 2025, so it's a 2025 gift.
+3. **Riverbend Public Radio** — $60.00 by card on 2026-01-02 → `records/2026/2026-01-02_Riverbend-Public-Radio.pdf` (new `records/2026/` folder, following your year-folder scheme). The "$660 in 2025" line was just context — no separate receipt for it existed, so I didn't add anything for that.
+
+`inbox/` is now empty.

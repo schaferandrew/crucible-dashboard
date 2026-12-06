@@ -1,0 +1,1 @@
+One test's expected value was miscalculated by me — the year-2 contribution is added after year-2 interest, so final is 1307.50 (1000·1.05² + 100·1.05 + 100). Fixing the test:

@@ -1,0 +1,1 @@
+Both tickets have been confirmed in the logs. Next, I'll build a complete correlation analysis: attribute each `cache=HIT` to the MISS that stored the entry (same complete key, within TTL), and flag hits where the receiver is a signed-in user whose data was built for a *different* signed-in user.

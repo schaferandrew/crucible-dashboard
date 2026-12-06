@@ -1,0 +1,1 @@
+The first "cross-user" hit is `/api/tags` — this isn't personalized data. I need to check which endpoints actually have viewer-dependent fields. Let me read through the service and presenter.

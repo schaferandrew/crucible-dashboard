@@ -1,0 +1,18 @@
+**Brief reasoning**
+
+Objective errors are limited to clear mechanics: subject–verb agreement (3), a possessive/contraction mix‑up (6), and a homophone mistake (12).
+
+The rest of the problems are substantive rather than grammatical. Several sentences convert a defensible generalization into an absolute one ("inevitably," "proves … completely," "definitively," "at all," "either … or"), which overstates the evidence. Sentence 4 asserts a legal obligation the Fed does not have, which is not merely imprecise but wrong in a way that misleads. Sentence 1's definition restricts inflation to money printing and treats "when" as a definition of cause. Sentence 11 additionally mischaracterizes QE as identical to money creation while asserting an unbroken outcome. Sentences 2, 5, 7, 9, 10, 13, 15, 16 and 17 are either accurate as stated or suitably hedged ("many economists estimate," "around," "roughly describes"), so I leave them alone rather than nitpick.
+
+ERRORS:
+3: are
+6: its
+12: than
+
+FLAGS:
+1: misleading
+4: misleading
+8: overstated
+11: overstated
+14: overstated
+18: overstated
