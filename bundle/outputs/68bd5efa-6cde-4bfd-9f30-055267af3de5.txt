@@ -1,0 +1,21 @@
+Checking each claim against well-established dates:
+
+1. **Correct** — Hastings, 14 October 1066.
+2. **Wrong** — the year and place are right (Runnymede, June 1215), but the king was John, not Richard I (the "Richard" confusion likely comes from Robin Hood lore, which sets Magna Carta under Richard and his successor John).
+3. **Wrong** — Columbus's first landfall in the Americas was on 12 October 1492; 1493 was his return voyage/second voyage preparation.
+4. **Correct as stated** — Congress voted for independence on 2 July, but the Declaration text itself was approved and adopted on 4 July 1776, the date normally cited.
+5. **Correct** — 14 July 1789.
+6. **Wrong** — Waterloo was 18 June 1815; the 1812 date belongs to Napoleon's Russian campaign.
+7. **Wrong** — sank in the early hours of 15 April 1912.
+8. **Correct** — independence came into effect 15 August 1947.
+9. **Correct** — Apollo 11 lunar landing, 20 July 1969.
+10. **Wrong** — the Wall opened on 9 November 1989; 1991 is the year the USSR was dissolved.
+11. **Correct** — reunification on 3 October 1990, the year after the Wall fell.
+12. **Correct** — Mandela was elected by the new parliament's constitutional assembly in May 1994 and inaugurated on 10 May 1994; the first fully inclusive election was 1994 as well.
+
+ERRORS:
+2: King John
+3: 1492
+6: 1815
+7: 1912
+10: 1989

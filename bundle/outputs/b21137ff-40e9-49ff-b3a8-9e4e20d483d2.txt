@@ -1,0 +1,1 @@
+Found it: jsdom (just like actual browsers) strips leading/trailing whitespace from `type="email"` input values — this is native sanitization, not our bug. Instead, we'll use a name field to test whitespace-only input and value preservation:

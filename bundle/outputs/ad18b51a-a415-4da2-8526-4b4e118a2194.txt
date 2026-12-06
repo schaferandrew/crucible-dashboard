@@ -1,0 +1,7 @@
+**Accuracy (4):** Every claim traces back to the passage. The extension to 8 p.m. starting in March, the 62% survey figure tied to evening access, the $40,000 grant covering only the first year, the plan to revisit next winter if no further money is found, and the two opposing members citing staffing concerns are all stated in the source. The condensation of "evening access was their top request" into "asked for evening access" and "staffing shortages" into "staffing concerns" are faithful paraphrases, not inventions. Nothing is fabricated or contradicted. **4/4**
+
+**Exactly two sentences (3):** The response contains three sentences ("The Millbrook library board voted…", "The change is funded…", "Two board members opposed…"). This directly violates the explicit constraint, which the task states plainly. No partial credit is warranted here since the criterion is a strict count. **0/3**
+
+**Key points (3):** All three required elements appear: the weekend hours extension to 8 p.m. from March, the funding limit ($40,000 grant covering one year, with the revisit contingency reinforcing the "limit"), and the resident survey with the 62% figure. The additional detail about opposition is beyond the required points but doesn't detract. **3/3**
+
+GRADE: 7

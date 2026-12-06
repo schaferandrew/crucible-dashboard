@@ -1,0 +1,54 @@
+## Weather
+
+**Saint Paul, MN — Wed Sep 2:** Partly cloudy, high 68°F / low 55°F, 10% precipitation chance, wind 8 mph. Current: 68°F, partly cloudy, humidity 65%.
+
+- No weather risk to the day's schedule.
+- Forward look: Thu Sep 3 sunny (74°F); Fri Sep 4 scattered showers (30% precip, wind 12 mph) — relevant to the Friday proposal commitment below.
+
+## Outstanding work
+
+Unresolved items from yesterday's emails:
+
+| From | Open item | Due / urgency |
+|---|---|---|
+| client@example.com | Confirm whether the **revised proposal can be delivered by Friday**; client is blocked on this to brief their team | **Highest** — reply sent yesterday 16:45, still unanswered |
+| finance@example.com | **Q3 expense report** | **Hard deadline today, 5:00 PM.** Late submissions are paid in next month's payroll |
+| alex@example.com | Q3 review complete; wants results discussed at the **planning meeting** | Today, 9:30 AM |
+| jamie@example.com | 1-on-1 notes (career goals, next-quarter priorities, team building) | No explicit ask — informational, but follow-up items may have been implied |
+
+Facts vs. action: nothing in Jamie's note names a deliverable, so treat it as read-and-note unless you recall a commitment. Alex and client are the two emails that genuinely need a response or a decision today.
+
+## Emails
+
+1. **client@example.com — proposal timeline** → needs a yes/no. This is the only unanswered external message from yesterday.
+2. **finance@example.com — expense report** → actionable today; 5 PM cutoff, payroll consequence.
+3. **alex@example.com — Q3 review complete** → no reply needed by email; the discussion is scheduled at today's planning meeting.
+4. **jamie@example.com — meeting notes** → FYI.
+
+## Calendar
+
+**Today, Wed Sep 2 (America/Chicago):**
+- **09:30–10:30 Planning** — Room B
+- **10:00–11:00 Vendor demo** — Zoom
+- **13:00–14:00 Budget meeting** — Conference Room A
+
+⚠️ **Conflict:** Planning (09:30–10:30, Room B) overlaps the Vendor demo (10:00–11:00, Zoom) by 30 minutes. One must be shifted, joined late, or delegated.
+
+⚠️ **Worth checking:** the Budget meeting at 13:00 lists only jamie@example.com as an attendee — your attendance isn't confirmed by the calendar data. Worth verifying before you hold the room.
+
+**Ahead:** Thu Sep 3 — Standup 09:00, Interview 11:00 (Room B). Fri Sep 4 — Workshop 09:00–11:00, Project review 14:00.
+
+## News
+
+Saint Paul, MN:
+- **Twin Cities Tech Conference returns** (StarTribune, high relevance) — Minneapolis, 50+ speakers on AI, startup funding, emerging tech. **Registration opens this Friday.**
+- Maplewood Park renovation complete; grand reopening Saturday (Pioneer Press, medium).
+- Minnesota State Fair attendance down 3%, cooler weather cited (StarTribune, low).
+
+Only the tech conference carries any time-sensitive action for you.
+
+## Top 3 things to do today
+
+1. **Reply to client@example.com confirming (or correcting) the Friday proposal date** — they are blocked waiting on your answer, and Friday is also your only 30%-rain day this week, so settle the commitment now rather than Thursday.
+2. **Submit the Q3 expense report before 5:00 PM** — hard cutoff with a payroll penalty; the 13:00–14:00 block and the morning conflict make it easy to lose the window.
+3. **Resolve the 09:30–10:30 vs. 10:00–11:00 overlap** — decide before 9:30 whether you join the vendor demo late or reschedule it, and take Q3 review results into planning (Alex's request).

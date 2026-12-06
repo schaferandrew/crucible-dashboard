@@ -1,0 +1,15 @@
+**Criterion 1 — Correct complexity (4 points):**
+The response states O(n log n), which is incorrect. Binary search itself runs in O(log n). The claim that the array must first be sorted at O(n log n) is a conflation of sorting with searching. **0/4.**
+
+**Criterion 2 — Explanation (3 points):**
+The response never explains that each comparison eliminates half of the remaining search space. It merely says the algorithm "repeatedly checks the middle element" and then attributes the complexity to an (unnecessary) sort. The required halving rationale is absent. **0/3.**
+
+**Criterion 3 — Precondition (2 points):**
+The response does the opposite of stating the precondition: it asserts binary search "works on any array, sorted or not" and "works on any input." This is factually wrong and inverts the requirement. **0/2.**
+
+**Criterion 4 — Clarity (1 point):**
+The answer is readable, uses a summary line, and is internally organised. Presentation alone is fine, even though the substance is wrong. **1/1.**
+
+**Total: 1**
+
+GRADE: 1

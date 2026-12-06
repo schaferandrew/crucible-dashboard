@@ -1,0 +1,21 @@
+Done. All 17 tests pass with both `unittest` and `pytest`.
+
+**Files created:**
+
+- **`interest/calculator.py`** — core logic. `compute()` uses exact `Fraction` arithmetic for the timeline (compounding events at multiples of 12/periods-per-year months, contributions at month boundaries) and a pro-rata fractional factor for a trailing partial period. Contributions are added at the end of their period, after interest at the same moment. `round_cents()` rounds half away from zero via `Decimal`.
+- **`interest/cli.py`** — argparse CLI with `--principal`, `--rate`, `--years`/`--months` (mutually exclusive, required), `--compound`, `--contribution` + `--contribution-frequency` (paired), and `--json`. A custom parser subclass prints short `error: …` messages to stderr and exits non-zero — no tracebacks.
+- **`interest/__main__.py`** — enables `python -m interest`.
+- **`tests/test_calculator.py`** — 17 tests: known expected value ($1,000 @ 5% annual for 10 years → $1,628.89), zero interest, zero principal, quarterly/monthly/daily compounding, partial compounding periods, monthly and annual contributions (including a closed-form reference for monthly contributions with daily compounding), and invalid inputs at both the API and CLI levels (including a subprocess run of `python -m interest`).
+- **`README.md`** — usage, flag table, runnable examples, and test instructions.
+
+Verified behavior:
+
+```
+$ python -m interest --principal 1000 --rate 5 --years 10 --compound annually
+Principal:           $1000.00
+Total contributions: $0.00
+Interest earned:     $628.89
+Final balance:       $1628.89
+```
+
+All error cases (both/neither of years & months, negative or non-numeric amounts, contribution without frequency, unknown compound frequency) exit with status 2 and a one-line stderr message.

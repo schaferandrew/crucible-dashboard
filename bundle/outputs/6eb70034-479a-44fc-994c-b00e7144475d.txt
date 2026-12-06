@@ -1,0 +1,19 @@
+## Reasoning
+
+**Setup:** It's Monday, Aug 31, 2026, 8:30 AM America/Chicago (CDT), and I'm Alex Rivera. Jamie Chen's calendar is shared free/busy-only, so I pulled busy blocks for both of us across the whole week (Aug 31 – Sep 6) and merged them. Jamie is in the same time zone, and both of us have a normal 9:00–17:00 workday, so I looked for 1-hour slots inside those hours where neither calendar has a block.
+
+**Day-by-day (all times CDT):**
+
+- **Mon Aug 31:** Combined busy is 9:00–17:00 with no gap — Alex is busy 10:00–14:00, Jamie 14:00–17:00, overlapping blocks 9:00–11:00. ❌ No slot (also it's already 8:30).
+- **Tue Sep 1:** Busy 9:00–10:30 and 11:00–17:00. Only gap is 10:30–11:00 — 30 min, too short. ❌
+- **Wed Sep 2:** Busy 9:00–15:30 straight through. First opening is 15:30. ✅ Possible, but late in the day.
+- **Thu Sep 3:** Busy 9:00–11:00, 12:00–13:00, 14:00–16:00. Open: **11:00–12:00**, **13:00–14:00**, 16:00–17:00. ✅ Best day — two prime-time windows.
+- **Fri Sep 4:** Busy 9:00–10:30, 12:00–13:00, 13:30–15:00. Open: **10:30–12:00** (90 min) and 15:00–17:00. ✅ Good morning option.
+- **Sat/Sep 5–Sun 6:** Weekend, skipping for a work meeting.
+
+**Best picks:** Thursday 11:00 (mid-morning, both calendars wide open, and it's the earliest good day left this week), then Thursday 13:00 (right after the noon block, also clean), then Friday 10:30 (a full 90-minute window, so there's buffer if it runs long). Wednesday 15:30 is a fallback but later in the day.
+
+OPTIONS:
+2026-09-03 11:00 CDT
+2026-09-03 13:00 CDT
+2026-09-04 10:30 CDT

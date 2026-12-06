@@ -1,0 +1,61 @@
+## Puzzle A
+
+**Frame first.** Slots 4A (r3c3–c9), 4D (c3, r3–r9), 5D (c9, r3–r9), 12A (r9c3–c9) form a square, sharing corner letters.
+
+Corner letters must match: 12A's first letter = 4D's last letter, 12A's last = 5D's last. Only first letters C, C, E, L are possible, and COUNCIL/COURAGE end L/E while ECONOMY/LIBRARY end Y. Testing all options leaves only two frames:
+- 4A=COURAGE, 4D=COUNCIL, 5D=ECONOMY, 12A=LIBRARY → then 7A needs T‑O‑?‑?‑W (7A starts with 2D's last letter, 3rd letter = O): impossible.
+- 4A=COUNCIL, 4D=COURAGE, 5D=LIBRARY, 12A=ECONOMY ✔
+
+So (3,7)=C → 2D=UNCLE; 2A starts U → UPSET (2A[5]=T) → 3D starts T; (5,7)=E → 7A=ELBOW (its B matches LIBRARY's 3rd letter), ending W → 3D=THREW.
+
+(9,5)=O → 9D=PROBE; (7,3)=A and (7,5)=P → 8A=SWAMP; (7,9)=A → 10A=DEALT; 11D starts T, ends matching 14A → TWIST.
+
+Left: 1A, 1D, 6A, 8D, 13A, 14A with CANDY, COUNT, DRIVE, SHIRT, SQUAD, UPSET.
+(5,5)=E → 6A=DRIVE; (5,3)=U → 1D has 3rd U; 8D starts S (from SWAMP) so 8D=SQUAD; then 6A[1]=D and only UPSET ends in D → 6A=UPSET; 13A ends T and 1A starts S → 13A=CANDY, 1A=SHIRT; 14A=COUNT (ends T = TWIST's last).
+
+## Puzzle B
+
+(5,1)=O and (5,9)=O → 22B and 27B both start O → ANOTHER (22B), PLASTIC (27B), so (7,9)=I → 26B=TOP. 22B[2]=N → 15B=ANY; (5,3)=O → 23B starts O → IMAGINE; 24B must end in A → APRICOT; then 32B must start N → TEN.
+23B[5]=A → 29B ends A → TAR; (11,3)=A, (9,5)=A → 20B has 3rd A → ALIKE; 30B starts A and matches IMAGINE's last → APT; 19B has 3rd = IMAGINE[3] = A → CAR; 16B starts T and matches (11,9)=O → TOY; 17B[7]=A (PLASTIC) and [3]=I → BARGAIN; 31B=COG (ends G = BARGAIN's 4th).
+
+ANSWERS:
+1-ACROSS: SHIRT
+1-DOWN: SQUAD
+2-ACROSS: UPSET
+2-DOWN: UNCLE
+3-DOWN: THREW
+4-ACROSS: COUNCIL
+4-DOWN: COURAGE
+5-DOWN: LIBRARY
+6-ACROSS: UPSET
+7-ACROSS: ELBOW
+8-ACROSS: SWAMP
+8-DOWN: SQUAD
+9-DOWN: PROBE
+10-ACROSS: DEALT
+11-DOWN: TWIST
+12-ACROSS: ECONOMY
+13-ACROSS: CANDY
+14-ACROSS: COUNT
+15-ACROSS: ANY
+16-DOWN: TOY
+17-ACROSS: BARGAIN
+17-DOWN: BARGAIN
+18-DOWN: IMAGINE
+19-ACROSS: CAR
+19-DOWN: CAR
+20-ACROSS: ALIKE
+21-DOWN: TEN
+22-ACROSS: ANOTHER
+23-DOWN: IMAGINE
+24-DOWN: APRICOT
+25-ACROSS: TIE
+26-ACROSS: TOP
+26-DOWN: TOP
+27-ACROSS: PLASTIC
+28-DOWN: ELF
+29-ACROSS: TAR
+30-ACROSS: APT
+30-DOWN: APT
+31-ACROSS: COG
+32-ACROSS: TEN

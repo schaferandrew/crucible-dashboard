@@ -1,0 +1,8 @@
+**Reasoning:** Two clear errors stand out. First, "louder **then** she remembered" — the comparative requires *than*, not the time-word *then*. Second, "talking **to** fast" — the intensifier requires *too*. Everything else reads as deliberate: the zeugma in "stepped off the train and into a city," the stacked fragments ("waiting. Not waiting for her, exactly. That would have been too kind."), the em dash beat before "she was back," the serial comma in the smell list, and the comma before "or leave," which slows the ending into a two-part decision rather than a single clause. "Louder than she remembered it" keeps a redundant *it*, but it's only mildly redundant and it maintains the line's syllable count, so I left it.
+
+CORRECTED:
+Mara stepped off the train and into a city that smelled like rain, hot asphalt, and somebody's breakfast. The station was louder than she remembered it, all brakes shrieking and people talking too fast. She could feel the old neighborhood somewhere beyond the buildings, waiting. Not waiting for her, exactly. That would have been too kind. Still—she was back. And she didn't know whether to laugh, or leave.
+
+POSSIBLY INTENTIONAL:
+louder than she remembered it: The "it" is arguably redundant after "remembered," but it fills out the clause's rhythm; removing it would flatten the line's cadence.
+whether to laugh, or leave: Standard style would drop the comma in a two-item choice, but here the pause seems to stage the two impulses as separate beats.

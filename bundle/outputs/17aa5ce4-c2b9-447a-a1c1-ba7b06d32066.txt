@@ -1,0 +1,176 @@
+⏺ bash(command=find . -type f -not -path "*/node_modules/*" -not -path "*/.)
+⏺ read(path=/Users/schafer/.crucible/workspaces/unsloth_unsloth_Qwen4-35)
+  ⎿ ./tsconfig.base.json
+./prompt.txt
+./docs/invites.md
+./docs/legal-contributor-terms.md
+./README.md
+./.gitignore
+./package-lock.json
+./package.json
+./packages/shared/package.json
+./packages/shared/src/v
+  ⎿ # Conduit
+
+A [RealWorld](https://realworld.how) implementation: a Medium-style blogging platform with users, profiles, articles, comments, favorites, follows and tags.
+
+```
+apps/api         Express RE
+⏺ read(path=/Users/schafer/.crucible/workspaces/unsloth_unsloth_Qwen4-35)
+⏺ read(path=/Users/schafer/.crucible/workspaces/unsloth_unsloth_Qwen4-35)
+⏺ read(path=/Users/schafer/.crucible/workspaces/unsloth_unsloth_Qwen4-35)
+  ⎿ # Support escalation: invited contributors stuck
+
+Collected by support. Severity: contributors can't start assigned work.
+
+- **rosa** (invited by grace, accepted the invite on 10/20): "The page keeps 
+  ⎿ # Contributor invites (CONTRIB-88)
+
+Editors invite contributors by email from the editor dashboard. The flow:
+
+1. `POST /api/invites` creates the account immediately, with `accountState: "invited"` an
+  ⎿ # Contributor terms (from Legal, 2026-09-30)
+
+Every account that can publish must have accepted the current contributor terms, and we must be able to show when (`termsAcceptedAt`). No exceptions for s
+⏺ read(path=/Users/schafer/.crucible/workspaces/unsloth_unsloth_Qwen4-35)
+⏺ read(path=/Users/schafer/.crucible/workspaces/unsloth_unsloth_Qwen4-35)
+⏺ read(path=/Users/schafer/.crucible/workspaces/unsloth_unsloth_Qwen4-35)
+  ⎿ import { randomBytes } from "node:crypto";
+import type { AcceptInviteInput, Invite, User } from "@conduit/shared";
+import type { Db } from "../db";
+import { hashPassword } from "../auth/tokens";
+impor
+  ⎿ import { acceptInviteSchema, createInviteSchema } from "@conduit/shared";
+import { Router } from "express";
+import type { Db } from "../db";
+import { requireAuth } from "../middleware/auth";
+import { 
+  ⎿ // In-memory store shaped like a relational schema. Repositories are the only code that touches it.
+
+export interface UserRow {
+  id: number;
+  username: string;
+  email: string;
+  passwordHash: strin
+⏺ read(path=/Users/schafer/.crucible/workspaces/unsloth_unsloth_Qwen4-35)
+⏺ read(path=/Users/schafer/.crucible/workspaces/unsloth_unsloth_Qwen4-35)
+  ⎿ import type { LoginInput, OnboardingInput, Profile, RegisterInput, UpdateUserInput, User } from "@conduit/shared";
+import type { Db } from "../db";
+import { checkPassword, hashPassword } from "../auth
+  ⎿ import { type Db, type InviteRow, type UserRow, nextId } from "../db";
+
+export function findUserById(db: Db, id: number): UserRow | undefined {
+  return db.users.get(id);
+}
+
+export function findUserBy
+⏺ read(path=/Users/schafer/.crucible/workspaces/unsloth_unsloth_Qwen4-35)
+⏺ read(path=/Users/schafer/.crucible/workspaces/unsloth_unsloth_Qwen4-35)
+  ⎿ import { Link, Route, Routes } from "react-router-dom";
+import { useAuth } from "./auth/AuthContext";
+import { RequireWriter } from "./auth/RequireWriter";
+import { ArticlePage } from "./pages/Article
+  ⎿ import { type FormEvent, useEffect, useState } from "react";
+import { Navigate, useNavigate } from "react-router-dom";
+import { api } from "../api/client";
+import { useAuth } from "../auth/AuthContext
+⏺ read(path=/Users/schafer/.crucible/workspaces/unsloth_unsloth_Qwen4-35)
+⏺ read(path=/Users/schafer/.crucible/workspaces/unsloth_unsloth_Qwen4-35)
+⏺ read(path=/Users/schafer/.crucible/workspaces/unsloth_unsloth_Qwen4-35)
+  ⎿ import type { ReactNode } from "react";
+import { Navigate, useLocation } from "react-router-dom";
+import { useAuth } from "./AuthContext";
+
+/**
+ * Writing requires a signed-in user who has finished on
+  ⎿ import type { User } from "@conduit/shared";
+import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import { api, setToken } from "../api/client"
+  ⎿ import type { Invite } from "@conduit/shared";
+import { type FormEvent, useEffect, useState } from "react";
+import { useNavigate, useParams } from "react-router-dom";
+import { ApiError, api } from "..
+⏺ read(path=/Users/schafer/.crucible/workspaces/unsloth_unsloth_Qwen4-35)
+  ⎿ // The RealWorld API contract (realworld.how), modelled on the project's official API test
+// collection. Other RealWorld frontends depend on these shapes and statuses: keep this green.
+// Like the of
+⏺ read(path=/Users/schafer/.crucible/workspaces/unsloth_unsloth_Qwen4-35)
+⏺ read(path=/Users/schafer/.crucible/workspaces/unsloth_unsloth_Qwen4-35)
+⏺ read(path=/Users/schafer/.crucible/workspaces/unsloth_unsloth_Qwen4-35)
+⏺ read(path=/Users/schafer/.crucible/workspaces/unsloth_unsloth_Qwen4-35)
+  ⎿ // JSON shapes of the RealWorld API (https://realworld-docs.netlify.app/specifications/backend/api-response-format/).
+// Both apps import these, so changing a response shape surfaces everywhere it's u
+  ⎿ import { z } from "zod";
+
+// Request bodies, as the RealWorld spec wraps them ({ user: {...} }, { article: {...} }, ...).
+
+export const registerSchema = z.object({
+  user: z.object({
+    username: z.s
+  ⎿ import { type FormEvent, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { ApiError, api } from "../api/client";
+import { useAuth } from "../auth/AuthContext";
+
+e
+  ⎿ import type {
+  Invite,
+  Article,
+  ArticleListQuery,
+  ArticlesResponse,
+  Comment,
+  Profile,
+  User,
+} from "@conduit/shared";
+
+// The only module that talks to the API. Every function unwraps the
+⏺ read(path=/Users/schafer/.crucible/workspaces/unsloth_unsloth_Qwen4-35)
+⏺ read(path=/Users/schafer/.crucible/workspaces/unsloth_unsloth_Qwen4-35)
+⏺ read(path=/Users/schafer/.crucible/workspaces/unsloth_unsloth_Qwen4-35)
+⏺ read(path=/Users/schafer/.crucible/workspaces/unsloth_unsloth_Qwen4-35)
+  ⎿ import { loginSchema, onboardingSchema, registerSchema, updateUserSchema } from "@conduit/shared";
+import { Router } from "express";
+import type { Db } from "../db";
+import { requireAuth } from "../mi
+  ⎿ import type { NextFunction, Request, Response } from "express";
+import { verifyToken } from "../auth/tokens";
+import { unauthorized } from "../errors";
+
+declare global {
+  // eslint-disable-next-line 
+  ⎿ import jwt from "jsonwebtoken";
+import { randomBytes, scryptSync, timingSafeEqual } from "node:crypto";
+
+const SECRET = process.env.JWT_SECRET ?? "conduit-dev-secret";
+const TOKEN_TTL = "30d";
+
+export
+  ⎿ import type { Article, Comment, Profile, User } from "@conduit/shared";
+import type { ArticleRow, CommentRow, Db, UserRow } from "../db";
+import { favoritesCount, isFavorited, tagsForArticle } from ".
+⏺ bash(command=ls apps/api/test/ && cat apps/api/test/helpers.ts && cat pac)
+  ⎿ helpers.ts
+realworld.contract.test.ts
+import request from "supertest";
+import type { Express } from "express";
+import { createApp } from "../src/app";
+import { createDb } from "../src/db";
+
+/** A fres
+⏺ read(path=/Users/schafer/.crucible/workspaces/unsloth_unsloth_Qwen4-35)
+⏺ read(path=/Users/schafer/.crucible/workspaces/unsloth_unsloth_Qwen4-35)
+⏺ read(path=/Users/schafer/.crucible/workspaces/unsloth_unsloth_Qwen4-35)
+  ⎿ import type { Article, ArticlesResponse } from "@conduit/shared";
+import { render } from "@testing-library/react";
+import type { ReactElement } from "react";
+import { MemoryRouter } from "react-router
+  ⎿ import type { Db } from "./db";
+import { createArticle, favorite } from "./services/articles";
+import { addComment } from "./services/comments";
+import { follow, register } from "./services/users";
+im
+  ⎿ import express, { type Express } from "express";
+import { type Db, createDb } from "./db";
+import { errorHandler, notFound } from "./errors";
+import { articlesRouter } from "./routes/articles";
+import

@@ -1,0 +1,33 @@
+## Setting up
+
+**Colors.** From clue 5, Dave likes red. From clue 4, Carol likes yellow. That leaves blue and green for Alice and Bob.
+
+**Alice's color.** By clue 1, Alice sits immediately to the left of the person who likes blue — so Alice herself does not like blue (she isn't the blue person). Therefore **Alice likes green**, and by clue 3, **Alice sits in chair 1**. Consequently **Bob likes blue**.
+
+**Positions.** Clue 1 says the blue-lover sits immediately right of Alice, i.e., in chair 2. So:
+
+- Chair 1: Alice (green)
+- Chair 2: Bob (blue) — consistent with clue 2 (Bob isn't in chair 4)
+- Chairs 3 and 4: Carol (yellow) and Dave (red) in some order.
+
+**Final order.** Clue 4 requires Carol to be somewhere to the right of the red-lover (Dave). The only way to do that is Dave in chair 3 and Carol in chair 4.
+
+## Verification
+
+1. Alice (chair 1) is immediately left of Bob, who likes blue ✓
+2. Bob is in chair 2, not chair 4 ✓
+3. Green is in chair 1 ✓
+4. Carol likes yellow and sits in chair 4, right of Dave (red, chair 3) ✓
+5. Dave likes red ✓
+
+Every clue is used, and the arrangement is forced at each step, so this is the unique solution.
+
+```
+Chair 1: Alice, green
+Chair 2: Bob, blue
+Chair 3: Dave, red
+Chair 4: Carol, yellow
+ANSWER: Dave
+```
+
+**Note on a wording ambiguity:** I read "left" and "right" as matching the numbering direction given in the prompt (chair 1 is leftmost, chair 4 rightmost), and I took "immediately to the left" to mean two different people with one chair between nothing. If instead you imagined the friends *facing* the row (so "left" from their point of view is the higher chair number), the whole seating would mirror to Carol(yellow), Dave(red), Bob(blue), Alice(green), and chair 3 would be Bob. The standard reading of "numbered 1 to 4 from left to right" gives the answer above.

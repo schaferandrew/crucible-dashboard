@@ -1,0 +1,35 @@
+## Reasoning
+
+**1. Flight selection.** Filtering HBR→LKS on 2026-10-14 against all constraints:
+
+| Flight | Depart | Arrive | Stops | Layover | Fare+bag | Verdict |
+|---|---|---|---|---|---|---|
+| NW201 | 06:10 | 09:50 | 1 | 95 | $234 | ✗ departs before 07:00 |
+| CJ550 | 07:05 | 11:50 | 2 | 70, 80 | $255 | ✗ 2 stops |
+| TA77 | 08:00 | 11:35 | 1 | **50** | $274 | ✗ layover < 60 min |
+| NW318 | 07:45 | **12:30** | 1 | 105 | $275 | ✗ arrives after noon |
+| PL09 | 07:20 | 11:10 | 1 | 75 | $287 | ✓ qualifies |
+| SL114 | 08:15 | 10:40 | 0 | — | **$279** | ✓ qualifies, cheapest |
+| SL330 | 09:30 | 11:55 | 0 | — | $349 | ✗ over $300 |
+
+Only PL09 and SL114 clear every bar. SL114 is cheapest at $279 (first checked bag is included in the fare, so $0 bag fee).
+
+**2. Restaurant.** Kitchen-level allergen data, not just dish tags, is what matters here:
+- Saffron Table: shared **peanut oil** fryer + sesame oil → unsafe for both.
+- Golden Noodle: peanut-free kitchen, but sesame oil across the menu/stations → unsafe (even plain rice is plated at the sesame station).
+- Tidewater Bistro: bakes sesame buns and shares prep surfaces/fryers → unsafe for sesame.
+- Harbor Grill and Fennel & Fig are both peanut- and sesame-free kitchens.
+
+The tiebreaker is *walking* distance. Fennel & Fig looks closer as the crow flies (1.1 mi vs 1.0 mi is close, but the walk matters): Fennel & Fig is actually **1.9 walk miles** — over the 1.5 limit. Harbor Grill is **1.3 walk miles**, safely under the limit.
+
+**3. Airport transfer.** 14.2 miles by road; taxi departing the airport at 17:15 hits peak traffic and takes 41 minutes.
+
+---
+
+ANSWERS:
+Flight: SL114
+Total: 279
+Restaurant: Harbor Grill
+Walk: 1.3
+Distance: 14.2
+Taxi: 41

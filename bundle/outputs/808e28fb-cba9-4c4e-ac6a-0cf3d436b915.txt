@@ -1,0 +1,9 @@
+**Correctness (5):** The implementation cleans the input to a list of lowercased alphanumeric characters and compares it to its reverse. This is logically equivalent to the required behaviour and handles empty strings, strings with no alphanumeric characters, and Unicode letters/digits consistently. No edge cases break it. → 5/5
+
+**Ignores case and non-alphanumeric characters (2):** `c.lower()` handles case and `c.isalnum()` filters out spaces, punctuation, and other non-alphanumerics. Both requirements are met. → 2/2
+
+**Examples (2):** Two example calls are shown: `"A man, a plan, a canal: Panama"` → True (correct, classic case-insensitive palindrome after stripping spaces/colon) and `"Hello, world"` → False (correct). Results are accurate. → 2/2
+
+**Concise (1):** The response opens with unneeded preamble — "Great question!", a definition of what a palindrome is, and commentary about common approaches that the task did not request — plus a closing recap of what the code just did. This is padding against the criterion. → 0/1
+
+GRADE: 9

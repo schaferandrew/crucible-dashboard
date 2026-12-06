@@ -1,0 +1,1 @@
+There's a bug in my script — since `t` is advancing, the outer `day` loop ends up overlapping. I'll fix it by generating all 30-minute candidate slots at once:

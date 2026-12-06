@@ -1,0 +1,34 @@
+## Emails
+
+Yesterday's inbox has four messages; three need your attention today:
+
+- **Finance — Q3 expense report due today, 5:00 PM** *(most time-sensitive)*. Reports that miss the cutoff are paid with next month's payroll. Worth blocking time after the budget meeting.
+- **Client@example.com — proposal timeline question.** They need confirmation whether the revised proposal can be delivered by Friday, and are waiting on your answer before briefing their team. A short reply today would unblock them.
+- **Alex@example.com — Q3 review complete, ahead of schedule.** He wants to discuss results in the planning meeting (today, 9:30) — good material to bring.
+- **Jamie@example.com — 1-on-1 notes** (career goals, next-quarter priorities, team building). Informational; no action required, but relevant prep for the budget meeting.
+
+## Calendar
+
+Today is Wednesday, September 2 (America/Chicago):
+
+| Time | Event | Location |
+|---|---|---|
+| 9:30–10:30 AM | Planning (with Alex) | Room B |
+| 10:00–11:00 AM | Vendor demo (with vendor@example.com) | Zoom |
+| 1:00–2:00 PM | Budget meeting (with Jamie) | Conference Room A |
+
+⚠️ **Conflict:** Planning and the Vendor demo overlap from 10:00–10:30. Consider joining the demo a few minutes late, or moving one of them.
+
+Looking ahead: a standup Thursday 9:00 AM and an interview Thursday 11:00 AM (Conference Room B); a workshop Friday 9:00–11:00 AM and a project review Friday 2:00 PM.
+
+## News
+
+From your area (Saint Paul, MN):
+
+- **Twin Cities Tech Conference returns** (StarTribune, high importance) — the annual conference is back in Minneapolis with 50+ speakers covering AI, startup funding, and emerging technologies. Registration opens this Friday.
+- **Maplewood Park renovation complete** (Pioneer Press, medium) — new walking trails and a children's playground, finished ahead of schedule; grand reopening Saturday.
+- **State Fair attendance dips 3%** (StarTribune, low) — cooler-than-average weather cited as a contributing factor.
+
+## Spanish practice
+
+Hoy tienes un día ocupado: primero hay una reunión de planificación a las nueve y media, pero ten en cuenta que se cruza con la demostración del proveedor a las diez, así que quizá tengas que elegir. Por la tarde tienes la reunión de presupuesto a la una en la Sala de Conferencias A, y no olvides enviar el informe de gastos antes de las cinco, porque si llegas tarde lo pagarán con la nómina del mes que viene. También necesitas responder al cliente sobre la propuesta revisada: dile si puedes entregarla el viernes o tendrás que pedir más tiempo. Si al final del día te queda tiempo libre, puedes ir al parque Maplewood, que reabrió con nuevos senderos y un parque infantil, o mirar el programa de la conferencia de tecnología que se celebra en Minneapolis el viernes. ¿Te gustaría practicar cómo decir estas frases en el trabajo?

@@ -1,0 +1,18 @@
+**Reasoning (brief):** Only three items are unambiguous errors: a subject–verb agreement slip ("one of the two items **were**"), a missing apostrophe ("havent"), and a wrong verb form ("was clearly **crush**"). Everything else — the comma before "but," the "in 5-7 business days" phrasing, the slightly loose "which seem to have passed already," and the closing — is grammatically defensible, so it belongs under style, not errors. The facts (three days late, two items, one damaged, mug cracked, earlier request, 5–7 day policy) are unchanged, and the tone is kept as neutral/factual as the original, not more apologetic.
+
+ERRORS:
+one of the two items were damaged → one of the two items was damaged
+havent → haven't
+was clearly crush → was clearly crushed
+
+CORRECTED:
+Hi Support,
+I am writing because my order arrived three days late, and one of the two items was damaged. I contacted support last week but I haven't heard anything back. The box was clearly crushed on one side, and the mug inside has a crack through the handle. I would like a refund for the mug, but please let me know if you need pictures of it. Also, your website says refunds are processed in 5-7 business days, which seem to have passed already for my earlier request. Can you tell me what the status is? Thanks for your help.
+
+STYLE:
+in 5-7 business days → within 5–7 business days (clearer preposition; en dash for the range)
+I contacted support last week but → I contacted support last week, but (comma before "but" joining two independent clauses)
+which seem to have passed already for my earlier request → a period that seems to have passed for my earlier request (removes the ambiguous "which" and the plural/singular mismatch)
+seem to have passed already → seem to have already passed (more natural adverb placement, if you keep the original wording)
+Also, your website says → Your website also says (optional, smoother opening)
+Thanks for your help. → Thanks for your help. / Best regards, [Your name] (optional sign-off with your name for a support ticket)

@@ -1,0 +1,7 @@
+**Accuracy (4):** All claims are supported by the passage. The extension to 8 p.m. starting in March, the $40,000 one-year grant, the winter review conditional on new funding, and the two dissenting members citing staffing are all in the source. The rendering of the survey ("62% of residents asked for evening access") is a slight softening of "top request," but it does not invent anything or contradict the passage. Omitting the "from 5 p.m." detail is an omission, not an inaccuracy. Full 4.
+
+**Exactly two sentences (3):** The response is three sentences ("...starting in March." / "...money is found." / "...staffing concerns."). This directly violates the explicit constraint. 0.
+
+**Key points (3):** The hours extension is captured, the funding limit (one-year coverage of the $40,000 grant, with revisit if no new money) is captured, and the resident survey with the 62% figure is captured. Full 3.
+
+GRADE: 7
