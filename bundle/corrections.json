@@ -109,6 +109,12 @@
    "reason": "Unsloth served the local UD-IQ2_XS GGUF under its shard filename. The Unsloth quantized model card identifies Qwen/Qwen4-35B-A3B as the base model: https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF."
   },
   {
+   "base": "Qwen4-35B-A3B-GGUF:UD-IQ4_XS",
+   "to_base": "qwen/qwen4-35b-a3b",
+   "maker": "qwen",
+   "reason": "Unsloth Studio exposed the quant-qualified inference ID as the base. The Unsloth GGUF model card identifies Qwen/Qwen4-35B-A3B as the base model: https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF."
+  },
+  {
    "base": "ternary-bonsai-2.5-27b",
    "to_base": "prism-ml/ternary-bonsai-2.5-27b",
    "maker": "prism-ml",
