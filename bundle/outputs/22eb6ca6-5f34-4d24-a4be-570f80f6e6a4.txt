@@ -1,0 +1,1 @@
+I now have the full picture. Let me verify my understanding of the bug by checking the tsconfigs, then trace the exact failure path:
