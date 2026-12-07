@@ -1,0 +1,29 @@
+All done. Summary of the investigation and fix:
+
+## Root causes (both in `apps/api/src/middleware/responseCache.ts`, new in v1.8.0, production-only with a 60s TTL)
+
+1. **URL-only cache key** — entries were keyed on `req.originalUrl`, but cached article/profile responses embed per-viewer fields (`favorited`, `favoritesCount`, `author.following`). One user's response was served to another (or to anonymous visitors). Confirmed in logs: e.g. rid=0031302, user1287 got a HIT served from user0638's stored `/api/articles?limit=10`.
+2. **No write invalidation** — POST/PUT/DELETE never purged entries, so edits stayed stale up to 60s (priya's typo fix, log-confirmed 18:57:26/18:57:33) and a deleted article kept returning 200 (tomasz's DELETE at 20:07:18, still readable 20:07:29/20:07:39, 404 only next day at 02:14:38).
+
+The intermittent "refresh fixes it" symptom follows from the short TTL and 4 independent per-instance caches.
+
+## Fix (cache intent preserved, `createApp(db, options)` contract unchanged)
+
+- Entries now keyed by `[viewerId|null, originalUrl]` — the middleware resolves the viewer with the same token parsing/verification as `middleware/auth.ts`; invalid tokens bypass the cache and fall through to auth's 401.
+- Any non-GET request under `/api` purges the cache (targeted key-prefix purging would be unsafe since one article's favorited state appears in every list/feed/profile response).
+
+## Tests
+
+- New `apps/api/test/responseCacheIsolation.test.ts`: 8 regression tests — **all 8 fail against the old middleware, all pass with the fix** (verified by stashing the fix).
+- Full suite green: 29 API tests (incl. `realworld.contract.test.ts`, unmodified) + 7 web tests; `tsc --noEmit` clean.
+
+## `incident/POSTMORTEM.md`
+
+Header (exact form):
+```
+Deploy: 16:42:10          (v1.8.0 status=succeeded; first cache store 16:42:10.634)
+First affected request: 16:44:15   (rid=0031302, user1287 served user0638's stored data)
+First report: 18:06:01    (ticket #4812, maria_k, from app.log support webhook)
+Affected users: 371
+```
+Counted 427 cross-user HITs across **371 distinct signed-in users** by pairing each `cache=HIT` with the most recent `cache=MISS` store of the same URL and requiring store-user ≠ requester (both signed in). Per the counting rule, only signed-in requesters served another signed-in user's data are counted; the postmortem also states the excluded adjacent categories (168 anonymous requests served signed-in-stored data; 143 signed-in users served anonymous-stored data). Also covers timeline, impact, fix, and 6 follow-up actions.
