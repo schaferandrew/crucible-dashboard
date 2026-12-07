@@ -2,7 +2,7 @@
 // A cell is "empty" (no runs in this suite), "uncounted" (runs, but none count) or "scored".
 
 import { fmtRepeat, fmtScore, NONE } from '$lib/core/format';
-import { cellsOf, taskScore, usesBestAttempt, type Row, type View } from '$lib/core/scoring';
+import { cellsOf, taskScore, type Row, type View } from '$lib/core/scoring';
 import type { Block, Cell, CatalogTask, Setup, SuiteIndex, TaskId } from '$lib/core/types';
 
 export interface CellView {
@@ -133,7 +133,7 @@ export function areaResult(index: SuiteIndex, view: View, setup: string | null, 
   const means: number[] = [];
   for (const t of area.tasks) {
     const b = blockFor(cells.get(t.id), prov.has(t.id));
-    const score = taskScore(b, usesBestAttempt(index.suite));
+    const score = taskScore(b, view.bestAttempt);
     if (score !== null) means.push(score);
   }
   return {

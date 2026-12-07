@@ -13,7 +13,7 @@
   import { cap } from '$lib/core/format';
   import { panelCounts, panelFacet, type CountUnit } from '$lib/core/panel';
   import { changeSection, facetValueLabel, scope, type Scope } from '$lib/core/scope';
-  import { viewFor } from '$lib/core/scoring';
+  import { usesBestAttempt, viewFor } from '$lib/core/scoring';
   import { COMBINED, type Meta, type SuiteId, type SuiteIndex, type TierId } from '$lib/core/types';
   import FacetMenu from './FacetMenu.svelte';
   import Modal from './Modal.svelte';
@@ -66,6 +66,7 @@
     noun,
     count,
     hideProvisional = false,
+    showAttemptScoring = false,
     hideSections = false,
     hideTiers = false,
     hideEmptyFilters = false,
@@ -99,6 +100,7 @@
     count?: { shown: number; total: number };
     /** Leave out the "Include n provisional tasks" switch. */
     hideProvisional?: boolean;
+    showAttemptScoring?: boolean;
     /** Leave out the section chips. */
     hideSections?: boolean;
     /** Leave out the tier include/exclude toggles. */
@@ -386,6 +388,21 @@
     <p class="note muted">Each row pairs one setup per section that differs only in harness.</p>
   {:else if sc.view.harnesses.length === 1}
     <p class="note muted">Every {sc.view.label} run uses the {sc.view.harnesses[0]} harness.</p>
+  {/if}
+
+  {#if showAttemptScoring && usesBestAttempt(index.suite)}
+    <div class="prov">
+      <label>
+        Score repeated runs by
+        <select
+          value={ctx.averageAttempts ? 'average' : 'best'}
+          onchange={(e) => onctx({ ...ctx, averageAttempts: e.currentTarget.value === 'average' })}
+        >
+          <option value="best">Best run</option>
+          <option value="average">Average</option>
+        </select>
+      </label>
+    </div>
   {/if}
 
   {#if !hideProvisional && provisionalTasks.length}

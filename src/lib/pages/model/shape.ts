@@ -12,7 +12,6 @@ import { facetValue, passes, scope, type Scope } from '$lib/core/scope';
 import {
   betterConfig,
   taskScore,
-  usesBestAttempt,
   cellsOf,
   isRanked,
   type Row,
@@ -422,7 +421,7 @@ export function areaGroups(
         const cell = cells.get(t.id) ?? null;
         const prov = P.isProvisional(t.id);
         const block = prov ? cell?.provisional : cell?.counted;
-        const bestAttempt = usesBestAttempt(index.suite);
+        const bestAttempt = P.bestAttempt;
         const m = taskScore(block, bestAttempt);
         const mine = runsByCell?.get(cellKey(setup.id, t.id)) ?? [];
         const used = mine.filter((r) => states.has(r.state));

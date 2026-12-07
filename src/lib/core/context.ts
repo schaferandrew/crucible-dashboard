@@ -52,6 +52,7 @@ export interface DataContext {
   /** The one setup a detail block is about, if the reader picked one. */
   focus?: SetupId;
   provisional: boolean;
+  averageAttempts?: boolean;
   exclude: ReadonlySet<TierId>;
 }
 
@@ -141,6 +142,7 @@ export function parseContext(search: string, env: ContextEnv, provisionalFallbac
   const setup = p.get('setup');
   if (setup) ctx.focus = asSetupId(safeDecode(setup));
 
+  if (p.get('attempts') === 'average') ctx.averageAttempts = true;
   const prov = p.get('provisional');
   ctx.provisional = prov === undefined ? provisionalFallback : prov === '1' || prov === 'true';
   return { ctx, unknownSuite };
@@ -192,6 +194,7 @@ export function contextToSearch(ctx: DataContext, env: ContextEnv, catalog?: Cat
   }
   if (ctx.focus) add('setup', [ctx.focus]);
   if (ctx.provisional) parts.push('provisional=1');
+  if (ctx.averageAttempts) parts.push('attempts=average');
   return parts.join('&');
 }
 
@@ -202,6 +205,7 @@ export const CONTEXT_PARAMS: ReadonlySet<string> = new Set([
   'exclude',
   'setup',
   'provisional',
+  'attempts',
   ...DIMS,
 ]);
 
@@ -232,6 +236,7 @@ export function sameContext(a: DataContext, b: DataContext): boolean {
     a.suite !== b.suite ||
     a.section !== b.section ||
     a.provisional !== b.provisional ||
+    !!a.averageAttempts !== !!b.averageAttempts ||
     a.focus !== b.focus
   )
     return false;

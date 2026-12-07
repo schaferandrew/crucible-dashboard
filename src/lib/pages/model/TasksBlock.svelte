@@ -9,8 +9,12 @@
   import type { Column } from '$lib/ui/tables/table';
   import type { AreaGroup, AreaGroupTask } from './shape';
 
-  let { groups, local, suiteParam }: { groups: readonly AreaGroup[]; local: boolean; suiteParam?: string } =
-    $props();
+  let {
+    groups,
+    local,
+    suiteParam,
+    bestAttempt,
+  }: { groups: readonly AreaGroup[]; local: boolean; suiteParam?: string; bestAttempt: boolean } = $props();
 
   const KEY = 'crucible-model-areas';
   function readOpen(): Set<string> {
@@ -94,7 +98,11 @@
                   >{fmtScore(t.mean)}</span
                 >
               {/if}
-              {#if t.repeat}<span class="muted rep">{fmtRepeat(t.repeat)}</span>{/if}
+              {#if t.repeat}
+                <span class="muted rep" title={fmtRepeat(t.repeat)}>
+                  {bestAttempt ? `Best of ${t.repeat.n}` : `Average of ${t.repeat.n}`}
+                </span>
+              {/if}
             {:else if col.id === 'time'}
               {fmtSeconds(t.time)}{#if t.timedOut}<span class="tag bad">timed out</span>{/if}
             {:else if col.id === 'cost'}

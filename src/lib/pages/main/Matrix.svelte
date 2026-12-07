@@ -6,7 +6,7 @@
   import { onMount } from 'svelte';
   import { buildRunLinkIndex, type RunLinkIndex } from '$lib/core/runlink';
   import type { Row } from '$lib/core/scoring';
-  import { cellsOf, usesBestAttempt } from '$lib/core/scoring';
+  import { cellsOf } from '$lib/core/scoring';
   import type { Scope } from '$lib/core/scope';
   import type { CatalogTask, SuiteIndex } from '$lib/core/types';
   import { loadCellRuns } from '$lib/data';
@@ -84,7 +84,7 @@
   function cv(row: Row, t: CatalogTask): CellView {
     const setup = setupOf(row, t);
     const cell = setup ? cellsOf(index, setup).get(t.id) : undefined;
-    return cellView(cell, provIds.has(t.id), row.label, t.name || t.id, usesBestAttempt(index.suite));
+    return cellView(cell, provIds.has(t.id), row.label, t.name || t.id, view.bestAttempt);
   }
 
   async function open(row: Row, t: CatalogTask) {
