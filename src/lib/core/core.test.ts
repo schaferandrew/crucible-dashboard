@@ -182,6 +182,16 @@ describe('scoring on a synthetic suite', () => {
   });
 });
 
+it('ranks a setup using the best eligible score for each task', () => {
+  const index = syntheticIndex();
+  const cell = index.cells.find((entry) => entry.setup === 's-chat' && entry.task === 'c1')!;
+  cell.counted = { ...cell.counted!, n: 2, n_scored: 2, mean: 5, min: 0, max: 10 };
+  const view = sectionView(index, 'chat');
+  const [row] = buildRows(index, view);
+
+  expect(view.tierScore(row!.setup, 'spark').score).toBe(10);
+});
+
 it('uses optional image scores only between ranked setups with an exact Overall tie', () => {
   const index = syntheticIndex();
   index.catalog.scoring_policy.tiebreak_task = 'p1';
@@ -189,7 +199,7 @@ it('uses optional image scores only between ranked setups with an exact Overall 
   index.cells.push({
     ...image,
     setup: asSetupId('better-image'),
-    provisional: { ...image.provisional!, mean: 10 },
+    provisional: { ...image.provisional!, mean: 10, max: 10 },
   });
   const view = sectionView(index, 'chat', true);
   expect(view.tasks.map((task) => task.id)).toEqual(['c1', 'c2']);

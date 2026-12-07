@@ -196,8 +196,13 @@ function median(values: (number | null | undefined)[]): number | null {
   return v.length % 2 ? v[mid]! : (v[mid - 1]! + v[mid]!) / 2;
 }
 
-function blockMean(b: Block | undefined): number | null {
-  return b && typeof b.mean === 'number' ? b.mean : null;
+/** Early suites retain their published repeat averages. */
+export function usesBestAttempt(suite: string): boolean {
+  return !/^v[1-4]$/.test(suite);
+}
+
+export function taskScore(block: Block | undefined, bestAttempt: boolean): number | null {
+  return (bestAttempt ? block?.max : block?.mean) ?? null;
 }
 
 function addProv(into: TierResult, list: (TierResult | null)[]): void {
@@ -301,15 +306,15 @@ function buildSection(index: SuiteIndex, modeId: string, provisional: boolean): 
     return w;
   }
 
-  /** A setup's score on a task here: its counted runs' mean, or for a provisional task folded in, its provisional runs' mean. */
-  function meanOf(setup: Setup, task: TaskId): number | null {
+  /** A setup's highest eligible score on a task. */
+  function scoreOf(setup: Setup, task: TaskId): number | null {
     const cell = ic.cells.get(setup.id)?.get(task);
     if (!cell) return null;
-    return provIds.has(task) ? blockMean(cell.provisional) : blockMean(cell.counted);
+    return taskScore(provIds.has(task) ? cell.provisional : cell.counted, usesBestAttempt(index.suite));
   }
 
   /**
-   * Tier score: weighted mean of per-task means, rescaled over the scored tasks. Coverage is the share of
+   * Tier score: weighted mean of per-task best scores, rescaled over the scored tasks. Coverage is the share of
    * the tier's weight that was scored; below `coverage_min` the score is partial. `only` limits it to a
    * set of tasks (the compare view's shared tasks).
    */
@@ -369,7 +374,7 @@ function buildSection(index: SuiteIndex, modeId: string, provisional: boolean): 
     const allTier: Record<string, TierResult> = {};
     const verdict: Record<string, Verdict> = {};
     for (const t of info.tiers) {
-      const r = (allTier[t.id] = tierScoreBy((id) => meanOf(setup, id), t.id));
+      const r = (allTier[t.id] = tierScoreBy((id) => scoreOf(setup, id), t.id));
       const gate = info.gateOf(t.id);
       if (gate) verdict[t.id] = gateVerdict(r, gate);
     }
@@ -383,11 +388,11 @@ function buildSection(index: SuiteIndex, modeId: string, provisional: boolean): 
         runs += (provIds.has(taskId as TaskId) ? cell.provisional : cell.counted)?.n_scored ?? 0;
       }
     }
-    for (const t of tasks) if (t.status === 'active' && meanOf(setup, t.id) !== null) done += 1;
+    for (const t of tasks) if (t.status === 'active' && scoreOf(setup, t.id) !== null) done += 1;
     const progress: Progress = { done, total: activeCount, share: activeCount ? done / activeCount : 0 };
     const provisionalRan = provisional
       ? {
-          done: provisionalTasks.filter((t) => meanOf(setup, t.id) !== null).length,
+          done: provisionalTasks.filter((t) => scoreOf(setup, t.id) !== null).length,
           total: provisionalTasks.length,
         }
       : null;
@@ -455,7 +460,7 @@ function buildSection(index: SuiteIndex, modeId: string, provisional: boolean): 
     tierMax: () => 10,
     weights,
     scores,
-    tierScore: (setup, tier, only) => tierScoreBy((id) => meanOf(setup, id), tier, only),
+    tierScore: (setup, tier, only) => tierScoreBy((id) => scoreOf(setup, id), tier, only),
     isProvisional: (id) => provIds.has(id as TaskId),
     candidates,
     stats(c, exclude) {
@@ -924,7 +929,11 @@ export function sortRows(index: SuiteIndex, rows: readonly Row[], sort: SortSpec
   sorted.forEach((row, position) => {
     if (!isRanked(row)) return;
     const score = row.candidate.members
-      .map((setup) => (setup ? blockMean(cellsOf(index, setup.id).get(task.id)?.provisional) : null))
+      .map((setup) =>
+        setup
+          ? taskScore(cellsOf(index, setup.id).get(task.id)?.provisional, usesBestAttempt(index.suite))
+          : null,
+      )
       .find((value) => value !== null);
     if (score === undefined) return;
     const overall = row.overall.score!;

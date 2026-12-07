@@ -371,7 +371,9 @@ export function shapeRun(
   measures.push({ label: 'Started', value: fmtDateTime(str(summary.started_at)) });
 
   const reasoningRes = str(resolution.reasoning);
-  const quant = str(rec(summary.model).quant) ?? str(resolution.quant);
+  const modelRecord = rec(summary.model);
+  const quant = str(modelRecord.quant) ?? str(resolution.quant);
+  const context = num(modelRecord.context_loaded);
   const formatFrom = str(rec(resolution.sources).format_from);
   const hardwareKey = str(resolution.hardware_key);
   const hwText = where === 'local' ? hardwareText(hw, hardwareKey, labels.hardware) : null;
@@ -391,6 +393,7 @@ export function shapeRun(
   });
   if (where === 'local') {
     setup.push({ label: 'Quant', value: quant ?? 'not recorded' });
+    if (context !== null) setup.push({ label: 'Loaded context', value: `${fmtInt(context)} tokens` });
     setup.push({
       label: 'Format',
       value:

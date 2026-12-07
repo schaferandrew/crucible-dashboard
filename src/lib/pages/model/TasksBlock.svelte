@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   // "Tasks" (MODEL-TASKS-01/02): per-area groups, closed by default (open state kept for the session), each with
-  // a table of the best setup's tasks. A score is the mean of the setup's counted runs and opens its run.
+  // a table of the best setup's tasks. The score opens the highest-scoring eligible run.
   import { fmtCost, fmtRepeat, fmtScore, fmtSeconds } from '$lib/core/format';
   import { runHref, taskHref } from '$lib/paths';
   import { heat } from '$lib/ui/heat';
@@ -37,7 +37,7 @@
 
   const columns: Column<AreaGroupTask>[] = [
     { id: 'task', header: 'Task', rowHeader: true, value: (t) => t.task.name ?? t.task.id },
-    { id: 'score', header: 'Score (mean)' },
+    { id: 'score', header: 'Score' },
     { id: 'time', header: 'Time' },
     { id: 'cost', header: 'Cost' },
     { id: 'runs', header: 'Runs' },
@@ -101,7 +101,22 @@
               {fmtCost(t.cost, local)}
             {:else if col.id === 'runs'}
               {runsText(t)}
-              {#if t.run}<div><a href={runHref(t.run, suiteParam)}>Run {t.run.slice(0, 8)}</a></div>{/if}
+              {#if t.attempts.length > 1}
+                <details>
+                  <summary>View attempts</summary>
+                  <ul>
+                    {#each t.attempts as attempt (attempt.run_uuid)}
+                      <li>
+                        <a href={runHref(attempt.run_uuid, suiteParam)}>Run {attempt.run_uuid.slice(0, 8)}</a>
+                        · {fmtScore(attempt.score)}{#if attempt.outcome === 'timed_out'}
+                          · timed out{/if}
+                      </li>
+                    {/each}
+                  </ul>
+                </details>
+              {:else if t.run}
+                <div><a href={runHref(t.run, suiteParam)}>Run {t.run.slice(0, 8)}</a></div>
+              {/if}
             {/if}
           {/snippet}
         </ResponsiveTable>

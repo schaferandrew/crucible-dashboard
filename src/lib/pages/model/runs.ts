@@ -178,10 +178,11 @@ export function indexRuns(runs: readonly SlimRun[]): RunsByCell {
 
 export const cellKey = (setup: string, task: string) => `${setup}|${task}`;
 
-/** The run a cell's score link opens: the newest counted run, scored ones first (as `cell-runs.json`). */
+/** The run a cell's score link opens: the highest score in the selected state, newest on ties. */
 export function scoredRunOf(
   list: readonly SlimRun[] | undefined,
   states: ReadonlySet<string>,
+  bestAttempt = true,
 ): SlimRun | null {
   const cand = (list ?? []).filter((r) => states.has(r.state));
   if (!cand.length) return null;
@@ -191,7 +192,9 @@ export function scoredRunOf(
     .sort(
       (a, b) =>
         rank(a) - rank(b) ||
-        Number(b.score !== null) - Number(a.score !== null) ||
+        (bestAttempt
+          ? (b.score ?? -1) - (a.score ?? -1)
+          : Number(b.score !== null) - Number(a.score !== null)) ||
         (b.started_at ?? '').localeCompare(a.started_at ?? '') ||
         b.run_uuid.localeCompare(a.run_uuid),
     )[0]!;

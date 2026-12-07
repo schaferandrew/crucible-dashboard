@@ -45,8 +45,8 @@
     <li>
       <strong>Score.</strong> Each run is scored 0–10 automatically: chat answers by fixed checks, agentic work
       by hidden tests the agent never sees, run on the repo it left behind. Some tasks have a critical failure,
-      like wrong interest math or an invented news story, that caps the score. Repeat runs of the same setup are
-      averaged.
+      like wrong interest math or an invented news story, that caps the score. From Suite v5 onward, the leaderboard
+      uses the highest eligible score for each task and setup.
     </li>
     <li>
       <strong>Publish.</strong> Each run, score and status record is published as its own file, keyed by the run's

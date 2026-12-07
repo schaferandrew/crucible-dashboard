@@ -344,8 +344,9 @@
       <h2 id="h-tasks">Tasks</h2>
       <p class="note muted">
         Every task for this setup, grouped by {view.kind === 'combined' ? 'section and ' : ''}area; a score is
-        the mean of its counted runs. Time and cost are from this setup’s own runs ({bestDeployment}). Select
-        a run ID for its score breakdown, checks and output.
+        the highest eligible attempt from Suite v5 onward and the mean in earlier suites. Time and cost are
+        from this setup’s own runs ({bestDeployment}). Select a run ID for its score breakdown, checks and
+        output.
       </p>
       <ErrorBoundary what="the tasks">
         {#if !ready}<Loading label="Loading the runs…" />{/if}

@@ -9,7 +9,16 @@
 import { UNRECORDED, type DataContext, type Dim, type Filters } from '$lib/core/context';
 import { cap, fmtServingProvider } from '$lib/core/format';
 import { facetValue, passes, scope, type Scope } from '$lib/core/scope';
-import { betterConfig, cellsOf, isRanked, type Row, type RowStats, type View } from '$lib/core/scoring';
+import {
+  betterConfig,
+  taskScore,
+  usesBestAttempt,
+  cellsOf,
+  isRanked,
+  type Row,
+  type RowStats,
+  type View,
+} from '$lib/core/scoring';
 import type { Cell, CatalogTask, Setup, SuiteIndex } from '$lib/core/types';
 import {
   cellKey,
@@ -371,6 +380,7 @@ export interface AreaGroupTask {
   timedOut: boolean;
   cost: number | null;
   run: string | null;
+  attempts: readonly SlimRun[];
 }
 
 export interface AreaGroup {
@@ -412,12 +422,13 @@ export function areaGroups(
         const cell = cells.get(t.id) ?? null;
         const prov = P.isProvisional(t.id);
         const block = prov ? cell?.provisional : cell?.counted;
-        const m = typeof block?.mean === 'number' ? block.mean : null;
+        const bestAttempt = usesBestAttempt(index.suite);
+        const m = taskScore(block, bestAttempt);
         const mine = runsByCell?.get(cellKey(setup.id, t.id)) ?? [];
         const used = mine.filter((r) => states.has(r.state));
         const fin = used.filter((r) => r.outcome === 'finished');
         const timed = fin.length ? fin : used;
-        const found = scoredRunOf(mine, states);
+        const found = scoredRunOf(mine, new Set([prov ? 'provisional' : 'counted']), bestAttempt);
         return {
           task: t,
           tierLabel: P.info.tier(t.tier ?? '').label,
@@ -435,6 +446,7 @@ export function areaGroups(
           timedOut: used.some((r) => r.outcome === 'timed_out'),
           cost: mean(used.map((r) => r.cost)),
           run: found?.run_uuid ?? null,
+          attempts: mine,
         };
       });
       const means = rows.map((r) => r.mean);

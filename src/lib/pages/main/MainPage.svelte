@@ -174,9 +174,9 @@
     {:else}
       Score per task, grouped by tier, for each model's best setup; rows keep the leaderboard's order. A score
     {/if}
-    is the mean of that setup's runs (&times;n marks repeats). A scored cell opens the latest counted run. Its page
-    shows the checks, output and any repeats. An empty outlined cell has runs that don't count in this suite (an
-    older task version, or a run marked invalid).
+    uses the highest eligible attempt from Suite v5 onward and the average in earlier suites (&times;n marks repeats).
+    A scored cell opens the latest counted run. Its page shows the checks, output and any repeats. An empty outlined
+    cell has runs that don't count in this suite (an older task version, or a run marked invalid).
   </p>
   <ErrorBoundary what="the matrix">
     <MoreModels rows={scoredRows} {filterState} onfilters={goToFilters}>
