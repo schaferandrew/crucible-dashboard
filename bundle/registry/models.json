@@ -349,6 +349,16 @@
    "maker": "recursivesi"
   },
   {
+   "id": "recursivesi/flint-v1.1",
+   "maker": "recursivesi",
+   "aliases": [
+    {
+     "base": "flint-v1.1",
+     "reason": "Unsloth Studio reports the unqualified base flint-v1.1 for unsloth/flint-v1.1-GGUF. Recursive SI released the upstream model at https://huggingface.co/RecursiveSI/flint-v1.1; Unsloth packaged the submitted GGUF."
+    }
+   ]
+  },
+  {
    "id": "thinkingmachines/inkling-2-mini",
    "maker": "thinkingmachines"
   },

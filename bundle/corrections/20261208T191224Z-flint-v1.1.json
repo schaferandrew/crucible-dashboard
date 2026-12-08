@@ -1,0 +1,14 @@
+{
+ "record": "correction",
+ "format_version": 1,
+ "at": "2026-12-08T19:12:24Z",
+ "models": [
+  {
+   "base": "flint-v1.1",
+   "to_base": "recursivesi/flint-v1.1",
+   "maker": "recursivesi",
+   "reason": "Unsloth Studio reports the unqualified base flint-v1.1 for unsloth/flint-v1.1-GGUF. Recursive SI released the upstream model at https://huggingface.co/RecursiveSI/flint-v1.1; Unsloth packaged the submitted GGUF."
+  }
+ ],
+ "publishers": []
+}
