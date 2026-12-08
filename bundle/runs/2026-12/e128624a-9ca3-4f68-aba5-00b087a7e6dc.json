@@ -1,0 +1,104 @@
+{
+ "record": "run",
+ "format_version": 3,
+ "run_uuid": "e128624a-9ca3-4f68-aba5-00b087a7e6dc",
+ "run_path": "unsloth_Qwen4-35B-A3B-GGUF/sports-fan-from-photo/20261208_232049",
+ "legacy_run_id": null,
+ "started_at": "2026-12-08T23:20:49.566691+00:00",
+ "ended_at": "2026-12-08T23:21:35.435817+00:00",
+ "elapsed_s": 45.66,
+ "task": {
+  "id": "sports-fan-from-photo",
+  "version": 2,
+  "rubric_version": 1,
+  "content_hash": "724fe7efc27c5321",
+  "rubric_hash": "e3084c4e34f85e94",
+  "alias": null
+ },
+ "harness": {
+  "id": "direct",
+  "version": null
+ },
+ "model": {
+  "id": "unsloth/Qwen4-35B-A3B-GGUF",
+  "base": "Qwen4-35B-A3B",
+  "publisher": null,
+  "artifact": null,
+  "format": "gguf",
+  "quant": "UD-IQ4_XS",
+  "reasoning": {
+   "requested": "default",
+   "resolved": null,
+   "resolved_source": "unknown"
+  },
+  "context_loaded": 68608,
+  "variant_key": "Qwen4-35B-A3B|-|gguf|ud-iq4_xs",
+  "display": "Qwen4-35B-A3B · UD-IQ4_XS",
+  "origin": {
+   "maker": "qwen",
+   "base_repo": null,
+   "params": null,
+   "active_params": null,
+   "source": "registry"
+  }
+ },
+ "endpoint": {
+  "where": "local",
+  "provider": "unsloth",
+  "app": null,
+  "engine": "llama.cpp",
+  "served_via": null,
+  "device": null,
+  "upstream": null,
+  "resolved_model": null
+ },
+ "hardware": {
+  "key": "m5-pro-48gb",
+  "class": "apple_silicon",
+  "accelerators": [],
+  "system_memory_gb": 48.0,
+  "cpu": "Apple M5 Pro",
+  "offload": null,
+  "label": "Duskfall"
+ },
+ "outcome": {
+  "status": "completed",
+  "harness_status": "COMPLETE",
+  "returncode": 0,
+  "timed_out": false,
+  "invalid": null,
+  "leaks": []
+ },
+ "metrics": {
+  "tests_passed": null,
+  "tests_failed": null,
+  "tool_calls": null,
+  "tokens_in": 2176,
+  "tokens_out": 2658,
+  "model_responses": 1,
+  "ttft_s": 5.614,
+  "ttft_avg_s": 5.614,
+  "response_time_avg_s": 45.647,
+  "output_tokens_per_s": 66.4,
+  "cost_usd": null,
+  "cost_source": null,
+  "reasoning_chars": 10499
+ },
+ "output_ref": "outputs/e128624a-9ca3-4f68-aba5-00b087a7e6dc.txt",
+ "provenance": {
+  "crucible_version": null,
+  "crucible_commit": null,
+  "crucible_dirty": null,
+  "machine_id": null,
+  "machine_label": null,
+  "source": null,
+  "content_hash": "sha256:9f168cd46d4b2812fd55218925231fd387d3bf5c6ad4ae17d78bba7304ce931c",
+  "submitter": {
+   "login": "schaferandrew"
+  },
+  "verification": {
+   "score": "rescored",
+   "metrics": "self-reported"
+  }
+ }
+}
