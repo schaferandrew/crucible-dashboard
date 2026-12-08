@@ -16,6 +16,12 @@
    "reason": "the free tier of deepseek/deepseek-v4.1-flash, recorded without the maker"
   },
   {
+   "base": "flint-v1.1",
+   "to_base": "recursivesi/flint-v1.1",
+   "maker": "recursivesi",
+   "reason": "Unsloth Studio reports the unqualified base flint-v1.1 for unsloth/flint-v1.1-GGUF. Recursive SI released the upstream model at https://huggingface.co/RecursiveSI/flint-v1.1; Unsloth packaged the submitted GGUF."
+  },
+  {
    "base": "granite-4.2-3b",
    "to_base": "ibm-granite/granite-4.2-3b",
    "maker": "ibm-granite",
