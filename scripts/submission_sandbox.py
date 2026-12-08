@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 from functools import cache
 from pathlib import Path
@@ -11,11 +12,15 @@ from uuid import uuid4
 
 from crucible import workspace
 
-IMAGE = "crucible-submission-grader:local"
+PREPARED_IMAGE = os.environ.get("CRUCIBLE_GRADER_IMAGE")
+IMAGE = PREPARED_IMAGE or "crucible-submission-grader:local"
 
 
 @cache
 def build_image() -> None:
+    if PREPARED_IMAGE and subprocess.run(["docker", "image", "inspect", IMAGE],
+                                         capture_output=True, timeout=30).returncode == 0:
+        return
     dockerfile = Path(__file__).with_name("submission-grader.Dockerfile")
     subprocess.run(["docker", "build", "-f", str(dockerfile), "-t", IMAGE, str(workspace.REPO_ROOT)],
                    check=True, timeout=1200)

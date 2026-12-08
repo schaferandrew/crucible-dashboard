@@ -16,9 +16,35 @@ from tests.records import run_meta, write_run
 from import_submission import import_zip
 
 
+def check_image_failure(root: Path) -> None:
+    image_task = "sports-fan-from-photo"
+    timeout_task = "logic-and-game-puzzles"
+    runs = []
+    for index, (task, outcome) in enumerate((
+        (image_task, {"status": "harness_error", "returncode": 1,
+                      "invalid": {"reason": "Harness error", "marked_at": "2026-01-01T00:00:00Z"}}),
+        (timeout_task, {"status": "timeout", "timed_out": True, "returncode": 1}),
+    ), 1):
+        uuid = f"20000000-0000-4000-8000-{index:012d}"
+        record = run_meta(task, run_uuid=uuid, **outcome)
+        record["task"].update(versioning.task_identity(workspace.load_task(task)))
+        runs.append(write_run(root / task, record, ""))
+
+    archive = root / "image-failure.zip"
+    submit.package(runs, archive)
+    target = root / "image-failure-bundle"
+    target.mkdir()
+    result = import_zip(archive, target, "contributor")
+    assert result.added == result.scores_added == 1
+    assert result.skipped_image_runs == ("20000000-0000-4000-8000-000000000001",)
+    score, = target.glob("scores/*/*.json")
+    assert runrecord.read_json(score)["score"] == 0
+
+
 def check(all_graders: bool = False) -> None:
     with TemporaryDirectory() as folder:
         root = Path(folder)
+        check_image_failure(root)
         runs = []
         hidden = sorted(path.parent.name for path in graders.GRADERS_DIR.glob("*/grader.yaml")) if all_graders else [
             "php-booking-to-ruby", "js-to-typescript-port",
