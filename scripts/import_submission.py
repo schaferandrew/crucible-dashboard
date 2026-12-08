@@ -45,6 +45,20 @@ class ImportResult:
     added: int
     unresolved_runs: tuple[str, ...] = ()
     scores_added: int = 0
+    skipped_image_runs: tuple[str, ...] = ()
+
+
+def failed_image_run(record: dict) -> bool:
+    outcome = record["outcome"]
+    if outcome.get("status") != "harness_error" or not outcome.get("invalid"):
+        return False
+    task_id = record["task"]["id"]
+    if not TASK.fullmatch(task_id):
+        return False
+    try:
+        return bool(workspace.image_names(workspace.load_task(task_id)))
+    except FileNotFoundError:
+        return False
 
 
 def read_archive(path: Path) -> tuple[dict[str, str], dict[str, dict[str, bytes]]]:
@@ -233,6 +247,7 @@ def import_zip(
     backfilled = set()
     reg = registry.load(target) if (target / "registry").is_dir() else registry.load()
     unresolved = []
+    skipped_image_runs = []
     failures = []
     # Verify the complete ZIP in staging before changing the bundle.
     with TemporaryDirectory(dir=target.parent) as folder:
@@ -248,6 +263,10 @@ def import_zip(
                 raise SubmissionError(f"Run {uuid} conflicts with a published run.")
             if backfill_only and verdict == manifest.ADD:
                 raise SubmissionError(f"Run {uuid} must already be published for a score backfill.")
+            if (not backfill_only and output is None and uuid not in evidence
+                    and uuid not in submitted_scores and failed_image_run(record)):
+                skipped_image_runs.append(uuid)
+                continue
             try:
                 score = rescore(record, output, staging, evidence.get(uuid))
                 for claim in submitted_scores.get(uuid, []):
@@ -274,8 +293,10 @@ def import_zip(
             publisher.add(record, output, [score], [])
         if failures:
             raise VerificationError(f"Could not verify {len(failures)} run(s). First 100 failures:\n\n" + "\n".join(failures[:100]))
+        if len(skipped_image_runs) == len(records):
+            raise VerificationError("The ZIP contains only image runs that ended in harness errors without answers.")
         if not publisher.counts["scores"]:
-            return ImportResult(0)
+            return ImportResult(0, skipped_image_runs=tuple(skipped_image_runs))
         if publisher.errors or bundle.check_folder(staging, staging / "outputs"):
             raise SubmissionError("One or more records failed validation after scoring.")
         # Stage complete records for validation, then publish only scores for known runs.
@@ -303,7 +324,8 @@ def import_zip(
             for dest in written:
                 dest.unlink()
             raise
-    return ImportResult(publisher.counts["runs"] - len(backfilled), tuple(sorted(unresolved)), publisher.counts["scores"])
+    return ImportResult(publisher.counts["runs"] - len(backfilled), tuple(sorted(unresolved)),
+                        publisher.counts["scores"], tuple(skipped_image_runs))
 
 
 def main() -> None:
@@ -319,6 +341,8 @@ def main() -> None:
     print(f"Added {result.added} new runs and {result.scores_added} scores.")
     for uuid in result.unresolved_runs:
         print(f"No dashboard registry model matched run {uuid}.")
+    for uuid in result.skipped_image_runs:
+        print(f"Skipped image run {uuid}: harness error without a final answer.")
 
 
 if __name__ == "__main__":

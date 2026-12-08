@@ -47,6 +47,8 @@ rubric scored the submitted evidence. Model execution and evidence origin are se
 Retired tasks without a deterministic rubric cannot be scored by the bot.
 A run recorded as timed out can be submitted without a final answer. The verifier applies
 the pinned rubric to the empty answer and any submitted evidence.
+An image task marked invalid after a harness error is omitted if it has no answer, evidence,
+or claimed score. The bot lists omitted runs, then opens a review for the verified results.
 
 If any run fails verification, the workflow labels the issue
 `verification-failed`, explains the failure, and leaves the issue open without creating a PR.

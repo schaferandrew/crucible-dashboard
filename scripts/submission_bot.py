@@ -27,6 +27,8 @@ class RetryableError(RuntimeError):
 
 UNRESOLVED_TRAILER = "Submission-Unresolved-Run"
 UNRESOLVED_LINE = re.compile(rf"{UNRESOLVED_TRAILER}: ({UUID})")
+SKIPPED_IMAGE_TRAILER = "Submission-Skipped-Image-Run"
+SKIPPED_IMAGE_LINE = re.compile(rf"{SKIPPED_IMAGE_TRAILER}: ({UUID})")
 MAX_REVIEW_EXAMPLES = 10
 ATTACHMENT = re.compile(
     r"https://github\.com/user-attachments/files/[0-9]+/[A-Za-z0-9_.%-]+\.zip", re.IGNORECASE
@@ -142,16 +144,21 @@ def process(repo: str, number: int, base: str, *, fetch=download, backfill=False
                 raise SubmissionError("This issue already has a branch for a different attachment. Open a new submission.")
             unresolved = tuple(match[1] for line in message.splitlines()
                                if (match := UNRESOLVED_LINE.fullmatch(line)))
+            skipped = tuple(match[1] for line in message.splitlines()
+                            if (match := SKIPPED_IMAGE_LINE.fullmatch(line)))
         else:
             result = import_zip(path, Path("bundle"), submitter, backfill_only=backfill)
+            skipped = result.skipped_image_runs
             if not (result.added or result.scores_added):
                 if backfill:
                     return "This ZIP has no eligible missing scores."
+                if skipped:
+                    return "All eligible runs are already published. Skipped image runs with harness errors: " + ", ".join(skipped)
                 return "Already submitted. All runs in this ZIP are already published."
             unresolved = result.unresolved_runs
         if not backfill:
             files, _ = read_archive(path)
-            incoming = {match[2] for name in files if (match := RUN.fullmatch(name))}
+            incoming = {match[2] for name in files if (match := RUN.fullmatch(name))} - set(skipped)
             if review := pending_review(repo, base, incoming):
                 return review
             # If a PR merged during this attempt, retry against the new published bundle.
@@ -163,18 +170,21 @@ def process(repo: str, number: int, base: str, *, fetch=download, backfill=False
             command("git", "config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com")
             command("git", "add", "--", "bundle")
             trailers = [f"Submission-SHA256: {digest}", VERIFIED_TRAILER,
-                        *(f"{UNRESOLVED_TRAILER}: {uuid}" for uuid in unresolved)]
+                        *(f"{UNRESOLVED_TRAILER}: {uuid}" for uuid in unresolved),
+                        *(f"{SKIPPED_IMAGE_TRAILER}: {uuid}" for uuid in skipped)]
             command("git", "commit", "-m", f"Import community results from issue #{number}",
                     "-m", "\n".join(trailers))
             command("git", "push", "origin", f"HEAD:refs/heads/{branch}")
         prefix = "Add scores from" if backfill else "Review"
         issue_ref = f"Original submission #{number}" if backfill else f"Closes #{number}"
+        skipped_note = ("\n\nSkipped image runs that ended in harness errors without answers: "
+                        + ", ".join(f"`{uuid}`" for uuid in skipped) + "." if skipped else "")
         url = command("gh", "pr", "create", "--repo", repo, "--base", base, "--head", branch,
                       "--title", f"{prefix} Crucible results from issue #{number}",
                       "--body", f"{issue_ref}\n\nReview the imported runs before merging. "
                       "Run metadata and metrics are self-reported. Scores were reproduced by the pinned verifier."
-                      + model_review(unresolved))
-    return f"Submission validated. Review pull request: {url}"
+                      + model_review(unresolved) + skipped_note)
+    return f"Submission validated. Review pull request: {url}" + skipped_note
 
 
 def respond(repo: str, number: int, base: str, *, fetch=download) -> None:
