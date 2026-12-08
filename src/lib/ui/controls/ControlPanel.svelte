@@ -253,7 +253,21 @@
         value={ctx.section}
         onselect={(section) => onctx(changeSection(index, ctx, section))}
       />{/if}
-    <SuiteSelect {meta} value={ctx.suite} onchange={(suite: SuiteId) => onctx({ ...ctx, suite })} />
+    <div class="header-options" class:has-scoring={showAttemptScoring && usesBestAttempt(index.suite)}>
+      <SuiteSelect {meta} value={ctx.suite} onchange={(suite: SuiteId) => onctx({ ...ctx, suite })} />
+      {#if showAttemptScoring && usesBestAttempt(index.suite)}
+        <SectionRadiogroup
+          id="repeat-scoring"
+          label="Repeated runs"
+          choices={[
+            { id: 'best', label: 'Best run' },
+            { id: 'average', label: 'Average' },
+          ]}
+          value={ctx.averageAttempts ? 'average' : 'best'}
+          onselect={(choice) => onctx({ ...ctx, averageAttempts: choice === 'average' })}
+        />
+      {/if}
+    </div>
     {#if showFilters}<button
         type="button"
         class="toggle-filters"
@@ -292,7 +306,7 @@
       </svg>
     </button>
   </div>
-  {#if hint}<p class="hint muted">{hint}</p>{/if}
+  {#if hint && !combined}<p class="hint muted">{hint}</p>{/if}
 
   {#if showFilters}<div class="row filters" id="panel-filters" class:open>
       {#if showTiers}
@@ -388,21 +402,6 @@
     <p class="note muted">Each row pairs one setup per section that differs only in harness.</p>
   {:else if sc.view.harnesses.length === 1}
     <p class="note muted">Every {sc.view.label} run uses the {sc.view.harnesses[0]} harness.</p>
-  {/if}
-
-  {#if showAttemptScoring && usesBestAttempt(index.suite)}
-    <div class="prov">
-      <label>
-        Score repeated runs by
-        <select
-          value={ctx.averageAttempts ? 'average' : 'best'}
-          onchange={(e) => onctx({ ...ctx, averageAttempts: e.currentTarget.value === 'average' })}
-        >
-          <option value="best">Best run</option>
-          <option value="average">Average</option>
-        </select>
-      </label>
-    </div>
   {/if}
 
   {#if !hideProvisional && provisionalTasks.length}
@@ -534,13 +533,22 @@
     align-items: flex-end;
   }
   .row.primary {
-    align-items: stretch;
+    --field-control-height: 2.25rem;
+    align-items: flex-start;
+  }
+  .header-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-4);
   }
   .primary .toggle-filters {
     align-self: flex-end;
   }
   .row.filters {
     margin-top: var(--space-3);
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--border);
+    column-gap: var(--space-4);
   }
   .field {
     display: grid;
@@ -605,7 +613,6 @@
     align-items: center;
     gap: var(--space-2) var(--space-3);
     margin-top: var(--space-3);
-    min-height: 2rem;
   }
   .count-line {
     font-weight: 600;
@@ -658,6 +665,9 @@
     .panel > .primary > .info-btn {
       grid-area: 1 / 2;
       align-self: start;
+    }
+    .panel > .primary > .header-options.has-scoring {
+      grid-column: 1 / -1;
     }
     .panel > .primary > .toggle-filters {
       display: block;
