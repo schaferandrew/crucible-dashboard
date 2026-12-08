@@ -1,0 +1,1 @@
+Let me experiment in a scratch copy to understand how Next.js 14 behaves with different data-fetching approaches in a server component.

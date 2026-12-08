@@ -1,0 +1,17 @@
+Interpretation note: “to the right of” in clue 4 is taken as “has a larger chair number,” not necessarily immediately to the right. “Immediately to the left” means directly adjacent.
+
+Reasoning:
+- Dave likes red, and Carol likes yellow.
+- Green is in chair 1, so the green-lover is in chair 1.
+- From clue 1, Alice is immediately left of the blue-lover, so Alice cannot be the blue-lover.
+- The only colors left for Alice and Bob are blue and green. Since Alice cannot be blue, Alice must be green.
+- Since green is in chair 1, Alice is in chair 1.
+- Then the blue-lover must be immediately to Alice’s right, so blue is in chair 2.
+- The remaining person with blue is Bob, so Bob is in chair 2 and likes blue.
+- Remaining chairs are 3 and 4 for Carol and Dave. Carol must sit to the right of the red-lover, Dave, so Dave is in chair 3 and Carol is in chair 4.
+
+Chair 1: Alice, green
+Chair 2: Bob, blue
+Chair 3: Dave, red
+Chair 4: Carol, yellow
+ANSWER: Dave

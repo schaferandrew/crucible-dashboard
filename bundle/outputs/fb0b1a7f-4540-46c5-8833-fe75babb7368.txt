@@ -1,0 +1,5 @@
+Accuracy: The claims are generally supported by the passage, including the extension to 8 p.m., the survey result, the $40,000 grant covering the first year, and the staffing opposition.  
+Exactly two sentences: The response contains three sentences, so it fails this criterion.  
+Key points: It captures the hours extension, the funding limit, and the resident survey.  
+
+GRADE: 7

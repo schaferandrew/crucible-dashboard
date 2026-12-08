@@ -1,0 +1,13 @@
+Done. Summary of what was built:
+
+**Package `interest/`** (stdlib only, runs via `python -m interest`):
+- `interest/__init__.py`, `interest/__main__.py` — entry point (`sys.exit(main())`).
+- `interest/cli.py` — argparse-based parsing plus strict validation (`CliError` → short message on stderr, exit 2, no traceback): required `--principal`/`--rate`/`--compound`, exactly one of `--years`/`--months` (positive whole numbers), principal/rate ≥ 0, contribution > 0, contribution and `--contribution-frequency` must be given together, known compounding (`annually/quarterly/monthly/daily` → 1/4/12/365 periods/yr) and frequency (`monthly`/`annually`).
+- `interest/calc.py` — simulation using `Decimal`/`Fraction`: events are compounding-period interest credits (rate per period = annual rate / periods per year) and contribution additions (monthly → every month, annually → every 12 months), sorted by time with interest credited *before* a contribution at the same moment. Outputs are rounded half-up to cents; `--json` prints one JSON object with the four keys, otherwise a readable summary (Principal / Total contributions / Interest earned / Final balance).
+- `interest/params.py` — shared constant tables (avoids a circular import).
+
+**Tests** — `tests/test_interest.py` (25 tests, unittest, also pytest-compatible): ordinary cases, zero interest, monthly compounding, `--months` with quarterly, recurring contributions at both frequencies (incl. monthly compounding + monthly contribution), a known expected value (`1000 @ 5% for 10y annually` → interest 628.89, balance 1628.89), JSON output, and 16 invalid-input scenarios (all assert non-zero exit, stderr message, no traceback, empty stdout). Verified with `python -m unittest discover` and `python -m pytest` from the project directory.
+
+**README.md** — usage, flag semantics, examples (summary, `--json`, contributions, error behavior) and how to run the tests.
+
+Cross-checked values against independent simulations (e.g., daily: `1000*(1+0.1/365)^365 = 1105.16`; monthly compounding + monthly contribution: balance 1253.65, interest 133.65, contributions 120.00).

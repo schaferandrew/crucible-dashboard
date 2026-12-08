@@ -1,0 +1,1 @@
+The valid slots now look right. Let me verify with an independent brute-force check and compute gap metrics to inform the top3 choice.

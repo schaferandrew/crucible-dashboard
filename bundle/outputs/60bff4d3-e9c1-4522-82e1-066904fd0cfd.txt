@@ -1,0 +1,1 @@
+pypdf is available. Let me extract text from all the PDFs.

@@ -1,0 +1,1 @@
+I'll start by reading the prompt file and understanding the project structure.
