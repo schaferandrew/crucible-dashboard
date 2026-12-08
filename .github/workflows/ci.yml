@@ -13,6 +13,8 @@ concurrency:
 jobs:
   checks:
     runs-on: ubuntu-latest
+    env:
+      CRUCIBLE_GRADER_IMAGE: crucible-submission-grader:ci
     steps:
       - uses: actions/checkout@v4
 

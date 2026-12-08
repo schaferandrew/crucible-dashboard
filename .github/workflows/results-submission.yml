@@ -28,6 +28,8 @@ jobs:
       queue: max
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    env:
+      CRUCIBLE_GRADER_IMAGE: crucible-submission-grader:workflow
     steps:
       - name: Get bot token
         id: bot
@@ -48,7 +50,7 @@ jobs:
         shell: bash
         run: |
           ref="$(awk 'NF && $1 !~ /^#/ {print $1; exit}' .crucible-version)"
-          test -n "$ref"
+          [[ "$ref" =~ ^[0-9a-f]{40}$ ]]
           echo "ref=$ref" >> "$GITHUB_OUTPUT"
 
       - uses: actions/checkout@v4
@@ -60,6 +62,24 @@ jobs:
           persist-credentials: false
 
       - uses: astral-sh/setup-uv@v6
+
+      - name: Restore offline grader image cache
+        id: grader-cache
+        continue-on-error: true
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/submission-grader.tar.gz
+          key: submission-grader-v1-${{ runner.os }}-${{ runner.arch }}-${{ steps.crucible.outputs.ref }}-${{ hashFiles('scripts/submission-grader.Dockerfile') }}
+
+      - name: Load cached grader image
+        id: grader-load
+        if: steps.grader-cache.outputs.cache-hit == 'true'
+        continue-on-error: true
+        shell: bash
+        run: |
+          docker load --input "$RUNNER_TEMP/submission-grader.tar.gz"
+          docker image inspect "$CRUCIBLE_GRADER_IMAGE" >/dev/null
+          echo "loaded=true" >> "$GITHUB_OUTPUT"
 
       - name: Import results and open review PR
         env:
@@ -73,3 +93,23 @@ jobs:
             args+=(--backfill)
           fi
           uv run --project .ci/crucible python scripts/submission_bot.py "${args[@]}"
+
+      - name: Export newly built grader image
+        id: grader-export
+        if: ${{ !cancelled() && steps.grader-load.outputs.loaded != 'true' }}
+        continue-on-error: true
+        shell: bash
+        run: |
+          if docker image inspect "$CRUCIBLE_GRADER_IMAGE" >/dev/null 2>&1; then
+            docker save "$CRUCIBLE_GRADER_IMAGE" | gzip -1 > "$RUNNER_TEMP/submission-grader.tar.gz.partial"
+            mv "$RUNNER_TEMP/submission-grader.tar.gz.partial" "$RUNNER_TEMP/submission-grader.tar.gz"
+            echo "saved=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Save offline grader image cache
+        if: ${{ !cancelled() && steps.grader-export.outputs.saved == 'true' && steps.grader-cache.outputs.cache-hit != 'true' }}
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/submission-grader.tar.gz
+          key: submission-grader-v1-${{ runner.os }}-${{ runner.arch }}-${{ steps.crucible.outputs.ref }}-${{ hashFiles('scripts/submission-grader.Dockerfile') }}

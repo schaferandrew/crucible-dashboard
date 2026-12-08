@@ -50,6 +50,10 @@ the pinned rubric to the empty answer and any submitted evidence.
 An image task marked invalid after a harness error is omitted if it has no answer, evidence,
 or claimed score. The bot lists omitted runs, then opens a review for the verified results.
 
+The submission workflow caches the offline grader image by Crucible commit, Dockerfile, and
+runner platform. If the image is unavailable, the workflow builds it when the first hidden
+grader is needed. Final-answer and evidence checks do not need to build the image.
+
 If any run fails verification, the workflow labels the issue
 `verification-failed`, explains the failure, and leaves the issue open without creating a PR.
 A temporary workflow error is marked `verification-retryable`.
