@@ -182,6 +182,20 @@ describe('scoring on a synthetic suite', () => {
   });
 });
 
+it('defaults to best scores and applies the shareable average option', () => {
+  const index = syntheticIndex();
+  const cell = index.cells.find((entry) => entry.setup === 's-chat' && entry.task === 'c1')!;
+  cell.counted = { ...cell.counted!, n: 2, n_scored: 2, mean: 5, min: 0, max: 10 };
+  const ctx = parseContext('mode=chat', env).ctx;
+  const average = parseContext('mode=chat&attempts=average', env).ctx;
+  const bestScope = scope(index, ctx);
+  const averageScope = scope(index, average);
+  expect(bestScope.rows[0]!.tier.spark!.score).toBe(10);
+  expect(averageScope.rows[0]!.tier.spark!.score).toBe(5);
+  expect(contextToSearch(average, env)).toBe('mode=chat&attempts=average');
+  expect(sameContext(ctx, average)).toBe(false);
+});
+
 it('uses optional image scores only between ranked setups with an exact Overall tie', () => {
   const index = syntheticIndex();
   index.catalog.scoring_policy.tiebreak_task = 'p1';
@@ -189,7 +203,7 @@ it('uses optional image scores only between ranked setups with an exact Overall 
   index.cells.push({
     ...image,
     setup: asSetupId('better-image'),
-    provisional: { ...image.provisional!, mean: 10 },
+    provisional: { ...image.provisional!, mean: 10, max: 10 },
   });
   const view = sectionView(index, 'chat', true);
   expect(view.tasks.map((task) => task.id)).toEqual(['c1', 'c2']);

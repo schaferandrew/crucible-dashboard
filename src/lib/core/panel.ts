@@ -41,7 +41,7 @@ export function panelFacet(index: SuiteIndex, ctx: DataContext, dim: Dim, opts: 
   let all: FacetOption[] = base.all;
 
   if (opts.unit === 'setups') {
-    const view = viewFor(index, ctx.section, ctx.provisional);
+    const view = viewFor(index, ctx.section, ctx.provisional, ctx.averageAttempts ? false : undefined);
     const inView = setupsInView(view);
     const setups = allSetups(index).filter((s) => inView.has(s.id));
     const counts = new Map<string, number>();

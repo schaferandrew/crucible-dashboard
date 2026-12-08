@@ -84,7 +84,7 @@
   function cv(row: Row, t: CatalogTask): CellView {
     const setup = setupOf(row, t);
     const cell = setup ? cellsOf(index, setup).get(t.id) : undefined;
-    return cellView(cell, provIds.has(t.id), row.label, t.name || t.id);
+    return cellView(cell, provIds.has(t.id), row.label, t.name || t.id, view.bestAttempt);
   }
 
   async function open(row: Row, t: CatalogTask) {

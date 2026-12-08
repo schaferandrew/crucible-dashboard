@@ -103,6 +103,7 @@ export interface View {
   label: string;
   info: SuiteInfo;
   provisional: boolean;
+  bestAttempt: boolean;
   /** The tier columns of this view. */
   tiers: CatalogTier[];
   /** Overall is shown when there is more than one tier (or, in Combined, more than one section). */
@@ -196,8 +197,13 @@ function median(values: (number | null | undefined)[]): number | null {
   return v.length % 2 ? v[mid]! : (v[mid - 1]! + v[mid]!) / 2;
 }
 
-function blockMean(b: Block | undefined): number | null {
-  return b && typeof b.mean === 'number' ? b.mean : null;
+/** Early suites retain their published repeat averages. */
+export function usesBestAttempt(suite: string): boolean {
+  return !/^v[1-4]$/.test(suite);
+}
+
+export function taskScore(block: Block | undefined, bestAttempt: boolean): number | null {
+  return (bestAttempt ? block?.max : block?.mean) ?? null;
 }
 
 function addProv(into: TierResult, list: (TierResult | null)[]): void {
@@ -220,7 +226,12 @@ const key = (ex: ReadonlySet<TierId> | undefined) => (ex ? [...ex].sort().join('
 
 // ---- A section (one mode of the suite) ----
 
-function buildSection(index: SuiteIndex, modeId: string, provisional: boolean): SectionView {
+function buildSection(
+  index: SuiteIndex,
+  modeId: string,
+  provisional: boolean,
+  bestAttempt: boolean,
+): SectionView {
   const ic = cacheOf(index);
   const info = ic.info;
   const mode: CatalogMode = info.mode(modeId) ?? {
@@ -301,15 +312,15 @@ function buildSection(index: SuiteIndex, modeId: string, provisional: boolean): 
     return w;
   }
 
-  /** A setup's score on a task here: its counted runs' mean, or for a provisional task folded in, its provisional runs' mean. */
-  function meanOf(setup: Setup, task: TaskId): number | null {
+  /** A setup's highest eligible score on a task. */
+  function scoreOf(setup: Setup, task: TaskId): number | null {
     const cell = ic.cells.get(setup.id)?.get(task);
     if (!cell) return null;
-    return provIds.has(task) ? blockMean(cell.provisional) : blockMean(cell.counted);
+    return taskScore(provIds.has(task) ? cell.provisional : cell.counted, bestAttempt);
   }
 
   /**
-   * Tier score: weighted mean of per-task means, rescaled over the scored tasks. Coverage is the share of
+   * Tier score: weighted mean of per-task best scores, rescaled over the scored tasks. Coverage is the share of
    * the tier's weight that was scored; below `coverage_min` the score is partial. `only` limits it to a
    * set of tasks (the compare view's shared tasks).
    */
@@ -369,7 +380,7 @@ function buildSection(index: SuiteIndex, modeId: string, provisional: boolean): 
     const allTier: Record<string, TierResult> = {};
     const verdict: Record<string, Verdict> = {};
     for (const t of info.tiers) {
-      const r = (allTier[t.id] = tierScoreBy((id) => meanOf(setup, id), t.id));
+      const r = (allTier[t.id] = tierScoreBy((id) => scoreOf(setup, id), t.id));
       const gate = info.gateOf(t.id);
       if (gate) verdict[t.id] = gateVerdict(r, gate);
     }
@@ -383,11 +394,11 @@ function buildSection(index: SuiteIndex, modeId: string, provisional: boolean): 
         runs += (provIds.has(taskId as TaskId) ? cell.provisional : cell.counted)?.n_scored ?? 0;
       }
     }
-    for (const t of tasks) if (t.status === 'active' && meanOf(setup, t.id) !== null) done += 1;
+    for (const t of tasks) if (t.status === 'active' && scoreOf(setup, t.id) !== null) done += 1;
     const progress: Progress = { done, total: activeCount, share: activeCount ? done / activeCount : 0 };
     const provisionalRan = provisional
       ? {
-          done: provisionalTasks.filter((t) => meanOf(setup, t.id) !== null).length,
+          done: provisionalTasks.filter((t) => scoreOf(setup, t.id) !== null).length,
           total: provisionalTasks.length,
         }
       : null;
@@ -441,6 +452,7 @@ function buildSection(index: SuiteIndex, modeId: string, provisional: boolean): 
     label: mode.label || modeId,
     info,
     provisional,
+    bestAttempt,
     tiers,
     showAgg: tiers.length > 1,
     tasks,
@@ -455,7 +467,7 @@ function buildSection(index: SuiteIndex, modeId: string, provisional: boolean): 
     tierMax: () => 10,
     weights,
     scores,
-    tierScore: (setup, tier, only) => tierScoreBy((id) => meanOf(setup, id), tier, only),
+    tierScore: (setup, tier, only) => tierScoreBy((id) => scoreOf(setup, id), tier, only),
     isProvisional: (id) => provIds.has(id as TaskId),
     candidates,
     stats(c, exclude) {
@@ -592,10 +604,10 @@ function statsFrom(
 
 // ---- Combined ----
 
-function buildCombined(index: SuiteIndex, provisional: boolean): View {
+function buildCombined(index: SuiteIndex, provisional: boolean, bestAttempt: boolean): View {
   const ic = cacheOf(index);
   const info = ic.info;
-  const parts = info.modes.map((m) => sectionView(index, m.id, provisional));
+  const parts = info.modes.map((m) => sectionView(index, m.id, provisional, bestAttempt));
 
   const tierIds = info.tiers
     .map((t) => t.id)
@@ -687,6 +699,7 @@ function buildCombined(index: SuiteIndex, provisional: boolean): View {
     label: info.combinedLabel,
     info,
     provisional,
+    bestAttempt,
     tiers,
     showAgg: tiers.length > 1 || parts.length > 1,
     tasks,
@@ -788,24 +801,34 @@ function buildCombined(index: SuiteIndex, provisional: boolean): View {
 }
 
 /** One section's view. `provisional` folds provisional tasks in (the provisional preview). */
-export function sectionView(index: SuiteIndex, modeId: string, provisional = false): SectionView {
+export function sectionView(
+  index: SuiteIndex,
+  modeId: string,
+  provisional = false,
+  bestAttempt = usesBestAttempt(index.suite),
+): SectionView {
   const ic = cacheOf(index);
-  const k = 's:' + modeId + (provisional ? ':p' : '');
+  const k = 's:' + modeId + (provisional ? ':p' : '') + (bestAttempt ? ':best' : ':average');
   let v = ic.views.get(k) as SectionView | undefined;
-  if (!v) ic.views.set(k, (v = buildSection(index, modeId, provisional)));
+  if (!v) ic.views.set(k, (v = buildSection(index, modeId, provisional, bestAttempt)));
   return v;
 }
 
 /** The view for a section id: a catalog mode, or Combined when the suite has one. Unknown ids give an empty section. */
-export function viewFor(index: SuiteIndex, section: string, provisional = false): View {
+export function viewFor(
+  index: SuiteIndex,
+  section: string,
+  provisional = false,
+  bestAttempt = usesBestAttempt(index.suite),
+): View {
   const ic = cacheOf(index);
   if (section === COMBINED && ic.info.hasCombined) {
-    const k = 'c' + (provisional ? ':p' : '');
+    const k = 'c' + (provisional ? ':p' : '') + (bestAttempt ? ':best' : ':average');
     let v = ic.views.get(k);
-    if (!v) ic.views.set(k, (v = buildCombined(index, provisional)));
+    if (!v) ic.views.set(k, (v = buildCombined(index, provisional, bestAttempt)));
     return v;
   }
-  return sectionView(index, section, provisional);
+  return sectionView(index, section, provisional, bestAttempt);
 }
 
 // ---- Best setup, rows, ordering, ranking ----
@@ -891,7 +914,12 @@ function sortValue(index: SuiteIndex, key: string, s: Row): number | string | nu
  * Leaderboard order for a sort key: rows with runs first, in-progress last, partial scores after full ones
  * (for tier and overall keys); nulls last in either direction; ties by label. Sorts a copy.
  */
-export function sortRows(index: SuiteIndex, rows: readonly Row[], sort: SortSpec): Row[] {
+export function sortRows(
+  index: SuiteIndex,
+  rows: readonly Row[],
+  sort: SortSpec,
+  bestAttempt = usesBestAttempt(index.suite),
+): Row[] {
   const info = cacheOf(index).info;
   const tierKey = sort.key === OVERALL || info.tiers.some((t) => t.id === sort.key);
   const resultOf = (s: Row) => (sort.key === OVERALL ? s.overall : (s.tier[sort.key] ?? null));
@@ -924,7 +952,9 @@ export function sortRows(index: SuiteIndex, rows: readonly Row[], sort: SortSpec
   sorted.forEach((row, position) => {
     if (!isRanked(row)) return;
     const score = row.candidate.members
-      .map((setup) => (setup ? blockMean(cellsOf(index, setup.id).get(task.id)?.provisional) : null))
+      .map((setup) =>
+        setup ? taskScore(cellsOf(index, setup.id).get(task.id)?.provisional, bestAttempt) : null,
+      )
       .find((value) => value !== null);
     if (score === undefined) return;
     const overall = row.overall.score!;
@@ -959,8 +989,12 @@ export function visibleRows<T extends RowStats>(rows: readonly T[], showInProgre
  * Rank of each ranked row: position by Overall, best first, whatever column the board is sorted by (B-07).
  * Rows that aren't ranked have no entry.
  */
-export function rankRows(index: SuiteIndex, rows: readonly Row[]): Map<string, number> {
-  const byOverall = sortRows(index, rows, { key: OVERALL, dir: -1 });
+export function rankRows(
+  index: SuiteIndex,
+  rows: readonly Row[],
+  bestAttempt = usesBestAttempt(index.suite),
+): Map<string, number> {
+  const byOverall = sortRows(index, rows, { key: OVERALL, dir: -1 }, bestAttempt);
   const ranks = new Map<string, number>();
   let n = 0;
   for (const r of byOverall) if (isRanked(r)) ranks.set(r.rowKey, ++n);

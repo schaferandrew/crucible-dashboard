@@ -2,13 +2,13 @@
 // A cell is "empty" (no runs in this suite), "uncounted" (runs, but none count) or "scored".
 
 import { fmtRepeat, fmtScore, NONE } from '$lib/core/format';
-import { cellsOf, type Row, type View } from '$lib/core/scoring';
+import { cellsOf, taskScore, type Row, type View } from '$lib/core/scoring';
 import type { Block, Cell, CatalogTask, Setup, SuiteIndex, TaskId } from '$lib/core/types';
 
 export interface CellView {
   state: 'empty' | 'uncounted' | 'scored';
   mean: number | null;
-  /** Repeats behind the mean. */
+  /** Eligible attempts. */
   n: number;
   /** Integer text (wide) and one-decimal text (cards); a dash when nothing counts. */
   wide: string;
@@ -23,7 +23,13 @@ export function blockFor(cell: Cell | undefined, provisional: boolean): Block | 
   return provisional ? cell?.provisional : cell?.counted;
 }
 
-export function cellView(cell: Cell | undefined, provisional: boolean, who: string, task: string): CellView {
+export function cellView(
+  cell: Cell | undefined,
+  provisional: boolean,
+  who: string,
+  task: string,
+  bestAttempt = true,
+): CellView {
   const b = blockFor(cell, provisional);
   if (!cell || (!cell.runs && !b)) {
     return {
@@ -37,7 +43,7 @@ export function cellView(cell: Cell | undefined, provisional: boolean, who: stri
       timeout: false,
     };
   }
-  const mean = b && typeof b.mean === 'number' ? b.mean : null;
+  const mean = taskScore(b, bestAttempt);
   if (mean === null) {
     return {
       state: 'uncounted',
@@ -113,7 +119,7 @@ export function heatAreas(index: SuiteIndex, view: View): Area[] {
 }
 
 export interface AreaResult {
-  /** Mean of the area's per-task means (null when none scored). */
+  /** Mean of the area's per-task best scores (null when none scored). */
   score: number | null;
   /** Tasks with a mean, and tasks in the area. */
   n: number;
@@ -127,7 +133,8 @@ export function areaResult(index: SuiteIndex, view: View, setup: string | null, 
   const means: number[] = [];
   for (const t of area.tasks) {
     const b = blockFor(cells.get(t.id), prov.has(t.id));
-    if (b && typeof b.mean === 'number') means.push(b.mean);
+    const score = taskScore(b, view.bestAttempt);
+    if (score !== null) means.push(score);
   }
   return {
     score: means.length ? means.reduce((s, v) => s + v, 0) / means.length : null,

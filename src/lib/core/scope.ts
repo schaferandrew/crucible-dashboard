@@ -82,7 +82,7 @@ function candidatePasses(c: Candidate, ctx: DataContext, view: View, skip?: Dim)
 }
 
 export function scope(index: SuiteIndex, ctx: DataContext, opts: ScopeOptions = {}): Scope {
-  const view = viewFor(index, ctx.section, ctx.provisional);
+  const view = viewFor(index, ctx.section, ctx.provisional, ctx.averageAttempts ? false : undefined);
   const exclude = ctx.exclude as ReadonlySet<TierId>;
   const matches = (c: Candidate) => candidatePasses(c, ctx, view) && (opts.candidateFilter?.(c) ?? true);
   const inView = opts.candidateFilter
@@ -100,16 +100,21 @@ export function scope(index: SuiteIndex, ctx: DataContext, opts: ScopeOptions = 
     for (const [task, cell] of cellsOf(index, s.id)) if (view.taskIds.has(task as never)) cells.push(cell);
   }
 
-  const rows = sortRows(index, buildRows(index, view, matches, exclude), {
-    key: OVERALL,
-    dir: -1,
-  });
-  const rank = rankRows(index, rows);
+  const rows = sortRows(
+    index,
+    buildRows(index, view, matches, exclude),
+    {
+      key: OVERALL,
+      dir: -1,
+    },
+    view.bestAttempt,
+  );
+  const rank = rankRows(index, rows, view.bestAttempt);
   const show = !!opts.showInProgress;
   const visible = visibleRows(rows, show);
   const all = buildRows(index, view, undefined, exclude);
   const totalRows = visibleRows(all, show).length;
-  const sorted = opts.sort ? sortRows(index, visible, opts.sort) : visible;
+  const sorted = opts.sort ? sortRows(index, visible, opts.sort, view.bestAttempt) : visible;
   return {
     view,
     ctx,
@@ -181,7 +186,7 @@ export function facetValueLabel(index: SuiteIndex, dim: Dim, value: string): str
  * row, so no pick empties the board.
  */
 export function facet(index: SuiteIndex, ctx: DataContext, dim: Dim, opts: ScopeOptions = {}): Facet {
-  const view = viewFor(index, ctx.section, ctx.provisional);
+  const view = viewFor(index, ctx.section, ctx.provisional, ctx.averageAttempts ? false : undefined);
   const exclude = ctx.exclude as ReadonlySet<TierId>;
   const inView = setupsInView(view);
   const section = allSetups(index).filter((s) => inView.has(s.id));

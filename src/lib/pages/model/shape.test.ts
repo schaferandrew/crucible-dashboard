@@ -303,15 +303,15 @@ describe('runs', () => {
     expect(none.timeAll).toBe(600);
   });
 
-  it("opens a cell's newest counted, scored run", () => {
+  it("opens a cell's highest-scoring counted run", () => {
     const list = [
-      run({ run_uuid: 'old', started_at: '2026-01-01' }),
-      run({ run_uuid: 'new', started_at: '2026-02-01' }),
+      run({ run_uuid: 'old', started_at: '2026-01-01', score: 10 }),
+      run({ run_uuid: 'new', started_at: '2026-02-01', score: 0 }),
       run({ run_uuid: 'unscored', started_at: '2026-03-01', score: null }),
       run({ run_uuid: 'prov', state: 'provisional', started_at: '2026-04-01' }),
     ];
-    expect(scoredRunOf(list, new Set(['counted']))!.run_uuid).toBe('new');
-    expect(scoredRunOf(list, new Set(['counted', 'provisional']))!.run_uuid).toBe('new');
+    expect(scoredRunOf(list, new Set(['counted']))!.run_uuid).toBe('old');
+    expect(scoredRunOf(list, new Set(['counted', 'provisional']))!.run_uuid).toBe('old');
     expect(scoredRunOf([run({ state: 'older' })], new Set(['counted']))).toBeNull();
   });
 });

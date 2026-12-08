@@ -75,7 +75,7 @@ export function leaderboardNote(sc: Scope): string[] {
       "Each row joins one setup per section that matches on everything but the harness: model, packager, format, quant, reasoning, runtime or provider, and machine. A model missing a section isn't ranked. Time, decode speed and cost are over both setups' runs.",
     );
   parts.push(
-    'Each row is one model at one reasoning level, local or cloud, scored by its single best setup (named under it); "best of N setups" lists the others. Repeat runs are averaged. Cloud providers usually serve full precision, so a row shows what a model can do, not what it does on your hardware.',
+    'Each row is one model at one reasoning level, local or cloud, scored by its single best setup (named under it); "best of N setups" lists the others. From Suite v5 onward, the highest eligible attempt counts for each task. Cloud providers usually serve full precision, so a row shows what a model can do, not what it does on your hardware.',
   );
   parts.push(
     `A hatched bar means fewer than ${Math.round(view.info.coverageMin * 100)}% of that tier's tasks were scored${view.showAgg ? ` (for ${view.info.overallLabel}, that one of its tiers is short)` : ''}. Select a column to sort.`,
@@ -119,7 +119,7 @@ export function caveatText(c: Caveat, suiteName: string): { lead: string; unscor
   const parts = c.methods.map((m) => `${m.n} by ${m.label}${m.blurb ? ` (${m.blurb})` : ''}`);
   const u = c.unscored;
   return {
-    lead: `Every score in ${suiteName} is computed automatically, the same way every time: ${parts.join(', and ')}. Repeat runs of a setup are averaged. `,
+    lead: `Every score in ${suiteName} is computed automatically, the same way every time: ${parts.join(', and ')}. From Suite v5 onward, the highest eligible attempt counts for each task. `,
     unscored: u.length
       ? `${u.length} task${u.length === 1 ? '' : 's'} this suite pinned ${u.length === 1 ? 'has' : 'have'} no automatic score (${u.map((t) => t.name || t.id).join(', ')}), so ${u.length === 1 ? 'it is' : 'they are'} left out of every score here. `
       : '',
