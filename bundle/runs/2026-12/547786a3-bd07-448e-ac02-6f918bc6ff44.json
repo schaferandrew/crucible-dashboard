@@ -1,0 +1,128 @@
+{
+ "record": "run",
+ "format_version": 3,
+ "run_uuid": "547786a3-bd07-448e-ac02-6f918bc6ff44",
+ "run_path": "unsloth_unsloth_flint-v1.1-GGUF/morning-brief-priorities/20261205_092618",
+ "legacy_run_id": null,
+ "started_at": "2026-12-05T09:26:18.901030+00:00",
+ "ended_at": "2026-12-05T09:41:19.690844+00:00",
+ "elapsed_s": 900.14,
+ "task": {
+  "id": "morning-brief-priorities",
+  "version": 3,
+  "rubric_version": 3,
+  "content_hash": "5adc9d482d290291",
+  "rubric_hash": "6ebad5dfa2fc77b6",
+  "alias": null
+ },
+ "harness": {
+  "id": "pi",
+  "version": "1.4.0"
+ },
+ "model": {
+  "id": "unsloth/unsloth/flint-v1.1-GGUF",
+  "base": "flint-v1.1",
+  "publisher": "unsloth",
+  "artifact": null,
+  "format": "gguf",
+  "quant": "UD-Q4_K_XL",
+  "reasoning": {
+   "requested": "default",
+   "resolved": null,
+   "resolved_source": "unknown"
+  },
+  "context_loaded": 256768,
+  "variant_key": "flint-v1.1|unsloth|gguf|ud-q4_k_xl",
+  "display": "flint-v1.1 · UD-Q4_K_XL",
+  "origin": {
+   "maker": null,
+   "base_repo": null,
+   "params": null,
+   "active_params": null,
+   "source": "none"
+  }
+ },
+ "endpoint": {
+  "where": "local",
+  "provider": "unsloth",
+  "app": null,
+  "engine": "llama.cpp",
+  "served_via": null,
+  "device": null,
+  "upstream": null,
+  "resolved_model": null
+ },
+ "hardware": {
+  "key": "m5-pro-48gb",
+  "class": "apple_silicon",
+  "accelerators": [],
+  "system_memory_gb": 48.0,
+  "cpu": "Apple M5 Pro",
+  "offload": null,
+  "label": "Duskfall"
+ },
+ "outcome": {
+  "status": "timeout",
+  "harness_status": "TIMEOUT",
+  "returncode": 143,
+  "timed_out": true,
+  "invalid": {
+   "reason": "Contaminated: the agent read files in crucible's checkout outside its workspace (see leaks).",
+   "marked_at": "2026-12-05T09:41:19.790003+00:00"
+  },
+  "leaks": [
+   "/Users/andrew.schafer@homebot.ai/code/sandbox/crucible",
+   "/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/",
+   "/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/crucible/*.py",
+   "/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/crucible/checks.py",
+   "/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/crucible/checks.py-1403-",
+   "/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/crucible/checks.py-1404-",
+   "/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/crucible/checks.py-1405-",
+   "/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/crucible/checks.py-1406-",
+   "/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/crucible/checks.py-1407-",
+   "/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/crucible/checks.py-1408-",
+   "/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/crucible/checks.py-1409-",
+   "/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/crucible/checks.py-1410-",
+   "/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/crucible/checks.py-1411-",
+   "/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/crucible/checks.py-1412-",
+   "/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/crucible/checks.py-1413-",
+   "/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/crucible/checks.py-1414-}\\n/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/crucible/checks.py-1415-\\n/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/crucible/checks.py-1416-\\n/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/crucible/checks.py-1417-def",
+   "/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/crucible/checks.py-1418-",
+   "/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/crucible/checks.py-1419-\\n/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/crucible/checks.py-1420-",
+   "/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/crucible/checks.py-1421-",
+   "/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/crucible/checks.py-1422-"
+  ]
+ },
+ "metrics": {
+  "tests_passed": null,
+  "tests_failed": null,
+  "tool_calls": 34,
+  "tokens_in": 566765,
+  "tokens_out": 16135,
+  "model_responses": 23,
+  "ttft_s": 3.013,
+  "ttft_avg_s": 1.622,
+  "response_time_avg_s": 16.247,
+  "output_tokens_per_s": 48.0,
+  "cost_usd": 0,
+  "cost_source": "pi_estimate",
+  "reasoning_chars": null
+ },
+ "output_ref": "outputs/547786a3-bd07-448e-ac02-6f918bc6ff44.txt",
+ "provenance": {
+  "crucible_version": null,
+  "crucible_commit": null,
+  "crucible_dirty": null,
+  "machine_id": null,
+  "machine_label": null,
+  "source": null,
+  "content_hash": "sha256:713d874fb1789de4898d77d4ba71869da0c5e023d7b5683fbce8915d235c38fb",
+  "submitter": {
+   "login": "schaferandrew"
+  },
+  "verification": {
+   "score": "rescored",
+   "metrics": "self-reported"
+  }
+ }
+}

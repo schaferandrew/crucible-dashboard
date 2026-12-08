@@ -1,0 +1,14 @@
+I've gathered both calendars' availability (both are in America/Chicago; current date is Mon 2026-08-31). Computing the intersection of the free/busy time for Alex and Jamie over this week, the common free windows (1-hour slots where neither is busy) are:
+
+- Aug 31: 00:00–09:00, 17:00–24:00
+- Sep 1: 00:00–09:00, 10:30–11:00 (too short for an hour), 17:00–24:00
+- Sep 2: 00:00–09:00, 15:30–24:00
+- Sep 3: 00:00–09:00, 11:00–12:00, 16:00–24:00
+- Sep 4: 00:00–09:00, 10:30–12:00, 13:00–13:30 (too short), 15:00–24:00
+
+I picked the options with the longest common free stretches, in 24-hour time, both calendars being in CDT.
+
+OPTIONS:
+2026-09-04 15:00 CDT
+2026-09-02 15:30 CDT
+2026-09-03 16:00 CDT

@@ -1,0 +1,1 @@
+Tests pass. Now let me verify behavior is truly identical by comparing against the original JS (from git) with a scenario driver.

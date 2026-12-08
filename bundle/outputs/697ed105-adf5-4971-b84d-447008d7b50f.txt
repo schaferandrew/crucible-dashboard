@@ -1,0 +1,30 @@
+All data gathered. Let me verify the flight constraints systematically:
+
+**Flights (HBR→LKS, 2026-10-14):**
+- NW201: departs 06:10 (< 07:00) → fails
+- CJ550: 2 stops (> 1) → fails
+- TA77: layover 50 min (< 60) → fails
+- NW318: arrives 12:30 (> 12:00) → fails
+- PL09: departs 07:20, arrives 11:10, 1 stop, layover 75 min, total 262+25=287 ≤ 300 → valid
+- SL114: departs 08:15, arrives 10:40, 0 stops, no layovers, total 279+0=279 ≤ 300 → valid
+- SL330: total 349 > 300 → fails
+
+Cheapest valid: SL114 at $279 (vs PL09 at $287).
+
+**Restaurants (peanut-free AND sesame-free, walking ≤ 1.5 mi):**
+- Saffron Table: not peanut/sesame free
+- Golden Noodle: not sesame free
+- Harbor Grill: peanut_free & sesame_free, walk 1.3 mi ✓
+- Tidewater Bistro: not sesame free
+- Fennel & Fig: safe but walk 1.9 mi > 1.5
+- Maple & Rye: safe but walk 2.8 mi > 1.5
+
+**Distances:** Inn→Airport road: 14.2 mi; taxi from airport at 17:15: 41 min (rush hour).
+
+ANSWERS:
+Flight: SL114
+Total: 279
+Restaurant: Harbor Grill
+Walk: 1.3
+Distance: 14.2
+Taxi: 41

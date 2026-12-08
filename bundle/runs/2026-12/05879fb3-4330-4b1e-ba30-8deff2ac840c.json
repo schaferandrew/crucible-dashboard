@@ -1,0 +1,104 @@
+{
+ "record": "run",
+ "format_version": 3,
+ "run_uuid": "05879fb3-4330-4b1e-ba30-8deff2ac840c",
+ "run_path": "unsloth_unsloth_flint-v1.1-GGUF/interest-calculator-cli/20261205_051456",
+ "legacy_run_id": null,
+ "started_at": "2026-12-05T05:14:56.898203+00:00",
+ "ended_at": "2026-12-05T05:24:30.365719+00:00",
+ "elapsed_s": 571.65,
+ "task": {
+  "id": "interest-calculator-cli",
+  "version": 2,
+  "rubric_version": 2,
+  "content_hash": "89de4378a797689c",
+  "rubric_hash": "f45237ead95e5fe5",
+  "alias": null
+ },
+ "harness": {
+  "id": "pi",
+  "version": "1.4.0"
+ },
+ "model": {
+  "id": "unsloth/unsloth/flint-v1.1-GGUF",
+  "base": "flint-v1.1",
+  "publisher": "unsloth",
+  "artifact": null,
+  "format": "gguf",
+  "quant": "UD-Q4_K_XL",
+  "reasoning": {
+   "requested": "default",
+   "resolved": null,
+   "resolved_source": "unknown"
+  },
+  "context_loaded": 256768,
+  "variant_key": "flint-v1.1|unsloth|gguf|ud-q4_k_xl",
+  "display": "flint-v1.1 · UD-Q4_K_XL",
+  "origin": {
+   "maker": null,
+   "base_repo": null,
+   "params": null,
+   "active_params": null,
+   "source": "none"
+  }
+ },
+ "endpoint": {
+  "where": "local",
+  "provider": "unsloth",
+  "app": null,
+  "engine": "llama.cpp",
+  "served_via": null,
+  "device": null,
+  "upstream": null,
+  "resolved_model": null
+ },
+ "hardware": {
+  "key": "m5-pro-48gb",
+  "class": "apple_silicon",
+  "accelerators": [],
+  "system_memory_gb": 48.0,
+  "cpu": "Apple M5 Pro",
+  "offload": null,
+  "label": "Duskfall"
+ },
+ "outcome": {
+  "status": "completed",
+  "harness_status": "COMPLETE",
+  "returncode": 0,
+  "timed_out": false,
+  "invalid": null,
+  "leaks": []
+ },
+ "metrics": {
+  "tests_passed": 25,
+  "tests_failed": 0,
+  "tool_calls": 28,
+  "tokens_in": 674900,
+  "tokens_out": 27430,
+  "model_responses": 29,
+  "ttft_s": 1.839,
+  "ttft_avg_s": 0.862,
+  "response_time_avg_s": 19.159,
+  "output_tokens_per_s": 51.7,
+  "cost_usd": 0,
+  "cost_source": "pi_estimate",
+  "reasoning_chars": null
+ },
+ "output_ref": "outputs/05879fb3-4330-4b1e-ba30-8deff2ac840c.txt",
+ "provenance": {
+  "crucible_version": null,
+  "crucible_commit": null,
+  "crucible_dirty": null,
+  "machine_id": null,
+  "machine_label": null,
+  "source": null,
+  "content_hash": "sha256:1e3286cbb836111256cf396cc52ba84d59f7c7bf545bfdd8ea6be4682c23616c",
+  "submitter": {
+   "login": "schaferandrew"
+  },
+  "verification": {
+   "score": "rescored",
+   "metrics": "self-reported"
+  }
+ }
+}

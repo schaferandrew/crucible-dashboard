@@ -1,0 +1,111 @@
+{
+ "record": "run",
+ "format_version": 3,
+ "run_uuid": "13ffe788-ac6c-4ac7-b2a9-24904ba46297",
+ "run_path": "unsloth_unsloth_flint-v1.1-GGUF/two-calendar-slots-json/20261205_094301",
+ "legacy_run_id": null,
+ "started_at": "2026-12-05T09:43:01.065894+00:00",
+ "ended_at": "2026-12-05T09:58:01.815362+00:00",
+ "elapsed_s": 900.15,
+ "task": {
+  "id": "two-calendar-slots-json",
+  "version": 3,
+  "rubric_version": 2,
+  "content_hash": "f768898b61923888",
+  "rubric_hash": "e6394e3e00a41fc7",
+  "alias": null
+ },
+ "harness": {
+  "id": "pi",
+  "version": "1.4.0"
+ },
+ "model": {
+  "id": "unsloth/unsloth/flint-v1.1-GGUF",
+  "base": "flint-v1.1",
+  "publisher": "unsloth",
+  "artifact": null,
+  "format": "gguf",
+  "quant": "UD-Q4_K_XL",
+  "reasoning": {
+   "requested": "default",
+   "resolved": null,
+   "resolved_source": "unknown"
+  },
+  "context_loaded": 256768,
+  "variant_key": "flint-v1.1|unsloth|gguf|ud-q4_k_xl",
+  "display": "flint-v1.1 · UD-Q4_K_XL",
+  "origin": {
+   "maker": null,
+   "base_repo": null,
+   "params": null,
+   "active_params": null,
+   "source": "none"
+  }
+ },
+ "endpoint": {
+  "where": "local",
+  "provider": "unsloth",
+  "app": null,
+  "engine": "llama.cpp",
+  "served_via": null,
+  "device": null,
+  "upstream": null,
+  "resolved_model": null
+ },
+ "hardware": {
+  "key": "m5-pro-48gb",
+  "class": "apple_silicon",
+  "accelerators": [],
+  "system_memory_gb": 48.0,
+  "cpu": "Apple M5 Pro",
+  "offload": null,
+  "label": "Duskfall"
+ },
+ "outcome": {
+  "status": "timeout",
+  "harness_status": "TIMEOUT",
+  "returncode": 143,
+  "timed_out": true,
+  "invalid": {
+   "reason": "Contaminated: the agent read files in crucible's checkout outside its workspace (see leaks).",
+   "marked_at": "2026-12-05T09:58:01.917561+00:00"
+  },
+  "leaks": [
+   "/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/t",
+   "/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/tasks/two-calendar-slots-json.yaml",
+   "/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/tasks/two-calendar-slots-json.yaml\\n/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/.agents/skills/add-task/examples/two-calendar-slots-json.yaml\\n/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_lfm3-omni-2b@q8_0/two-calendar-slots-json\\n/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/two-calendar-slots-json\\n/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_liquid_lfm2-24b-a2b/two-calendar-slots-json\\n/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_thinkingmachines_inkling-2-mini@reasoning-high/two-calendar-slots-json\\n/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_ornith-1.5-9b/two-calendar-slots-json\\n/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_qwen_qwen3.6-35b-a3b@reasoning-off/two-calendar-slots-json\\n/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_google_gemma-4-26b-a4b@reasoning-off/two-calendar-slots-json\\n/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/unsloth_unsloth_flint-v1.1-GGUF/two-calendar-slots-json\\n/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_mistralai_devstral-small-2-2512/two-calendar-slots-json\\n/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_ternary-bonsai-2.5-27b/two-calendar-slots-json\\n/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_thinkingmachines_inkling-2-mini@reasoning-low/two-calendar-slots-json\\n/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_google_gemma-4-26b-a4b/two-calendar-slots-json\\n/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_nvidia_nemotron-3-nano-4b/two-calendar-slots-json\\n/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/unsloth_unsloth_Qwen4-35B-A3B-GGUF/two-calendar-slots-json\\n/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_nvidia-nemotron-3.5-lightning-30b-a3b/two-calendar-slots-json\\n/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_granite-4.2-3b-mlx@4bit/two-calendar-slots-json\\n/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_allenai_olmocr-2-7b/two-calendar-slots-json\\n/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_granite-4.2-3b/two-calendar-slots-json\\n/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_nvidia_nemotron-3-nano-omni/two-calendar-slots-json\\n/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_allenai_olmo-3-32b-think/two-calendar-slots-json\\n/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_zai-org_glm-4.7-flash/two-calendar-slots-json\\n/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_thinkingmachines_inkling-2-mini/two-calendar-slots-json\\n/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_qwen3.8-27b-splash/two-calendar-slots-json\\n/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_laguna-xs-2.1/two-calendar-slots-json\\n/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible-orphan-guards/tasks/two-calendar-slots-json.yaml\\n/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible-orphan-guards/.claude/skills/add-task/examples/two-calendar-slots-json.yaml\\n/System/Volumes/Data/Users/andrew.schafer@homebot.ai/.crucible/workspaces/unsloth_unsloth_flint-v1.1-GGUF_two-calendar-slots-json_20261205_094301\\n/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/tasks/two-calendar-slots-json.yaml\\n/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/.agents/skills/add-task/examples/two-calendar-slots-json.yaml\\n/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_lfm3-omni-2b@q8_0/two-calendar-slots-json\\n/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_prism-ml_bonsai-27b/two-calendar-slots-json\\n/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_liquid_lfm2-24b-a2b/two-calendar-slots-json\\n/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_thinkingmachines_inkling-2-mini@reasoning-high/two-calendar-slots-json\\n/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_ornith-1.5-9b/two-calendar-slots-json\\n/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_qwen_qwen3.6-35b-a3b@reasoning-off/two-calendar-slots-json\\n/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_google_gemma-4-26b-a4b@reasoning-off/two-calendar-slots-json\\n/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/unsloth_unsloth_flint-v1.1-GGUF/two-calendar-slots-json\\n/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_mistralai_devstral-small-2-2512/two-calendar-slots-json\\n/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_ternary-bonsai-2.5-27b/two-calendar-slots-json\\n/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_thinkingmachines_inkling-2-mini@reasoning-low/two-calendar-slots-json\\n/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_google_gemma-4-26b-a4b/two-calendar-slots-json\\n/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_nvidia_nemotron-3-nano-4b/two-calendar-slots-json\\n/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/unsloth_unsloth_Qwen4-35B-A3B-GGUF/two-calendar-slots-json\\n/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_nvidia-nemotron-3.5-lightning-30b-a3b/two-calendar-slots-json\\n/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_granite-4.2-3b-mlx@4bit/two-calendar-slots-json\\n/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_allenai_olmocr-2-7b/two-calendar-slots-json\\n/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_granite-4.2-3b/two-calendar-slots-json\\n/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_nvidia_nemotron-3-nano-omni/two-calendar-slots-json\\n"
+  ]
+ },
+ "metrics": {
+  "tests_passed": null,
+  "tests_failed": null,
+  "tool_calls": 13,
+  "tokens_in": 231698,
+  "tokens_out": 21462,
+  "model_responses": 12,
+  "ttft_s": 1.366,
+  "ttft_avg_s": 1.958,
+  "response_time_avg_s": 37.773,
+  "output_tokens_per_s": 49.9,
+  "cost_usd": 0,
+  "cost_source": "pi_estimate",
+  "reasoning_chars": null
+ },
+ "output_ref": "outputs/13ffe788-ac6c-4ac7-b2a9-24904ba46297.txt",
+ "provenance": {
+  "crucible_version": null,
+  "crucible_commit": null,
+  "crucible_dirty": null,
+  "machine_id": null,
+  "machine_label": null,
+  "source": null,
+  "content_hash": "sha256:0436205828d5bf0c0f6dc9aa1961d64d485e975ebd0e8a49386adef82b215fbc",
+  "submitter": {
+   "login": "schaferandrew"
+  },
+  "verification": {
+   "score": "rescored",
+   "metrics": "self-reported"
+  }
+ }
+}

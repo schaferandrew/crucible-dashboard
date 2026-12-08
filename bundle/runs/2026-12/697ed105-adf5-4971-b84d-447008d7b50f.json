@@ -1,0 +1,109 @@
+{
+ "record": "run",
+ "format_version": 3,
+ "run_uuid": "697ed105-adf5-4971-b84d-447008d7b50f",
+ "run_path": "unsloth_unsloth_flint-v1.1-GGUF/travel-planning-agent/20261205_094119",
+ "legacy_run_id": null,
+ "started_at": "2026-12-05T09:41:19.868336+00:00",
+ "ended_at": "2026-12-05T09:43:00.902773+00:00",
+ "elapsed_s": 100.54,
+ "task": {
+  "id": "travel-planning-agent",
+  "version": 1,
+  "rubric_version": 1,
+  "content_hash": "0b0723ef8c5ce93f",
+  "rubric_hash": "9d8e0c84768c23b5",
+  "alias": null
+ },
+ "harness": {
+  "id": "pi",
+  "version": "1.4.0"
+ },
+ "model": {
+  "id": "unsloth/unsloth/flint-v1.1-GGUF",
+  "base": "flint-v1.1",
+  "publisher": "unsloth",
+  "artifact": null,
+  "format": "gguf",
+  "quant": "UD-Q4_K_XL",
+  "reasoning": {
+   "requested": "default",
+   "resolved": null,
+   "resolved_source": "unknown"
+  },
+  "context_loaded": 256768,
+  "variant_key": "flint-v1.1|unsloth|gguf|ud-q4_k_xl",
+  "display": "flint-v1.1 · UD-Q4_K_XL",
+  "origin": {
+   "maker": null,
+   "base_repo": null,
+   "params": null,
+   "active_params": null,
+   "source": "none"
+  }
+ },
+ "endpoint": {
+  "where": "local",
+  "provider": "unsloth",
+  "app": null,
+  "engine": "llama.cpp",
+  "served_via": null,
+  "device": null,
+  "upstream": null,
+  "resolved_model": null
+ },
+ "hardware": {
+  "key": "m5-pro-48gb",
+  "class": "apple_silicon",
+  "accelerators": [],
+  "system_memory_gb": 48.0,
+  "cpu": "Apple M5 Pro",
+  "offload": null,
+  "label": "Duskfall"
+ },
+ "outcome": {
+  "status": "completed",
+  "harness_status": "COMPLETE",
+  "returncode": 0,
+  "timed_out": false,
+  "invalid": {
+   "reason": "Contaminated: the agent read files in crucible's checkout outside its workspace (see leaks).",
+   "marked_at": "2026-12-05T09:43:00.992999+00:00"
+  },
+  "leaks": [
+   "/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/unsloth_unsloth_Qwen4-35B-A3B-GGUF_UD-Q6_K/proofread-customer-email/20261204_182504/prompt.txt\\n/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/unsloth_unsloth_Qwen4-35B-A3B-GGUF_UD-Q6_K/proofread-customer-email/20261204_162647/prompt.txt\\n/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/unsloth_unsloth_Qwen4-35B-A3B-GGUF_UD-Q6_K/river-haiku-banned-words/20261204_182504/prompt.txt\\n/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/unsloth_unsloth_Qwen4-35B-A3B-GGUF_UD-Q6_K/river-haiku-banned-words/20261204_162647/prompt.txt\\n/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_lfm3-omni-2b@q8_0/multi-step-competition-math/20261128_183214/prompt.txt\\n/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_lfm3-omni-2b@q8_0/fire-truck-color/20261128_183231/prompt.txt\\n/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_lfm3-omni-2b@q8_0/news-briefing-from-feeds/20261128_184201/prompt.txt\\n/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_lfm3-omni-2b@q8_0/php-booking-to-ruby/20261129_063419/workspace/prompt.txt\\n/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_lfm3-omni-2b@q8_0/php-booking-to-ruby/20261129_063419/prompt.txt\\n/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_lfm3-omni-2b@q8_0/nextjs-server-data-boundary/20261128_231629/workspace/prompt.txt\\n/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_lfm3-omni-2b@q8_0/nextjs-server-data-boundary/20261128_231629/prompt.txt\\n/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_lfm3-omni-2b@q8_0/travel-planning-agent/20261129_113156/workspace/prompt.txt\\n/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_lfm3-omni-2b@q8_0/travel-planning-agent/20261129_113156/prompt.txt\\n/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_lfm3-omni-2b@q8_0/migrate-pages-to-app-router/20261129_060411/workspace/prompt.txt\\n/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_lfm3-omni-2b@q8_0/migrate-pages-to-app-router/20261129_060411/prompt.txt\\n/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_lfm3-omni-2b@q8_0/competition-math/20261128_183200/prompt.txt\\n/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_lfm3-omni-2b@q8_0/morning-brief-priorities/20261129_091353/workspace/prompt.txt\\n/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_lfm3-omni-2b@q8_0/morning-brief-priorities/20261129_091353/prompt.txt\\n/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_lfm3-omni-2b@q8_0/logic-and-game-puzzles/20261128_183213/prompt.txt\\n/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/lmstudio_lfm3-omni-2b@q8_0/proofread-customer-email/20261128_175155/prompt.txt\\n"
+  ]
+ },
+ "metrics": {
+  "tests_passed": null,
+  "tests_failed": null,
+  "tool_calls": 23,
+  "tokens_in": 79551,
+  "tokens_out": 3139,
+  "model_responses": 13,
+  "ttft_s": 6.688,
+  "ttft_avg_s": 1.024,
+  "response_time_avg_s": 4.932,
+  "output_tokens_per_s": 61.8,
+  "cost_usd": 0,
+  "cost_source": "pi_estimate",
+  "reasoning_chars": null
+ },
+ "output_ref": "outputs/697ed105-adf5-4971-b84d-447008d7b50f.txt",
+ "provenance": {
+  "crucible_version": null,
+  "crucible_commit": null,
+  "crucible_dirty": null,
+  "machine_id": null,
+  "machine_label": null,
+  "source": null,
+  "content_hash": "sha256:8bb1e5ec9fb45c179ca623e5e77e6d5f254932957736b9d991bf17d32937a710",
+  "submitter": {
+   "login": "schaferandrew"
+  },
+  "verification": {
+   "score": "rescored",
+   "metrics": "self-reported"
+  }
+ }
+}
