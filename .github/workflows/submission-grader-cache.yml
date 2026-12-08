@@ -1,0 +1,67 @@
+name: Warm submission grader cache
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .crucible-version
+      - scripts/submission-grader.Dockerfile
+      - .github/workflows/submission-grader-cache.yml
+  schedule:
+    - cron: '17 5 * * 1,4'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  warm:
+    if: github.ref_name == github.event.repository.default_branch
+    concurrency: submission-grader-cache
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      CRUCIBLE_GRADER_IMAGE: crucible-submission-grader:workflow
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Read pinned Crucible ref
+        id: crucible
+        shell: bash
+        run: |
+          ref="$(awk 'NF && $1 !~ /^#/ {print $1; exit}' .crucible-version)"
+          [[ "$ref" =~ ^[0-9a-f]{40}$ ]]
+          echo "ref=$ref" >> "$GITHUB_OUTPUT"
+
+      - name: Check for cached grader image
+        id: grader-cache
+        uses: actions/cache/restore@v4
+        with:
+          lookup-only: true
+          path: ${{ runner.temp }}/submission-grader.tar.gz
+          key: submission-grader-v1-${{ runner.os }}-${{ runner.arch }}-${{ steps.crucible.outputs.ref }}-${{ hashFiles('scripts/submission-grader.Dockerfile') }}
+
+      - uses: actions/checkout@v4
+        if: steps.grader-cache.outputs.cache-hit != 'true'
+        with:
+          repository: schaferandrew/crucible
+          ref: ${{ steps.crucible.outputs.ref }}
+          path: .ci/crucible
+          token: ${{ secrets.CRUCIBLE_READ_TOKEN || github.token }}
+          persist-credentials: false
+
+      - name: Build and export offline grader image
+        if: steps.grader-cache.outputs.cache-hit != 'true'
+        shell: bash
+        run: |
+          docker build -f scripts/submission-grader.Dockerfile -t "$CRUCIBLE_GRADER_IMAGE" .ci/crucible
+          docker save "$CRUCIBLE_GRADER_IMAGE" | gzip -1 > "$RUNNER_TEMP/submission-grader.tar.gz"
+
+      - name: Save offline grader image cache
+        if: steps.grader-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/submission-grader.tar.gz
+          key: ${{ steps.grader-cache.outputs.cache-primary-key }}
