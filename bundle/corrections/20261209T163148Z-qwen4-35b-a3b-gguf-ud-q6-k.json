@@ -1,0 +1,14 @@
+{
+ "record": "correction",
+ "format_version": 1,
+ "at": "2026-12-09T16:31:48Z",
+ "models": [
+  {
+   "base": "Qwen4-35B-A3B-GGUF:UD-Q6_K",
+   "to_base": "qwen/qwen4-35b-a3b",
+   "maker": "qwen",
+   "reason": "Recorded base is Unsloth's packaged weights of Qwen/Qwen4-35B-A3B with the quant tag (:UD-Q6_K); Qwen trained the weights, Unsloth only packaged them. Same family as the existing registry alias Qwen4-35B-A3B on qwen/qwen4-35b-a3b."
+  }
+ ],
+ "publishers": []
+}

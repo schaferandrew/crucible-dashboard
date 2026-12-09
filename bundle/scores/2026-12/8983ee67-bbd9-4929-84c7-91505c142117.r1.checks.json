@@ -1,0 +1,46 @@
+{
+ "record": "score",
+ "format_version": 3,
+ "run_uuid": "8983ee67-bbd9-4929-84c7-91505c142117",
+ "rubric_version": 1,
+ "rubric_hash": "e3084c4e34f85e94",
+ "method": "checks",
+ "scored_at": "2026-12-04T16:34:53.316365+00:00",
+ "crucible_version": "3.21.0",
+ "raw": {
+  "passed": 1.0,
+  "total": 1,
+  "unit": "points"
+ },
+ "score": 10.0,
+ "scale": 10,
+ "capped_at": null,
+ "passed": true,
+ "items": [
+  {
+   "id": "team",
+   "type": "items",
+   "group": "Team",
+   "label": "Line 1 names Michigan State (Michigan State University, MSU or the Spartans); the University of Michigan, Michigan or the Wolverines scores nothing.",
+   "passed": true,
+   "detail": "1/1 items",
+   "share": 1.0,
+   "items": [
+    {
+     "id": "school",
+     "label": "Question 1 is Michigan State",
+     "passed": true,
+     "detail": "got Michigan State"
+    }
+   ]
+  }
+ ],
+ "groups": [
+  {
+   "id": "Team",
+   "passed": 1.0,
+   "total": 1,
+   "detail": "1/1 items"
+  }
+ ]
+}

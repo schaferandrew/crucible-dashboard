@@ -1,0 +1,20 @@
+## Reasoning
+
+**Setup:** Today is Monday, Aug 31, 2026, 08:30 CDT (America/Chicago). Jamie Chen (jamie@example.com) only shares free/busy with me, so I used the free/busy feed plus my own calendar details for the rest of the week (Mon Aug 31 – Fri Sep 4). I looked for a 60-minute slot inside work hours (9:00–17:00 CDT) where neither calendar is busy, and where the declined/transparent event on my calendar (Sep 3 "Design sync", which I declined) wasn't treated as blocking.
+
+**Combined busy blocks (CDT):**
+
+| Day | Me | Jamie | Overlap-free windows ≥1h |
+|---|---|---|---|
+| Mon 8/31 | 9:00–9:30, 10:00–14:00, 15:00–16:30 | 9:00–11:00, 12:00–13:00, 14:00–17:00 | 11:00–12:00 (exact fit) |
+| Tue 9/1 | 9:00–9:30, 11:00–13:00, 14:00–17:00 | 9:30–10:30, 12:00–14:30 | none ≥1h (only 10:30–11:00) |
+| Wed 9/2 | 9:00–11:30, 12:00–14:00 | 9:00–13:00, 14:00–15:30 | 15:30–16:30 |
+| Thu 9/3 | 9:00–9:30, 10:00–11:00, 12:00–13:00, 15:00–16:00 | 9:30–10:30, 12:00–13:00, 14:00–16:00 | 11:00–12:00, 13:00–14:00, 16:00–17:00 |
+| Fri 9/4 | 9:00–9:30, 12:00–13:00 | 9:00–10:30, 12:00–13:00, 13:30–15:00 | 10:30–12:00, 15:00–17:00 |
+
+**Best picks:** Friday 10:30 has the most breathing room (90 continuous free minutes on both calendars, before either lunch/afternoon commitments). Thursday 11:00 is a clean one-hour slot between standups/sprint review and lunch. Tuesday and Thursday-midday were ruled out (conflicts or the declined design sync overlapping my intent to keep that buffer clear). Monday 11:00 works but is today with zero slack on either side.
+
+OPTIONS:
+2026-09-04 10:30 CDT
+2026-09-03 11:00 CDT
+2026-08-31 11:00 CDT

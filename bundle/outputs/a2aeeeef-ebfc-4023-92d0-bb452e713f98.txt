@@ -1,0 +1,23 @@
+All checks pass: view counter increments once per request, 404s preserved, tests and build succeed. The `pages/` folder is deleted.
+
+## Summary of changes
+
+**New `app/` directory (App Router):**
+- `app/layout.tsx` — root layout (replaces `pages/_app.tsx` + `pages/_document.tsx`): renders `<html lang="en">`/`<body>` and wraps every page in `Layout`, imports `styles/globals.css`.
+- `app/page.tsx` — home page; data computed inline, prerendered statically (like `getStaticProps`).
+- `app/about/page.tsx`, `app/search/page.tsx` (+ `app/search/SearchClient.tsx` client component using `useSearchParams` inside a `Suspense` boundary) — static, like before.
+- `app/genres/[genre]/page.tsx` — `generateStaticParams` + `dynamicParams = false` so only the three known genres are prerendered and anything else 404s (like `fallback: false`).
+- `app/books/[slug]/page.tsx` — `export const dynamic = "force-dynamic"` keeps it rendered on every request, so the view counter still increments per request; `notFound()` for unknown slugs → 404.
+- `app/not-found.tsx` — custom 404 with the same title, used for unknown URLs and both `notFound()` calls.
+- `app/api/books/route.ts` — route handler preserving all behavior: 200 with all books or one genre's books, 400 `{error: "Unknown genre"}` for unknown/duplicate genres, 405 `{error: "Method not allowed"}` with `Allow: GET` for any non-GET method (POST/PUT/DELETE/PATCH explicitly exported so the JSON body is preserved).
+- All `next/head` tags became `metadata` / `generateMetadata` exports with identical titles and descriptions.
+
+**Modified:**
+- `components/Layout.tsx` — now a client component using `usePathname()` instead of `useRouter()`; identical `aria-current` logic.
+- `components/ShareLink.tsx` — takes the `slug` as a prop instead of reading `router.query`.
+
+**Deleted:** `pages/` entirely (all 9 files).
+
+**Verified:** `npm test` (7 tests pass), `npm run build` succeeds with matching render modes (○ static home/about/search, ● SSG genres, ƒ dynamic book pages and API), and live server checks confirm identical status codes (200/400/404/405), titles, descriptions, nav highlighting, and per-request view counting.
+
+**Minor differences:** none in behavior. (`useSearchParams().get("q")` returns the first value for a duplicated `?q=a&q=b` URL, where the Pages Router's array query would have left the input empty — an edge case only.)

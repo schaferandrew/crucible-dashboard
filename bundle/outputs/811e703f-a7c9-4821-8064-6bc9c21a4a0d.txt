@@ -1,0 +1,13 @@
+Task completed successfully! Here's what I filed:
+
+**Added to giving-log.csv:**
+- 2024-11-17: Maple Street Community Church, $250.00, Check, 2024
+- 2025-12-31: Hope Harbor Food Pantry, $180.00, Card, 2025
+- 2025-01-02: Riverbend Public Radio, $60.00, Card, 2025
+
+**Filed receipts:**
+- `inbox/maple-st-statement.pdf` → `records/2024/2024-11-17_Maple-Street-Community-Church.pdf`
+- `inbox/receipt-scan-20260104.pdf` → `records/2025/2025-12-31_Hope-Harbor-Food-Pantry.pdf`
+- `inbox/donation.pdf` → `records/2025/2025-01-02_Riverbend-Public-Radio.pdf`
+
+Inbox is now empty, and all existing rows and files remain unchanged.

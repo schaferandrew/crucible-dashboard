@@ -1,0 +1,102 @@
+{
+ "record": "run",
+ "format_version": 3,
+ "run_uuid": "8471b8cf-d601-475e-a58d-d75e5a092a83",
+ "run_path": "unsloth_unsloth_flint-v1.1-GGUF/sports-fan-from-photo/20261205_045109",
+ "legacy_run_id": null,
+ "started_at": "2026-12-05T04:51:09.359178+00:00",
+ "ended_at": "2026-12-05T04:51:09.408427+00:00",
+ "elapsed_s": 0.02,
+ "task": {
+  "id": "sports-fan-from-photo",
+  "version": 2,
+  "rubric_version": 1,
+  "content_hash": "724fe7efc27c5321",
+  "rubric_hash": "e3084c4e34f85e94",
+  "alias": null
+ },
+ "harness": {
+  "id": "direct",
+  "version": null
+ },
+ "model": {
+  "id": "unsloth/unsloth/flint-v1.1-GGUF",
+  "base": "flint-v1.1",
+  "publisher": "unsloth",
+  "artifact": null,
+  "format": "gguf",
+  "quant": "UD-Q4_K_XL",
+  "reasoning": {
+   "requested": "default",
+   "resolved": null,
+   "resolved_source": "unknown"
+  },
+  "context_loaded": 256768,
+  "variant_key": "flint-v1.1|unsloth|gguf|ud-q4_k_xl",
+  "display": "flint-v1.1 · UD-Q4_K_XL",
+  "origin": {
+   "maker": null,
+   "base_repo": null,
+   "params": null,
+   "active_params": null,
+   "source": "none"
+  }
+ },
+ "endpoint": {
+  "where": "local",
+  "provider": "unsloth",
+  "app": null,
+  "engine": "llama.cpp",
+  "served_via": null,
+  "device": null,
+  "upstream": null,
+  "resolved_model": null
+ },
+ "hardware": {
+  "key": "m5-pro-48gb",
+  "class": "apple_silicon",
+  "accelerators": [],
+  "system_memory_gb": 48.0,
+  "cpu": "Apple M5 Pro",
+  "offload": null,
+  "label": "Duskfall"
+ },
+ "outcome": {
+  "status": "harness_error",
+  "harness_status": "ERROR (exit 1)",
+  "returncode": 1,
+  "timed_out": false,
+  "invalid": {
+   "reason": "Harness error: the agent exited before the model produced anything.",
+   "marked_at": "2026-12-05T04:51:09.461848+00:00"
+  },
+  "leaks": []
+ },
+ "metrics": {
+  "tests_passed": null,
+  "tests_failed": null,
+  "tool_calls": null,
+  "tokens_in": null,
+  "tokens_out": null,
+  "model_responses": null,
+  "ttft_s": null,
+  "ttft_avg_s": null,
+  "response_time_avg_s": null,
+  "output_tokens_per_s": null,
+  "cost_usd": null,
+  "cost_source": null,
+  "reasoning_chars": null
+ },
+ "output_ref": null,
+ "provenance": {
+  "crucible_version": "3.22.0",
+  "crucible_commit": "4213f38",
+  "crucible_dirty": false,
+  "machine_id": "m_9482e089d1c3",
+  "machine_label": "Duskfall",
+  "source": "crucible-run",
+  "content_hash": "sha256:bc988d541d68d2430063af061c7c0dbe94de5313f06a6765925426680dd185ec",
+  "submitter": null,
+  "verification": null
+ }
+}

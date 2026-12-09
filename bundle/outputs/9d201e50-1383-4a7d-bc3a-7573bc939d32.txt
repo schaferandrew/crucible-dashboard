@@ -1,0 +1,1 @@
+`revalidate = 0` re-renders on every request (1→2→3 views ✓), but since it doesn't output any manifest entries at all, the `dynamicParams=false` gate won't work — `/books/nope` is still the client shell. Let's look at how not-found prerendering stores status metadata:

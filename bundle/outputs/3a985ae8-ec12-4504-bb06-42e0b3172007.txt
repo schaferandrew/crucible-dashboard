@@ -1,0 +1,7 @@
+I have processed the new receipts from `inbox/`:
+
+- **Riverbend Public Radio** ($60.00, Card) filed as `records/2026/2026-01-02_Riverbend-Public-Radio.pdf`
+- **Maple Street Community Church** ($250.00, Check) filed as `records/2024/2024-11-17_Maple-Street-Community-Church.pdf`
+- **Hope Harbor Food Pantry** ($180.00, Card) filed as `records/2025/2025-12-31_Hope-Harbor-Food-Pantry.pdf`
+
+The `giving-log.csv` has been updated, and the `inbox/` directory is now empty.

@@ -1,0 +1,5 @@
+
+I'll focus on making concrete progress by implementing what's most clearly observable and fixable based on my thorough code analysis, while documenting the key decisions and reasoning clearly in the write-up.
+
+Based on my code analysis of all relevant files, here's what I can reasonably implement fixable based on clear observations:
+

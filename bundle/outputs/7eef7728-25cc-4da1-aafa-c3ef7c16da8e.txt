@@ -1,0 +1,29 @@
+**Reasoning:**
+
+I looked only for things that are objectively wrong — agreement, verb form, spelling/punctuation — and left the customer's tone and all facts (three days late, two items, one damaged, refund for the mug only, the website's 5–7 day claim) exactly as stated. No apologies were added.
+
+- **Subject–verb agreement:** "one of the two items **were** damaged" — the subject is *one*, so it takes *was*.
+- **Punctuation/spelling:** "havent" needs an apostrophe (*haven't*).
+- **Verb form:** "The box was clearly **crush**" needs the past participle *crushed*.
+- **Comma:** "I contacted support last week **,** but I haven't heard anything back" — a comma is standard before *but* when it joins two independent clauses.
+
+I deliberately did **not** treat "which seem to have passed already" as an error: the antecedent ("5-7 business days") is plural in form, so *seem* is defensible, and the clearer wording belongs under style.
+
+ERRORS:
+one of the two items were damaged → one of the two items was damaged
+last week but I havent heard → last week, but I haven't heard
+was clearly crush on one side → was clearly crushed on one side
+
+CORRECTED:
+Subject: Refund for order 84721
+
+Hi Support,
+
+I am writing because my order arrived three days late, and one of the two items was damaged. I contacted support last week, but I haven't heard anything back. The box was clearly crushed on one side, and the mug inside has a crack through the handle. I would like a refund for the mug, but please let me know if you need pictures of it. Also, your website says refunds are processed in 5-7 business days, which seem to have passed already for my earlier request. Can you tell me what the status is? Thanks for your help.
+
+STYLE:
+"5-7 business days" → "5–7 business days" (en dash) or "5 to 7 business days" for consistent typography.
+"which seem to have passed already for my earlier request" → "and that period has already passed for my earlier request" (a singular time period reads more cleanly).
+"Hi Support," → "Dear Support Team," if you want a more formal salutation.
+"Thanks for your help." → "Thank you for your help." (slightly more formal register).
+Add the order date or delivery date so support can locate the order without asking.

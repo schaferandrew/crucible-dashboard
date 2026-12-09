@@ -1,0 +1,1 @@
+Now let me create the home page (app/page.tsx) - this is statically generated:

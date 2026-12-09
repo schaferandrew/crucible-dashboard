@@ -1,0 +1,22 @@
+The production server renders `Name: Alice` / `Plan: Pro` server-side (the `<!-- -->` is just React's SSR text separator), and the API still works.
+
+## Diagnosis
+
+The app failed `next build` and never displayed anything:
+
+- **`app/page.tsx` used `React.useState`/`React.useEffect` without `"use client"`**. In the Next.js App Router, pages are Server Components by default, so the hooks usage was invalid — type-checking failed first (`useState(null)` inferred as `never` → `Property 'name' does not exist on type 'never'`), and even with types fixed, hooks don't run in Server Components.
+- The design was also an anti-pattern: the page fetched its own data through a client-side `useEffect` + self-referential API call, when the idiomatic modern approach is to **read data directly in a Server Component**.
+- The "simulated database" was duplicated in both the page and the route.
+
+## Fix
+
+- **`lib/accounts.ts`** (new): single shared data source with a typed `getAccount(id)` helper.
+- **`app/page.tsx`**: now an idiomatic Server Component — calls `getAccount('acct_1')` directly, no hooks, no `"use client"`, no client fetch/loading round-trip. The original JSX structure (`<main>` with Name/Plan paragraphs) and the missing-account guard are preserved.
+- **`app/api/account/route.ts`**: imports the shared module; response behavior unchanged (same 200/404 contract).
+
+## Tests
+
+- **`app/page.test.tsx`**: regression test that renders the page and asserts it shows `Name: Alice` and `Plan: Pro` (jsdom + Testing Library) — this covers the original bug.
+- **`app/api/account/route.test.ts`** (new): the route tests moved next to the route they cover, plus a new case for a missing `id` → 404.
+
+Verified: `npm test` (4/4 pass), `tsc --noEmit`, `next build`, and a live `next start` smoke test.

@@ -1,0 +1,7 @@
+Attempting to login as testuser...
+Login Response: {"error":"invalid_credentials"}
+DIAGNOSIS: Wrong Password
+Reset Request Response: {"success":true,"resetUrl":"/reset-password.html?token=reset_b2c32527cc4ac4ea&user=testuser"}
+Successfully reached the dashboard after reset!
+
+FAILURE: Wrong Password

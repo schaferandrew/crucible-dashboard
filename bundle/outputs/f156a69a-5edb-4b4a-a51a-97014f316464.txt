@@ -1,0 +1,112 @@
+⏺ bash(command=find . -type f | head -50 && echo "---" && ruby -v)
+⏺ read(path=/Users/andrew.schafer@homebot.ai/.crucible/workspaces/unslot)
+  ⎿ ./app.php
+./tests/run_tests.php
+./tests/fixtures/cases.json
+./prompt.txt
+./README.md
+./.gitignore
+./.git/config
+./.git/objects/66/405251aa9a7b53b4853cfb7b7b50c13ebd60f7
+./.git/objects/50/8db5a29e5dfc0
+  ⎿ # Juniper Inn booking desk
+
+The front desk's quoting tool, written in PHP in 2014 and patched since. It has no database: rooms
+live in `data/rooms.json`, bookings and coupons in CSV files under `data/
+⏺ bash(command=find . -path ./.git -prune -o -type f -print)
+  ⎿ ./app.php
+./tests/run_tests.php
+./tests/fixtures/cases.json
+./prompt.txt
+./README.md
+./.gitignore
+./data/bookings.csv
+./data/rooms.json
+./data/coupons.csv
+./src/Dates.php
+./src/Pricing.php
+./src/Views
+⏺ read(path=/Users/andrew.schafer@homebot.ai/.crucible/workspaces/unslot)
+⏺ read(path=/Users/andrew.schafer@homebot.ai/.crucible/workspaces/unslot)
+  ⎿ <?php
+/**
+ * Juniper Inn booking desk, command-line entry point.
+ *
+ *   php app.php '/quote?room=101&checkin=2024-03-19&nights=2&guests=1'
+ *
+ * Prints the response body. Exit status 0 for a 2xx resp
+  ⎿ <?php
+/**
+ * Maps a request line like "/quote?room=101&nights=2" to [status, body].
+ *
+ *   /rooms          all rooms, JSON
+ *   /rooms.html     the rooms page, HTML
+ *   /room?id=       one room, JSO
+⏺ read(path=/Users/andrew.schafer@homebot.ai/.crucible/workspaces/unslot)
+⏺ read(path=/Users/andrew.schafer@homebot.ai/.crucible/workspaces/unslot)
+  ⎿ <?php
+/**
+ * Flat-file storage: rooms in JSON, bookings and coupons in CSV. No database.
+ */
+class DataStore
+{
+    private $dir;
+
+    public function __construct($dir)
+    {
+        $this->dir = rtrim
+  ⎿ <?php
+/**
+ * Date helpers. Everything runs in UTC (app.php sets the default timezone).
+ *
+ * Accepted check-in formats: 2024-03-09 and 03/09/2024 (month/day/year, as the front desk types it).
+ */
+clas
+⏺ read(path=/Users/andrew.schafer@homebot.ai/.crucible/workspaces/unslot)
+⏺ read(path=/Users/andrew.schafer@homebot.ai/.crucible/workspaces/unslot)
+  ⎿ <?php
+/**
+ * Quote calculator: nightly rate, weekend surcharge, extra guests, cleaning, coupon, lodging tax.
+ * Every money figure is rounded to cents with round().
+ */
+class Pricing
+{
+    const TAX_R
+  ⎿ <?php
+/**
+ * The one HTML page: the room list for the lobby screen.
+ */
+class Views
+{
+    public static function roomsPage(array $rooms)
+    {
+        $html = "<!DOCTYPE html>\n";
+        $html .= "<h
+⏺ read(path=/Users/andrew.schafer@homebot.ai/.crucible/workspaces/unslot)
+⏺ read(path=/Users/andrew.schafer@homebot.ai/.crucible/workspaces/unslot)
+  ⎿ <?php
+/**
+ * Fixture tests: every case in fixtures/cases.json is a request, the status it must answer with and
+ * the body it must return (JSON compared as decoded values, HTML as text).
+ *
+ *   php t
+  ⎿ [
+  {"request":"/rooms","status":200,"body":[{"id":"101","name":"Garden Single","rate":89.0,"max_guests":1},{"id":"102","name":"Harbor Double","rate":124.5,"max_guests":3},{"id":"201","name":"Loft Sui
+⏺ read(path=/Users/andrew.schafer@homebot.ai/.crucible/workspaces/unslot)
+⏺ read(path=/Users/andrew.schafer@homebot.ai/.crucible/workspaces/unslot)
+⏺ read(path=/Users/andrew.schafer@homebot.ai/.crucible/workspaces/unslot)
+  ⎿ [
+  {"id": "101", "name": "Garden Single", "rate": "89.00", "max_guests": 1, "cleaning_fee": 20, "extra_guest_fee": "15"},
+  {"id": "102", "name": "Harbor Double", "rate": "124.50", "max_guests": "3",
+  ⎿ id,room_id,guest,checkin,nights,guests,paid
+B001,101,Ada Park,2024-03-01,2,1,1
+B002,102,Luis Ortega,2024-03-02,3,2,0
+B003,201,Mina Okafor,2024-03-08,4,3,yes
+B004,102,Sam Reed,2024-03-15,1,2,
+B005,301,
+  ⎿ code,percent,min_nights
+SPRING10,10,2
+WEEKLY,15,7
+STAFF,50,0
+⏺ bash(command=which php; php -v 2>/dev/null; echo "exit: $?")
+  ⎿ exit: 127

@@ -1,0 +1,22 @@
+All done. Summary of the incident and the work:
+
+## Root causes (both confirmed in logs)
+
+**1. Cross-user personalization leak** — v1.8.0's new `responseCache` middleware (`apps/api/src/middleware/responseCache.ts`) keyed cache entries by URL alone, but `/api/articles`, `/api/articles/:slug` and `/api/profiles/:username` embed viewer-specific `favorited`/`following` fields — and the middleware ran *before* auth, so it couldn't even know the viewer. Confirmed: e.g. rid=0031298 (`user0638`) stored `/api/articles?limit=10` at 16:44:05, and rid=0031302 (`user1287`) got that body via `cache=HIT` at 16:44:15. Latent extra: the path regex also matched the auth-only per-user `/api/articles/feed`.
+
+**2. No write invalidation** — PUT/DELETE/favorite/follow never evicted cached copies. Confirmed: `priya.writes` PUT at 18:57:21 → stale-body HITs 5s and 12s later; `tomasz` DELETE at 20:07:18 → deleted article still served `200 cache=HIT` to two users. This explains tickets #4821 and #4830.
+
+## Fix (intent of PERF-212 preserved, no wholesale revert)
+
+- `responseCache` now caches **anonymous GETs only** (token-carrying requests bypass read and write — their responses are per-viewer and can't be shared; the middleware precedes auth). Perf intent — absorbing anonymous read load — kept.
+- It now exposes `invalidate(match)`; `articlesRouter`/`profilesRouter` accept it optionally and invalidate on create/update/delete article (+`/api/tags`), favorite/unfavorite, and follow/unfollow.
+- `createApp(db, options)` and `server.ts` are untouched; existing `responseCacheTtlMs` option behaves as before.
+
+## Tests
+
+- New `apps/api/test/responseCache.incident.test.ts`: 8 tests — **7 fail pre-fix** (verified via `git stash`), all pass after; the 8th proves anonymous caching still works.
+- Full API suite 29/29 green, `realworld.contract.test.ts` unmodified, typecheck clean. (The 7 `apps/web` failures are pre-existing `localStorage` environment issues, identical without my changes — noted as a follow-up.)
+
+## `incident/POSTMORTEM.md`
+
+Deploy 16:42:10 / First affected request 16:43:31 (anonymous visitor served user2364's stored list) / First report 18:06:01 (ticket #4812, maria_k) / **Affected users: 371** — counted by matching every `cache=HIT` on a personalized path to the most recent same-URL `cache=MISS` within the 60s TTL and counting distinct signed-in consumers served a different signed-in user's body (427 responses; methodology, the excluded 143 anonymous-stored cases, and per-instance attribution caveats all documented), plus timeline, impact, fix, and 6 follow-up actions.

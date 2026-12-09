@@ -1,0 +1,64 @@
+**1. Savings Account**
+To calculate compound interest, we use the formula: $A = P(1 + \frac{r}{n})^{nt}$
+*   $P$ (Principal) = $\$5,000$
+*   $r$ (Annual interest rate) = $0.04$
+*   $n$ (Compounding periods per year) = $12$
+*   $t$ (Years) = $3$
+
+Calculation:
+$A = 5000(1 + \frac{0.04}{12})^{12 \times 3}$
+$A = 5000(1 + 0.0033333333)^{36}$
+$A = 5000(1.0033333333)^{36}$
+$A = 5000(1.1272718...)$
+$A = 5636.359...$
+
+Rounded to the cent: **$5,636.36**
+
+***
+
+**2. Flooring**
+First, calculate the total square footage needed including the 10% waste:
+*   Total area = $1,850 \times 1.10 = 2,035$ sq ft
+
+Next, divide the total area by the square footage provided in each box:
+*   Boxes needed = $2,035 / 23.5$
+*   Boxes needed = $86.5957...$
+
+Since you cannot purchase a fraction of a box, you must round up to the nearest whole number:
+**87 boxes**
+
+***
+
+**3. Road Trip Gas Cost**
+First, determine how many gallons of gas are required for the trip:
+*   Gallons = $412 / 34$
+*   Gallons = $12.117647...$
+
+Next, multiply the gallons by the price per gallon:
+*   Cost = $12.117647... \times 3.89$
+*   Cost = $47.1376...$
+
+Rounded to the cent: **$47.14**
+
+***
+
+**4. Dinner Split**
+First, calculate the tip amount based on the pre-tax total:
+*   Tip = $172.00 \times 0.18 = 30.96$
+
+Next, add the tip to the total bill (which already includes tax):
+*   Total Bill = $186.40 + 30.96 = 217.36$
+
+Finally, divide the total bill by four people:
+*   Per person = $217.36 / 4$
+*   Per person = $54.34$
+
+Each person pays: **$54.34**
+
+***
+
+**ANSWERS**
+1. $5,636.36
+2. 87
+3. $47.14
+4. $54.34

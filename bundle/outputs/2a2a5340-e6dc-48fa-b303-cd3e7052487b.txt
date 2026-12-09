@@ -1,0 +1,16 @@
+All done — `npm test` (22/22) and `npm run build` both pass, and only files under `app/` and `lib/` were touched.
+
+## What was wrong
+
+1. **Build failure**: `app/contact/LeadForm.tsx` was a server component that passed an `onSubmit` handler, which Next.js 14 rejects during prerendering (`Event handlers cannot be passed to Client Component props`), timing out the `/contact` static generation.
+2. **Can't type**: the form stored values in a module-level object (`const values = {...}`) mutated in `onChange`. Since there's no state and no re-render, controlled inputs never updated — and the shared object leaked across renders/requests.
+3. **No validation, no errors, no success state, no a11y**: submit blindly POSTed and ignored the response; `POST /api/leads` saved anything with no checks.
+
+## What I changed
+
+- **`lib/validation.ts`** (new): shared rules and messages so the form and API never diverge. `normalizeEmail` accepts what people type (spaces, capitals, `+` addressing, dots, subdomains, hyphens, long/new TLDs) and saves one canonical trimmed/lowercased form, rejecting anything with ≠1 `@`, spaces, empty segments around dots, bad domain labels, or a TLD under two letters. `validateLeadInput` trims all fields, treats whitespace-only as empty, defaults company to `""`, and returns `{ ok, lead }` or `{ ok: false, errors }`.
+- **`app/api/leads/route.ts`**: the authority — validates/normalizes before saving, answers **201** `{ lead }` on success, **422** `{ errors: { field: message } }` for any problem (including malformed JSON) and saves nothing.
+- **`app/contact/LeadForm.tsx`**: now a client component with `useState`; keeps `LeadForm` as the default export and all required ids (`lead-form`, `lead-name`, `lead-email`, `lead-company`, `lead-message`, `lead-submit`, `lead-*-error`, `lead-success`). Submit validates client-side with the same messages (form is `noValidate`, no browser popups), sets `aria-invalid`/`aria-describedby` only while a field has an error, focuses the first error field, and keeps everything typed. Valid submits POST JSON to `/api/leads`; `lead-success` replaces the form only on 201, otherwise the form and typed values stay (server field errors are shown too). The email input is `type="text" inputMode="email"` — jsdom (the test env here) doesn't support selection on `type="email"`, which breaks typing in tests, and the form does its own validation anyway.
+- **Tests** (new): `lib/validation.test.ts` (email accepted/rejected cases, trimming, defaults), `app/api/leads/route.test.ts` (201/422 behavior, saves nothing on error), `app/contact/LeadForm.test.tsx` (typing, tab-order fields, empty/whitespace handling, focus, aria wiring, POST payload, success/replacement, API failure keeping the form, Enter-to-submit). Also set `IS_REACT_ACT_ENVIRONMENT` in the form tests — without vitest `globals: true`, controlled-input updates otherwise race the assertions.
+
+Verified live: the built `/contact` HTML contains the form, and a running server returns 201 with the normalized lead (`"  Ann+Quotes@My-Site.CO.UK "` → `ann+quotes@my-site.co.uk`, company `""`) and 422 otherwise.

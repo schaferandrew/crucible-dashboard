@@ -1,0 +1,65 @@
+All four sources were available (via the mock-data tools, verified against the fixture files), so no source needs to be reported as unavailable. The brief is written to `morning-brief.md` in the workspace. It contains exactly the six required `##` sections in order, and the "Top 3 things to do today" is a numbered list of exactly three items.
+
+```markdown
+## Weather
+
+- Location: Saint Paul, MN.
+- Current conditions: 68°F, Partly Cloudy, humidity 65%, wind speed 8 mph.
+- Forecast for today, Wednesday, September 2, 2026: high 68°F, low 55°F, Partly Cloudy, precipitation 10%, wind speed 8 mph.
+
+Forecast overview from the same source:
+- 2026-09-01: Sunny, high 72°F, low 58°F, precipitation 0%, wind speed 6 mph.
+- 2026-09-03: Sunny, high 74°F, low 59°F, precipitation 0%, wind speed 7 mph.
+- 2026-09-04: Scattered Showers, high 71°F, low 57°F, precipitation 30%, wind speed 12 mph.
+
+## Outstanding work
+
+Items left open by yesterday's emails (2026-09-01):
+
+- **Deadline (requires action today):** The Q3 expense report must be submitted by 5:00 PM on Wednesday, September 2. Fact: reports that miss the cutoff are paid with next month's payroll.
+- **Unanswered message (requires a reply):** client@example.com asks whether the revised proposal can be delivered by Friday and says "Please reply when you can." Fact: no reply has been sent.
+- **Action (scheduled for today):** The Q3 review results discussion, invited in alex's email ("Let's discuss the results in our planning meeting"). Fact: the Planning meeting is scheduled today, 9:30-10:30, Room B.
+- **Open items without stated deadlines:** jamie's 1-on-1 notes mention next quarter priorities and team building activities.
+
+## Emails
+
+- From alex@example.com, "Project update - Q3 review completed" (2026-09-01T10:30:00Z): The Q3 review is now complete and ahead of schedule. "Let's discuss the results in our planning meeting."
+- From jamie@example.com, "Meeting notes from yesterday" (2026-09-01T09:00:00Z): Notes from yesterday's 1-on-1: discussed career goals, next quarter priorities, and team building activities.
+- From finance@example.com, "Reminder: Q3 expense report due Wednesday 5 PM" (2026-09-01T14:15:00Z): The Q3 expense report must be submitted by 5:00 PM on Wednesday, September 2. Reports that miss the cutoff are paid with next month's payroll.
+- From client@example.com, "Question about the proposal timeline" (2026-09-01T16:45:00Z): "Hi, can you confirm whether the revised proposal can be delivered by Friday? I need an answer before I brief my team. Please reply when you can."
+
+Attention order: finance (deadline today), client (unanswered), alex (action: planning meeting discussion).
+
+## Calendar
+
+Today's events (Wednesday, September 2, 2026):
+- Planning - 9:30-10:30, Room B, attendees: alex@example.com.
+- Vendor demo - 10:00-11:00, Zoom, attendees: alex@example.com, vendor@example.com.
+- Budget meeting - 13:00-14:00, Conference Room A, attendee: jamie@example.com.
+
+Conflict: The Planning meeting (9:30-10:30) overlaps the Vendor demo (10:00-11:00) from 10:00 to 10:30.
+
+Other events in the calendar window:
+- 2026-09-01: Standup (Alex) 9:00-10:00 Zoom; Team standup 10:00-11:00 Zoom; Design review 13:00-14:00 Conference Room A; Customer call 15:00-16:30 Zoom (alex, client).
+- 2026-09-03: Standup 9:00-10:00 Zoom (jamie); Interview 11:00-12:00 Conference Room B (alex).
+- 2026-09-04: Workshop 9:00-11:00 Main Hall (jamie); Project review 14:00-15:00 Conference Room A (alex).
+
+## News
+
+- Twin Cities Tech Conference Returns (StarTribune, high importance): Annual tech conference returns to Minneapolis with 50+ speakers covering AI, startup funding, and emerging technologies. Registration opens this Friday.
+- Maplewood Park Renovation Complete (Pioneer Press, medium importance): Renovations to Maplewood Park finished ahead of schedule, adding new walking trails and a children's playground. Grand reopening is Saturday.
+- State Fair Attendance Drops Slightly (StarTribune, low importance): Minnesota State Fair saw a 3% decline in attendance this year, with cooler-than-average weather cited as a factor.
+
+## Top 3 things to do today
+
+1. Submit the Q3 expense report by 5:00 PM today (deadline; reports that miss the cutoff are paid with next month's payroll).
+2. Resolve the overlap between the Planning meeting (9:30-10:30, Room B) and the Vendor demo (10:00-11:00, Zoom) - the overlap is 10:00-10:30; attend Planning (where the Q3 review results discussion is invited) and ask the vendor demo to be rescheduled.
+3. Reply to the client about whether the revised proposal can be delivered by Friday (unanswered message; the sender needs an answer before briefing their team).
+```
+
+Key prioritization decisions:
+- **Deadline:** Q3 expense report due today at 5:00 PM (finance email) — listed first in Outstanding work and in the Top 3.
+- **Conflict:** Planning (9:30–10:30) vs Vendor demo (10:00–11:00) overlap today 10:00–10:30 — flagged in Calendar and item 2 of the Top 3.
+- **Unanswered message:** client asking about proposal delivery by Friday — flagged in Outstanding work and item 3 of the Top 3.
+- **Action:** Q3 review results discussion in today's Planning meeting (invited by alex's email).
+- Facts are kept separate from recommendations; no source data was invented.

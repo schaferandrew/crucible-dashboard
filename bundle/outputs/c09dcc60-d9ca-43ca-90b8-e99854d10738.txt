@@ -1,0 +1,18 @@
+**Reasoning:**
+
+- **Magna Carta — 1215.** King John sealed it at Runnymede; the earliest of the group by several centuries.
+- **Gutenberg Bible — c. 1455.** Printed at Mainz in the 1450s, commonly dated 1454–1455, making it the first major book printed with movable type in Europe.
+- **French Revolution — 1789.** Began with the Estates-General in May and the storming of the Bastille on 14 July 1789.
+- **First World War — 1914.** Triggered by the July crisis after Archduke Franz Ferdinand's assassination; Britain and Germany went to war in early August 1914.
+- **First Moon landing — 1969.** Apollo 11's lunar module landed on 20 July 1969.
+- **Fall of the Berlin Wall — 1989.** The border opened on 9 November 1989, the last event in the list.
+
+So the sequence runs from medieval England, through the printing revolution and the revolutionary/industrial era, into the two twentieth-century milestones.
+
+ORDER:
+1. The signing of Magna Carta — 1215
+2. The printing of the Gutenberg Bible — 1455
+3. The start of the French Revolution — 1789
+4. The start of the First World War — 1914
+5. The first Moon landing — 1969
+6. The fall of the Berlin Wall — 1989

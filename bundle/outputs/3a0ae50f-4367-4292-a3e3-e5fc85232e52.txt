@@ -1,0 +1,23 @@
+⏺ read(path=calendar-fixture.json)
+  ⎿ {
+  "timezone": "America/Chicago",
+  "window": {"start": "2026-08-31T09:00:00-05:00", "end": "2026-09-07T17:00:00-05:00"},
+  "meeting": {"duration_minutes": 60},
+  "people": {
+    "alex": {
+      "nam
+⏺ write(path=solve.py, content=import json
+from datetime import datetime, timedelta
+
+with o)
+  ⎿ Successfully wrote to solve.py
+⏺ bash(command=cd "/Users/andrew.schafer@homebot.ai/.crucible/workspaces/un)
+  ⎿ count: 85
+2026-08-31T11:00:00-05:00
+2026-08-31T11:30:00-05:00
+2026-08-31T12:00:00-05:00
+2026-08-31T15:30:00-05:00
+2026-08-31T16:00:00-05:00
+2026-09-01T10:00:00-05:00
+2026-09-01T10:30:00-05:00
+2026-09-

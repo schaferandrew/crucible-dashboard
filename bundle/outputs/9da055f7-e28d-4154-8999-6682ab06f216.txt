@@ -1,0 +1,27 @@
+## Setting up
+
+**Colors first.** Dave likes red (clue 5), Carol likes yellow (clue 4). So Alice and Bob share blue and green.
+
+**Who likes blue?** Clue 1 says Alice sits immediately to the left of *the person who likes blue* — that must be someone other than Alice (nobody is to the left of themselves). So **Alice does not like blue**, and therefore Alice likes green, and **Bob likes blue**.
+
+**Positions.**
+- Clue 3 puts green in chair 1, so Alice is in chair 1.
+- Clue 1 puts Bob immediately to Alice's right → Bob is in chair 2. (Clue 2, "Bob not in chair 4," is automatically satisfied.)
+- That leaves chairs 3 and 4 for Dave (red) and Carol (yellow). Clue 4 says Carol is to the right of the red-lover, i.e., right of Dave, so Dave is in chair 3 and Carol in chair 4.
+
+## Checking every clue
+
+1. Alice (chair 1) is immediately left of Bob, who likes blue ✓
+2. Bob is in chair 2, not chair 4 ✓
+3. Green is in chair 1 (Alice) ✓
+4. Carol likes yellow and is in chair 4, right of Dave in chair 3 (red) ✓
+5. Dave likes red ✓
+
+Note on wording: "immediately to the left" and "somewhere to the right" are the only slightly loose phrases, but they resolve uniquely here — Carol ends up *immediately* right of Dave, so even a stricter reading of clue 4 gives the same result. The solution is unique.
+
+Chair 1: Alice, green
+Chair 2: Bob, blue
+Chair 3: Dave, red
+Chair 4: Carol, yellow
+
+ANSWER: Dave

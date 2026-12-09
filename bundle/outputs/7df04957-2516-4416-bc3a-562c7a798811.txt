@@ -1,0 +1,26 @@
+I have completed the port of Toolshed from JavaScript to TypeScript.
+
+### Summary of Changes
+
+1.  **TypeScript Conversion**: All modules in `src/` were converted from `.js` to `.ts`.
+    - `src/cli.ts`
+    - `src/dates.ts`
+    - `src/report.ts`
+    - `src/store.ts`
+    - `src/tools.ts`
+    - `src/validate.ts`
+2.  **Strict Configuration**: Created a `tsconfig.json` with `strict: true`, covering the `src/` directory.
+3.  **Data Modeling**: 
+    - Implemented a discriminated union for the `Tool` type (`AvailableTool | LoanedTool | RetiredTool`) to accurately reflect its state-dependent fields (e.g., `borrower` and `dueDate` are only present when the status is `"loaned"`).
+    - Defined a `StoreEvent` union type for the events emitted by the `ToolStore`.
+    - Ensured that untrusted data from JSON is handled via a rigorous `normalizeTool` function.
+4.  **Behavior Preservation**: Maintained identical command output and internal behavior, including the in-place mutation of tool objects within the store, which required careful type assertions to satisfy TypeScript's strictness while respecting the original logic.
+5.  **Verification**: 
+    - `npx tsc -p tsconfig.json` passes with no errors.
+    - `npm test` passes all 21 tests.
+
+### Non-obvious Type Locations
+
+- **`Tool` Union**: The `Tool` type is a discriminated union. While this provides excellent safety, it required using type assertions (e.g., `as LoanedTool`) in `src/tools.ts` to allow mutating the properties of a tool object that changes its type at runtime, ensuring we didn't change the implementation while satisfying strict typing.
+- **`StoreEvent`**: The events emitted by `ToolStore` are a union of specific object types, which allows for safe narrowing using the `type` property in listeners and audit logs.
+- **`normalizeTool`**: This function acts as a type guard/validator that transforms untrusted `unknown` input into the strictly typed `Tool` union.

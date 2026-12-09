@@ -1,0 +1,98 @@
+{
+ "record": "run",
+ "format_version": 3,
+ "run_uuid": "40bde108-4ee8-4d5e-abeb-b2a7232270ec",
+ "run_path": "lmstudio_google_gemma-4-26b-a4b/household-money-math/20261201_184408",
+ "legacy_run_id": null,
+ "started_at": "2026-12-01T18:44:08.075998+00:00",
+ "ended_at": "2026-12-01T18:44:42.191777+00:00",
+ "elapsed_s": 32.65,
+ "task": {
+  "id": "household-money-math",
+  "version": 1,
+  "rubric_version": 2,
+  "content_hash": "7f6f5246841ce00c",
+  "rubric_hash": "3a7f59dac961798f",
+  "alias": null
+ },
+ "harness": {
+  "id": "direct",
+  "version": null
+ },
+ "model": {
+  "id": "lmstudio/google/gemma-4-26b-a4b",
+  "base": "google/gemma-4-26b-a4b",
+  "publisher": "google",
+  "artifact": "google/gemma-4-26b-a4b",
+  "format": "mlx",
+  "quant": "6bit",
+  "reasoning": {
+   "requested": "default",
+   "resolved": "on",
+   "resolved_source": "server"
+  },
+  "context_loaded": 262144,
+  "variant_key": "google/gemma-4-26b-a4b|google|mlx|mlx-6bit",
+  "display": "gemma-4-26b-a4b · 6bit",
+  "origin": {
+   "maker": "google",
+   "base_repo": null,
+   "params": null,
+   "active_params": null,
+   "source": "lmstudio-key"
+  }
+ },
+ "endpoint": {
+  "where": "local",
+  "provider": "lmstudio",
+  "app": null,
+  "served_via": null,
+  "device": "Duskfall",
+  "upstream": null,
+  "resolved_model": null
+ },
+ "hardware": {
+  "key": "m5-pro-48gb",
+  "class": "apple_silicon",
+  "accelerators": [],
+  "system_memory_gb": 48.0,
+  "cpu": "Apple M5 Pro",
+  "offload": null,
+  "label": "Mac-224"
+ },
+ "outcome": {
+  "status": "completed",
+  "harness_status": "COMPLETE",
+  "returncode": 0,
+  "timed_out": false,
+  "invalid": null,
+  "leaks": []
+ },
+ "metrics": {
+  "tests_passed": null,
+  "tests_failed": null,
+  "tool_calls": null,
+  "tokens_in": 248,
+  "tokens_out": 1834,
+  "model_responses": 1,
+  "ttft_s": 0.694,
+  "ttft_avg_s": 0.694,
+  "response_time_avg_s": 32.648,
+  "output_tokens_per_s": 57.4,
+  "cost_usd": null,
+  "cost_source": null,
+  "reasoning_chars": 2536
+ },
+ "output_ref": "outputs/40bde108-4ee8-4d5e-abeb-b2a7232270ec.txt",
+ "provenance": {
+  "crucible_version": "3.8.0",
+  "crucible_commit": "c1eb4c5",
+  "crucible_dirty": true,
+  "machine_id": "m_9482e089d1c3",
+  "machine_label": "Mac-224",
+  "source": "crucible-run",
+  "content_hash": "sha256:aa63735f61b07e49a45e08b380e0d3537e0a15c62c6c50a87b570f1985ff5f82",
+  "submitter": null,
+  "verification": null
+ }
+}

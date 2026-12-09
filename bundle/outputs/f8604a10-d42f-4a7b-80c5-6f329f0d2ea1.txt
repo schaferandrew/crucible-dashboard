@@ -1,0 +1,15 @@
+Done. `slots.json` is written and validated.
+
+**Approach**
+- Parsed both calendars from `calendar-fixture.json` (all events already at `-05:00`, matching the stated window offset; no DST change before 2026-09-07, so local-time arithmetic is exact).
+- Merged both people's busy blocks per day, then enumerated every start from 09:00 to 16:00 in 30-minute steps each day (a 60-min meeting must end by 17:00), keeping only starts whose meeting lies fully inside 09:00–17:00, fully inside the window, and overlapping no busy block (endpoints touching = OK).
+- Verified free blocks by hand against the fixture: e.g. Mon 8/31 free 11:00–13:00 and 15:30–17:00; Thu 9/3 free 09:00–11:00, 12:00–15:00, 16:00–17:00; weekend and Mon 9/7 fully open.
+
+**Result: 85 valid slots** (5 Mon 8/31, 9 Tue, 9 Wed, 9 Thu, 8 Fri, 15 Sat, 15 Sun, 15 Mon 9/7) — 30 of them weekend starts.
+
+**Top 3** (weekdays only, avoiding 09:00/09:30 and 15:30/16:00 starts, minimizing surrounding gap to existing meetings):
+1. `2026-08-31T11:30` — 30 min after the morning block, 30 min before Alex's Design review (tightest fit overall).
+2. `2026-09-04T12:00` — centered in Friday's 11:00–14:00 gap, 1 h buffer on both sides.
+3. `2026-09-02T12:00` — back-to-back into Jamie's 13:00 Budget meeting, best gap available that day.
+
+Temp scripts were removed; only `slots.json` (plus the original fixture/prompt) remains.

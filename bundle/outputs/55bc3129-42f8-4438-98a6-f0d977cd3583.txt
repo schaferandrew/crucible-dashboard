@@ -1,0 +1,28 @@
+Perfect! The TypeScript port is complete. Let me provide a summary of the places where the types were not obvious:
+
+## Summary
+
+The TypeScript port was successful with all tests passing and strict mode enabled. Here are the key type challenges encountered:
+
+### 1. **ToolStore Type Conflicts** (src/tools.ts, src/report.ts)
+   - The `ToolStore` class and interface were defined separately in different files, causing type conflicts when imported. Solution: Defined a single interface in `tools.ts` and imported it where needed.
+
+### 2. **Nullable Field Handling** (src/validate.ts)
+   - Fields like `borrower`, `dueDate`, `retiredReason`, and `replacementCost` could be `null` but needed careful casting from `unknown` types coming from JSON parsing. Solution: Cast each field individually after type checking.
+
+### 3. **Event Type Narrowing** (src/tools.ts)
+   - The `ToolEvent` union type had optional properties (`borrower`, `dueDate`, `lateDays`, `reason`) that needed non-null assertions after validation. Solution: Used `!` assertions after confirming values exist.
+
+### 4. **Audit Lines Return Type** (src/tools.ts)
+   - `auditLines` returns a string array, not a function. Initially mis-typed as a function array, causing compilation errors. Solution: Corrected return type to `string[]`.
+
+### 5. **Status Type Safety** (src/validate.ts)
+   - The `status` field needed to be validated against the literal union type `"available" | "loaned" | "retired"`. Solution: Used `as ToolStatus` after validation.
+
+### 6. **Record<string, number> Indexing** (src/report.ts)
+   - The `byStatus` and `byCategory` objects needed proper type assertions when indexed. Solution: Used `as Record<string, number>` for the reduce accumulator.
+
+### 7. **Unknown Type Casting** (src/validate.ts)
+   - All fields from raw JSON were typed as `unknown` and required explicit casting. Solution: Cast each field individually after type checking.
+
+The port maintains 100% behavioral compatibility with the original JavaScript code while adding comprehensive type safety.

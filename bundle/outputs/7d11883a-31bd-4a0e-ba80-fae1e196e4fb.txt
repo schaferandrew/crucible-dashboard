@@ -1,0 +1,23 @@
+Done. Summary of the diagnosis and fix:
+
+## Diagnosis (reproduced in real Chrome via puppeteer-core)
+
+**Repro**: Log in as `testuser`, wait 35s (session TTL is 30s), then load `/dashboard.html`.
+
+**Root cause** — two cooperating bugs:
+1. **`server.js`**: `GET /api/dashboard` returned **HTTP 200** with `{"user":null,"dashboardMessage":""}` for missing/stale/expired sessions. A success status with a null user is indistinguishable from a broken render to the client.
+2. **`public/dashboard.html`**: the `else` branch just set `#user`/`#message` to empty strings — producing the blank state instead of redirecting to login.
+3. Contributing factor: the session cookie was set without an expiry, so the browser kept sending stale session cookies after the server-side session died.
+
+## Fix
+
+- **`server.js`**: `/api/dashboard` now returns **401** with `{error, user: null}` when there is no/invalid/expired session; the login cookie now gets `maxAge: SESSION_TTL_MS` so the browser cookie expires with the session.
+- **`public/dashboard.html`**: on a 401 (or a 200 without a user), the dashboard redirects to `/login.html` instead of blanking out.
+
+## Verification
+
+- **Browser (real Chrome)**: expired session → `GET /api/dashboard → 401` → page lands on `/login.html`. Fresh login → dashboard renders "testuser" / "Welcome to your dashboard!".
+- **Regression tests** (all 12 pass via `npm test`):
+  - `server.test.js`: 401 after the session TTL elapses (fake `Date` timers), and 401 with no session at all.
+  - `dashboard.test.js` (jsdom): page renders data on a valid session; redirects to `/login.html` on 401 and on a userless 200 instead of rendering blank.
+- `repro.mjs` is kept as the standalone browser repro/verification script (`node repro.mjs 35`).

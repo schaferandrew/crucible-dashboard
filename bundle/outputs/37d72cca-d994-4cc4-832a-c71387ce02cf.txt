@@ -1,0 +1,20 @@
+
+Based on the data collected from emails, calendar events, and news, here is the completed morning brief in Markdown format with exactly the required sections:
+
+## Emails
+The Q3 review is now complete and ahead of schedule. Finance has reminded us the Q3 expense report must be submitted by 5:00 PM today (September 2). The client asked for confirmation on the revised proposal delivery date by Friday. Meeting notes from yesterday's 1-on-1 cover career goals, next quarter priorities, and team building activities.
+
+## Calendar
+- Planning meeting: 9:30 AM – 10:30 AM, Room B (September 2)
+- Vendor demo: 10:00 AM – 11:00 AM, Zoom (September 2)
+- Budget meeting: 1:00 PM – 2:00 PM, Conference Room A (September 2)
+- Standup with Jamie: 9:00 AM – 10:00 AM, Zoom (September 1)
+- Standup with Alex: 9:30 AM – 10:30 AM, Room B (September 2)
+- Design review meeting: 1:00 PM – 2:00 PM, Conference Room A (September 1)
+- Customer call: 3:00 PM – 4:30 PM, Zoom (September 1)
+
+## News
+The Twin Cities Tech Conference returns with 50+ speakers covering AI, startup funding, and emerging technologies—registration opens this Friday. Maplewood Park renovations are complete ahead of schedule with new trails and a children's playground reopening Saturday. Minnesota State Fair attendance has dropped slightly due to cooler-than-average weather.
+
+## Spanish practice
+Hoy los resultados Q3 están listos para revisión y confirmar la fecha de entrega del propuesta antes de dar a mi equipo el briefing.

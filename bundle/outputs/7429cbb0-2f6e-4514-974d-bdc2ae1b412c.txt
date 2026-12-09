@@ -1,0 +1,22 @@
+**Reasoning summary**
+
+Four objective errors stand out: a subject–verb agreement problem ("one of the two items *were*" → "*was*"), a missing apostrophe ("havent" → "haven't"), a missing comma before the coordinating conjunction joining two independent clauses ("...last week, but..."), and an incorrect verb form ("was clearly crush" → "was clearly crushed"). Everything else in the email is a matter of wording or preference, so I've left it out of the ERRORS list and put it under STYLE — including the hyphen in "5-7" and the slightly tangled "which seem to have passed already for my earlier request." I've also kept the tone neutral and made no concessions or apologies beyond what the original says.
+
+ERRORS:
+one of the two items were damaged → one of the two items was damaged
+last week but I havent heard → last week, but I haven't heard
+The box was clearly crush → The box was clearly crushed
+
+CORRECTED:
+Subject: Refund for order 84721
+
+Hi Support,
+I am writing because my order arrived three days late, and one of the two items was damaged. I contacted support last week, but I haven't heard anything back. The box was clearly crushed on one side, and the mug inside has a crack through the handle. I would like a refund for the mug, but please let me know if you need pictures of it. Also, your website says refunds are processed in 5-7 business days, which seem to have passed already for my earlier request. Can you tell me what the status is? Thanks for your help.
+
+STYLE:
+"5-7 business days" → "5–7 business days" (en dash) or "five to seven business days" for consistency with formal style guides.
+"which seem to have passed already for my earlier request" → "a period that has already passed for my earlier request" (clearer antecedent).
+"I am writing because my order arrived three days late" → consider opening with the request, e.g. "I am requesting a refund for a damaged item from my order," then give the background.
+"Hi Support," → "Hello," or "Dear Support Team," if you prefer a slightly more formal salutation.
+Add a sign-off line with your name after "Thanks for your help." (e.g. "Thanks for your help. — [Name]") so the request is easy to match to an account.
+Consider "three days late" → "three days later than the estimated delivery date" if you want to be precise, though the current wording is fine.

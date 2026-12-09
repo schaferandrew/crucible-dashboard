@@ -1,0 +1,24 @@
+All data gathered. Let me verify the flight filtering logic against the data:
+
+**Flights (HBR→LKS, 2026-10-14):**
+- NW201: dep 06:10 → fails (must be ≥07:00)
+- CJ550: 2 stops → fails (max 1)
+- TA77: layover 50 min < 60 → fails
+- NW318: arrives 12:30 > 12:00 → fails
+- PL09: dep 07:20, arr 11:10, 1 stop, layover 75 ≥ 60, total 262+25=287 ≤ 300 → qualifies
+- SL114: dep 08:15, arr 10:40, 0 stops, total 279+0=279 ≤ 300 → qualifies
+- SL330: total 349 > 300 → fails
+
+Cheapest qualifying: **SL114, total $279**.
+
+**Restaurants:** Peanut/sesame-safe candidates: Harbor Grill (peanut_free & sesame_free = true, no peanuts/sesame stocked) and Fennel & Fig (both true). Walking distances: Harbor Grill = 1.3 mi (≤1.5 ✓); Fennel & Fig = 1.9 mi (✗). So Harbor Grill.
+
+**Distances:** Inn→Airport drive = 14.2 mi; taxi from airport at 17:15 = 41 min (peak traffic).
+
+ANSWERS:
+Flight: SL114
+Total: 279
+Restaurant: Harbor Grill
+Walk: 1.3
+Distance: 14.2
+Taxi: 41

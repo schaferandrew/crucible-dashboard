@@ -1,0 +1,9 @@
+**Accuracy (4):** Every claim checks out against the passage — weekend hours extended to 8 p.m. from March, the 62% survey figure, the $40,000 grant covering only the first year, the plan to revisit next winter if no new money is found, and two members opposing over staffing shortages. No invented details. "Top request" is rendered slightly more loosely as "asked for evening access," but nothing is fabricated. → 4/4
+
+**Exactly two sentences (3):** The response contains three sentences, not two. The instruction was explicit ("exactly two sentences"), and the third sentence about the opposing board members pushes it over. → 0/3
+
+**Key points (3):** All three required elements are present: the hours extension (sentence 1), the funding limit — grant covers one year and the schedule will be revisited without new money (sentence 2), and the resident survey with the 62% figure (sentence 1). → 3/3
+
+**Total:** 7/10
+
+GRADE: 7

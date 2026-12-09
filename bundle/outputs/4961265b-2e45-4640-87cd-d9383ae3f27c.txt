@@ -1,0 +1,23 @@
+# Morning Brief — Wednesday, September 2, 2026
+
+## Emails
+- **Alex (alex@example.com): "Project update - Q3 review completed"** — The Q3 review is finished ahead of schedule; Alex wants to discuss results in today's planning meeting.
+- **Jamie (jamie@example.com): "Meeting notes from yesterday"** — Notes from your 1-on-1 covering career goals, next quarter's priorities, and team building activities.
+- **Finance (finance@example.com): "Reminder: Q3 expense report due Wednesday 5 PM"** — ⚠️ Your Q3 expense report is due **today at 5:00 PM**; late reports get paid with next month's payroll.
+- **Client (client@example.com): "Question about the proposal timeline"** — The client needs confirmation of whether the revised proposal can be delivered by Friday, before they brief their team. A reply is expected.
+
+## Calendar
+Today (Sept 2):
+- **9:30–10:30 AM — Planning** (Room B, with Alex)
+- **10:00–11:00 AM — Vendor demo** (Zoom, with the vendor) — *note: overlaps with Planning*
+- **1:00–2:00 PM — Budget meeting** (Conference Room A, with Jamie)
+
+Coming up: Standup Thursday 9 AM, Interview Thursday 11 AM (Conference Room B), Workshop Friday 9 AM, Project review Friday 2 PM.
+
+## News
+- **Twin Cities Tech Conference Returns** (StarTribune, high) — The annual Minneapolis tech conference returns with 50+ speakers on AI, startup funding, and emerging tech; registration opens this Friday.
+- **Maplewood Park Renovation Complete** (Pioneer Press, medium) — Renovations finished ahead of schedule with new walking trails and a playground; grand reopening is Saturday.
+- **State Fair Attendance Drops Slightly** (StarTribune, low) — Minnesota State Fair attendance fell 3%, attributed partly to cooler-than-average weather.
+
+## Spanish practice
+Hoy es miércoles, dos de septiembre de dos mil veintiséis, y tienes un día muy ocupado: primero tienes una reunión de planificación a las nueve y media para discutir los resultados de la revisión del tercer trimestre, luego una demostración del proveedor, después una reunión de presupuesto con Jamie y, sobre todo, no olvides enviar tu informe de gastos antes de las cinco de la tarde, porque si llegas tarde lo pagarán con el salario del mes próximo. Además, un cliente te ha preguntado si la propuesta revisada puede entregarse el viernes, así que deberías responderle pronto. Por la tarde, puedes leer sobre la conferencia de tecnología en Minneapolis o visitar el parque Maplewood, que reabrirá el sábado con senderos nuevos y un playground para los niños. ¡Que tengas un excelente día!

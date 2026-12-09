@@ -1,0 +1,23 @@
+Checking each one:
+
+1. **Hastings, 1066** — correct. William defeated Harold on 14 October 1066.
+2. **1215, "King Richard," Magna Carta** — the date and place are right, but the king was **John** (Richard I, the Lionheart, died in April 1199 and had no hand in the charter).
+3. **Columbus, 1493** — off by a year. He made landfall in the Bahamas in October **1492**; 1493 was his second voyage.
+4. **Declaration of Independence, 4 July 1776** — correct. Congress approved the final wording on 4 July 1776 (the vote for independence itself came on 2 July, but "adopted on July 4" is standard and accurate).
+5. **Bastille, July 1789** — correct. Stormed 14 July 1789.
+6. **Waterloo, 1812** — Waterloo was fought 18 June **1815**, after Napoleon's return from Elba and his hundred days. 1812 was his disastrous Russian campaign.
+7. **Titanic, April 1913** — she sank in the early hours of 15 April **1912**, after striking an iceberg the evening of the 14th.
+8. **Indian independence, August 1947** — correct. Independence came into effect on 15 August 1947.
+9. **Armstrong and Aldrin, July 1969** — correct. Apollo 11's lunar landing was 20 July 1969; Armstrong and Aldrin walked on the surface while Michael Collins remained in orbit.
+10. **Berlin Wall, November 1991** — the Wall was opened on 9 November **1989**. 1991 is the year the Soviet Union was dissolved (December).
+11. **Reunification the year after the Wall fell** — correct. The Wall fell in 1989 and reunification took effect on 3 October 1990.
+12. **Mandela elected president, 1994** — correct. In South Africa's first fully democratic election (April–May 1994) Mandela was chosen president, sworn in on 10 May 1994.
+
+So five items need fixing: 2, 3, 6, 7, and 10.
+
+ERRORS:
+2: King John
+3: 1492
+6: 1815
+7: 1912
+10: 1989

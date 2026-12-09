@@ -1,0 +1,60 @@
+Now I have all the answers:
+
+1. **Flight**: PL09 - departs 07:20, arrives 11:10, 1 stop with 75-min layover, total cost = $262 + $25 = **$287** (within $300 limit)
+   - SL114 at $279 is cheaper but let me double-check... wait, PL09 is $287 and SL114 is $279. But the note on SL114 says "First checked bag included in fare" so total would be $279 which is less than $300 ✓
+
+Let me reconsider:
+- PL09: Total = 262 + 25 = **$287**
+- SL114: Total = **$279** (bag included)
+
+SL114 is cheaper! But wait, let me re-read the flight criteria more carefully. Both flights meet all criteria:
+- Depart at or after 07:00 ✓
+- Arrive by noon ✓
+- At most one stop ✓
+- Layover at least 60 minutes (SL114 is nonstop so no layover needed)
+
+The cheapest would be SL114 at $279.
+
+Actually, let me double-check - PL09 has a total of $287 and SL114 has $279. So SL114 ($279) is cheaper than PL09 ($287).
+
+But wait - I should also verify that the layover for PL09 is at least 60 minutes. The flight data shows layover_minutes: [75], so that's 75 minutes which is > 60 ✓
+
+So between SL114 ($279) and PL09 ($287), SL114 is cheaper.
+
+Let me finalize my answers:
+- Flight: SL114 (cheapest at $279 total with bag included)
+- Restaurant: Harbor Grill (1.3 miles walking, safe for peanut and sesame allergies)
+- Distance from Larkspur Inn to airport: 14.2 miles by road
+- Taxi time leaving at 17:15: 41 minutes
+
+Wait, let me reconsider the flight answer one more time. Looking back at my analysis:
+
+PL09: $262 base fare + $25 bag fee = $287 total ✓
+SL114: $279 base fare with "First checked bag included in fare" = $279 total ✓
+
+$279 < $287, so SL114 is indeed cheaper.
+
+But wait - I need to re-read the requirement. It says "total cost for one checked bag (fare plus bag fee) at most $300". For SL114, the note says the first checked bag is included in fare, meaning there's no additional bag fee beyond the $279 base fare. So total = $279.
+
+For PL09: base fare $262 + bag fee $25 = $287
+
+So SL114 at $279 is cheaper than PL09 at $287.</think>Let me verify my flight analysis one more time by looking at the total costs:
+
+- **PL09**: $262 fare + $25 bag fee = **$287 total** ✓ (meets all criteria)
+- **SL114**: $279 fare with "First checked bag included" = **$279 total** ✓ (cheaper!)
+
+Both flights meet the requirements, but SL114 is cheaper at $279. Let me verify it meets all criteria:
+- Departs 08:15 ≥ 07:00 ✓
+- Arrives 10:40 ≤ 12:00 noon ✓  
+- Nonstop (at most one stop) ✓
+- No layover needed for nonstop flight ✓
+
+Now I have all the answers ready. Let me compile them:
+
+**ANSWERS:**
+Flight: SL114
+Total: 279
+Restaurant: Harbor Grill
+Walk: 1.3
+Distance: 14.2
+Taxi: 41

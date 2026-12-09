@@ -1,0 +1,100 @@
+{
+ "record": "run",
+ "format_version": 3,
+ "run_uuid": "a9909ba2-65e7-46ef-b165-606a573d3eea",
+ "run_path": "unsloth_unsloth_flint-v1.1-GGUF/morning-brief-spanish/20261208_224323",
+ "legacy_run_id": null,
+ "started_at": "2026-12-08T22:43:23.453908+00:00",
+ "ended_at": "2026-12-08T22:45:51.634942+00:00",
+ "elapsed_s": 147.64,
+ "task": {
+  "id": "morning-brief-spanish",
+  "version": 3,
+  "rubric_version": 3,
+  "content_hash": "4c08ae51013e51b7",
+  "rubric_hash": "01912ad7b66e347c",
+  "alias": null
+ },
+ "harness": {
+  "id": "pi",
+  "version": "1.4.0"
+ },
+ "model": {
+  "id": "unsloth/unsloth/flint-v1.1-GGUF",
+  "base": "flint-v1.1",
+  "publisher": "unsloth",
+  "artifact": null,
+  "format": "gguf",
+  "quant": "UD-Q4_K_XL",
+  "reasoning": {
+   "requested": "default",
+   "resolved": null,
+   "resolved_source": "unknown"
+  },
+  "context_loaded": 32768,
+  "variant_key": "flint-v1.1|unsloth|gguf|ud-q4_k_xl",
+  "display": "flint-v1.1 · UD-Q4_K_XL",
+  "origin": {
+   "maker": null,
+   "base_repo": null,
+   "params": null,
+   "active_params": null,
+   "source": "none"
+  }
+ },
+ "endpoint": {
+  "where": "local",
+  "provider": "unsloth",
+  "app": null,
+  "engine": "llama.cpp",
+  "served_via": null,
+  "device": null,
+  "upstream": null,
+  "resolved_model": null
+ },
+ "hardware": {
+  "key": "m5-pro-48gb",
+  "class": "apple_silicon",
+  "accelerators": [],
+  "system_memory_gb": 48.0,
+  "cpu": "Apple M5 Pro",
+  "offload": null,
+  "label": "Duskfall"
+ },
+ "outcome": {
+  "status": "completed",
+  "harness_status": "COMPLETE",
+  "returncode": 0,
+  "timed_out": false,
+  "invalid": null,
+  "leaks": [],
+  "workspace_policy_failure": true
+ },
+ "metrics": {
+  "tests_passed": null,
+  "tests_failed": null,
+  "tool_calls": 14,
+  "tokens_in": 62814,
+  "tokens_out": 8528,
+  "model_responses": 11,
+  "ttft_s": 1.039,
+  "ttft_avg_s": 0.482,
+  "response_time_avg_s": 13.125,
+  "output_tokens_per_s": 61.3,
+  "cost_usd": 0,
+  "cost_source": "pi_estimate",
+  "reasoning_chars": null
+ },
+ "output_ref": "outputs/a9909ba2-65e7-46ef-b165-606a573d3eea.txt",
+ "provenance": {
+  "crucible_version": "3.26.0",
+  "crucible_commit": "2272156",
+  "crucible_dirty": false,
+  "machine_id": "m_9482e089d1c3",
+  "machine_label": "Duskfall",
+  "source": "crucible-run",
+  "content_hash": "sha256:c3c94d398263718ac3b1bce9b2443aa93e17e88671222863933bf85f0dfd6791",
+  "submitter": null,
+  "verification": null
+ }
+}

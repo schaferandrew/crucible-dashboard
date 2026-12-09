@@ -1,0 +1,23 @@
+All tool data gathered. Here's my reasoning:
+
+**Flights (HBR→LKS, 2026-10-14):** Filtering the 7 returned flights by: total (fare + one checked bag) ≤ $300, depart ≥ 07:00, arrive ≤ 12:00, at most 1 stop, layover ≥ 60 min:
+- NW201: departs 06:10 → fails.
+- CJ550: 2 stops → fails.
+- TA77: layover 50 min → fails.
+- NW318: arrives 12:30 → fails.
+- PL09: total 262+25 = $287 ✓ (dep 07:20, arr 11:10, 1 stop, layover 75 min).
+- SL114: total 279+0 = $279 ✓ (dep 08:15, arr 10:40, 0 stops).
+- SL330: total 349 > 300 → fails.
+Cheapest valid is SL114 at $279.
+
+**Restaurant:** Walking distances from Larkspur Inn: Saffron Table 0.5 mi, Golden Noodle 1.0 mi, Harbor Grill 1.3 mi, Tidewater Bistro 1.4 mi, Fennel & Fig 1.9 mi (>1.5), Maple & Rye 2.8 mi (>1.5). Allergen check: Saffron Table not peanut_free/sesame_free; Golden Noodle not sesame_free; Tidewater Bistro not sesame_free; Harbor Grill is peanut_free and sesame_free. → Harbor Grill (1.3 mi walking).
+
+**Airport:** Inn → LKS: drive 14.2 miles; taxi departing the airport at 17:15 (peak traffic): 41 minutes.
+
+ANSWERS:
+Flight: SL114
+Total: 279
+Restaurant: Harbor Grill
+Walk: 1.3
+Distance: 14.2
+Taxi: 41

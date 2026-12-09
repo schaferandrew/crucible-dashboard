@@ -1,0 +1,115 @@
+⏺ bash(command=find . -type f -not -path './node_modules/*' -not -path './.)
+⏺ read(path=/Users/andrew.schafer@homebot.ai/.crucible/workspaces/unslot)
+  ⎿ ./app/contact/LeadForm.tsx
+./app/contact/page.tsx
+./app/layout.tsx
+./app/api/leads/route.ts
+./app/page.tsx
+./next.config.js
+./prompt.txt
+./next-env.d.ts
+./README.md
+./.gitignore
+./package-lock.json
+./
+  ⎿ # Brightline Windows site
+
+A small Next.js 14 (App Router) site. The quote request form lives at `/contact`:
+
+- `app/contact/page.tsx`: the page
+- `app/contact/LeadForm.tsx`: the form
+- `app/api/leads
+⏺ read(path=/Users/andrew.schafer@homebot.ai/.crucible/workspaces/unslot)
+⏺ read(path=/Users/andrew.schafer@homebot.ai/.crucible/workspaces/unslot)
+⏺ read(path=/Users/andrew.schafer@homebot.ai/.crucible/workspaces/unslot)
+⏺ read(path=/Users/andrew.schafer@homebot.ai/.crucible/workspaces/unslot)
+  ⎿ import type { FormEvent } from "react";
+
+const values = { name: "", email: "", company: "", message: "" };
+
+export default function LeadForm() {
+  async function handleSubmit(event: FormEvent<HTMLForm
+  ⎿ import LeadForm from "./LeadForm";
+
+export const metadata = { title: "Get a free quote | Brightline Windows" };
+
+export default function ContactPage() {
+  return (
+    <main>
+      <h1>Get a free quot
+  ⎿ import { saveLead } from "@/lib/leads";
+
+export async function POST(request: Request) {
+  const body = await request.json();
+  const lead = await saveLead(body);
+  return Response.json({ lead }, { sta
+  ⎿ import { mkdir, readFile, writeFile } from "node:fs/promises";
+import path from "node:path";
+
+export interface Lead {
+  name: string;
+  email: string;
+  company: string;
+  message: string;
+}
+
+export i
+⏺ read(path=/Users/andrew.schafer@homebot.ai/.crucible/workspaces/unslot)
+⏺ read(path=/Users/andrew.schafer@homebot.ai/.crucible/workspaces/unslot)
+⏺ read(path=/Users/andrew.schafer@homebot.ai/.crucible/workspaces/unslot)
+⏺ read(path=/Users/andrew.schafer@homebot.ai/.crucible/workspaces/unslot)
+  ⎿ // @vitest-environment node
+import { mkdtemp, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { afterEach, beforeEach, describe, expect, it } from 
+  ⎿ {
+  "name": "react-lead-form",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test": "vitest run"
+  },
+  "dep
+  ⎿ import react from "@vitejs/plugin-react";
+import path from "node:path";
+import { defineConfig } from "vitest/config";
+
+export default defineConfig({
+  plugins: [react()],
+  resolve: { alias: { "@": pa
+  ⎿ import type { ReactNode } from "react";
+
+export const metadata = { title: "Brightline Windows" };
+
+export default function RootLayout({ children }: { children: ReactNode }) {
+  return (
+    <html lang
+⏺ read(path=/Users/andrew.schafer@homebot.ai/.crucible/workspaces/unslot)
+⏺ read(path=/Users/andrew.schafer@homebot.ai/.crucible/workspaces/unslot)
+⏺ read(path=/Users/andrew.schafer@homebot.ai/.crucible/workspaces/unslot)
+  ⎿ import Link from "next/link";
+
+export default function Home() {
+  return (
+    <main>
+      <h1>Brightline Windows</h1>
+      <p>Replacement windows and doors, installed in a day.</p>
+      <Link href
+  ⎿ {
+  "compilerOptions": {
+    "target": "ES2020",
+    "lib": ["dom", "dom.iterable", "esnext"],
+    "allowJs": false,
+    "skipLibCheck": true,
+    "strict": true,
+    "noEmit": true,
+    "esModuleInte
+  ⎿ /** @type {import('next').NextConfig} */
+module.exports = {
+  // A page that throws while prerendering fails the build in seconds instead of minutes
+  staticPageGenerationTimeout: 10,
+};

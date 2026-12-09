@@ -1,0 +1,4 @@
+
+Landlocked: Austria, Paraguay, Serbia, Uzbekistan, Zambia, Hungary, Mongolia
+Not landlocked: Croatia, Bolivia, Slovenia, Kazakhstan, Eritrea, Jordan, Laos, Mozambique, Bosnia and Herzegovina, Vietnam, Ethiopia, Togo, DR Congo, Iraq, Belgium
+Doubly landlocked: Hungary

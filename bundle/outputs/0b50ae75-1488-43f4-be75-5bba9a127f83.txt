@@ -1,0 +1,70 @@
+To solve this puzzle, let's analyze the clues step-by-step and map out the possibilities for each chair (1, 2, 3, and 4).
+
+### Step 1: Analyze the Clues
+*   **Clue 3:** The person who likes **green** sits in **chair 1**.
+*   **Clue 5:** **Dave** likes **red**.
+*   **Clue 4:** **Carol** likes **yellow** and sits somewhere to the right of the person who likes red (Dave).
+*   **Clue 1:** **Alice** sits immediately to the left of the person who likes **blue**.
+
+### Step 2: Determine Colors and Positions
+From Clue 3, we know Chair 1 is Green.
+The remaining colors are Red, Blue, and Yellow.
+
+From Clue 5 and 4:
+*   Dave = Red.
+*   Carol = Yellow.
+*   Since Carol is to the right of Dave (Red), and we have four colors total, let's look at the distribution.
+
+The colors are: Green (Chair 1), Red, Yellow, and Blue.
+Since Carol (Yellow) is to the right of Dave (Red), the possible sequences for Red and Yellow are:
+*   Red in 2, Yellow in 3 or 4.
+*   Red in 3, Yellow in 4.
+
+Now let's incorporate **Clue 1**: Alice is immediately to the left of Blue.
+This means the pair (Alice, Blue) must occupy chairs (1,2), (2,3), or (3,4).
+
+### Step 3: Testing Scenarios
+**Scenario A: Alice is in Chair 1.**
+If Alice is in Chair 1, she likes Green (from Clue 3).
+According to Clue 1, the person in Chair 2 must like Blue.
+Remaining colors: Red and Yellow.
+Since Carol (Yellow) is to the right of Dave (Red), Dave must be in Chair 3 (Red) and Carol must be in Chair 4 (Yellow).
+*   Chair 1: Alice, Green
+*   Chair 2: ?, Blue
+*   Chair 3: Dave, Red
+*   Chair 4: Carol, Yellow
+Now we check the names. The only name left for Chair 2 is Bob.
+*   Chair 1: Alice, Green
+*   Chair 2: Bob, Blue
+*   Chair 3: Dave, Red
+*   Chair 4: Carol, Yellow
+**Check Clue 2:** Bob does not sit in chair 4. (True, he is in 2).
+**Check Clue 4:** Carol (Yellow) is to the right of Red (Dave). (True, 4 is right of 3).
+**All clues satisfied.**
+
+**Scenario B: Alice is in Chair 2.**
+If Alice is in Chair 2, the person in Chair 3 must like Blue.
+Colors assigned so far: Chair 1 (Green), Chair 2 (?), Chair 3 (Blue).
+The remaining colors are Red and Yellow. This would mean Alice must be Red or Yellow.
+But Clue 5 says Dave is Red and Clue 4 says Carol is Yellow. Thus, Alice cannot be Red or Yellow. This scenario fails.
+
+**Scenario C: Alice is in Chair 3.**
+If Alice is in Chair 3, the person in Chair 4 must like Blue.
+Colors assigned so far: Chair 1 (Green), Chair 3 (?), Chair 4 (Blue).
+Remaining colors: Red and Yellow.
+If Alice is in Chair 3, she must be either Red or Yellow. But Dave is Red and Carol is Yellow. This scenario fails.
+
+### Final Verification of Scenario A:
+1. Alice (1) is left of Blue (2). **Yes.**
+2. Bob (2) is not in chair 4. **Yes.**
+3. Green is in chair 1 (Alice). **Yes.**
+4. Carol (4, Yellow) is right of Red (3, Dave). **Yes.**
+5. Dave is Red. **Yes.**
+
+**Seating Arrangement:**
+Chair 1: Alice, green
+Chair 2: Bob, blue
+Chair 3: Dave, red
+Chair 4: Carol, yellow
+
+ANSWER: Dave

@@ -1,0 +1,65 @@
+All four sources returned data. Brief below.
+
+## Weather
+
+**Facts** (Saint Paul, MN)
+- Now: 68°F, partly cloudy, humidity 65%, wind 8 mph.
+- Today (Wed Sep 2): high 68 / low 55, partly cloudy, 10% precipitation chance, wind 8 mph.
+- Next two days: Thu Sep 3 sunny, high 74, 0% precip. Fri Sep 4 scattered showers, high 71, 30% precip.
+
+**Attention:** Nothing today — 10% rain chance and mild temps, no gear or travel change needed. If anything is outdoors, push it to Thursday, not Friday.
+
+## Outstanding work
+
+Left open by yesterday's (Sep 1) emails:
+
+| Item | Source | Status | Why it matters today |
+|---|---|---|---|
+| Q3 expense report | finance@example.com | **Not submitted** | **Hard deadline today 5:00 PM.** Missing it means reimbursement lands in next month's payroll. |
+| Revised proposal timeline | client@example.com | **Unanswered** | Client is blocked — waiting on your answer before briefing their team. |
+| Q3 review results | alex@example.com | Awaiting discussion | Review is complete and ahead of schedule; Alex wants to discuss at the planning meeting, which is today at 9:30. |
+| 1-on-1 follow-ups (career goals, next-quarter priorities, team building) | jamie@example.com | No explicit ask | Notes only; nothing requested. |
+
+**Recommendation:** Two items are genuinely due today — the expense report and the client reply. The Q3 review prep is time-boxed to the 9:30 meeting. The 1-on-1 notes need nothing today.
+
+## Emails
+
+**Needs a reply (blocking someone else)**
+- **client@example.com — "Question about the proposal timeline"** (Sep 1, 4:45 PM): "Can you confirm whether the revised proposal can be delivered by Friday? I need an answer before I brief my team." No reply sent yet. This is the only message where you are the bottleneck.
+
+**Needs action, no reply required**
+- **finance@example.com — "Q3 expense report due Wednesday 5 PM"** (Sep 1, 2:15 PM): deadline is today.
+
+**Informational**
+- **alex@example.com — "Project update – Q3 review completed"** (Sep 1, 10:30 AM): Q3 review done, ahead of schedule; discussion requested at the planning meeting.
+- **jamie@example.com — "Meeting notes from yesterday"** (Sep 1, 9:00 AM): summary of 1-on-1 covering career goals, next-quarter priorities, team building.
+
+## Calendar
+
+Today is **Wednesday, September 2** (America/Chicago):
+
+- **09:30–10:30 — Planning** · Room B · alex@example.com
+- **10:00–11:00 — Vendor demo** · Zoom · alex@example.com, vendor@example.com
+- **13:00–14:00 — Budget meeting** · Conference Room A · jamie@example.com
+
+**Conflicts and flags**
+- ⚠️ **Double-booking:** Planning (9:30–10:30) overlaps the Vendor demo (10:00–11:00) by **30 minutes, 10:00–10:30**. One must be moved, delegated, or joined late.
+- ⚠️ **Budget meeting** lists only jamie@example.com as an attendee — your attendance is not confirmed in the invite data. Worth verifying rather than assuming.
+- **Deadline vs. schedule:** the 5:00 PM expense report cutoff is after your last meeting, so the day works only if you don't let the morning slip.
+
+**Rest of the week (for awareness):** Thu 9:00 standup (Jamie), Thu 11:00 interview (Conf. Room B); Fri 9:00–11:00 workshop (Main Hall), Fri 14:00 project review (Conf. Room A).
+
+## News
+
+Local (Saint Paul, MN):
+- **Twin Cities Tech Conference returns** — Minneapolis, 50+ speakers on AI, startup funding and emerging tech. **Registration opens this Friday.** *(StarTribune — high importance)*
+- **Maplewood Park renovation complete** — new trails and playground; grand reopening Saturday. *(Pioneer Press — medium)*
+- **State Fair attendance down 3%** — cooler-than-average weather cited. *(StarTribune — low)*
+
+**Recommendation:** Only the tech conference has a date-driven action (registration opens Friday), and it is not a today item.
+
+## Top 3 things to do today
+
+1. **Submit the Q3 expense report before 5:00 PM.** It's a same-day hard cutoff and late submission pushes reimbursement into next month's payroll. Do it before the meetings consume the morning.
+2. **Reply to client@example.com on the Friday proposal date.** They're blocked from briefing their team; confirm or renegotiate the date and send it in the morning so they aren't waiting.
+3. **Resolve the 10:00–10:30 overlap between Planning and the Vendor demo before 9:30.** Pick the owner of the vendor demo now, and while you're at it confirm whether you're actually on the 1:00 PM budget meeting — the invite lists only Jamie.

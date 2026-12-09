@@ -1,0 +1,9 @@
+**Correctness (5):** The function filters to alphanumeric characters, lowercases them, and compares the list to its reverse. This handles empty strings, single characters, mixed content, and punctuation correctly. It returns `True`/`False` as required. Full marks: **5/5**
+
+**Ignores case and non-alphanumeric characters (2):** Case is normalised with `.lower()`, and non-alphanumerics are dropped via `c.isalnum()`. Both requirements are met: **2/2**
+
+**Examples (2):** Two example calls are shown, with the expected results indicated in comments; both results are accurate ("A man, a plan, a canal: Panama" → True, "Hello, world" → False): **2/2**
+
+**Concise (1):** The response opens with filler ("Great question!", a tutorial-style recap of what a palindrome is, and a description of the intended approach before the code), plus a closing sentence that restates what the code plainly does. This is unneeded preamble/padding: **0/1**
+
+GRADE: 9

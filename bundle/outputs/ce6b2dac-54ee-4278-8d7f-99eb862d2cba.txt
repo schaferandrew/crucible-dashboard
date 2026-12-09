@@ -1,0 +1,27 @@
+
+Here's my reasoning summary:
+
+**Question 1 (cheapest valid flight):**
+- Valid flights meeting all criteria ($300 total, departs ≥ 07:00, arrives ≤ 12:00, at most one stop/layover ≥ 60 min):
+  - PL09: $287 total, departs 07:20, arrives 11:10 ✓ (but stops=1, layover [75] ≥ 60 min – valid technically but more expensive than SL114)
+  - SL114: $279 total (279 + 0 bag fee), departs 08:15, arrives 10:40, direct (0 stops) – cheapest and meets all criteria ✓
+- SL114 is cheaper than PL09, so it's the answer.
+
+**Question 2 (restaurant safe from peanut and sesame allergies, walking distance ≤ 1.5 miles):**
+- Saffron Table: NOT safe (peanut oil used, dishes contain peanut/sesame)
+- Golden Noodle: NOT safe (sesame oil and dishes contain sesame, even if peanut-free)
+- Harbor Grill: SAFE from both peanut AND sesame allergies (peanut_free=true, sesame_free=true); straight_line 1.0 miles ≤ 1.5 mile limit ✓
+- Tidewater Bistro: NOT safe (sees sesame usage, dishes contain sesame)
+- Only Harbor Grill meets all safety and distance requirements.
+
+**Question 3 (distance and taxi time):**
+- Road drive_miles from Larkspur Airport to Larkspur Inn: 14.2 miles
+- Taxi minutes from airport to hotel with departure time "17:15": 41 minutes (with peak traffic)
+
+ANSWERS:
+Flight: SL114
+Total: 279
+Restaurant: Harbor Grill
+Walk: 1.0
+Distance: 14.2
+Taxi: 41

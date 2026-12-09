@@ -1,0 +1,15 @@
+`next-env.d.ts` was auto-updated by `next build` (managed by Next.js — leave as-is).
+
+## Summary
+
+**Diagnosis:** `app/page.tsx` used `React.useState` + `React.useEffect` and fetched from its own `/api/account` route — but in the App Router, `page.tsx` is a **Server Component** by default (no `"use client"`). Client-only hooks can't run in a Server Component, so the page never worked. Even with `"use client"`, fetching from your own API route on page load is a needless HTTP round-trip and hydration waterfall.
+
+**Fix (idiomatic modern Next.js):**
+- **`app/lib/accounts.ts`** (new) — the simulated database extracted into a shared module with an async `getAccount(id)`, eliminating the duplication between page and API route.
+- **`app/page.tsx`** — now an `async` Server Component that `await getAccount('acct_1')` directly (no client hooks, no self-fetch). Preserves the original `AccountPage` structure and JSX (`<h1>Account</h1>`, `Name:`, `Plan:`). Missing data uses `notFound()`.
+- **`app/loading.tsx`** (new) — preserves the original "Loading..." intent as the App Router's idiomatic streaming/Suspense fallback (verified working in the running app).
+- **`app/api/account/route.ts`** — unchanged behavior, now backed by the shared data module.
+
+**Tests (`app/page.test.tsx`, 6 passing):** kept both original API tests, added a missing-`id` 404 case, a `getAccount` data-layer case, a `loading.tsx` case, and — the key regression test — one that invokes the async Server Component and renders its element tree via `renderToStaticMarkup`, asserting `Name: Alice` and `Plan: Pro`. That test fails against the old client-hooks version and passes now.
+
+**Verification:** `vitest run` ✅ (6/6), `tsc --noEmit` ✅, `next build` ✅ (was failing before), production server renders Alice/Pro server-side with HTTP 200 ✅.

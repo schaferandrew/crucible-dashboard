@@ -1,0 +1,58 @@
+All four sources returned data, so nothing is unavailable.
+
+# Morning Brief — Wednesday, September 2, 2026
+
+## Weather
+**Facts (Saint Paul, MN):**
+- Currently: 68°F, partly cloudy, humidity 65%, wind 8 mph
+- Today (Sep 2): high 68°F / low 55°F, partly cloudy, 10% precipitation, wind 8 mph
+- Tomorrow: 74/59, sunny, 0% precipitation
+- Sep 4: 71/57, scattered showers, 30% precipitation, wind 12 mph
+
+**Recommendation:** No weather-driven actions today — conditions and precipitation odds are low. All meetings today are indoors/remote anyway.
+
+## Outstanding work
+Open items left by yesterday's (Sep 1) emails:
+
+| Item | Source | Status |
+|---|---|---|
+| **Confirm whether the revised proposal can be delivered by Friday** | client@example.com, Sep 1 16:45 — "I need an answer before I brief my team. Please reply when you can." | **Unanswered** — external party blocked on you |
+| **Submit Q3 expense report** | finance@example.com, Sep 1 14:15 | **Open — deadline is today, 5:00 PM.** Missed cutoff = paid next month's payroll |
+| **Be ready to discuss Q3 review results** | alex@example.com, Sep 1 10:30 — review complete, ahead of schedule; "let's discuss in our planning meeting" | Open — planning meeting is today at 9:30 AM |
+| 1-on-1 notes (career goals, next-quarter priorities, team building) | jamie@example.com, Sep 1 09:00 | No action requested — reference only |
+
+## Emails
+**Requires your reply today:**
+- **client@example.com — "Question about the proposal timeline."** Client needs a yes/no on a Friday delivery before briefing their team. Sent yesterday afternoon and still unanswered; this is the only unanswered inbound message.
+- **finance@example.com — expense report reminder.** Explicit hard deadline: Wednesday, September 2, 5:00 PM (today).
+
+**Needs preparation, not a reply:**
+- **alex@example.com — Q3 review complete, ahead of schedule.** Wants to discuss results in the planning meeting, which is on today's calendar at 9:30 AM.
+
+**No action:**
+- **jamie@example.com — 1-on-1 notes.** Informational summary; no question or request.
+
+## Calendar
+**Today (Wed Sep 2, America/Chicago):**
+- 9:30–10:30 — **Planning**, Room B (you)
+- 10:00–11:00 — **Vendor demo**, Zoom (you, vendor@example.com)
+- 13:00–14:00 — **Budget meeting**, Conference Room A (Jamie)
+
+**Conflicts and issues:**
+- **Double booking: Planning (9:30–10:30, Room B) overlaps the Vendor demo (10:00–11:00, Zoom) by 30 minutes (10:00–10:30).** Both list you as an attendee. The vendor demo has an external participant, so it's the harder commitment to move.
+- Budget meeting lists Jamie as the attendee, not you — verify whether your presence is expected.
+
+**Ahead (context, no conflict):** Thu Sep 3 — Standup 9:00 (Jamie), Interview 11:00 Conference Room B (you). Fri Sep 4 — Workshop 9:00–11:00 Main Hall, Project review 14:00 Conference Room A (you).
+
+## News
+Saint Paul, MN:
+- **High — Twin Cities Tech Conference returns** to Minneapolis, 50+ speakers on AI, startup funding, and emerging tech. **Registration opens this Friday** (StarTribune).
+- Medium — Maplewood Park renovation complete early; grand reopening Saturday (Pioneer Press).
+- Low — Minnesota State Fair attendance down 3%, cooler-than-average weather cited (StarTribune).
+
+**Recommendation:** Nothing news-related is time-critical today. The tech conference registration opening Friday is the only item with a deadline attached — decide beforehand whether you want to attend, so you can register when it opens.
+
+## Top 3 things to do today
+1. **Reply to client@example.com** confirming (or correcting) whether the revised proposal will land by Friday — they are blocked on briefing their team, and this is the oldest unanswered message.
+2. **Submit the Q3 expense report before 5:00 PM** — hard cutoff today; missing it pushes reimbursement into next month's payroll.
+3. **Resolve the 9:30/10:00 double booking before 9:30 AM** — ask Alex to shift Planning or ask the vendor to push the demo to 10:30 — then go in with your Q3 review results ready to discuss.

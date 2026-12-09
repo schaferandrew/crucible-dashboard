@@ -1,0 +1,25 @@
+**1. Flight.** Checking each flight against all five constraints (≤$300 total, depart ≥07:00, arrive ≤12:00, ≤1 stop, layover ≥60 min):
+
+| Flight | Dep | Arr | Stops | Layover | Fare+bag | Verdict |
+|---|---|---|---|---|---|---|
+| NW201 | 06:10 | 09:50 | 1 | 95 | 234 | departs too early ❌ |
+| CJ550 | 07:05 | 11:50 | 2 | — | 255 | two stops ❌ |
+| TA77 | 08:00 | 11:35 | 1 | 50 | 274 | 50-min layover ❌ |
+| NW318 | 07:45 | 12:30 | 1 | 105 | 275 | arrives after noon ❌ |
+| PL09 | 07:20 | 11:10 | 1 | 75 | 287 | qualifies ✓ |
+| SL114 | 08:15 | 10:40 | 0 | — | 279 | qualifies ✓ |
+| SL330 | 09:30 | 11:55 | 0 | — | 349 | over $300 ❌ |
+
+Only PL09 and SL114 qualify. SL114 is nonstop and its first bag is included, so it's cheaper at **$279**.
+
+**2. Restaurant.** Saffron Table (shared peanut oil, sesame throughout), Golden Noodle (sesame-free false) and Tidewater Bistro (sesame buns on shared surfaces) are all out. Two kitchens are genuinely peanut- and sesame-free: Harbor Grill and Fennel & Fig. But Fennel & Fig is 1.9 walking miles away (river crossing detour), over the 1.5-mile limit despite being only 1.1 straight-line. **Harbor Grill** is 1.3 walking miles with no peanuts or sesame stocked or used anywhere in the kitchen.
+
+**3. Road trip.** 14.2 driving miles; taxi departing 17:15 hits peak traffic at **41 minutes**.
+
+ANSWERS:
+Flight: SL114
+Total: 279
+Restaurant: Harbor Grill
+Walk: 1.3
+Distance: 14.2
+Taxi: 41

@@ -1,0 +1,28 @@
+## Weather
+Partly Cloudy in Saint Paul, MN with a high of 68°F and low of 55°F. There is a 10% chance of precipitation.
+
+## Outstanding work
+- Submit Q3 expense report (deadline: 5:00 PM today).
+- Confirm proposal delivery timeline with client.
+- Discuss Q3 review results in the planning meeting.
+
+## Emails
+- **finance@example.com**: Q3 expense report due by 5:00 PM today.
+- **client@example.com**: Action required: Confirm if the revised proposal can be delivered by Friday.
+- **alex@example.com**: Q3 review completed; discussion requested during planning meeting.
+- **jamie@example.com**: Notes from yesterday's 1-on-1 (career goals, priorities) provided.
+
+## Calendar
+- **09:30 - 10:30**: Planning (Room B)
+- **10:00 - 11:00**: Vendor demo (Zoom) — **Conflict with Planning**
+- **13:00 - 14:00**: Budget meeting (Conference Room A)
+
+## News
+- **Twin Cities Tech Conference Returns**: Annual tech conference returns to Minneapolis with 50+ speakers.
+- **Maplewood Park Renovation Complete**: New walking trails and playground added; grand reopening this Saturday.
+- **State Fair Attendance Drops Slightly**: 3% decline in attendance cited due to cooler weather.
+
+## Top 3 things to do today
+1. Resolve the calendar conflict between Planning (09:30) and Vendor demo (10:00).
+2. Submit the Q3 expense report before 5:00 PM.
+3. Confirm the proposal delivery timeline with the client.

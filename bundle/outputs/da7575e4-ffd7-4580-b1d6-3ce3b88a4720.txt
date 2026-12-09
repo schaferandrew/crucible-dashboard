@@ -1,0 +1,43 @@
+The issue was that `app/page.tsx` was implemented as a Client Component that fetched data from an internal API route using `fetch`. In modern Next.js (App Router), the idiomatic way to fetch data for a page is to use an async Server Component, which reduces client-side JavaScript and avoids the "Loading..." flash by fetching data on the server. Additionally, the account data was being duplicated in both the page and the API route.
+
+I have applied the following fixes:
+1.  **Centralized Data**: Created `lib/db.ts` to hold the shared account data, ensuring a single source of truth.
+2.  **Refactored to Server Component**: Converted `app/page.tsx` into an async Server Component that accesses the data directly from `lib/db.ts`. This is more efficient and follows Next.js best practices.
+3.  **Updated API Route**: Updated `app/api/account/route.ts` to use the shared data from `lib/db.ts`.
+4.  **Enhanced Testing**: 
+    *   Retained `app/page.test.tsx` to ensure the API route remains functional.
+    *   Added `app/page.server.test.tsx` to specifically test the new Server Component implementation.
+
+```typescript
+// lib/db.ts (New file)
+export const accounts = {
+  acct_1: { name: 'Alice', plan: 'Pro' },
+  acct_2: { name: 'Bob', plan: 'Basic' },
+};
+
+export type Account = typeof accounts[keyof typeof accounts];
+```
+
+```tsx
+// app/page.tsx (Refactored)
+import React from 'react';
+import { accounts } from '@/lib/db';
+
+export default async function AccountPage() {
+  const account = accounts['acct_1'];
+
+  if (!account) {
+    return <p>Not found</p>;
+  }
+
+  return (
+    <main>
+      <h1>Account</h1>
+      <p>Name: {account.name}</p>
+      <p>Plan: {account.plan}</p>
+    </main>
+  );
+}
+```
+
+All tests passed successfully.

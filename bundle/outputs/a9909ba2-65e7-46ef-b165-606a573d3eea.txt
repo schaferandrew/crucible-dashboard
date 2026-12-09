@@ -1,0 +1,24 @@
+The brief has been created. Files written:
+
+- `/workspace/morning-brief.md`
+- `/workspace/brief.md` (identical copy)
+
+**Content summary** (today is Wednesday, September 2, 2026):
+
+## Emails
+All four emails from yesterday (Sep 1) are included:
+- Jamie – 1-on-1 meeting notes (career goals, next quarter priorities, team building)
+- Alex – Q3 review completed, ahead of schedule (results to discuss in the planning meeting)
+- Finance – Q3 expense report due today at 5:00 PM
+- Client – question about whether the revised proposal can be delivered by Friday
+
+## Calendar
+Today's events: Planning (9:30–10:30 AM, Room B), Vendor demo (10:00–11:00 AM, Zoom), Budget meeting (1:00–2:00 PM, Conference Room A).
+
+## News
+Only the high-importance item (per the source's importance ratings): Twin Cities Tech Conference Returns (StarTribune) — registration opens this Friday.
+
+## Spanish practice
+Hoy es miércoles 2 de septiembre y tengo una reunión de planificación a primera hora, una demostración de un proveedor y una reunión de presupuesto por la tarde; además, el registro para la conferencia tecnológica de Minneapolis abre este viernes, así que conviene repasar el proyecto Q3 y entregar el informe de gastos antes de las 5 de la tarde.
+
+The file contains exactly the four required `##` sections in order, and nothing after the Spanish paragraph.

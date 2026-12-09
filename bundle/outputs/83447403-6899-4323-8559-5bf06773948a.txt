@@ -1,0 +1,10 @@
+Done. `slots.json` is saved and validated.
+
+**Summary:**
+- **85 valid slots** found in the window (Mon 2026-08-31 09:00 → Mon 2026-09-07 17:00, America/Chicago), each a 60-minute meeting starting on the hour/half-hour, fully within 9:00–17:00, with zero overlap against either person's events (back-to-back allowed). Weekends (Sep 5–6) included: both are fully clear, giving 15 slots each; Sep 7 is also clear (15 slots).
+- **Top 3** (ranked by weekday preference → minimal gap to existing meetings → avoiding first/last hour of day):
+  1. `2026-08-31T11:00` — Monday, starts exactly when Alex's standup ends (zero gap), mid-morning.
+  2. `2026-08-31T12:00` — Monday, ends exactly when Alex's design review starts at 13:00 (zero gap).
+  3. `2026-08-31T15:30` — Monday, starts exactly when Jamie's sales call ends at 15:30 (zero gap), done by 16:30.
+
+All 14 zero-gap weekday non-edge slots tie on the ranking criteria; the top 3 are the earliest of those, with explanations included in the file.

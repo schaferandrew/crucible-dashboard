@@ -1,0 +1,1 @@
+The Ruby implementation is complete and all 8 fixture tests pass. The app correctly handles all the routes and behaviors from the PHP version, including its quirks like the `empty("0")` behavior for the guests parameter and weekend detection differences between PHP and Ruby date APIs.

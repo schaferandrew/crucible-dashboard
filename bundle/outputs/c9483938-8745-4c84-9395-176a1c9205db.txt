@@ -1,0 +1,24 @@
+To solve this puzzle, we will first determine the favorite color of each person and then use that information to place them in their respective chairs.
+
+**1. Determine the colors for each person:**
+*   From Clue 5, we know **Dave likes red**.
+*   From Clue 4, we know **Carol likes yellow**.
+*   The remaining colors are green and blue. The remaining people are Alice and Bob.
+*   From Clue 1, Alice sits immediately to the left of the person who likes blue. This means Alice herself cannot be the person who likes blue.
+*   Therefore, **Alice must like green**, which leaves **Bob to like blue**.
+
+**2. Determine the seating arrangement:**
+*   From Clue 3, the person who likes green sits in chair 1. Since Alice likes green, **Alice is in Chair 1**.
+*   From Clue 1, Alice (Chair 1) sits immediately to the left of the person who likes blue. This means the person in Chair 2 likes blue. Since Bob likes blue, **Bob is in Chair 2**.
+*   The remaining chairs are 3 and 4, and the remaining people are Carol and Dave.
+*   From Clue 4, Carol sits somewhere to the right of the person who likes red. Since Dave is the one who likes red, Carol must be in a higher-numbered chair than Dave.
+*   The only way for Carol to be to the right of Dave in the remaining chairs (3 and 4) is if **Dave is in Chair 3** and **Carol is in Chair 4**.
+*   Finally, we check Clue 2: "Bob does not sit in chair 4." Since Bob is in Chair 2, this clue is satisfied.
+
+**Final Seating Arrangement:**
+Chair 1: Alice, green
+Chair 2: Bob, blue
+Chair 3: Dave, red
+Chair 4: Carol, yellow
+
+ANSWER: Dave

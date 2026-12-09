@@ -1,0 +1,32 @@
+Everything is green. Here's the write-up.
+
+## Root cause
+
+Two independent bugs, plus a design/Legal disagreement that explained why the first bug existed:
+
+1. **Redirect loop (rosa, tomek):** The editor gate and the welcome screen disagreed about who belongs where. `RequireWriter` (apps/web/src/auth/RequireWriter.tsx) gated editor access on `onboardingComplete`, but invited accounts never complete onboarding — by design (`docs/invites.md`), they skip the welcome screen entirely. Meanwhile `WelcomePage` bounced every `accountState: "invited"` user to `/editor`. So an invited contributor hit `/editor → /welcome → /editor → …` forever: the "flashing" and the unresponsive browser.
+2. **Signup collision (pending@example.com):** `register` rejected any existing email with `422 email has already been taken`, contradicting `docs/invites.md`, which says a homepage sign-up with a pending-invite email must *claim* that invited account. Since invited accounts have no password, the person was locked out entirely.
+3. **The wrong gate:** Legal (`docs/legal-contributor-terms.md`) requires **terms acceptance** (`termsAcceptedAt`) before the editor, and explicitly says profile setup is *not* required. `onboardingComplete` conflates the two. This is why bug 1 existed at all.
+
+## Decisions
+
+- **`RequireWriter` now gates on `termsAcceptedAt`.** This is Legal's requirement verbatim, and it fixes rosa/tomek with **zero data edits**: accepting an invite has always set `termsAcceptedAt` (the invite form requires the checkbox), so already-affected accounts are immediately unblocked. Regular sign-ups are unchanged: register → no terms → `/welcome` → accept → editor.
+- **The redirect loop is structurally impossible now:** `RequireWriter` only sends people to `/welcome` when terms are missing, and `WelcomePage` only sends invited users to `/editor` when terms *are* present. The two conditions can never both fire.
+- **Sign-up claims a pending invite** (`apps/api/src/services/users.ts`): if the email belongs to an `invited` account whose invite is unaccepted, sign-up sets the chosen username/password on that account and returns it signed in. `accountState` stays `"invited"` (design doc), the invite isn't consumed (the original link still works and can record a later terms acceptance), and username conflicts still 422. An invite that was already accepted keeps the old "email has already been taken" behavior — that person has a password and should just sign in.
+- **Claimed invited accounts get the terms form, no bio:** a homepage sign-up collects no terms, so after claiming they land on `/welcome`, which now shows only the terms checkbox for invited accounts (design doc: "invited contributors aren't asked for a bio"). `completeOnboarding`'s `bio` became optional end-to-end; the API schema already allowed omitting it.
+- **Why the terms gate isn't server-side on `POST /api/articles`:** the contract suite (which must stay green, unmodified) registers users who never accept terms and expects `201` on article creation. Legal's "must not reach the editor" is therefore enforced at the editor boundary — `RequireWriter` — and I'd read "the editor" as the product surface, not the raw REST API.
+
+## Tests
+
+Reproduced first (all failed before the fix, pass after):
+- `apps/api/test/invites.test.ts` — invite acceptance records `termsAcceptedAt` and keeps `accountState: "invited"`; pending-invite sign-up claims the account (username set, token works, can log in with the chosen password); claimed username conflicts 422; accepted-invite emails still 422; existing invite duplicate check unchanged.
+- `apps/web/test/InviteAccess.test.tsx` — the exact rosa/tomek state reaches the editor from both `/editor` and `/welcome` (loop repro); regular sign-up/onboarding behavior preserved; signed-out visitors still go to sign-in; claimed invited accounts see a terms-only welcome screen with no bio field.
+
+Contract suite untouched and green (19/19); all 37 tests pass; typecheck and `vite build` clean.
+
+## Flag for code review
+
+- **`apps/web/test/setup.ts` was already broken at baseline**: all 7 web tests failed because Node ≥22 defines a global `localStorage` that's `undefined` without `--localstorage-file`, shadowing jsdom's. I added an in-memory polyfill — unrelated to the incident, but the suite (and any new web test) can't run without it.
+- **Claiming doesn't consume the invite**, so an invitee who claims via sign-up could later also use the emailed link (same account; `acceptInvite` would then record a terms timestamp). Harmless today, but worth a conscious decision.
+- **The REST API still lets any authenticated user create articles**, including accounts that never accepted terms (forced by the RealWorld contract). If Legal wants hard enforcement, it needs a product decision on how to reconcile with the contract — e.g., gating only accounts whose terms are *known-missing* while exempting spec-contract flows.
+- Claimed accounts get `onboardingComplete: true` after the terms-only welcome step (same API call regular users use); the field's meaning ("visited the welcome screen") is now slightly fuzzy for invited accounts. It no longer gates anything.

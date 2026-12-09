@@ -1,0 +1,9 @@
+To determine the correct order, I looked at the historical eras each event belongs to: the signing of the Magna Carta is a medieval event from the 13th century, followed by the Renaissance-era printing of the Gutenberg Bible in the mid-15th century. The French Revolution occurred in the late 18th century, leading into the modern era which includes the start of World War I in the early 20th century, the Space Age Moon landing in the mid-20th century, and finally the end of the Cold War marked by the fall of the Berlin Wall in the late 20th century.
+
+ORDER:
+1. The signing of Magna Carta — 1215
+2. The printing of the Gutenberg Bible — 1455
+3. The start of the French Revolution — 1789
+4. The start of the First World War — 1914
+5. The first Moon landing — 1969
+6. The fall of the Berlin Wall — 1989

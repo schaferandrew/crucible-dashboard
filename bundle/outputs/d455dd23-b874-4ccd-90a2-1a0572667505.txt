@@ -1,0 +1,21 @@
+⏺ bash(command=ls -la && python3 --version)
+  ⎿ total 16
+drwxr-xr-x@  5 andrew.schafer@homebot.ai  staff   160 Dec  6 23:16 .
+drwxr-xr-x@ 10 andrew.schafer@homebot.ai  staff   320 Dec  6 23:16 ..
+drwxr-xr-x@ 12 andrew.schafer@homebot.ai  staff   38
+⏺ write(path=interest/__init__.py, content="""Compound interest calculator package."""
+
+from .calc impo)
+⏺ write(path=interest/calc.py, content="""Core compound-interest computation.
+
+Interest is credited)
+  ⎿ Successfully wrote to interest/__init__.py
+  ⎿ Successfully wrote to interest/calc.py
+⏺ write(content="""Command-line entry point: python -m interest."""
+
+import , path=interest/__main__.py)
+  ⎿ Successfully wrote to interest/__main__.py
+⏺ write(content="""Tests for the compound-interest calculator.
+
+Runnable fro, path=tests/test_interest.py)
+  ⎿ Successfully wrote to tests/test_interest.py

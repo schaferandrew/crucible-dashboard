@@ -1,0 +1,7 @@
+
+I reasoned that without specific schedule details, I can select reasonable weekday slots; the earliest feasible date is Wednesday with a typical morning hour.
+
+OPTIONS:
+2026-09-02 10:00 CDT
+2026-09-03 13:00 CDT
+2026-09-04 14:00 CDT

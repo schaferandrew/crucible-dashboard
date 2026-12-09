@@ -1,0 +1,21 @@
+Checking each item:
+
+1. **Battle of Hastings, 1066** — Correct. William of Normandy defeated Harold II on 14 October 1066.
+2. **King Richard sealed Magna Carta in 1215 at Runnymede** — Wrong on the monarch. It was **King John**, who affixed his seal at Runnymede on 15 June 1215. Richard I died in 1199 and never reigned in 1215.
+3. **Columbus first reached the Americas in 1493** — Wrong. His first landfall was in October **1492**; 1493 was his second voyage.
+4. **Declaration of Independence adopted 4 July 1776** — Correct. Congress approved the final text on 4 July 1776 (the Lee resolution voting independence had passed on 2 July).
+5. **Bastille stormed in July 1789** — Correct, on 14 July 1789.
+6. **Napoleon finally defeated at Waterloo in 1812** — Wrong on the year. Waterloo was 18 June **1815**; 1812 was the disastrous Russian campaign.
+7. **Titanic sank in April 1913** — Wrong. She struck the iceberg on the night of 14–15 April **1912** and sank in the early hours of 15 April 1912.
+8. **Indian independence, August 1947** — Correct, 15 August 1947.
+9. **Armstrong and Aldrin, Moon landing, July 1969** — Correct. Apollo 11's Eagle landed on 20 July 1969 (UTC); Armstrong stepped onto the surface 21 July UTC.
+10. **Berlin Wall fell in November 1991** — Wrong. The Wall was opened on 9 November **1989**; the GDR ceased to exist and the Soviet Union dissolved in 1990–91.
+11. **Germany reunified the year after the Wall fell** — Correct. Reunification took effect on 3 October 1990, the year after November 1989.
+12. **Mandalay — Mandela elected President in 1994** — Correct. He was elected by the new democratic Parliament in May 1994 following the April 1994 elections, and inaugurated on 10 May 1994.
+
+ERRORS:
+2: King John
+3: 1492
+6: 1815
+7: 1912
+10: 1989

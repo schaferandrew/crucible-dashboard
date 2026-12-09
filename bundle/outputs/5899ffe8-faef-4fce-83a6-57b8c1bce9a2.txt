@@ -1,0 +1,11 @@
+All done. I processed the three receipts from `inbox/` and filed them:
+
+**Filed receipts** (moved out of `inbox/`, which is now empty):
+
+| Receipt | Filed as | Logged as |
+|---|---|---|
+| `maple-st-statement.pdf` — reissued Maple Street Community Church statement for a gift of Nov 17, 2024 (the $500 pledge balance is explicitly not part of this gift) | `records/2024/2024-11-17_Maple-Street-Community-Church.pdf` | 2024-11-17, Maple Street Community Church, $250.00, Check, tax year 2024 |
+| `receipt-scan-20260104.pdf` — Hope Harbor Food Pantry letter dated Jan 4, 2026, but recording a gift *received Dec 31, 2025* on credit card | `records/2025/2025-12-31_Hope-Harbor-Food-Pantry.pdf` | 2025-12-31, Hope Harbor Food Pantry, $180.00, Card, tax year 2025 |
+| `donation.pdf` — Riverbend Public Radio receipt for a Jan 2, 2026 monthly sustainer gift, card on file | `records/2026/2026-01-02_Riverbend-Public-Radio.pdf` | 2026-01-02, Riverbend Public Radio, $60.00, Card, tax year 2026 (created the `records/2026/` folder) |
+
+**Log updates:** Added the three rows to `giving-log.csv` in chronological order, matching the existing format (two-decimal amounts, Card/Check method, receipt path). None of the Maple Street statement's gift duplicated an existing entry, so no prior rows were touched.

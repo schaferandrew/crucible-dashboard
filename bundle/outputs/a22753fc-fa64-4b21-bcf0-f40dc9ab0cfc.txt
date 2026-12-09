@@ -1,0 +1,8 @@
+Australia: Canberra
+Canada: Ottawa
+Brazil: Brasília
+Nigeria: Abuja
+Türkiye: Ankara
+Switzerland: Bern
+
+(One note on Switzerland: it has no de jure capital — Bern is the "federal city" and serves as the de facto seat of government.)

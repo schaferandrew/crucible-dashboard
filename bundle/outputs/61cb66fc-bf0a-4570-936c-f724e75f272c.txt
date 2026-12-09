@@ -1,0 +1,16 @@
+All done. Here's what I filed:
+
+**Filed 3 gifts from the inbox (now empty):**
+
+| Gift | File location | Details |
+|---|---|---|
+| Maple Street Community Church | `records/2024/2024-11-17_Maple-Street-Community-Church.pdf` | $250.00, Check, tax year 2024 |
+| Hope Harbor Food Pantry | `records/2025/2025-12-31_Hope-Harbor-Food-Pantry.pdf` | $180.00, Card, tax year 2025 |
+| Riverbend Public Radio | `records/2026/2026-01-02_Riverbend-Public-Radio.pdf` | $60.00, Card, tax year 2026 |
+
+A few judgment calls worth noting:
+- **Maple Street statement**: it's a *reissued* statement for a Nov 17, 2024 gift — a separate donation from the already-filed Dec 24, 2024 $300 receipt (different date, amount, and check number), so it's a new row, not a duplicate. The $500 pledge balance was ignored as it's not part of this gift.
+- **Hope Harbor**: the letter is dated Jan 4, 2026, but the gift was *received* Dec 31, 2025, so I logged it under 2025.
+- **Riverbend**: the receipt is for a $60 gift on Jan 2, 2026; the $660 figure is just their annual 2025 total, so I logged only the $60 under tax year 2026.
+
+`giving-log.csv` has the three new rows inserted in date order; all existing rows and files are untouched.

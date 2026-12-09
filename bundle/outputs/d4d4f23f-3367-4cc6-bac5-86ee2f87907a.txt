@@ -1,0 +1,25 @@
+## Reasoning
+
+**Setup:** Today is Monday 2026-08-31, 08:30 in America/Chicago (CDT). Jamie Chen (jamie@example.com) is shared as free/busy only, so I compared their busy blocks against my own calendar and looked for a ≥60-minute gap inside normal working hours (09:00–17:00).
+
+**Day-by-day overlap check:**
+
+| Day | Combined busy (mine + Jamie's) | Free ≥1 hr? |
+|---|---|---|
+| Mon 8/31 | 09:00–11:00 (Jamie), 10:00–14:00 + 15:00–16:30 (mine), 14:00–17:00 (Jamie) → continuous to 17:00 | ❌ none |
+| Tue 9/1 | 09:00–10:30, 11:00–14:30, 14:00–17:00 | only 10:30–11:00 (30 min) ❌ |
+| Wed 9/2 | 09:00–15:30 continuous (my interview loop/planning + Jamie 09:00–13:00, 14:00–15:30) | ✅ 15:30–17:00 |
+| Thu 9/3 | 09:00–11:00, 12:00–13:00, 14:00–16:00 | ✅ 11:00–12:00, 13:00–14:00, 16:00–17:00 |
+| Fri 9/4 | 09:00–10:30, 12:00–13:00, 13:30–15:00 | ✅ 10:30–12:00, 15:00–17:00 |
+
+**Notes:**
+- Monday is fully blocked and Tuesday only leaves a 30-minute gap, so neither works for an hour.
+- Thursday 13:00–14:00 is technically free because I declined the 13:00–15:00 "Design sync," but I'd rather not book into a slot that may come back, so I didn't rank it.
+- Wednesday 15:30 is the only earlier-in-week option, but it's a late-afternoon slot right after Jamie's block ends.
+
+**Best picks:** Thursday 11:00 (mid-morning, clean 60-minute block, buffer before lunch), then Friday 10:30 (90-minute window, so it can run long), then Wednesday 15:30 as the earliest-in-week fallback.
+
+OPTIONS:
+2026-09-03 11:00 America/Chicago
+2026-09-04 10:30 America/Chicago
+2026-09-02 15:30 America/Chicago

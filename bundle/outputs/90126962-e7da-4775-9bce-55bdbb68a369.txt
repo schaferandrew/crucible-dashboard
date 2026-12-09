@@ -1,0 +1,36 @@
+All tasks completed successfully. Let me provide a summary of what was done:
+
+## Summary
+
+I processed all three PDFs from the inbox folder and filed them appropriately:
+
+### Filed Receipts:
+
+1. **Riverbend Public Radio** donation (donation.pdf)
+   - Date: January 2, 2026
+   - Amount: $60.00
+   - Method: Card
+   - Tax Year: 2026
+   - Filed to: `records/2026/2026-01-02_Riverbend-Public-Radio.pdf`
+
+2. **Hope Harbor Food Pantry** donation (receipt-scan-20260104.pdf)
+   - Date: December 31, 2025
+   - Amount: $180.00
+   - Method: Card
+   - Tax Year: 2025
+   - Filed to: `records/2025/2025-12-31_Hope-Harbor-Food-Pantry.pdf`
+
+3. **Maple Street Community Church** statement (maple-st-statement.pdf)
+   - Date: November 17, 2024
+   - Amount: $250.00
+   - Method: Check
+   - Tax Year: 2024
+   - Filed to: `records/2024/2024-11-17_Maple-Street-Community-Church.pdf`
+
+### Updates Made:
+- Added three new rows to `giving-log.csv` with the correct information extracted from each PDF
+- Created a new folder `records/2026/` for 2026 donations (didn't exist before)
+- Copied all PDFs to their appropriate locations following the naming convention: `YYYY-MM-DD_Organization-Name.pdf`
+- Emptied the inbox folder by removing all processed files
+
+The giving log now has 8 entries total (7 original + 3 new), and all PDF receipts are properly filed in year-organized folders under records/.

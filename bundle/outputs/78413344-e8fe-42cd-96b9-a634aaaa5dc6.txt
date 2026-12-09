@@ -1,0 +1,27 @@
+That change was made by Next itself during `npm run build` (Next rewrites this auto-generated file's doc link when a project switches to the App Router — the file says "do not edit," and I didn't; reverting would just be re-overwritten on every build). The migration is complete.
+
+## Summary
+
+**Added `app/` at the project root and deleted `pages/` entirely:**
+
+| Old (Pages Router) | New (App Router) | Rendering |
+|---|---|---|
+| `pages/_app.tsx` + `pages/_document.tsx` | `app/layout.tsx` — root layout with `<html lang="en">`, wraps every page (including 404s) in `Layout` | — |
+| `pages/index.tsx` | `app/page.tsx` | static (was SSG) |
+| `pages/about.tsx` | `app/about/page.tsx` | static |
+| `pages/search.tsx` | `app/search/page.tsx` (metadata) + `app/search/SearchView.tsx` (`"use client"`) | static |
+| `pages/404.tsx` | `app/not-found.tsx` — serves unknown URLs, unknown books and unknown genres with 404 | static |
+| `pages/books/[slug].tsx` | `app/books/[slug]/page.tsx` — `dynamic = "force-dynamic"`, so it renders per request and `recordView` still counts every hit; `notFound()` for unknown slugs | SSR per request (as before) |
+| `pages/genres/[genre].tsx` | `app/genres/[genre]/page.tsx` — `generateStaticParams` + `dynamicParams = false` (equivalent of `getStaticPaths` with `fallback: false`) | built ahead of time |
+| `pages/api/books.ts` | `app/api/books/route.ts` | dynamic |
+
+**Key details:**
+- `<title>`/`<meta name="description">` from `next/head` became `metadata` / `generateMetadata` exports (identical strings); the Pages-Router default viewport meta is kept via `export const viewport = { width: "device-width" }`.
+- `components/Layout.tsx` is now a client component using `usePathname()` instead of `useRouter().pathname`; the `aria-current="page"` logic is unchanged and still appears in prerendered HTML for every page (verified against baseline).
+- `components/ShareLink.tsx` takes `slug` as a prop from the route params instead of reading `useRouter().query` — same output.
+- The API route exports all seven HTTP methods: non-GET methods return the exact old contract (`405`, `Allow: GET`, `{"error":"Method not allowed"}`), which Next's built-in handling would not have produced (it auto-implements HEAD/OPTIONS and returns a bare 405). Query parsing mirrors the old `req.query` semantics (repeated `?genre` values → 400).
+- Added `app/api/books/route.test.ts` (`@vitest-environment node`, per the vitest config's own convention) covering 200/400/405 behavior. `npm test`: 16 tests pass; `npm run build` succeeds.
+
+**Verified against a recorded baseline of the original build:** all URLs, statuses (200, 404 for `/genres/nope`, `/books/nope`, unknown paths; 400/405 + headers on the API), titles, descriptions, nav/aria-current marking, prerendered search HTML (including the empty input + "Loading books..."), and per-request view counting all match.
+
+**Differences from before (inherent to the App Router, not fixable without breaking it):** the HTML shell differs structurally (no `next-head-count` meta, different script/RSC-payload chunking, and rendered text also appears inside the RSC flight payload embedded in the page); `next dev` compiles on demand per route as before; and the pages-router-only `_next/data/*.json` endpoints no longer exist. On the client, the search input is seeded from `window.location.search` on mount rather than `router.query` — identical behavior for directly-loaded URLs (nothing on the site links with `?q=`, so the one edge case is a client-side navigation changing only `q`, which no link produces).

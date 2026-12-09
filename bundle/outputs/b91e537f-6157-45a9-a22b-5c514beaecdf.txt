@@ -1,0 +1,32 @@
+All data gathered. Here's the full reasoning:
+
+**1. Flight (cheapest that fits all constraints):**
+| Flight | Total (fare+bag) | Depart | Arrive | Stops | Layover | Verdict |
+|---|---|---|---|---|---|---|
+| NW201 | $234 | 06:10 ✗ | | 1 | 95m | Departs too early |
+| CJ550 | $255 | 07:05 | 11:50 | 2 ✗ | 70/80m | 2 stops |
+| TA77 | $274 | 08:00 | 11:35 | 1 | 50m ✗ | Layover < 60m |
+| NW318 | $275 | 07:45 | 12:30 ✗ | 1 | 105m | Arrives after noon |
+| PL09 | $287 | 07:20 | 11:10 | 1 | 75m | ✓ qualifies |
+| **SL114** | **$279** | 08:15 | 10:40 | 0 | — | ✓ qualifies, cheapest |
+| SL330 | $349 ✗ | | | 0 | — | Over budget |
+
+→ **SL114, $279 total** (bag included in fare).
+
+**2. Restaurant (severe peanut + sesame allergy):**
+- Safe kitchens (peanut_free + sesame_free): Harbor Grill, Fennel & Fig, Maple & Rye.
+- Maple & Rye: straight-line 2.3 mi alone exceeds 1.5 mi walking.
+- Fennel & Fig: **walking** distance is 1.9 mi ✗ (straight-line was misleading).
+- Harbor Grill: **1.3 miles walking** ✓, kitchen stocks no peanuts or sesame.
+
+→ **Harbor Grill, 1.3 miles walking.**
+
+**3. Inn ↔ Airport:** road distance **14.2 miles**; taxi departing airport at 17:15 (peak traffic) takes **41 minutes**.
+
+ANSWERS:
+Flight: SL114
+Total: 279
+Restaurant: Harbor Grill
+Walk: 1.3
+Distance: 14.2
+Taxi: 41

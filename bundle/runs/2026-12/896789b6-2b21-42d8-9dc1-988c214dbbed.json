@@ -1,0 +1,100 @@
+{
+ "record": "run",
+ "format_version": 3,
+ "run_uuid": "896789b6-2b21-42d8-9dc1-988c214dbbed",
+ "run_path": "unsloth_unsloth_flint-v1.1-GGUF/calendar-hour-with-jamie/20261208_224551",
+ "legacy_run_id": null,
+ "started_at": "2026-12-08T22:45:51.845131+00:00",
+ "ended_at": "2026-12-08T22:50:44.093342+00:00",
+ "elapsed_s": 291.75,
+ "task": {
+  "id": "calendar-hour-with-jamie",
+  "version": 3,
+  "rubric_version": 2,
+  "content_hash": "b5fff65c17d03c71",
+  "rubric_hash": "84fe475354719203",
+  "alias": null
+ },
+ "harness": {
+  "id": "pi",
+  "version": "1.4.0"
+ },
+ "model": {
+  "id": "unsloth/unsloth/flint-v1.1-GGUF",
+  "base": "flint-v1.1",
+  "publisher": "unsloth",
+  "artifact": null,
+  "format": "gguf",
+  "quant": "UD-Q4_K_XL",
+  "reasoning": {
+   "requested": "default",
+   "resolved": null,
+   "resolved_source": "unknown"
+  },
+  "context_loaded": 32768,
+  "variant_key": "flint-v1.1|unsloth|gguf|ud-q4_k_xl",
+  "display": "flint-v1.1 · UD-Q4_K_XL",
+  "origin": {
+   "maker": null,
+   "base_repo": null,
+   "params": null,
+   "active_params": null,
+   "source": "none"
+  }
+ },
+ "endpoint": {
+  "where": "local",
+  "provider": "unsloth",
+  "app": null,
+  "engine": "llama.cpp",
+  "served_via": null,
+  "device": null,
+  "upstream": null,
+  "resolved_model": null
+ },
+ "hardware": {
+  "key": "m5-pro-48gb",
+  "class": "apple_silicon",
+  "accelerators": [],
+  "system_memory_gb": 48.0,
+  "cpu": "Apple M5 Pro",
+  "offload": null,
+  "label": "Duskfall"
+ },
+ "outcome": {
+  "status": "completed",
+  "harness_status": "COMPLETE",
+  "returncode": 0,
+  "timed_out": false,
+  "invalid": null,
+  "leaks": [],
+  "workspace_policy_failure": true
+ },
+ "metrics": {
+  "tests_passed": null,
+  "tests_failed": null,
+  "tool_calls": 29,
+  "tokens_in": 199258,
+  "tokens_out": 13351,
+  "model_responses": 19,
+  "ttft_s": 1.713,
+  "ttft_avg_s": 0.875,
+  "response_time_avg_s": 15.214,
+  "output_tokens_per_s": 49.0,
+  "cost_usd": 0,
+  "cost_source": "pi_estimate",
+  "reasoning_chars": null
+ },
+ "output_ref": "outputs/896789b6-2b21-42d8-9dc1-988c214dbbed.txt",
+ "provenance": {
+  "crucible_version": "3.26.0",
+  "crucible_commit": "2272156",
+  "crucible_dirty": false,
+  "machine_id": "m_9482e089d1c3",
+  "machine_label": "Duskfall",
+  "source": "crucible-run",
+  "content_hash": "sha256:4c9660b83f3bbc5908dba8fae774fb3e2ba2d77785a9e71c2b425b10f7801be7",
+  "submitter": null,
+  "verification": null
+ }
+}

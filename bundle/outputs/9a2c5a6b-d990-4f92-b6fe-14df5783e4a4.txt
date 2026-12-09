@@ -1,0 +1,21 @@
+The PHP booking application has been successfully rewritten in Ruby.
+
+### Application Layout
+
+- **`app.rb`**: Entry point that handles request dispatching and maps HTTP status codes to exit statuses (0 for 2xx, 1 otherwise).
+- **`lib/router.rb`**: Implements the routing logic, managing request parsing and directing requests to the appropriate handlers (e.g., `quote`, `report`, `bookings`).
+- **`lib/data_store.rb`**: A flat-file data layer that reads from `data/rooms.json`, `data/bookings.csv`, and `data/coupons.csv`.
+- **`lib/pricing.rb`**: The core quote calculator, implementing the business logic for nightly rates, weekend surcharges, extra guests, and coupon discounts.
+- **`lib/dates.rb`**: Date helper class for parsing (supporting both ISO and US formats), formatting, and weekend detection.
+- **`lib/views.rb`**: Renders the HTML room list page, including a custom `number_format` method to replicate PHP's currency formatting (adding commas for thousands).
+
+### Reproduced PHP Behavior
+
+Several specific behaviors from the original PHP app were carefully reproduced:
+- **Currency Formatting**: Implemented a custom `number_format` in `Views` to ensure thousands separators (commas) are present in the HTML output, matching PHP's `number_format()`.
+- **Falsy Values**: In the `/report` endpoint, "unpaid" bookings are identified by checking if the `paid` field is `"0"` or an empty string, matching PHP's loose typing where these values are equivalent to `false`.
+- **Date Parsing**: The date parser strictly supports the two formats used by the front desk (YYYY-MM-DD and MM/DD/YYYY).
+- **Rounding**: All monetary calculations are rounded to two decimal places using `.round(2)` to match PHP's `round()` behavior.
+- **Exit Statuses**: The application exits with status `0` for successful responses (2xx) and `1` for errors, maintaining compatibility with the original CLI usage.
+
+All provided test cases in `tests/fixtures/cases.json` pass successfully using the newly implemented `test/run_tests.rb`.

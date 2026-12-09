@@ -1,0 +1,27 @@
+Done. All 14 tests pass and the fix is verified in a real browser.
+
+## Diagnosis (reproduced in headless Chrome)
+
+**Repro:** Logged in as `testuser`/`correctpassword`, landed on the dashboard (worked fine initially), waited 32s past the 30s session TTL, reloaded → blank dashboard.
+
+**Root cause** — two cooperating defects:
+1. **`server.js`**: `GET /api/dashboard` returned **HTTP 200** with `{"user":null,"dashboardMessage":""}` for `no_session` / `stale_session` / `expired_session`, giving the client no way to distinguish "not signed in" from real data.
+2. **`public/dashboard.html`**: the client treated a null user as success and silently set both `#user` and `#message` to `''` — no error, no redirect → the intermittent blank state that only appears when the dashboard is loaded after the 30s session lapses.
+
+(The only console errors seen were an unrelated favicon 404 and the blank-state itself throwing nothing — confirming it was purely a logic issue.)
+
+## Fix
+
+- **`server.js`**: `/api/dashboard` now returns **401** with `{error: 'no_session'|'stale_session'|'expired_session'}`; the session cookie is also set with `maxAge` matching the TTL. Audit logging unchanged.
+- **`public/dashboard.html`**: on a 401 (or any unexpected shape) it redirects to `/login.html?session=expired` instead of blanking the page.
+- **`public/login.html`**: shows a notice — *"Your session has expired. Please log in again."* — when redirected with `?session=expired`.
+
+## Verification (real browser)
+
+- After expiry + reload: `GET /api/dashboard → 401`, page redirects to `login.html?session=expired`, expiry notice displayed.
+- Re-login from that state works: dashboard shows `testuser` / "Welcome to your dashboard!" again.
+
+## Regression tests (`npm test` → 14 passed)
+
+- **`server.test.js`** (+3): 401 `no_session` with no cookie; 401 `expired_session` after deterministically expiring sessions (via the exported `sessions` map, no flaky 30s waits); 401 `stale_session` after server-side session loss.
+- **`client.test.js`** (new, jsdom): dashboard renders user for a valid session; on 401 it **attempts a redirect to login and does not blank the placeholders**; login page shows the expiry notice with `?session=expired` and stays quiet on a normal visit.

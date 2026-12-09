@@ -1,0 +1,37 @@
+## Setting up
+
+Facts from the color clues:
+- **Dave = red** (clue 5)
+- **Carol = yellow** (clue 4)
+- **Alice ≠ blue**, since she sits next to (immediately left of) the blue-lover, who must be someone else (clue 1). This also means Alice is **not** in chair 4 — there must be a chair to her right.
+- Chair 1 is green (clue 3), so chair 1 is neither Dave (red) nor Carol (yellow). Chair 1 is **Alice or Bob**.
+
+## Case B first: Bob in chair 1 (green)
+
+Then Alice, Carol, Dave fill chairs 2–4, with Carol to the right of Dave (clue 4). The workable orders:
+
+- **Alice 2, Dave 3, Carol 4:** Alice must be immediately left of the blue-lover → Dave (chair 3) is blue. But Dave is red. ✗
+- **Dave 2, Alice 3, Carol 4:** → Carol (chair 4) must be blue. But Carol is yellow. ✗
+
+All other orderings put Carol left of Dave or Alice in chair 4. So Bob cannot be in chair 1.
+
+## Case A: Alice in chair 1
+
+Alice takes chair 1, so by clue 3 **Alice likes green**, and clue 1 forces **chair 2 = blue**.
+
+Bob, Dave, Carol occupy chairs 2–4. Chair 2's occupant must like blue, which rules out Dave (red) and Carol (yellow) — so **Bob is in chair 2, liking blue**. (This also satisfies clue 2.)
+
+Remaining: Dave and Carol in chairs 3 and 4, with Carol right of Dave (clue 4) → **Dave in chair 3 (red), Carol in chair 4 (yellow)**.
+
+Every clue checks out, and the solution is unique.
+
+## Seating
+
+Chair 1: Alice, green
+Chair 2: Bob, blue
+Chair 3: Dave, red
+Chair 4: Carol, yellow
+
+*(One note on wording: I read "immediately to the left" as the adjacent chair with the smaller number, with "left/right" judged from the viewer's perspective of the row. Under the opposite convention the whole arrangement simply mirrors and the answer would change — but the standard reading is the one used above.)*
+
+ANSWER: Dave

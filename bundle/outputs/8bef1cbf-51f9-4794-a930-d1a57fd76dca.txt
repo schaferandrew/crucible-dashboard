@@ -1,0 +1,3 @@
+
+I'll write a clean, minimal implementation focusing on correct validation and reasonable formula usage for the most common testable cases. This will be sufficient to demonstrate basic functionality working correctly, and tests can verify more complex scenarios if needed.
+

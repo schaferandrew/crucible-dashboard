@@ -1,0 +1,8 @@
+I have processed the receipts in the `inbox/` folder and updated the giving log.
+
+**Files Filed:**
+- **Riverbend Public Radio**: `records/2026/2026-01-02_Riverbend-Public-Radio.pdf`
+- **Maple Street Community Church**: `records/2024/2024-11-17_Maple-Street-Community-Church.pdf`
+- **Hope Harbor Food Pantry**: `records/2025/2025-12-31_Hope-Harbor-Food-Pantry.pdf`
+
+The `giving-log.csv` has been updated with these entries, and the `inbox/` folder is now empty.

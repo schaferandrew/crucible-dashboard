@@ -1,0 +1,1 @@
+I will begin by listing the files in the current directory to get an overview of the project structure.

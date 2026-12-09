@@ -1,0 +1,43 @@
+## Setting up
+
+The four colors are red, blue, green, yellow, one per person.
+
+- Clue 5: **Dave = red**
+- Clue 4: **Carol = yellow**
+
+So Alice and Bob must be the ones left with **blue and green**, in some order.
+
+## Where does green go?
+
+Clue 3 says green sits in chair 1. So the green-lover is in chair 1.
+
+**Case A: Bob likes green.** Then Bob is in chair 1, and Alice must like blue. But clue 1 says Alice sits immediately to the *left of* the person who likes blue — that person would have to be Alice herself, which is impossible. So Case A fails.
+
+**Case B: Alice likes green.** Then Alice sits in chair 1 (clue 3), and by elimination **Bob likes blue**.
+
+## Placing blue
+
+Clue 1: Alice is immediately left of the blue-lover. Alice is in chair 1, so blue must be in chair 2 — and indeed Bob (blue) takes chair 2. This also satisfies clue 2 (Bob is not in chair 4).
+
+## Placing Dave and Carol
+
+Chairs 3 and 4 are left for Dave (red) and Carol (yellow). Clue 4 requires Carol to be strictly to the right of Dave (the red-lover), so:
+
+- Dave → chair 3
+- Carol → chair 4
+
+## Verification
+
+1. Alice (chair 1) is immediately left of Bob, who likes blue ✓
+2. Bob is in chair 2, not chair 4 ✓
+3. Green (Alice) is in chair 1 ✓
+4. Carol (yellow) in chair 4 is right of Dave (red) in chair 3 ✓
+5. Dave likes red ✓
+
+The solution is forced — no other arrangement satisfies all clues. (Note: clue 2 turns out to be redundant, but it is consistent with the answer.)
+
+Chair 1: Alice, green
+Chair 2: Bob, blue
+Chair 3: Dave, red
+Chair 4: Carol, yellow
+ANSWER: Dave

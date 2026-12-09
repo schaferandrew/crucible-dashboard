@@ -1,0 +1,3 @@
+
+Now let me verify that I can compile properly with `npx tsc -p tsconfig.json` to check for type errors:
+

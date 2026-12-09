@@ -1,0 +1,39 @@
+# Morning Brief — Wednesday, September 2, 2026
+
+## Weather
+**Saint Paul, MN** — Today: **Partly cloudy, high 68°F / low 55°F**, 10% chance of precipitation, wind 8 mph. (Currently: 68°F, partly cloudy, 65% humidity.) No umbrella needed; pleasant day ahead. Tomorrow is sunny, but Friday brings scattered showers.
+
+## Outstanding work
+Open items left by yesterday's emails, in order of urgency:
+
+1. **Client question — unanswered.** `client@example.com` (Sep 1, 4:45 PM) asked whether the revised proposal can be delivered by Friday and needs an answer before briefing their team. This is blocking them — reply today.
+2. **Q3 expense report — due today at 5:00 PM.** Finance reminder: late submissions are paid with next month's payroll.
+3. **Q3 review results.** Alex reports the Q3 review is complete (ahead of schedule) and wants to discuss results in the planning meeting — worth reviewing before the 9:30 AM Planning session.
+4. Jamie's 1-on-1 notes (career goals, next-quarter priorities, team building) are informational — no immediate action, but relevant context for the budget/planning discussions.
+
+## Emails
+| From | Subject | Status |
+|---|---|---|
+| client@example.com | Question about the proposal timeline | **Unanswered — needs reply today** |
+| finance@example.com | Q3 expense report due Wed 5 PM | **Action due today** |
+| alex@example.com | Q3 review complete; discuss in planning meeting | Prep before Planning |
+| jamie@example.com | 1-on-1 meeting notes | No action required |
+
+## Calendar
+**Today (Sep 2, all times CT):**
+- **9:30–10:30 — Planning** (Room B) ⚠️ *conflicts with Vendor demo*
+- **10:00–11:00 — Vendor demo** (Zoom) ⚠️ *overlaps Planning by 30 min*
+- **1:00–2:00 — Budget meeting** (Conference Room A)
+
+⚠️ **Conflict:** Planning runs until 10:30 but the Vendor demo starts at 10:00. You'd miss the first half of the demo if you stay through Planning — decide now which to attend, or send coverage for one.
+
+*Heads-up for tomorrow:* Standup at 9:00 and an interview in Conference Room B at 11:00.
+
+## News
+- **Twin Cities Tech Conference returns** (high relevance): 50+ speakers on AI, startup funding, and emerging tech in Minneapolis. **Registration opens this Friday** — flag it if you want to attend.
+- Lower priority: Maplewood Park renovation reopened ahead of schedule; State Fair attendance down 3% year over year.
+
+## Top 3 things to do today
+1. **Reply to the client** confirming whether the revised proposal can be delivered by Friday — they're waiting on your answer to brief their team.
+2. **Submit the Q3 expense report before 5:00 PM** to avoid next-month payroll processing.
+3. **Resolve the 9:30 Planning / 10:00 Vendor demo overlap** now — review the Q3 results in Planning, then coordinate coverage or join the demo from the meeting, rather than discovering the conflict mid-session.

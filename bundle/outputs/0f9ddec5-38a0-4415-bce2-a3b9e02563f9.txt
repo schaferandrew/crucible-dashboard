@@ -1,0 +1,1 @@
+Now I'll migrate the site to the App Router. Let me create the necessary files:

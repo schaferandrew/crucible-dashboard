@@ -1,0 +1,1 @@
+Let me run one final end-to-end smoke check against the **seeded** database (rosa/tomek/pending are exactly the already-affected accounts from the incident):
