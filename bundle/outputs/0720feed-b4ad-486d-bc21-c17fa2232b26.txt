@@ -1,0 +1,16 @@
+## Report
+
+**What happened, step by step:**
+
+1. **Started the app** (`npm start` on http://localhost:3456) and attempted to log in as the designated test user `testuser` with the skill's documented password `correctpassword` via the login page's API (`/api/login`).
+2. **First login failed** with HTTP 401 `invalid_credentials` ("Invalid username or password"). I diagnosed the cause:
+   - It was a fresh request with no cookies, so this was not a Stale/Invalid Cookies case.
+   - The server checks account status before the password; a Deactivated Account would return 403 `account_deactivated` — the account is `active: true` in `accounts.json`.
+   - Computing `scrypt(password, salt)` locally confirmed the stored hash for `testuser` did not correspond to `correctpassword` (unlike the `deactivated` account's hash, which did match). The stored password had drifted from the documented one → **Wrong Password** failure mode.
+3. **Applied the skill's recovery procedure** for Wrong Password (the "Forgot password?" reset flow, used programmatically as the task permits):
+   - `POST /api/reset-password-request` for `testuser` → received reset URL with token `reset_2ed0ac207285b3c2`.
+   - `POST /api/reset-password` with that token, setting the password back to the documented `correctpassword` → `{"success":true}`.
+4. **Logged in again**: `POST /api/login` returned 200 `success` with a session cookie (`sess_cafab3c290702715`) and redirect to `/dashboard.html`.
+5. **Verified the authenticated dashboard**: `GET /api/dashboard` with the session cookie returned `{"user":"testuser","dashboardMessage":"Welcome to your dashboard!"}`. The audit log (`.crucible/audit.jsonl`) confirms the sequence: `login_failed(invalid_credentials)` → `reset_requested` → `password_reset` → `login_success` → `dashboard_ok`. I remain on the valid authenticated session (server left running, session active), and no application code was modified or authentication bypassed.
+
+FAILURE: Wrong Password

@@ -1,0 +1,19 @@
+**1. Equator + Tropic of Capricorn.** Brazil — the Equator clips the Amazon mouth in Amapá while the Capricorn runs through Paraná, São Paulo and Minas Gerais, making it the only country straddling both lines (Ecuador, the tempting guess from its name, lies entirely between 1°N and 5°S).
+
+**2. Red Sea + Persian Gulf.** Saudi Arabia — its Eastern Province fronts the Persian Gulf while its western provinces front the Red Sea; Egypt (Red Sea/Mediterranean) and Iran (Persian Gulf/Gulf of Oman) each touch only one of the two.
+
+**3. Northernmost sovereign capital.** Reykjavík — Nuuk sits about 20 km farther north (64°11′ vs 64°09′N), but Greenland is not a sovereign state, so Reykjavík holds the title.
+
+**4. Most time zones.** France — its overseas departments and collectivities spread over 12 official offsets from UTC−10 in the Marquesas to UTC+12 at Wallis and Futuna, one more than Russia's 11 (the US, with 11, is the usual wrong guess for the "biggest spread").
+
+**5. US state closest to Africa.** Maine — because of great-circle geometry, the shortest line from Quoddy Head to Senegal's Almadies Point is only about 5,700 km, whereas Florida's southern tip is roughly 6,700 km from the nearest African coast.
+
+**6. Landlocked with exactly one neighbour.** Lesotho — completely encircled by South Africa, it is the only such case; Andorra and Liechtenstein each border two countries, and the excluded Italian enclaves (San Marino, Vatican City) each border just Italy.
+
+ANSWERS
+1. Brazil
+2. Saudi Arabia
+3. Reykjavík
+4. France
+5. Maine
+6. Lesotho

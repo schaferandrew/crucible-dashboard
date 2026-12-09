@@ -1,0 +1,22 @@
+
+Here’s a brief check of each claim:
+
+1. Correct – Battle of Hastings in 1066.  
+2. Incorrect – King Richard did not seal Magna Carta; it was sealed by King John in 1215.  
+3. Incorrect – Columbus reached the Americas in 1492, not 1493.  
+4. Correct – Declaration of Independence adopted July 4, 1776.  
+5. Correct – Bastille stormed in July 1789 (the storm occurred on July 14, 1789).  
+6. Incorrect – Napoleon was defeated at Waterloo in 1815, not 1812.  
+7. Incorrect – Titanic sank on April 14, 1912; the claim says 1913.  
+8. Correct – India gained independence in August 1947.  
+9. Correct – Neil Armstrong and Buzz Aldrin landed on the Moon in July 1969.  
+10. Incorrect – The Berlin Wall fell on November 9, 1989; the claim says 1991.  
+11. Correct – Germany was reunified in 1990, which is the year after the wall fell (1989).  
+12. Correct – Nelson Mandela was elected President in 1994.  
+
+ERRORS:
+2: King John
+3: 1492
+6: 1815
+7: 1912
+10: 1989

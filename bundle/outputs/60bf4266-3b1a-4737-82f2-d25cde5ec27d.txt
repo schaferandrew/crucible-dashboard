@@ -1,0 +1,29 @@
+**Reasoning notes**
+
+Objective language errors:
+- 3: "The prices … **is** weighted" — subject–verb disagreement (plural subject "prices").
+- 6: "lose **it's** credibility" — contracted form of "it is" for the possessive pronoun.
+- 12: "more expensive **then** they were before" — "then" for the comparative "than".
+
+Claims that are wrong, overstated or unclear:
+- 1: Defines inflation as necessarily caused by money printing; that is only one (monetarist) account, and it also conflates the phenomenon with a single cause. Misleading.
+- 4: There is no statutory requirement that the Fed raise rates at any inflation level; it has a dual mandate with discretionary policy. Misleading.
+- 8: A false dichotomy with no supporting claim, and "anyone unemployed above that rate" doesn't coherently connect a person to a rate.
+- 11: Equates QE with "just printing money" and asserts inevitability; QE that did not produce hyperinflation is common counter-evidence. Overstated.
+- 14: "proves … completely ineffective" — one episode (and disputed interpretations of it, plus zero-lower-bound constraints) cannot establish total ineffectiveness. Overstated.
+- 18: "definitively debunked" and "without growing the economy at all" — the real-world growth record of the 1980s contradicts the second half, and "debunked" overstates a contested empirical debate. Overstated.
+
+Sentences 2, 5, 7, 9, 10, 13, 15, 16, 17 are accurate as stated (5's goal is indeed 2 percent over the longer run; 10 matches the November 2008 launch of large-scale asset purchases), so I leave them alone.
+
+ERRORS:
+3: are weighted
+6: its
+12: than
+
+FLAGS:
+1: misleading
+4: misleading
+8: overstated
+11: overstated
+14: overstated
+18: overstated

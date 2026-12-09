@@ -1,0 +1,13 @@
+To find the best flight, I reviewed all options from Harbor City (HBR) to Larkspur (LKS) on 2026-10-14. Flight SL114 departs at 08:15 and arrives at 10:40 with no stops, fitting all timing constraints. Its total cost is $279 (base fare includes the first checked bag), making it the cheapest option that meets all requirements.
+
+For the restaurant, I analyzed options in Larkspur within walking distance of the Larkspur Inn. Harbor Grill is safe for both peanut and sesame allergies, as neither are stocked or used in their kitchen. Its walking distance from the hotel is 1.3 miles, which fits the limit of 1.5 miles.
+
+Finally, I checked the travel details from Larkspur Airport to Larkspur Inn. The road distance is 14.2 miles, and a taxi departing at 17:15 would take 41 minutes.
+
+ANSWERS:
+Flight: SL114
+Total: 279
+Restaurant: Harbor Grill
+Walk: 1.3
+Distance: 14.2
+Taxi: 41

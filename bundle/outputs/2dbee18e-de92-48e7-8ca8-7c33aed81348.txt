@@ -1,0 +1,9 @@
+Reasoning is summarized briefly: for (1) the “can move to a losing reply” set is empty for 18 starting piles; (2) run-splitting Grundy values give winning first moves in pairs summing to 21 or 20, for 2+7 total; (3) by the undirected vertex-geography matching criterion, only starts 5, 6, 7 are not forced wins, so the winning sum is 66−18; (4) the knight/knave constraints leave five consistent assignments with 17 knights total; (5) the unique house placement is Odile 5, Bram 1, Tamsin 6, Kofi 4, Lior 2, Wren 3; (6) the conditions reduce to S<P<R with P−S≥2, P≠5, |R−T|≥3, and Q not in slots 1 or 3, counted as 216.
+
+ANSWERS:
+1: 18
+2: 9
+3: 48
+4: 17
+5: 516423
+6: 216

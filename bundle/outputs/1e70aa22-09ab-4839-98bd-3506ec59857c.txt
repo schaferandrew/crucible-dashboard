@@ -1,0 +1,25 @@
+Now I have all the information needed. Let me provide the answers:
+
+**Flight Analysis:**
+- I searched for flights from HBR to LKS on 2026-10-14
+- Filtered by: departs 07:00+ later, arrives by 12:00, at most 1 stop, layover ≥60 min, total cost ≤$300
+- Valid flights: PL09 ($287) and SL114 ($279)
+- Cheapest valid flight: SL114 at $279
+
+**Restaurant Analysis:**
+- Searched restaurants within 1.5 miles of Larkspur Inn
+- Checked menus for peanut and sesame allergens
+- Harbor Grill is peanut-free and sesame-free, 1.3 miles walking distance
+- Fennel & Fig is also safe but 1.9 miles walking (outside limit)
+
+**Distance Analysis:**
+- Larkspur Inn to Larkspur Airport: 14.2 miles by road
+- Taxi at 17:15 with rush hour traffic: 41 minutes
+
+ANSWERS:
+Flight: SL114
+Total: 279
+Restaurant: Harbor Grill
+Walk: 1.3
+Distance: 14.2
+Taxi: 41

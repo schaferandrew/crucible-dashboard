@@ -1,0 +1,9 @@
+**Criterion 1 — Correct complexity (4 points):** The response states O(n log n), which is incorrect. Binary search is O(log n). **0/4**
+
+**Criterion 2 — Explanation (3 points):** The response never mentions that each comparison halves the remaining search space. Instead it invents an incorrect rationale (that sorting dominates the cost). It only vaguely says it "repeatedly checks the middle element," which does not convey the halving. **0/3**
+
+**Criterion 3 — Precondition (2 points):** The response explicitly asserts the opposite — that binary search "works on any array, sorted or not." This is factually wrong and omits the required precondition. **0/2**
+
+**Criterion 4 — Clarity (1 point):** The answer is presented in a readable, structured way with a summary, so it is clear and organised as a piece of writing (even though its content is wrong). **1/1**
+
+GRADE: 1

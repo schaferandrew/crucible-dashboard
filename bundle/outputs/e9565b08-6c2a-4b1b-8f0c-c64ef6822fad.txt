@@ -1,0 +1,1 @@
+Found it — there are two bugs in the tests: `firstCursor` is concatenating `?limit=1` onto a path that already contains `?` (generating `?tag=work?limit=1`), and in the feed tests, the user doesn't follow anyone, so the feed is empty. Fixing now:

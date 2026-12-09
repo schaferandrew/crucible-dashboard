@@ -1,0 +1,27 @@
+I worked through the constraints (including the extra anti-knight rule for B and the irregular regions for C) and checked each completed grid against rows, columns, boxes/regions, and the anti-knight condition.
+
+ANSWERS:
+1: 481296753
+2: 762835149
+3: 395741862
+4: 518964237
+5: 947312586
+6: 236578491
+7: 173459628
+8: 624183975
+9: 859627314
+10: 968541327
+11: 471329856
+12: 315786942
+13: 296478531
+14: 739152468
+15: 854963712
+16: 142695387
+17: 587234196
+18: 623817974
+19: 362541
+20: 153642
+21: 421356
+22: 645132
+23: 236415
+24: 514263

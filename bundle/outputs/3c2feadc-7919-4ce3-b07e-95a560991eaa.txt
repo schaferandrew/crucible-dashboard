@@ -1,0 +1,17 @@
+I have ported the Toolshed project to TypeScript with strict typing.
+
+### Summary of changes:
+- **File Conversions**: All modules in `src/` were converted from `.js` to `.ts`.
+- **Strict Typing**: Added a `tsconfig.json` with `strict: true`. Removed all use of `any`, `@ts-ignore`, etc.
+- **Data Modeling**: 
+    - Defined a `Status` union type (`"available" | "loaned" | "retired"`).
+    - Defined a `Tool` interface with nullable fields (`borrower`, `dueDate`, `retiredReason`, `replacementCost`).
+    - Defined a `ToolStoreEvent` union for store events, allowing narrowing by the `type` property.
+- **Input Validation**: Refactored `normalizeTool` to treat JSON input as `unknown` and explicitly validate types before creating a `Tool` object.
+- **Stability**: Verified that behavior remains identical by running the existing test suite (`npm test`) and ensuring `npx tsc -p tsconfig.json` passes without errors.
+
+### Non-obvious Typing Decisions:
+- **Event Unions**: To implement the "narrow on its `type`" requirement, I created separate interfaces for each event (`AddedEvent`, `LoanedEvent`, etc.) and unified them into a `ToolStoreEvent` type.
+- **Untrusted Data**: In `normalizeTool`, I used a temporary `Record<string, unknown>` cast for the raw input to allow access to properties while still requiring explicit type checks (e.g., `typeof r.name === "string"`) before assignment to the strictly typed `Tool` interface.
+- **CLI Flags**: Since CLI flags can be either boolean (present/absent) or strings (when followed by a value), the `flags` object was typed as `Record<string, string | boolean>`.
+- **FS Error Handling**: Created a small `NodeError` interface to safely access the `.code` property on errors thrown by `fs.readFileSync`.

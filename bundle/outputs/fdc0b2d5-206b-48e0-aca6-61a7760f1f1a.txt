@@ -1,0 +1,88 @@
+⏺ bash(command=find /Users/andrew.schafer@homebot.ai/.crucible/workspaces/l)
+⏺ read(path=/Users/andrew.schafer@homebot.ai/.crucible/workspaces/lmstud)
+  ⎿ /Users/andrew.schafer@homebot.ai/.crucible/workspaces/lmstudio_ternary-bonsai-2.5-27b_js-to-typescript-port_20261208_173343/test/tools.test.js
+/Users/andrew.schafer@homebot.ai/.crucible/workspaces/lms
+  ⎿ # Toolshed
+
+Inventory and lending tracker for a community tool library. Plain JavaScript (ES modules, Node 18+),
+no runtime dependencies. Data lives in a JSON file (`data/tools.json` by default).
+
+## 
+⏺ bash(command=ls -la /Users/andrew.schafer@homebot.ai/.crucible/workspaces)
+⏺ read(path=/Users/andrew.schafer@homebot.ai/.crucible/workspaces/lmstud)
+  ⎿ /Users/andrew.schafer@homebot.ai/.crucible/workspaces/lmstudio_ternary-bonsai-2.5-27b_js-to-typescript-port_20261208_173343/src:
+total 48
+drwxr-xr-x@  8 andrew.schafer@homebot.ai  staff   256 Nov 17 1
+  ⎿ {
+  "name": "toolshed",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "description": "Inventory and lending tracker for a community tool library",
+  "scripts": {
+    "test": "vitest r
+⏺ read(path=/Users/andrew.schafer@homebot.ai/.crucible/workspaces/lmstud)
+⏺ read(path=/Users/andrew.schafer@homebot.ai/.crucible/workspaces/lmstud)
+⏺ read(path=/Users/andrew.schafer@homebot.ai/.crucible/workspaces/lmstud)
+  ⎿ // The tool collection and its JSON file. Listeners hear about every change the service makes.
+
+import fs from "node:fs";
+import { normalizeTool } from "./validate.js";
+
+export class ToolStore {
+  con
+  ⎿ // Turns one raw record from the JSON file into a tool. Older files leave fields out.
+
+import { isIsoDate } from "./dates.js";
+
+export const STATUSES = ["available", "loaned", "retired"];
+
+export func
+  ⎿ // Calendar helpers on "YYYY-MM-DD" strings. Everything is UTC so results never depend on the machine.
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+export function isIsoDate(text) {
+  if (typeof text !== "st
+⏺ read(path=/Users/andrew.schafer@homebot.ai/.crucible/workspaces/lmstud)
+⏺ read(path=/Users/andrew.schafer@homebot.ai/.crucible/workspaces/lmstud)
+⏺ read(path=/Users/andrew.schafer@homebot.ai/.crucible/workspaces/lmstud)
+  ⎿ // The lending rules. Every function takes the store; `today` is always passed in ("YYYY-MM-DD").
+
+import { addDays, daysBetween } from "./dates.js";
+import { isStatus } from "./validate.js";
+
+export 
+  ⎿ // Summaries and the text table.
+
+import { overdueTools } from "./tools.js";
+import { STATUSES } from "./validate.js";
+
+export function summarize(store, today) {
+  const byStatus = {};
+  for (const st
+  ⎿ // Argument parsing and the commands. `main` never touches process.argv or process.exit, so tests can call it.
+
+import { ToolStore } from "./store.js";
+import { addTool, auditLines, findTools, loanToo
+⏺ read(path=/Users/andrew.schafer@homebot.ai/.crucible/workspaces/lmstud)
+⏺ read(path=/Users/andrew.schafer@homebot.ai/.crucible/workspaces/lmstud)
+⏺ read(path=/Users/andrew.schafer@homebot.ai/.crucible/workspaces/lmstud)
+  ⎿ import fs from "node:fs";
+import { describe, expect, it } from "vitest";
+import { main, parseArgs } from "../src/cli";
+import { capture, tempData } from "./helpers";
+
+function run(argv, file = tempDat
+  ⎿ import { describe, expect, it } from "vitest";
+import { ToolStore } from "../src/store";
+import { addTool, auditLines, findTools, loanTool, overdueTools, retireTool, returnTool } from "../src/tools";
+
+  ⎿ import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+
+export const SEED = {
+  nextId: 4,
+  tools: [
+    { id: 1, name: "Cordless drill", category: "power", tags: ["Drill"]

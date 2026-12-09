@@ -1,0 +1,71 @@
+⏺ bash(command=cd "/Users/andrew.schafer@homebot.ai/.crucible/workspaces/un)
+⏺ bash(command=cd "/Users/andrew.schafer@homebot.ai/.crucible/workspaces/un)
+  ⎿ total 376
+drwxr-xr-x@  13 andrew.schafer@homebot.ai  staff     416 Dec  6 23:01 .
+drwxr-xr-x@  10 andrew.schafer@homebot.ai  staff     320 Dec  6 23:01 ..
+drwxr-xr-x@  12 andrew.schafer@homebot.ai  st
+  ⎿ # Accessibility audit: Conduit web app (summary)
+
+External audit against WCAG 2.2 AA, tested with VoiceOver (macOS Safari), NVDA (Firefox) and keyboard only. Overall result: **fail**. We need to pass 
+⏺ bash(command=cd "/Users/andrew.schafer@homebot.ai/.crucible/workspaces/un)
+⏺ bash(command=cd "/Users/andrew.schafer@homebot.ai/.crucible/workspaces/un)
+  ⎿ apps/web/index.html
+apps/web/package.json
+apps/web/src/api/client.ts
+apps/web/src/App.tsx
+apps/web/src/auth/AuthContext.tsx
+apps/web/src/components/ArticleList.tsx
+apps/web/src/components/ArticlePrevi
+  ⎿ {
+  "name": "conduit-monorepo",
+  "private": true,
+  "description": "Conduit: a RealWorld (realworld.how) implementation. Express API + React web app sharing one TypeScript package.",
+  "workspaces": 
+⏺ bash(command=cd "/Users/andrew.schafer@homebot.ai/.crucible/workspaces/un)
+  ⎿ ===== apps/web/src/components/ArticleList.tsx =====
+import type { ArticleListQuery, ArticlesResponse } from "@conduit/shared";
+import { useEffect, useState } from "react";
+import { ArticlePreview } fr
+⏺ bash(command=cd "/Users/andrew.schafer@homebot.ai/.crucible/workspaces/un)
+⏺ bash(command=cd "/Users/andrew.schafer@homebot.ai/.crucible/workspaces/un)
+  ⎿ ===== apps/web/src/pages/ArticlePage.tsx =====
+import type { Article, Comment } from "@conduit/shared";
+import { type FormEvent, useEffect, useState } from "react";
+import { Link, useNavigate, usePara
+  ⎿ ===== apps/web/test/ArticleList.test.tsx =====
+import { screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { describe, expect, it, vi } from "vitest";
+
+⏺ bash(command=cd "/Users/andrew.schafer@homebot.ai/.crucible/workspaces/un)
+⏺ bash(command=cd "/Users/andrew.schafer@homebot.ai/.crucible/workspaces/un)
+  ⎿ <!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Conduit</title>
+  </head>
+  <body>
+    <d
+  ⎿ baseline-browser-mapping
+browserslist
+esbuild
+jsesc
+json5
+loose-envify
+lz-string
+mime
+nanoid
+parser
+rollup
+semver
+tldts
+tsc
+tsserver
+tsx
+update-browserslist-db
+vite
+vite-node
+vitest
+why-is-node-runnin

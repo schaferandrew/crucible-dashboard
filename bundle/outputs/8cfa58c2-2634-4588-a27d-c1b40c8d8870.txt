@@ -1,0 +1,111 @@
+⏺ bash(command=cd /Users/andrew.schafer@homebot.ai/.crucible/workspaces/uns)
+⏺ bash(command=cd /Users/andrew.schafer@homebot.ai/.crucible/workspaces/uns)
+  ⎿ total 376
+drwxr-xr-x@  13 andrew.schafer@homebot.ai  staff     416 Dec  4 15:20 .
+drwxr-xr-x@  10 andrew.schafer@homebot.ai  staff     320 Dec  4 15:20 ..
+drwxr-xr-x@  12 andrew.schafer@homebot.ai  st
+  ⎿ # Accessibility audit: Conduit web app (summary)
+
+External audit against WCAG 2.2 AA, tested with VoiceOver (macOS Safari), NVDA (Firefox) and keyboard only. Overall result: **fail**. We need to pass 
+⏺ bash(command=cd /Users/andrew.schafer@homebot.ai/.crucible/workspaces/uns)
+  ⎿ apps/web/index.html
+apps/web/test/ArticleList.test.tsx
+apps/web/test/setup.ts
+apps/web/test/FavoriteButton.test.tsx
+apps/web/test/render.tsx
+apps/web/package.json
+apps/web/tsconfig.json
+apps/web/vite.
+⏺ bash(command=cd /Users/andrew.schafer@homebot.ai/.crucible/workspaces/uns)
+  ⎿ 41 src/components/ArticleList.tsx
+      24 src/components/ArticlePreview.tsx
+      25 src/components/ConfirmDialog.tsx
+      35 src/components/FavoriteButton.tsx
+      25 src/components/Pagination.tsx
+⏺ bash(command=cd /Users/andrew.schafer@homebot.ai/.crucible/workspaces/uns)
+  ⎿ ===== src/App.tsx
+import { Link, Route, Routes } from "react-router-dom";
+import { useAuth } from "./auth/AuthContext";
+import { ArticlePage } from "./pages/ArticlePage";
+import { EditorPage } from ".
+⏺ bash(command=cd /Users/andrew.schafer@homebot.ai/.crucible/workspaces/uns)
+  ⎿ ===== src/components/ArticleList.tsx
+import type { ArticleListQuery, ArticlesResponse } from "@conduit/shared";
+import { useEffect, useState } from "react";
+import { ArticlePreview } from "./ArticlePr
+⏺ bash(command=cd /Users/andrew.schafer@homebot.ai/.crucible/workspaces/uns)
+  ⎿ ===== src/pages/ArticlePage.tsx
+import type { Article, Comment } from "@conduit/shared";
+import { type FormEvent, useEffect, useState } from "react";
+import { Link, useNavigate, useParams } from "reac
+⏺ bash(command=cd /Users/andrew.schafer@homebot.ai/.crucible/workspaces/uns)
+  ⎿ ---
+2207117 Seeded workspace
+---
+baseline-browser-mapping
+browserslist
+esbuild
+jsesc
+json5
+loose-envify
+lz-string
+mime
+nanoid
+parser
+rollup
+semver
+tldts
+tsc
+tsserver
+tsx
+update-browserslist-db
+vite
+vi
+⏺ bash(command=cd /Users/andrew.schafer@homebot.ai/.crucible/workspaces/uns)
+  ⎿ 11| }
+ ❯ test/FavoriteButton.test.tsx:21:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/14]⎯
+
+ FAIL  test/FavoriteButton.test.tsx > FavoriteButton > unfavorites a favorited article
+TypeError: Cannot read properties of 
+⏺ bash(command=cd /Users/andrew.schafer@homebot.ai/.crucible/workspaces/uns)
+  ⎿ > test:web
+> npm run test -w @conduit/web
+
+
+> @conduit/web@1.0.0 test
+> vitest run
+
+
+ RUN  v2.1.9 /Users/andrew.schafer@homebot.ai/.crucible/workspaces/unsloth_unsloth_Qwen4-35B-A3B-GGUF_accessibility
+⏺ bash(command=cd /Users/andrew.schafer@homebot.ai/.crucible/workspaces/uns)
+  ⎿ axe-core
+jsdom
+saxes
+v26.12.1
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibC
+⏺ bash(command=cd /Users/andrew.schafer@homebot.ai/.crucible/workspaces/uns)
+  ⎿ RUN  v2.1.9 /Users/andrew.schafer@homebot.ai/.crucible/workspaces/unsloth_unsloth_Qwen4-35B-A3B-GGUF_accessibility-audit-fixes_20261204_212036/apps/web
+
+(node:53124) ExperimentalWarning: localStorage 
+⏺ bash(command=cd /Users/andrew.schafer@homebot.ai/.crucible/workspaces/uns)
+  ⎿ 25.0.1
+
+ RUN  v2.1.9 /Users/andrew.schafer@homebot.ai/.crucible/workspaces/unsloth_unsloth_Qwen4-35B-A3B-GGUF_accessibility-audit-fixes_20261204_212036/apps/web
+
+(node:53165) ExperimentalWarning: loca
+⏺ bash(command=cd /Users/andrew.schafer@homebot.ai/.crucible/workspaces/uns)
+  ⎿ RUN  v2.1.9 /Users/andrew.schafer@homebot.ai/.crucible/workspaces/unsloth_unsloth_Qwen4-35B-A3B-GGUF_accessibility-audit-fixes_20261204_212036/apps/web
+
+(node:53217) ExperimentalWarning: localStorage 
+⏺ bash(command=cd /Users/andrew.schafer@homebot.ai/.crucible/workspaces/uns)
+  ⎿ ls: object
+1

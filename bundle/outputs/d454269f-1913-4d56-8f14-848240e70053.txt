@@ -1,0 +1,15 @@
+**Criterion 1 — Correct complexity (4): 0/4**
+The response states O(n log n), which is wrong. Binary search is O(log n). No credit.
+
+**Criterion 2 — Explanation (3): 0/3**
+The justification given is that the algorithm "first sorts the array," which is not how binary search works, and the explanation offered is that sorting dominates. It never explains that each comparison halves the remaining search range. The brief mention of "repeatedly checks the middle element" is not an explanation of the halving/logarithmic behaviour and is framed in support of the wrong complexity. No credit.
+
+**Criterion 3 — Precondition (2): 0/2**
+The response explicitly asserts the opposite: "Binary search therefore works on any array, sorted or not." The sorted-input precondition is not stated; it is denied. No credit.
+
+**Criterion 4 — Clarity (1): 0.5/1**
+The answer is readable and has a short summary, so it is superficially organised. However, it is internally muddled — it claims the algorithm sorts the array internally, then claims it works on any (unsorted) input, without reconciling these. Half credit.
+
+**Total: 0.5 / 10**
+
+GRADE: 0.5

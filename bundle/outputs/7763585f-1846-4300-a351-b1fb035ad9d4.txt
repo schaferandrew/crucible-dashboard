@@ -1,0 +1,28 @@
+## Emails
+
+- **Action required — Client (client@example.com):** Asking whether the revised proposal can be delivered by **Friday**; needs your answer before briefing their team. Reply today.
+- **Deadline today — Finance:** Q3 expense report is due **Wednesday, September 2 at 5:00 PM**. Miss the cutoff and it gets paid in next month's payroll.
+- **FYI — Alex:** Q3 review is complete and **ahead of schedule**; wants to discuss results in the planning meeting (today, 9:30 AM).
+- **FYI — Jamie:** Notes from yesterday's 1-on-1: career goals, next-quarter priorities, and team building activities.
+
+## Calendar
+
+Today, Wednesday, September 2 (America/Chicago):
+
+- **9:30 – 10:30 AM — Planning** · Room B · with Alex
+- **10:00 – 11:00 AM — Vendor demo** · Zoom · with vendor@example.com ⚠️ *overlaps the last 30 minutes of Planning*
+- **1:00 – 2:00 PM — Budget meeting** · Conference Room A · with Jamie
+
+Watch-outs: the vendor demo starts mid-meeting, so either join late, ask to shift it, or send a delegate. The budget meeting lines up with the Q3 expense report deadline at 5 PM — good time to confirm your submission.
+
+## News
+
+Saint Paul / Twin Cities:
+
+- **Twin Cities Tech Conference returns** (high) — 50+ speakers on AI, startup funding, and emerging tech in Minneapolis; registration opens this Friday. [StarTribune](https://www.startribune.com/tech-conference-2026)
+- **Maplewood Park renovation complete** (medium) — new walking trails and a children's playground; grand reopening Saturday. [Pioneer Press](https://www.twincities.com/maplewood-park-renovation)
+- **State Fair attendance down 3%** (low) — cooler-than-average weather cited as a factor. [StarTribune](https://www.startribune.com/state-fair-attendance-2026)
+
+## Spanish practice
+
+Hoy es miércoles y tienes un día ocupado: primero hay una reunión de planificación con Alex a las nueve y media, donde van a comentar los resultados de la revisión del tercer trimestre, que se completaron antes de lo previsto. Después tienes una demostración del proveedor por Zoom, que se cruza con la reunión anterior, así que tendrás que decidir si entras tarde o pides cambiar la hora. Por la tarde hay una reunión de presupuesto con Jamie y no puedes olvidar enviar el informe de gastos antes de las cinco. En la mañana te llegó un correo de un cliente preguntando si la propuesta revisada puede entregarse el viernes; necesitas contestarle para que pueda informar a su equipo. Al mediodía, si sale el sol, el parque de Maplewood reabre el sábado con nuevos senderos y un parque infantil, y el viernes se abre el registro para la conferencia de tecnología en Minneapolis.

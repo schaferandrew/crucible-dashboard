@@ -1,0 +1,44 @@
+The issue was caused by the `/api/dashboard` endpoint returning a `200 OK` status even when the user's session was invalid or expired, providing an empty dashboard instead of a proper error. This resulted in the client-side code clearing the dashboard content, leaving it blank.
+
+I fixed this by:
+1.  Modifying `server.js` to return a `401 Unauthorized` status when the session is invalid or expired, along with an error message.
+2.  Updating `public/dashboard.html` to check the response status of the `/api/dashboard` request. If the request is not successful (e.g., due to an expired session or a network error), the user is now automatically redirected back to `/login.html`.
+3.  Adding automated regression tests in `server.test.js` to verify that `/api/dashboard` correctly returns a `401` status for both missing and expired sessions.
+
+```javascript
+// server.js modification: return 401 on session error
+app.get('/api/dashboard', (req, res) => {
+  const data = getDashboardData(req);
+  if (data.error) {
+    audit('session_invalid', { reason: data.error, session: data.session || null });
+    return res.status(401).json({ error: data.error });
+  }
+  audit('dashboard_ok', { user: data.user, session: data.session });
+  return res.json({ user: data.user, dashboardMessage: data.dashboardMessage });
+});
+
+// public/dashboard.html modification: redirect on non-OK response
+async function loadDashboard() {
+    try {
+        const res = await fetch('/api/dashboard');
+        if (res.ok) {
+            const data = await res.json();
+            document.getElementById('user').textContent = data.user;
+            document.getElementById('message').textContent = data.dashboardMessage;
+        } else {
+            window.location.href = '/login.html';
+        }
+    } catch (err) {
+        console.error('Failed to load dashboard:', err);
+        window.location.href = '/login.html';
+    }
+}
+```
+
+All tests passed successfully:
+```bash
+$ npm test
+ RUN  v5.0.5
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+```

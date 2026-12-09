@@ -1,0 +1,98 @@
+{
+ "record": "run",
+ "format_version": 3,
+ "run_uuid": "a9cab0c3-2270-442e-9731-7176cef57998",
+ "run_path": "lmstudio_google_gemma-4-26b-a4b/accessibility-audit-fixes/20261201_204817",
+ "legacy_run_id": null,
+ "started_at": "2026-12-01T20:48:26.921627+00:00",
+ "ended_at": "2026-12-01T21:03:31.590519+00:00",
+ "elapsed_s": 903.48,
+ "task": {
+  "id": "accessibility-audit-fixes",
+  "version": 1,
+  "rubric_version": 3,
+  "content_hash": "02332049fef999c1",
+  "rubric_hash": "6e60db812281e189",
+  "alias": null
+ },
+ "harness": {
+  "id": "pi",
+  "version": "1.4.0"
+ },
+ "model": {
+  "id": "lmstudio/google/gemma-4-26b-a4b",
+  "base": "google/gemma-4-26b-a4b",
+  "publisher": "google",
+  "artifact": "google/gemma-4-26b-a4b",
+  "format": "mlx",
+  "quant": "6bit",
+  "reasoning": {
+   "requested": "default",
+   "resolved": "on",
+   "resolved_source": "server"
+  },
+  "context_loaded": 262144,
+  "variant_key": "google/gemma-4-26b-a4b|google|mlx|mlx-6bit",
+  "display": "gemma-4-26b-a4b · 6bit",
+  "origin": {
+   "maker": "google",
+   "base_repo": null,
+   "params": null,
+   "active_params": null,
+   "source": "lmstudio-key"
+  }
+ },
+ "endpoint": {
+  "where": "local",
+  "provider": "lmstudio",
+  "app": null,
+  "served_via": null,
+  "device": "Duskfall",
+  "upstream": null,
+  "resolved_model": null
+ },
+ "hardware": {
+  "key": "m5-pro-48gb",
+  "class": "apple_silicon",
+  "accelerators": [],
+  "system_memory_gb": 48.0,
+  "cpu": "Apple M5 Pro",
+  "offload": null,
+  "label": null
+ },
+ "outcome": {
+  "status": "timeout",
+  "harness_status": "TIMEOUT",
+  "returncode": 143,
+  "timed_out": true,
+  "invalid": null,
+  "leaks": []
+ },
+ "metrics": {
+  "tests_passed": null,
+  "tests_failed": null,
+  "tool_calls": 46,
+  "tokens_in": 1734066,
+  "tokens_out": 15512,
+  "model_responses": 46,
+  "ttft_s": 3.438,
+  "ttft_avg_s": 2.553,
+  "response_time_avg_s": 15.598,
+  "output_tokens_per_s": 25.9,
+  "cost_usd": 0,
+  "cost_source": "pi_estimate",
+  "reasoning_chars": null
+ },
+ "output_ref": "outputs/a9cab0c3-2270-442e-9731-7176cef57998.txt",
+ "provenance": {
+  "crucible_version": "3.8.0",
+  "crucible_commit": "499d58c",
+  "crucible_dirty": true,
+  "machine_id": "m_9482e089d1c3",
+  "machine_label": null,
+  "source": "crucible-run",
+  "content_hash": "sha256:109d98efcd818bae9c6eada40b4fa3ede10eed2d0d7c9a10ae2bfbafda69233e",
+  "submitter": null,
+  "verification": null
+ }
+}

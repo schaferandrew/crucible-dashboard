@@ -1,0 +1,1 @@
+Now let me check the cli.ts file for any issues with `as any` casts:

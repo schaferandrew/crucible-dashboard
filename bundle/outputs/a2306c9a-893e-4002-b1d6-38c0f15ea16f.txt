@@ -1,0 +1,9 @@
+Reasoning is summarized briefly: factor \(N\), use CRT/group structure; count arrangements by runs and gap insertions; solve the small prime-sum Markov equations; dynamic-program the difference constraints; count exponent-vectors per prime; and use reflection/ballot counting.
+
+ANSWERS:
+1. 3456
+2. 6516
+3. 1645
+4. 4867
+5. 2152
+6. 28122

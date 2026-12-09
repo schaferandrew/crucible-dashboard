@@ -1,0 +1,26 @@
+I have fixed the broken lead form and implemented the required validation and normalization logic.
+
+### Changes Made:
+
+#### `app/contact/LeadForm.tsx`
+- Added `'use client';` directive to enable interactivity in the Next.js App Router.
+- Implemented React state (`useState`) for form values, error messages, and success status.
+- Added client-side validation for required fields (name, email, message).
+- Implemented error handling that shows error messages with the required IDs (`lead-name-error`, etc.) and applies `aria-invalid="true"` and `aria-describedby` for accessibility.
+- Added automatic focus on the first field with an error upon failed submission.
+- Implemented a success state that displays a `lead-success` element upon successful API response.
+- Ensured all requested element IDs (`lead-form`, `lead-name`, etc.) are used correctly for E2E testing.
+
+#### `app/api/leads/route.ts`
+- Implemented robust server-side validation as the source of truth.
+- Added trimming for all input fields and default empty string for the optional `company` field.
+- Implemented strict email normalization and validation:
+    - Accepts varied inputs (spaces, capitalization, plus addressing, subdomains, etc.).
+    - Validates for exactly one `@`, no spaces, valid domain labels (letters, digits, inner hyphens), and a TLD of at least two letters.
+    - Saves the canonical form (trimmed and lowercased).
+- Configured the API to return `201 Created` with the saved lead on success, and `422 Unprocessable Entity` with error messages on validation failure.
+- Added error handling for internal server errors.
+
+### Verification Results:
+- `npm run build` completed successfully, ensuring the page is server-rendered.
+- `npm test` passed successfully.

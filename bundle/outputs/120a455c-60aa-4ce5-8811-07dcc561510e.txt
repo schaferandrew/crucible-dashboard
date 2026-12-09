@@ -1,0 +1,14 @@
+I checked the paragraph for clear mechanical errors and found two homophone/substitution mistakes. Everything else appears to be deliberate voice: the fragment sentences, the em dash, and the rhythmic comma before "or leave" all read as intentional choices, so I left them alone.
+
+Corrections made:
+- "louder **then** she remembered" → "louder **than** she remembered" (comparison requires "than")
+- "talking **to** fast" → "talking **too** fast" (degree adverb requires "too")
+
+CORRECTED:
+Mara stepped off the train and into a city that smelled like rain, hot asphalt, and somebody's breakfast. The station was louder than she remembered it, all brakes shrieking and people talking too fast. She could feel the old neighborhood somewhere beyond the buildings, waiting. Not waiting for her, exactly. That would have been too kind. Still—she was back. And she didn't know whether to laugh, or leave.
+
+POSSIBLY INTENTIONAL:
+"Not waiting for her, exactly.": Fragment that contradicts and sharpens the previous sentence; the sentence fragment is clearly doing deliberate work, so I left it intact.
+"That would have been too kind.": Short declarative beat that lands the dark tone; removing or merging it would flatten the rhythm.
+"Still—she was back.": The em dash creates a deliberate pause/hesitation before the realization; standard usage would allow a comma or no punctuation, but this reads as intentional.
+"whether to laugh, or leave.": The comma before "or" is unconventional for a two-item choice, but it creates a beat that matches the hesitant tone of the sentence, so I left it.

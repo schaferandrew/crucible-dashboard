@@ -1,0 +1,12 @@
+The brief is complete and saved to `/workspace/morning-brief.md`. All four sources (weather, emails, calendar, news) were available, so nothing was invented.
+
+**Structure** — exactly the six required `##` sections in order: Weather, Outstanding work, Emails, Calendar, News, Top 3 things to do today. Each section separates **Facts** from **Recommendations** (or "Unanswered messages"), and today's priorities are emphasized.
+
+Key findings from the sources:
+
+- **Weather** (Saint Paul, MN): today (Sep 2) is Partly Cloudy, high 68°F / low 55°F, 10% precipitation; Thursday is the clearest day (Sunny, 0%).
+- **Outstanding work** (from yesterday's emails): (1) Q3 expense report deadline today at 5:00 PM (late reports are paid with next month's payroll); (2) client's unanswered question about whether the revised proposal can be delivered by Friday (they need an answer before briefing their team); (3) Q3 review results discussion requested in the planning meeting.
+- **Emails**: 4 emails from yesterday; the client's message is unanswered.
+- **Calendar**: today has Planning (9:30–10:30) and Vendor demo (10:00–11:00) — a conflict (overlap 10:00–10:30); Budget meeting 13:00–14:00; expense report deadline 5:00 PM.
+- **News**: Tech conference (registration opens Friday), Maplewood Park reopening (Saturday), State Fair attendance down 3%.
+- **Top 3**: submit the expense report by 5 PM → resolve the Planning/Vendor demo overlap using the planning meeting for the Q3 review discussion → reply to the client about the proposal timeline.

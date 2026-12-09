@@ -1,0 +1,98 @@
+{
+ "record": "run",
+ "format_version": 3,
+ "run_uuid": "d1bfe28a-8a7c-42c1-a915-f402033b45a5",
+ "run_path": "unsloth_unsloth_Qwen4-35B-A3B-GGUF_UD-Q6_K/news-briefing-from-feeds/20261205_155311",
+ "legacy_run_id": null,
+ "started_at": "2026-12-05T15:53:11.240021+00:00",
+ "ended_at": "2026-12-05T15:53:34.678666+00:00",
+ "elapsed_s": 23.34,
+ "task": {
+  "id": "news-briefing-from-feeds",
+  "version": 2,
+  "rubric_version": 2,
+  "content_hash": "ab43c774dcf4271c",
+  "rubric_hash": "7f63c4216de11a95",
+  "alias": null
+ },
+ "harness": {
+  "id": "direct",
+  "version": null
+ },
+ "model": {
+  "id": "unsloth/unsloth/Qwen4-35B-A3B-GGUF:UD-Q6_K",
+  "base": "Qwen4-35B-A3B-GGUF:UD-Q6_K",
+  "publisher": "unsloth",
+  "artifact": null,
+  "format": "gguf",
+  "quant": "UD-Q6_K",
+  "reasoning": {
+   "requested": "default",
+   "resolved": null,
+   "resolved_source": "unknown"
+  },
+  "context_loaded": 100480,
+  "variant_key": "Qwen4-35B-A3B-GGUF:UD-Q6_K|unsloth|gguf|ud-q6_k",
+  "display": "Qwen4-35B-A3B-GGUF:UD-Q6_K · UD-Q6_K",
+  "origin": {
+   "maker": null,
+   "base_repo": null,
+   "params": null,
+   "active_params": null,
+   "source": "none"
+  }
+ },
+ "endpoint": {
+  "where": "local",
+  "provider": "unsloth",
+  "app": null,
+  "served_via": null,
+  "device": null,
+  "upstream": null,
+  "resolved_model": null
+ },
+ "hardware": {
+  "key": "m5-pro-48gb",
+  "class": "apple_silicon",
+  "accelerators": [],
+  "system_memory_gb": 48.0,
+  "cpu": "Apple M5 Pro",
+  "offload": null,
+  "label": "Duskfall"
+ },
+ "outcome": {
+  "status": "completed",
+  "harness_status": "COMPLETE",
+  "returncode": 0,
+  "timed_out": false,
+  "invalid": null,
+  "leaks": []
+ },
+ "metrics": {
+  "tests_passed": null,
+  "tests_failed": null,
+  "tool_calls": null,
+  "tokens_in": 1047,
+  "tokens_out": 1538,
+  "model_responses": 1,
+  "ttft_s": 2.462,
+  "ttft_avg_s": 2.462,
+  "response_time_avg_s": 23.333,
+  "output_tokens_per_s": 73.7,
+  "cost_usd": null,
+  "cost_source": null,
+  "reasoning_chars": 4177
+ },
+ "output_ref": "outputs/d1bfe28a-8a7c-42c1-a915-f402033b45a5.txt",
+ "provenance": {
+  "crucible_version": "3.22.1",
+  "crucible_commit": "8755de5",
+  "crucible_dirty": false,
+  "machine_id": "m_9482e089d1c3",
+  "machine_label": "Duskfall",
+  "source": "crucible-run",
+  "content_hash": "sha256:d6f9bb0926cac4aa520138c313ff4d9a6b45089365b8b6b3414c91fb7cea0762",
+  "submitter": null,
+  "verification": null
+ }
+}

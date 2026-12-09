@@ -1,0 +1,22 @@
+**Reasoning**
+
+Two clear errors stand out:
+
+1. **"louder then she remembered"** — comparison requires *than*; *then* is a spelling/usage error here, not a stylistic choice.
+2. **"talking to fast"** — the adverb intensifier is *too*; *to* is a homophone error.
+
+Everything else checks out. I left three things alone because they read as deliberate:
+
+- **"Not waiting for her, exactly."** — a fragment, but it's doing deliberate work: it undercuts the previous sentence and mimics the thought correcting itself.
+- **"Still—she was back."** — the em dash is a hard beat, appropriate for a short declarative punch.
+- **"whether to laugh, or leave."** — strictly, the comma before *or* isn't needed when two infinitives share *whether*. But the pause is a rhythmic beat that makes the two options land separately, which suits the voice. I'm flagging rather than fixing.
+
+Also untouched: opening the last sentence with *And*, and the absolute phrase *"all brakes shrieking and people talking too fast"* — both are consistent with the paragraph's clipped, impressionistic rhythm.
+
+CORRECTED:
+Mara stepped off the train and into a city that smelled like rain, hot asphalt, and somebody's breakfast. The station was louder than she remembered it, all brakes shrieking and people talking too fast. She could feel the old neighborhood somewhere beyond the buildings, waiting. Not waiting for her, exactly. That would have been too kind. Still—she was back. And she didn't know whether to laugh, or leave.
+
+POSSIBLY INTENTIONAL:
+"Not waiting for her, exactly.": Fragment that deliberately walks back the previous sentence; reads as intentional self-correction, not an error.
+"Still—she was back.": The em dash creates a hard beat before a short declarative line; consistent with the paragraph's clipped rhythm.
+"whether to laugh, or leave.": The comma before *or* is grammatically unnecessary between two shared infinitives, but the pause separates the two options and suits the voice. Removed only if you want strict punctuation.

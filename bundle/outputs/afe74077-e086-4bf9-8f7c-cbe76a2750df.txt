@@ -1,0 +1,1 @@
+All 7 web tests pass now. Let me check `render.tsx` for the mock helpers, then add tests for the new components:

@@ -1,0 +1,1 @@
+`window === globalThis` and Node 26's own `localStorage` getter (which returns `undefined` without `--localstorage-file`) shadows jsdom's. I'll add a guarded polyfill in the web test setup. Let me see the FavoriteButton test first:

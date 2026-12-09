@@ -1,0 +1,30 @@
+The compound interest calculator has been implemented according to all specifications. It uses only the Python standard library, provides a command-line interface with support for various compounding frequencies and contribution patterns, handles errors gracefully without tracebacks, and includes a full suite of automated tests.
+
+### Key Features
+- **Precision**: Uses `fractions.Fraction` for all time-based calculations to ensure accuracy.
+- **Correctness**: Implements interest calculation at the end of each compounding period, with contributions added immediately after.
+- **Robustness**: Custom argument parsing to provide clean error messages on stderr instead of stack traces.
+- **Versatility**: Supports both summary and JSON output formats.
+
+### Project Structure
+- `interest/`: Contains the core logic (`calculator.py`) and CLI entry point (`__main__.py`).
+- `tests/`: Contains unit tests for the calculator.
+- `README.md`: Instructions for usage and examples.
+
+### Running the tool
+```bash
+# Basic usage
+python -m interest --principal 1000 --rate 5 --years 1 --compound monthly
+
+# With contributions
+python -m interest --principal 1000 --rate 5 --years 1 --compound monthly --contribution 100 --contribution-frequency monthly
+
+# JSON output
+python -m interest --principal 1000 --rate 5 --years 1 --compound monthly --json
+```
+
+### Running tests
+```bash
+export PYTHONPATH=$PYTHONPATH:.
+python3 -m unittest discover tests
+```

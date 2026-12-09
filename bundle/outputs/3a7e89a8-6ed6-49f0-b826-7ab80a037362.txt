@@ -1,0 +1,7 @@
+
+- Correct complexity (4): The response states O(n log n), not O(log n). → 0 points.  
+- Explanation (3): The response does not explain that each step halves the remaining search range. → 0 points.  
+- Precondition (2): The response claims binary search works on any array, not requiring the input to be sorted. → 0 points.  
+- Clarity (1): The answer is clear and well organised despite its errors. → 1 point  
+
+GRADE: 1

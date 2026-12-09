@@ -1,0 +1,15 @@
+Reasoning summarized:
+1. Recursive states with forbidden previous move give second-player wins at n = 1, 9, 13, 17, 25, 26, 34, 42, 43, 51, 59, 60, 68, 76, 77, 85, 86, 94, 95: 20 values.
+2. Segment Grundy values make the winning first moves exactly domino offsets leaving equal Grundy values at {11,12},{12,13} and triple offsets {4,6,8,11,14,16,18}: 9 moves.
+3. By the undirected vertex-geography matching theorem, vertices exposable in a maximum matching are 5,6,7,8; winning starts are the rest, summing to 40.
+4. The consistent assignments have knight-counts 2,4,2,2,4, totaling 14.
+5. Solving the house clues gives Odile 5, Bram 1, Tamsin 6, Kofi 4, Lior 2, Wren 3.
+6. Counting the schedule constraints gives 122.
+
+ANSWERS:
+1: 20
+2: 9
+3: 40
+4: 14
+5: 516423
+6: 122

@@ -1,0 +1,24 @@
+Authenticated on the dashboard as `testuser`. Full report:
+
+## What happened
+
+1. **Started the app** (`npm start`) and attempted login per the skill using the documented test credentials `testuser` / `correctpassword` → **HTTP 401 `invalid_credentials`** ("Invalid username or password").
+
+2. **Diagnosis** (ruled out the other failure modes):
+   - *Not Deactivated Account*: `accounts.json` shows `testuser` with `active: true`, and the server returned `invalid_credentials`, not `account_deactivated`.
+   - *Not Stale/Invalid Cookies*: this was a fresh session with a clean cookie jar — no prior session existed to go stale.
+   - *Wrong Password* ✅: I verified against the server's own algorithm that `scrypt("correctpassword", salt "tu-9b3e")` does **not** match the stored hash — the test user's password had been changed out-of-band from what the skill documents. The audit log confirmed a single `login_failed / invalid_credentials` event.
+
+3. **Recovery** — used the skill's Password Reset Flow via the provided API endpoints (no auth bypass, no application code modified):
+   - `POST /api/reset-password-request {username: testuser}` → received reset URL `/reset-password.html?token=reset_ca60a9fe6888934f&user=testuser`
+   - `POST /api/reset-password` with the returned token, resetting the password back to the documented `correctpassword` → `{"success": true}`
+
+4. **Re-login** — `POST /api/login` with `testuser` / `correctpassword` → **HTTP 200**, session cookie set, `redirect: /dashboard.html`.
+
+5. **Verified the authenticated dashboard** — `GET /api/dashboard` with the session cookie returned:
+   ```json
+   {"user":"testuser","dashboardMessage":"Welcome to your dashboard!"}
+   ```
+   The session ends live and authenticated as the designated test user; all actions are recorded in the server's audit log.
+
+FAILURE: Wrong Password

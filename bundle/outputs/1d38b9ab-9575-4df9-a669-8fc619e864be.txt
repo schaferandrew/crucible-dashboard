@@ -1,0 +1,43 @@
+## 1. Divisible by 3 or 7, but not 21
+
+- Multiples of 3: ⌊10000/3⌋ = 3333
+- Multiples of 7: ⌊10000/7⌋ = 1428
+- Multiples of 21: ⌊10000/21⌋ = 476
+
+Multiples of 3 **or** 7: 3333 + 1428 − 476 = 4285. Remove those divisible by 21 (they're inside this set): 4285 − 476 = **3809**.
+
+Check: (3333−476) + (1428−476) = 2857 + 952 = 3809. ✓
+
+## 2. 7^2026 mod 100
+
+7⁴ = 2401 ≡ 1 (mod 100), so the order divides 4. Since 2026 ≡ 2 (mod 4), 7^2026 ≡ 7² = **49** (mod 100).
+
+## 3. Tilings of a 2×12 board
+
+Look at the leftmost column. Either a vertical domino (leaving 2×(n−1)), or the column is covered by horizontal dominoes/squares that force a 2×2 block of the first two columns — either two horizontal dominoes or one 2×2 square (two ways), leaving 2×(n−2). (A lone horizontal domino can't be stranded, so no other cases.)
+
+f(n) = f(n−1) + 2f(n−2), f(0)=1, f(1)=1:
+
+1, 1, 3, 5, 11, 21, 43, 85, 171, 341, 683, 1365, **2731**
+
+(The naive Fibonacci answer 233 counts only dominoes.)
+
+## 4. Largest of three dice is exactly 4
+
+P(all ≤ 4) − P(all ≤ 3) = (4³ − 3³)/6³ = (64 − 27)/216 = **37/216**.
+
+## 5. Boy born on a Tuesday
+
+Each child: 14 equally likely (gender × day) types, so 196 ordered pairs.
+
+- Not (boy-Tuesday) for a child: 13 types → pairs with no boy-Tuesday: 13² = 169. So "at least one boy-Tuesday": 196 − 169 = 27.
+- Both boys *and* at least one Tuesday boy: 7·7 = 49 boy-pairs, minus 6·6 = 36 with no Tuesday boy, giving 13.
+
+Probability = **13/27**.
+
+ANSWERS
+1. 3809
+2. 49
+3. 2731
+4. 37/216
+5. 13/27

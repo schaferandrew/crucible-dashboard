@@ -1,0 +1,57 @@
+## Puzzle A
+
+**The 7‑letter frame.** The four seven‑letter slots (4‑ACROSS row 3, 12‑ACROSS row 9, 4‑DOWN col 3, 5‑DOWN col 9) interlock in a loop: 4A's 1st = 4D's 1st, 4D's last = 12A's 1st, 12A's last = 5D's last, 5D's 1st = 4A's last. Only two assignments of {COUNCIL, COURAGE, ECONOMY, LIBRARY} satisfy this:
+- 4A=COUNCIL, 4D=COURAGE, 12A=ECONOMY, 5D=LIBRARY
+- 4A=COURAGE, 4D=COUNCIL, 12A=LIBRARY, 5D=ECONOMY
+
+The second forces both 7‑ACROSS and 10‑ACROSS to have "O" third — impossible (only PROBE fits). So the first holds, giving (5,3)=U, (7,3)=A, (9,5)=O, (5,9)=B, (7,9)=A, (3,7)=C.
+
+**Then:** D2 has C third → UNCLE, so 7A starts with E and has B third → ELBOW; its last letter W → 3‑DOWN = THREW; 2‑ACROSS starts U ends T → UPSET; D9 has O third → PROBE; 8A has A third and P last → SWAMP; 13A ends E → DRIVE; 8D starts S ends D → SQUAD; 6A has U third → COUNT; D1 ends C → CUBIC; 1A starts C → CANDY; 10A has A third → DEALT; finally 11D must start T (from DEALT's last letter) → TWIST, and 14A → SHIRT.
+
+## Puzzle B
+
+**The 7‑letter frame.** 22‑ACROSS(5)=24‑DOWN(1), 27‑ACROSS(1)=24‑DOWN(3), 31‑ACROSS(5)=24‑DOWN(7). Since 31‑ACROSS ends in E, 24‑DOWN = IMAGINE; then 29‑ACROSS has I third = ALIKE, 31‑ACROSS = OUNCE, so 23‑DOWN ends in N = BARGAIN; 22‑ACROSS has B third = PUBLISH; its 7th letter H → 17‑DOWN = ANOTHER; 27‑ACROSS starts with A = APRICOT; its 5th letter C → 18‑DOWN = PLASTIC. Then 17‑ACROSS = APPLY, 20‑ACROSS = AROMA.
+
+**The 3‑letter words.** 19‑DOWN ends in P (PUBLISH's first letter), so APT/TOP; 19‑ACROSS then starts A or T. Only the chain TOP–TEN–FAN–ELF survives (every other branch runs out of a word ending in a needed letter), giving TIE, ONE, CAR, COG, TOY, ANY, APT, TAR for the rest.
+
+ANSWERS:
+1-ACROSS: CANDY
+1-DOWN: CUBIC
+2-ACROSS: UPSET
+2-DOWN: UNCLE
+3-DOWN: THREW
+4-ACROSS: COUNCIL
+4-DOWN: COURAGE
+5-DOWN: LIBRARY
+6-ACROSS: COUNT
+7-ACROSS: ELBOW
+8-ACROSS: SWAMP
+8-DOWN: SQUAD
+9-DOWN: PROBE
+10-ACROSS: DEALT
+11-DOWN: TWIST
+12-ACROSS: ECONOMY
+13-ACROSS: DRIVE
+14-ACROSS: SHIRT
+15-ACROSS: ELF
+16-DOWN: FAN
+17-ACROSS: APPLY
+17-DOWN: ANOTHER
+18-DOWN: PLASTIC
+19-ACROSS: TEN
+19-DOWN: TOP
+20-ACROSS: AROMA
+21-DOWN: ONE
+22-ACROSS: PUBLISH
+23-DOWN: BARGAIN
+24-DOWN: IMAGINE
+25-ACROSS: TIE
+26-ACROSS: CAR
+26-DOWN: COG
+27-ACROSS: APRICOT
+28-DOWN: TOY
+29-ACROSS: ALIKE
+30-ACROSS: ANY
+30-DOWN: APT
+31-ACROSS: OUNCE
+32-ACROSS: TAR

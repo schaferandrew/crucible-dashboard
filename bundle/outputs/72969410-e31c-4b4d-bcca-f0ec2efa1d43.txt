@@ -1,0 +1,20 @@
+**Reasoning through the sentences:**
+
+*Language errors:* #3 has subject–verb disagreement ("prices … is"); #6 misuses the contraction "it's" for the possessive; #12 uses "then" for the comparative "than."
+
+*Substantive/wording problems:* #1 defines inflation by a single contested cause rather than as a general, sustained rise in the price level. #4 asserts a legal mandate that does not exist (the Fed has a dual mandate and an *inflation target*, but no statute compels rate hikes when CPI passes 2%). #8 is both internally incoherent (a person cannot be "unemployed above a rate") and a false dichotomy. #11 equates QE with money printing and asserts an inevitable hyperinflation outcome contradicted by the actual experience of the major advanced economies. #14 turns one country's episode into a proof of complete ineffectiveness, ignoring the zero-lower-bound and supply-side explanations. #18 claims the theory is "definitively debunked" and that growth was zero, which misstates the 1980s record and treats a contested empirical question as settled.
+
+Sentences 2, 5, 7, 9, 10, 13, 15, 16, and 17 are either accurate or appropriately hedged as stated.
+
+ERRORS:
+3: are
+6: its
+12: than
+
+FLAGS:
+1: misleading
+4: misleading
+8: misleading
+11: overstated
+14: overstated
+18: overstated

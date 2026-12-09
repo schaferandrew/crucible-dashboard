@@ -1,0 +1,16 @@
+All done. Everything checks out: the CSV diff shows only the 3 new rows added (existing rows untouched), the inbox is empty, all three PDFs are valid, and no pre-existing record files were modified.
+
+## What I filed
+
+| Gift | Logged as | Filed at |
+|---|---|---|
+| **Maple Street Community Church** — $250.00 by check (reissued statement for a gift dated Nov 17, 2024) | 2024-11-17, Check, tax year 2024 | `records/2024/2024-11-17_Maple-Street-Community-Church.pdf` |
+| **Hope Harbor Food Pantry** — $180.00 by credit card (received Dec 31, 2025; the Jan 4, 2026 date is just the thank-you letter) | 2025-12-31, Card, tax year 2025 | `records/2025/2025-12-31_Hope-Harbor-Food-Pantry.pdf` |
+| **Riverbend Public Radio** — $60.00 monthly sustainer on card (gift dated Jan 2, 2026) | 2026-01-02, Card, tax year 2026 | `records/2026/2026-01-02_Riverbend-Public-Radio.pdf` |
+
+A few judgment calls worth noting:
+- The **church statement** is a reissued copy of a gift never logged before — it's a different gift from the already-filed 2024-12-24 one, so I added it as a new 2024 row (the $500 "pledge balance" it mentions is explicitly not part of the gift, so I ignored it).
+- **Hope Harbor's** gift date is when the money was actually charged (Dec 31, 2025), which is what counts for tax purposes — so it goes in tax year 2025, not 2026.
+- **Riverbend**'s "$660 given in 2025" line is just a running summary in their letter; the $60 gift itself is dated Jan 2, 2026, so it's your first 2026 entry (I created `records/2026/` for it).
+
+New rows were inserted in date order, matching the existing format. `inbox/` is now empty.

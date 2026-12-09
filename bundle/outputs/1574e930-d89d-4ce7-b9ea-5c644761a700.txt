@@ -1,0 +1,19 @@
+That's just Next.js auto-regenerating its own `next-env.d.ts` during the build — harmless. Everything is done.
+
+## Summary
+
+**Diagnosis** — `app/page.tsx` was an App Router page (a **Server Component** by default) using client-only React features (`useState` + `useEffect` + `fetch`) with no `"use client"` boundary. As a result:
+- The page is never hydrated in the browser, so the `useEffect` fetch never ran — `account` stayed `null` and the page showed **"Loading..." forever** instead of acct_1's name and plan.
+- The production build also failed type-checking (`account.name` on `never`).
+- The simulated DB was duplicated between the page and the API route.
+
+**Fix** — idiomatic modern Next.js: fetch the data on the server.
+- `lib/accounts.ts` *(new)* — shared server-only data module (`getAccount`) — single source of truth, removing the duplicated database.
+- `app/page.tsx` — `AccountPage` is now an **async Server Component** that awaits the data directly. Same JSX/structure as before, no client hooks, no hydration needed, and the HTML ships with the data already in it.
+- `app/api/account/route.ts` — preserved as an endpoint, now backed by the shared data module.
+
+**Tests**
+- `app/page.test.tsx` — new page tests (jsdom): the page renders `Name: Alice` / `Plan: Pro` for acct_1 and never gets stuck on "Loading...". Verified these **fail against the original buggy code** (`Cannot read properties of null (reading 'useState')`) and pass with the fix.
+- `app/api/account/route.test.ts` *(new)* — the original API route tests, moved next to the route with the node environment (both still pass).
+
+**Verification:** `vitest run` → 4/4 pass; `next build` → compiles and type-checks cleanly, with `/` now prerendered as static server content.

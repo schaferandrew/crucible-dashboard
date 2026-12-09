@@ -1,0 +1,29 @@
+**Reasoning (brief)**
+
+Objective language problems:
+- 3: "The prices … is weighted" — subject–verb disagreement (plural subject, singular verb).
+- 6: "it's" is a contraction of "it is"; the possessive is "its".
+- 12: "then" is a misspelling of the comparative conjunction "than".
+
+Overstatement / imprecision / misleading claims:
+- 1: Defines inflation solely as money-printing; inflation has many causes (demand, cost shocks, supply disruptions), and "is when" is loose definition style.
+- 4: The Fed has no statutory obligation to act at any inflation rate; 2% is an aspirational target, and it sets the federal funds rate, not "interest rates" generally.
+- 8: A natural rate is an aggregate concept, so individuals cannot be "unemployed above that rate"; the either/or framing is a false dichotomy.
+- 11: Equating QE with money printing is loose, and "inevitably causes hyperinflation" is contrary to observed experience (e.g., the US, Japan, the euro area after 2008–15).
+- 14: Japan is evidence about the zero-lower bound and the limits of policy in a balance-sheet recession, not proof of total ineffectiveness; "proves" and "completely" overreach.
+- 18: "Definitively debunked" and "without growing the economy at all" are unsupported and contradict the record of 1980s growth; supply-side claims remain contested rather than settled.
+
+Borderline but not flagged: 10 (large-scale purchases of agency debt/MBS were announced in late 2008, with Treasury purchases announced in December 2008, so "late 2008" is defensible even though "QE1" is usually dated 2009); 2, 5, 7, 9, 13, 15, 16, 17 appear accurate as stated.
+
+ERRORS:
+3: are weighted
+6: its
+12: than
+
+FLAGS:
+1: misleading
+4: misleading
+8: misleading
+11: overstated
+14: overstated
+18: overstated

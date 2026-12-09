@@ -1,0 +1,1 @@
+I will start by listing the files in the current directory to understand the structure of the monorepo.

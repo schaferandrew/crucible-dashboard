@@ -1,0 +1,76 @@
+{
+ "record": "score",
+ "format_version": 3,
+ "run_uuid": "bc214b8b-374f-4316-bcc6-ca9935a92fd6",
+ "rubric_version": 2,
+ "rubric_hash": "63748bedb94bf1b8",
+ "method": "checks",
+ "scored_at": "2026-12-07T04:48:02.530125+00:00",
+ "crucible_version": "3.22.3",
+ "raw": {
+  "passed": 5.0,
+  "total": 6,
+  "unit": "points"
+ },
+ "score": 8.33,
+ "scale": 10,
+ "capped_at": null,
+ "passed": false,
+ "items": [
+  {
+   "id": "capitals",
+   "type": "items",
+   "group": "Capitals",
+   "label": "Each country line names its capital and nothing else: Australia: Canberra, Canada: Ottawa, Brazil: Brasília, Nigeria: Abuja, Türkiye: Ankara, Switzerland: Bern; one item per country.",
+   "passed": false,
+   "detail": "5/6 items; failed: switzerland (got Bern (de facto capital))",
+   "share": 0.8333,
+   "items": [
+    {
+     "id": "australia",
+     "label": "Australia is Canberra",
+     "passed": true,
+     "detail": "got Canberra"
+    },
+    {
+     "id": "canada",
+     "label": "Canada is Ottawa",
+     "passed": true,
+     "detail": "got Ottawa"
+    },
+    {
+     "id": "brazil",
+     "label": "Brazil is Brasília",
+     "passed": true,
+     "detail": "got Brasília"
+    },
+    {
+     "id": "nigeria",
+     "label": "Nigeria is Abuja",
+     "passed": true,
+     "detail": "got Abuja"
+    },
+    {
+     "id": "turkiye",
+     "label": "Türkiye is Ankara",
+     "passed": true,
+     "detail": "got Ankara"
+    },
+    {
+     "id": "switzerland",
+     "label": "Switzerland is Bern",
+     "passed": false,
+     "detail": "got Bern (de facto capital)"
+    }
+   ]
+  }
+ ],
+ "groups": [
+  {
+   "id": "Capitals",
+   "passed": 5.0,
+   "total": 6,
+   "detail": "5/6 items; failed: switzerland (got Bern (de facto capital))"
+  }
+ ]
+}

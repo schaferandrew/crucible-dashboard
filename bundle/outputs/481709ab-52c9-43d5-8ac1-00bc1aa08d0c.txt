@@ -1,0 +1,1 @@
+The dispatch goes through `routeModule.handle()`, which is generated at build time. Let me inspect the compiled route handler from the original build:

@@ -1,0 +1,46 @@
+## 1. Savings account, 4% compounded monthly for 3 years
+
+Monthly rate: 0.04 ÷ 12 = 0.003333333…
+Number of months: 3 × 12 = 36
+
+A = P(1 + r)ⁿ = 5000 × (1.003333333…)^36
+
+(1.00333333…)^36 = 1.12727187493…
+
+A = 5000 × 1.12727187493 = 5636.35937…
+
+**A ≈ $5,636.36** (interest earned: $636.36)
+
+## 2. Flooring boxes
+
+Need 10% extra: 1,850 × 1.10 = 2,035 sq ft
+
+Boxes needed: 2,035 ÷ 23.5 = 86.5957… boxes
+
+Can't buy part a box, so round **up**: **87 boxes**
+
+Check: 87 × 23.5 = 2,044.5 sq ft (86 boxes = 2,021 sq ft, which is 14 sq ft short).
+
+## 3. Road trip fuel cost
+
+Gallons used: 412 ÷ 34 = 12.1176470588… gal
+
+Cost: 12.1176470588 × 3.89 = 47.1376470588…
+
+**≈ $47.14**
+
+## 4. Splitting dinner
+
+Tip: 172.00 × 0.18 = 30.96
+
+Total with tip: 186.40 + 30.96 = 217.36
+
+Per person: 217.36 ÷ 4 = 54.34 exactly
+
+**$54.34 each**
+
+ANSWERS
+1. $5,636.36
+2. 87 boxes
+3. $47.14
+4. $54.34

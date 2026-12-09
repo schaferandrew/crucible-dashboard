@@ -1,0 +1,20 @@
+I have rewritten the Juniper Inn booking desk application in Ruby, ensuring that it behaves exactly like the original PHP implementation.
+
+### Implementation Details
+
+- **`app.rb`**: The entry point that handles the command-line request, coordinates the router and data store, and manages the exit status (0 for 2xx responses, 1 otherwise).
+- **`lib/router.rb`**: Handles request dispatching, parameter parsing (using `CGI`), and coordinate logic for `/rooms`, `/room`, `/quote`, `/bookings`, and `/report`.
+- **`lib/data_store.rb`**: Manages flat-file data access for `rooms.json` (JSON) and CSV files (`bookings.csv`, `coupons.csv`), returning data as hashes to match PHP's associative arrays.
+- **`lib/dates.rb`**: Implements date parsing for both ISO (`YYYY-MM-DD`) and US (`MM/DD/YYYY`) formats, date arithmetic, and formatting helpers.
+- **`lib/pricing.rb`**: The quote calculator that computes the total stay cost, including weekend surcharges, extra guest fees, cleaning fees, coupon discounts, and county lodging tax.
+- **`lib/views.rb`**: Generates the HTML rooms list page, including thousands separators for currency formatting.
+
+### Reproduced PHP Behaviors
+
+- **Loose Comparison**: In the `/report` endpoint, I reproduced PHP's loose comparison (`== false`) for the `paid` column in the bookings CSV, where both empty strings and `"0"` are treated as unpaid.
+- **PHP `empty()`**: For the cleaning fee check, I ensured that both `0` and `"0"` are treated as empty/absent, matching PHP's `empty()` behavior.
+- **Date Handling**: Replicated the specific date parsing regexes and UTC timezone requirements.
+- **Currency Formatting**: Implemented a manual thousands separator in the HTML view to match PHP's `number_format` output.
+- **Exit Status**: Preserved the exit status logic where any non-2xx response results in a non-zero exit code.
+
+The Ruby implementation passes all cases provided in `tests/fixtures/cases.json` via the ported `test/run_tests.rb`.

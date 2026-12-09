@@ -1,0 +1,114 @@
+{
+ "record": "run",
+ "format_version": 3,
+ "run_uuid": "0e564e57-5217-4372-9f76-cea1e7c00b57",
+ "run_path": "unsloth_unsloth_flint-v1.1-GGUF/morning-brief-priorities/20261208_193454",
+ "legacy_run_id": null,
+ "started_at": "2026-12-08T19:34:54.808434+00:00",
+ "ended_at": "2026-12-08T19:41:11.515013+00:00",
+ "elapsed_s": 376.0,
+ "task": {
+  "id": "morning-brief-priorities",
+  "version": 3,
+  "rubric_version": 3,
+  "content_hash": "5adc9d482d290291",
+  "rubric_hash": "6ebad5dfa2fc77b6",
+  "alias": null
+ },
+ "harness": {
+  "id": "pi",
+  "version": "1.4.0"
+ },
+ "model": {
+  "id": "unsloth/unsloth/flint-v1.1-GGUF",
+  "base": "flint-v1.1",
+  "publisher": "unsloth",
+  "artifact": null,
+  "format": "gguf",
+  "quant": "UD-Q4_K_XL",
+  "reasoning": {
+   "requested": "default",
+   "resolved": null,
+   "resolved_source": "unknown"
+  },
+  "context_loaded": 32768,
+  "variant_key": "flint-v1.1|unsloth|gguf|ud-q4_k_xl",
+  "display": "flint-v1.1 · UD-Q4_K_XL",
+  "origin": {
+   "maker": null,
+   "base_repo": null,
+   "params": null,
+   "active_params": null,
+   "source": "none"
+  }
+ },
+ "endpoint": {
+  "where": "local",
+  "provider": "unsloth",
+  "app": null,
+  "engine": "llama.cpp",
+  "served_via": null,
+  "device": null,
+  "upstream": null,
+  "resolved_model": null
+ },
+ "hardware": {
+  "key": "m5-pro-48gb",
+  "class": "apple_silicon",
+  "accelerators": [],
+  "system_memory_gb": 48.0,
+  "cpu": "Apple M5 Pro",
+  "offload": null,
+  "label": "Duskfall"
+ },
+ "outcome": {
+  "status": "completed",
+  "harness_status": "COMPLETE",
+  "returncode": 0,
+  "timed_out": false,
+  "invalid": {
+   "reason": "Contaminated: the agent read files in crucible's checkout outside its workspace (see leaks).",
+   "marked_at": "2026-12-08T19:41:11.594584+00:00"
+  },
+  "leaks": [
+   "/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/.venv/bin/python\\",
+   "/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/f",
+   "/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/fi",
+   "/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/fixtures",
+   "/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/fixtures/giving-tracker/records/2025/2025-02-14_Northfield-Library-Friends.pdf\\n/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/fixtures/giving-tracker/records/2025/2025-11-27_Maple-Street-Community-Church.pdf\\n/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/fixtures/giving-tracker/records/2025/2025-06-01_Lakeside-Animal-Rescue.pdf\\n/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/fixtures/giving-tracker/records/2024/2024-12-24_Maple-Street-Community-Church.pdf\\n/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/fixtures/giving-tracker/records/2024/2024-03-10_Lakeside-Animal-Rescue.pdf\\n/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/fixtures/giving-tracker/inbox/maple-st-statement.pdf\\n/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/fixtures/giving-tracker/inbox/receipt-scan-20260104.pdf\\n/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/fixtures/giving-tracker/inbox/donation.pdf\\n/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/fixtures/giving-tracker/giving-log.csv\\n/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/fixtures/giving-tracker/README.md\\n/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/fixtures/images/michigan-state-fan.jpg\\n/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/fixtures/mock-data/news.json\\n/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/fixtures/mock-data/weather.json\\n/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/fixtures/mock-data/emails.json\\n/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/fixtures/mock-data/calendar.json\\n/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/fixtures/mock-mcp-server/mock_server.py\\n/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/fixtures/login-recovery/accounts.json\\n/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/fixtures/mock-travel/README.md\\n/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/fixtures/mock-travel/world.json\\n/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/fixtures/mock-travel/travel_server.py\\n/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/fixtures/calendar-fixture.json\\n/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/fixtures/mock-calendar/spark.json\\n/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/fixtures/mock-calendar/forge.json\\n/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/fixtures/mock-calendar/pair.json\\n",
+   "/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/fixtures/mock-data",
+   "/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/fixtures/mock-mcp-server/",
+   "/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/fixtures/mock-mcp-server/mock_server.py",
+   "/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/fixtures/mock-mcp-server/mock_server.py\\",
+   "/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/unsloth_unsloth_Qwen4-35B-A3B-GGUF_UD-Q6_K/multi-step-competition-math/20261205_151720/prompt.txt",
+   "/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/unsloth_unsloth_Qwen4-35B-A3B-GGUF_UD-Q6_K/multi-step-competition-math/20261205_151720/prompt.txt\\n/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/unsloth_unsloth_Qwen4-35B-A3B-GGUF_UD-Q6_K/fire-truck-color/20261205_155245/prompt.txt\\n/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/unsloth_unsloth_Qwen4-35B-A3B-GGUF_UD-Q6_K/news-briefing-from-feeds/20261205_155311/prompt.txt\\n/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/unsloth_unsloth_Qwen4-35B-A3B-GGUF_UD-Q6_K/php-booking-to-ruby/20261205_174400/workspace/prompt.txt\\n/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/unsloth_unsloth_Qwen4-35B-A3B-GGUF_UD-Q6_K/php-booking-to-ruby/20261205_174400/prompt.txt\\n/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/unsloth_unsloth_Qwen4-35B-A3B-GGUF_UD-Q6_K/nextjs-server-data-boundary/20261205_160535/workspace/prompt.txt\\n/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/unsloth_unsloth_Qwen4-35B-A3B-GGUF_UD-Q6_K/nextjs-server-data-boundary/20261205_160535/prompt.txt\\n/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/unsloth_unsloth_Qwen4-35B-A3B-GGUF_UD-Q6_K/travel-planning-agent/20261205_175202/workspace/prompt.txt\\n/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/unsloth_unsloth_Qwen4-35B-A3B-GGUF_UD-Q6_K/travel-planning-agent/20261205_175202/prompt.txt\\n/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/unsloth_unsloth_Qwen4-35B-A3B-GGUF_UD-Q6_K/migrate-pages-to-app-router/20261205_172348/workspace/prompt.txt\\n/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/unsloth_unsloth_Qwen4-35B-A3B-GGUF_UD-Q6_K/migrate-pages-to-app-router/20261205_172348/prompt.txt\\n/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/unsloth_unsloth_Qwen4-35B-A3B-GGUF_UD-Q6_K/competition-math/20261205_144640/prompt.txt\\n/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/unsloth_unsloth_Qwen4-35B-A3B-GGUF_UD-Q6_K/morning-brief-priorities/20261205_175138/workspace/prompt.txt\\n/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/unsloth_unsloth_Qwen4-35B-A3B-GGUF_UD-Q6_K/morning-brief-priorities/20261205_175138/prompt.txt\\n/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/unsloth_unsloth_Qwen4-35B-A3B-GGUF_UD-Q6_K/logic-and-game-puzzles/20261205_145838/prompt.txt\\n/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/unsloth_unsloth_Qwen4-35B-A3B-GGUF_UD-Q6_K/proofread-customer-email/20261205_144227/prompt.txt\\n/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/unsloth_unsloth_Qwen4-35B-A3B-GGUF_UD-Q6_K/proofread-customer-email/20261204_182504/prompt.txt\\n/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/unsloth_unsloth_Qwen4-35B-A3B-GGUF_UD-Q6_K/proofread-customer-email/20261204_162647/prompt.txt\\n/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/unsloth_unsloth_Qwen4-35B-A3B-GGUF_UD-Q6_K/two-calendar-slots-json/20261205_175223/workspace/prompt.txt\\n/System/Volumes/Data/Users/andrew.schafer@homebot.ai/code/sandbox/crucible/runs/unsloth_unsloth_Qwen4-35B-A3B-GGUF_UD-Q6_K/two-calendar-slots-json/20261205_175223/prompt.txt\\n"
+  ]
+ },
+ "metrics": {
+  "tests_passed": null,
+  "tests_failed": null,
+  "tool_calls": 17,
+  "tokens_in": 144642,
+  "tokens_out": 13693,
+  "model_responses": 12,
+  "ttft_s": 2.078,
+  "ttft_avg_s": 4.263,
+  "response_time_avg_s": 23.584,
+  "output_tokens_per_s": 59.1,
+  "cost_usd": 0,
+  "cost_source": "pi_estimate",
+  "reasoning_chars": null
+ },
+ "output_ref": "outputs/0e564e57-5217-4372-9f76-cea1e7c00b57.txt",
+ "provenance": {
+  "crucible_version": "3.23.0",
+  "crucible_commit": "27b1d82",
+  "crucible_dirty": false,
+  "machine_id": "m_9482e089d1c3",
+  "machine_label": "Duskfall",
+  "source": "crucible-run",
+  "content_hash": "sha256:e92894be8e0722053f205a2c6aa546b81c69b38a28bcc5be9bcafb678a7defe9",
+  "submitter": null,
+  "verification": null
+ }
+}

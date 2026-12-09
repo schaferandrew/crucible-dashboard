@@ -1,0 +1,15 @@
+All done. Here's a summary of what I filed:
+
+**1. Hope Harbor Food Pantry — $180.00, Card** (from `receipt-scan-20260104.pdf`)
+- Gift received **Dec 31, 2025** (the letter is dated Jan 4, 2026, but the gift date controls) → tax year 2025
+- Filed to: `records/2025/2025-12-31_Hope-Harbor-Food-Pantry.pdf`
+
+**2. Maple Street Community Church — $250.00, Check** (from `maple-st-statement.pdf`)
+- Reissued statement for a gift of **Nov 17, 2024**; the $500 pledge balance is explicitly not part of this gift → tax year 2024
+- Filed to: `records/2024/2024-11-17_Maple-Street-Community-Church.pdf`
+
+**3. Riverbend Public Radio — $60.00, Card** (from `donation.pdf`)
+- Gift of **Jan 2, 2026**; the "$660.00" line is just the 2025 annual total → tax year 2026
+- Filed to: `records/2026/2026-01-02_Riverbend-Public-Radio.pdf` (new `records/2026/` folder created)
+
+All three rows were added to `giving-log.csv` in date order, matching the existing format. The inbox is now empty, and no existing rows or files were modified (verified via git diff — only 3 insertions).

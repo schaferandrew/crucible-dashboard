@@ -1,0 +1,49 @@
+To solve these problems, we will work through each one step-by-step.
+
+1.  **Integers divisible by 3 or 7, but not by 21:**
+    Let $A$ be the set of integers from 1 to 10,000 divisible by 3.
+    $|A| = \lfloor 10000/3 \rfloor = 3333$.
+    Let $B$ be the set of integers from 1 to 10,000 divisible by 7.
+    $|B| = \lfloor 10000/7 \rfloor = 1428$.
+    The set of integers divisible by both 3 and 7 is the set of integers divisible by $\text{lcm}(3, 7) = 21$.
+    $|A \cap B| = \lfloor 10000/21 \rfloor = 476$.
+    The question asks for the number of integers in $(A \cup B) \setminus (A \cap B)$, which is $|A| + |B| - 2|A \cap B|$.
+    $3333 + 1428 - 2(476) = 4761 - 952 = 3809$.
+
+2.  **Remainder of $7^{2026}$ divided by 100:**
+    We need to find $7^{2026} \pmod{100}$.
+    $7^1 = 7$
+    $7^2 = 49$
+    $7^3 = 343 \equiv 43 \pmod{100}$
+    $7^4 = 2401 \equiv 1 \pmod{100}$
+    The cycle of $7^n \pmod{100}$ is 4.
+    $2026 = 506 \times 4 + 2$.
+    $7^{2026} = (7^4)^{506} \times 7^2 \equiv 1^{506} \times 49 = 49 \pmod{100}$.
+
+3.  **Tiling a $2 \times 12$ board:**
+    Let $a_n$ be the number of ways to tile a $2 \times n$ board with $1 \times 2$ dominoes and $2 \times 2$ squares.
+    The recurrence relation is $a_n = a_{n-1} + 2a_{n-2}$, where $a_{n-1}$ comes from a vertical domino and $2a_{n-2}$ comes from either two horizontal dominoes or one $2 \times 2$ square.
+    Base cases: $a_0 = 1, a_1 = 1$.
+    $a_2 = 3$, $a_3 = 5$, $a_4 = 11$, $a_5 = 21$, $a_6 = 43$, $a_7 = 85$, $a_8 = 171$, $a_9 = 341$, $a_{10} = 683$, $a_{11} = 1365$, $a_{12} = 2731$.
+    The formula is $a_n = \frac{2^{n+1} + (-1)^n}{3}$. For $n=12$, $a_{12} = \frac{2^{13} + 1}{3} = \frac{8193}{3} = 2731$.
+
+4.  **Probability that the largest number is exactly 4:**
+    The total number of outcomes when rolling three six-sided dice is $6^3 = 216$.
+    The number of outcomes where the largest number is $\le 4$ is $4^3 = 64$.
+    The number of outcomes where the largest number is $\le 3$ is $3^3 = 27$.
+    The number of outcomes where the largest number is exactly 4 is $64 - 27 = 37$.
+    The probability is $37/216$.
+
+5.  **Probability both children are boys:**
+    Let $B_T$ be a boy born on Tuesday. There are 14 possible types of children (7 days $\times$ 2 genders).
+    The total number of outcomes for two children is $14^2 = 196$.
+    The event $E$ (at least one child is $B_T$) has $|E| = 14 + 14 - 1 = 27$ outcomes.
+    The event $F \cap E$ (both are boys AND at least one is $B_T$) has $|F \cap E| = 7 + 7 - 1 = 13$ outcomes.
+    The probability is $P(F|E) = \frac{13}{27}$.
+
+ANSWERS
+1. 3809
+2. 49
+3. 2731
+4. 37/216
+5. 13/27

@@ -1,0 +1,17 @@
+**Reasoning**
+
+Two clear errors stand out:
+
+1. "louder **then** she remembered it" — comparative constructions take *than*; *then* is temporal.
+2. "people talking **to** fast" — the adverb intensifier is *too*.
+
+Everything else holds up. The sentence fragments ("Not waiting for her, exactly." / "That would have been too kind.") are doing deliberate work — they land the beat of the negation and the dry correction that follows. The unspaced em dash in "Still—she was back." is a legitimate stylistic choice and is used consistently enough to not be a typo. The comma in "whether to laugh, or leave." is not standard for two coordinated infinitives, but it reads as a dramatic pause rather than a slip, so I'm leaving it and flagging it.
+
+CORRECTED:
+Mara stepped off the train and into a city that smelled like rain, hot asphalt, and somebody's breakfast. The station was louder than she remembered it, all brakes shrieking and people talking too fast. She could feel the old neighborhood somewhere beyond the buildings, waiting. Not waiting for her, exactly. That would have been too kind. Still—she was back. And she didn't know whether to laugh, or leave.
+
+POSSIBLY INTENTIONAL:
+"Not waiting for her, exactly.": Fragment that undercuts the previous sentence; the trailing "exactly" is the whole point of the beat.
+"That would have been too kind.": Sentence fragment with no stated subject, but it reads as a deliberate flat correction to the line before it.
+"Still—she was back.": Unspaced em dash is a stylistic choice, not a typo; adding spaces would flatten the clipped rhythm.
+"whether to laugh, or leave.": Nonstandard comma before "or" joining two infinitives, but it functions as a deliberate dramatic pause between the two options.

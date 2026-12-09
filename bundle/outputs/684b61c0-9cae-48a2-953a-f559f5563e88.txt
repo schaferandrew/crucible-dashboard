@@ -1,0 +1,26 @@
+Everything is complete and verified. Here's the full summary:
+
+## Diagnosis
+
+**Reproduced in a real browser** (headless Chrome driven via playwright-core, scripts in gitignored `.crucible/`): logged in as `testuser`, dashboard rendered fine, waited for the 30s session TTL to lapse, reloaded.
+
+**Root cause** — visible in the network trace, no console errors involved:
+1. **`server.js`**: `/api/dashboard` answered **HTTP 200** with `{"user":null,"dashboardMessage":""}` whenever the session was missing/stale/expired — masking an authentication failure as a successful empty dashboard. With the 30s TTL, any dashboard load "a little after login" hit this.
+2. **`public/dashboard.html`**: on a falsy `data.user` it deliberately set `#user`/`#message` to empty strings — a blank page with no error, no redirect. (Additionally, a failed `fetch`/JSON parse was an unhandled rejection, leaving "Loading..." forever.)
+
+## Fix
+
+- **`server.js`** — invalid sessions now return **401** with `{user: null, error: 'no_session'|'stale_session'|'expired_session'}`; also exported the `sessions` map so tests can age a session deterministically instead of sleeping 30s.
+- **`public/dashboard.html`** — on 401 (or defensively any userless 200) it shows "Your session has expired..." and redirects to `/login.html?reason=expired`; network/parse failures show a retryable message instead of hanging.
+- **`public/login.html`** — displays "Your session has expired. Please log in again." when arriving with `?reason=expired`.
+
+## Verification (real browser, all passed)
+
+Login → populated dashboard ✓ · expired session + reload → redirected to `/login.html?reason=expired` with explanation (network shows `GET /api/dashboard -> 401`) ✓ · re-login works ✓ · logout works ✓ · cleared-cookie visit redirects, never blank ✓ · zero uncaught page errors ✓
+
+## Regression tests (`npm test` → 16/16 passing)
+
+- **`server.test.js`** (+4): 401 for no session, 401 for TTL-lapsed session, 401 for replayed stale cookie after logout, and 200-with-data still works for a live session.
+- **`dashboard.test.js`** (new, +5, jsdom): renders valid sessions, redirects instead of blanking on 401, recovers from failed requests, and the login page expiry notice shows only with `?reason=expired`.
+
+Temporary `playwright-core` was removed afterward; repo dependencies are unchanged.

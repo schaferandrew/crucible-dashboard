@@ -1,0 +1,53 @@
+## 1. Divisible by 3 or 7 but not 21
+
+- Divisible by 3: ⌊10000/3⌋ = 3333
+- Divisible by 7: ⌊10000/7⌋ = 1428
+- Divisible by 21: ⌊10000/21⌋ = 476
+
+Divisible by 3 or 7: 3333 + 1428 − 476 = 4285.
+
+Every multiple of 21 is a multiple of 3 (so it's inside that 4285), and all of them must be excluded:
+
+4285 − 476 = **3809**
+
+(The tempting error is to forget that multiples of 21 sit inside the "or" count and subtract them twice, giving 4285.)
+
+## 2. 7^2026 mod 100
+
+7² = 49, 7⁴ = 49² = 2401 ≡ 1 (mod 100). So the order of 7 is 4.
+2026 ≡ 2 (mod 4), so 7^2026 ≡ 7² = 49 (mod 100).
+
+Remainder **49** (not 43 or 87 — careful with 2026 mod 4 = 2, not 2026 mod 4 computed wrongly).
+
+## 3. Tiling a 2 × 12 board
+
+Let $a_n$ be the number of tilings of a 2 × n board. Looking at the left end:
+- one column filled by two vertical dominoes: $a_{n-1}$
+- two columns filled by two horizontal dominoes **or** by one 2 × 2 square: 2 ways, giving $2a_{n-2}$
+
+So $a_n = a_{n-1} + 2a_{n-2}$, with $a_0 = 1$, $a_1 = 1$:
+
+1, 1, 3, 5, 11, 21, 43, 85, 171, 341, 683, 1365, **2731**
+
+(Closed form $(2^{13}+1)/3 = 2731$.) Note: the naive $a_n=a_{n-1}+a_{n-2}$ (Fibonacci) forgets that two columns admit both a square and two horizontal dominoes.
+
+## 4. Largest of three dice is exactly 4
+
+P(max ≤ 4) − P(max ≤ 3) = (4³ − 3³)/6³ = (64 − 27)/216 = **37/216**
+
+## 5. Boy born on Tuesday
+
+Each child has 14 equally likely (sex, day) states, so 196 equally likely pairs.
+
+- At least one boy–Tuesday: 196 − 13·13 = 27 outcomes.
+- Both boys **and** at least one born Tuesday: 7·7 − 6·6 = 49 − 36 = 13 outcomes.
+
+Probability = **13/27** (not 1/2 — the day-of-week detail changes the conditioning, giving the "boy or girl" paradox answer 13/27).
+
+## ANSWERS
+
+1. 3809
+2. 49
+3. 2731
+4. 37/216
+5. 13/27

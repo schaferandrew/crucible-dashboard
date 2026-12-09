@@ -1,0 +1,20 @@
+**1. Flight** — Applying all filters (total ≤ $300, departs ≥ 07:00, arrives ≤ 12:00, ≤1 stop, layover ≥ 60 min):
+- NW201: departs 06:10 → too early ✗
+- CJ550: 2 stops ✗
+- TA77: layover 50 min ✗
+- NW318: arrives 12:30 ✗
+- PL09: qualifies, $262 + $25 = $287
+- SL114: qualifies, $279 + $0 (first bag included) = $279 ← cheapest
+- SL330: $349 ✗ over budget
+
+**2. Restaurant** — Only Harbor Grill and Fennel & Fig have peanut-free *and* sesame-free kitchens. Walking distance: Fennel & Fig is 1.9 mi (over 1.5), Harbor Grill is 1.3 mi ✓.
+
+**3. Ground transport** — 14.2 road miles; taxi departing the airport at 17:15 hits peak traffic → 41 minutes.
+
+ANSWERS:
+Flight: SL114
+Total: 279
+Restaurant: Harbor Grill
+Walk: 1.3
+Distance: 14.2
+Taxi: 41

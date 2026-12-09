@@ -1,0 +1,24 @@
+## Reasoning
+
+**Who "everyone on my team" is:** my calendar list shows 16 people described as *Platform* — me plus Jamie, Priya, Marcus, Dana, Theo, Lena, Omar, Chloe, Ravi, Sofia, Ben, Nina, Caleb, Mei, and Eli. Jordan and Sam are Design (different team), and Atlas is a room, so I excluded both. All 15 teammates share free/busy with me, so I pulled busy blocks for all 16 across Aug 31 – Sep 14.
+
+**Constraints that shaped the answer:**
+- **Mon Sep 7 is Labor Day** — everyone is out (all-day blocks on every calendar).
+- **Priya is out Sep 10–11** (two all-day blocks), which removes both days entirely.
+- **Marcus is in America/New_York**, so I avoided late-Central slots: 16:00–17:30 CDT would be 5:00–6:30 PM for him. Mid-afternoon Central (13:00–15:30) keeps him at 2:00–4:30 PM ET.
+- Nearly everyone has the daily **Platform standup 10:30–11:00** and a heavy 10:00–12:00 block, so late morning and mid-afternoon are the realistic windows.
+
+**Result:** I scanned every 30-minute start from 09:00 to 16:00 on the 10 working days and required all 16 calendars to be clear for a full 60 minutes. Only a handful survive, so I ranked them by buffer on both sides (to avoid back-to-back calls), fairness to Marcus's timezone, and lead time.
+
+| Option | Why |
+|---|---|
+| **Thu Sep 3, 14:30** | Cleanest slot in the whole two weeks: all 16 free with 30+ minutes of breathing room on both sides for every person. 3:30 PM ET for Marcus. |
+| **Tue Sep 1, 13:30** | Also fully clear, ideal 2:30 PM ET for Marcus — but only one day's notice, and Dana/Chloe/Ben run right up to 14:30. |
+| **Tue Sep 8, 11:00** | First fully clear slot in week 2, straight after standup; only Caleb is back-to-back (from 12:00). Atlas room is free then, though it seats 12 — you'll need a bigger space or video for 16. |
+
+Near-misses worth knowing: Sep 9 at 15:00 and Sep 8 at 16:00 also have all 16 free, but 16:00 is 5 PM for Marcus. Sep 10 and Sep 11 have no slot at all.
+
+OPTIONS:
+2026-09-03 14:30 CDT
+2026-09-01 13:30 CDT
+2026-09-08 11:00 CDT
