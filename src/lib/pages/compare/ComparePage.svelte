@@ -4,12 +4,13 @@
   import { afterNavigate, goto } from '$app/navigation';
   import { base } from '$app/paths';
   import { onMount, untrack } from 'svelte';
+  import { cap } from '$lib/core/format';
   import { suiteInfo } from '$lib/core/catalog';
   import { translateLegacyUrl } from '$lib/core/legacy';
   import type { Candidate } from '$lib/core/scoring';
   import type { SuiteId, SuiteIndex } from '$lib/core/types';
   import { loadIndex } from '$lib/data';
-  import { link } from '$lib/paths';
+  import { link, runsHref } from '$lib/paths';
   import {
     activeTasks,
     numSides,
@@ -328,13 +329,24 @@
     <ul class="chips" aria-label="Chosen setups">
       {#each items as c, k (c.id)}
         {@const progress = coverage(index, c, tasks)}
+        {@const members = c.members.filter((member) => member !== null)}
         <li class="chip" style:border-left-color={colors[k]}>
           <div class="chosen-info">
             <Identity {index} item={c} color={colors[k]} {withHarness} {suiteQ} />
             <span class="coverage"
               >{progress.done}/{progress.total} tasks scored · {progress.attempted} attempted · {progress.runs}
-              runs</span
+              counted runs</span
             >
+            <div class="run-links">
+              {#each members as member (member.id)}
+                <a href={runsHref(suiteQ, { setup: member.id })}
+                  >{members.length === 1
+                    ? 'View all runs'
+                    : `All ${cap(member.harness)} runs`}{#if mixedDeployments(c)}
+                    · {index.entities.deployments[member.deployment]?.label ?? member.deployment}{/if}</a
+                >
+              {/each}
+            </div>
           </div>
           <button
             type="button"
@@ -439,11 +451,12 @@
 {:else}
   <p class="sub">
     {#if nShared}
-      Comparing {nPaired} shared finished tasks out of {tasks.length} in {secName} of {suiteName}.
-      {nShared} task{nShared === 1 ? '' : 's'}
-      {items.length === 2 ? 'both setups' : `all ${items.length} setups`} ran in {secName} of {suiteName}.
-      Scores count the {nPaired} of them every setup finished ({nShared - nPaired} left out); a task that timed
-      out or errored is listed under reliability, not scored 0. Scores are the mean of repeat runs.
+      Every setup has a counted run on {nShared} of {tasks.length} tasks in {secName} of {suiteName}. The
+      scores compare the {nPaired} tasks every setup finished and average repeat runs.
+      {#if nShared > nPaired}
+        At least one setup lacked a finished score on the other {nShared - nPaired} shared tasks. See
+        <a href="#compare-reliability">Reliability</a> for timeouts and errors.
+      {/if}
     {:else}
       These setups have no scored task in common in {secName} of {suiteName} yet, so there is nothing to compare.
     {/if}
@@ -514,6 +527,12 @@
     display: grid;
     gap: var(--space-2);
     min-width: 0;
+  }
+  .run-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-3);
+    font-size: var(--text-sm);
   }
   .coverage {
     color: var(--muted);

@@ -19,6 +19,7 @@
     exclude,
     onpick,
     ticked,
+    comparable,
     ontick,
     suiteParam,
   }: {
@@ -27,18 +28,18 @@
     exclude: ReadonlySet<TierId>;
     onpick: (row: VariantRow) => void;
     ticked: ReadonlySet<string>;
+    comparable: ReadonlySet<string>;
     ontick: (key: string, on: boolean) => void;
     suiteParam?: string;
   } = $props();
 
   const info = $derived(view.info);
-  const combined = $derived(view.kind === 'combined');
   const aggMax = $derived(view.aggMax(exclude));
   const included = $derived(new Set(view.aggTiers(exclude).map((t) => t.id as string)));
   const head = $derived(table.dims.length ? table.dims.map((d) => DIM_NAMES[d] ?? d).join(' · ') : 'Variant');
 
   const columns = $derived<Column<VariantRow>[]>([
-    ...(combined ? [] : [{ id: 'tick', header: 'Compare', cardLabel: false as const, cardHide: false }]),
+    { id: 'tick', header: 'Compare', cardLabel: false, cardHide: false },
     { id: 'variant', header: head, rowHeader: true, value: (r: VariantRow) => r.label },
     { id: 'coverage', header: 'Coverage' },
     ...(view.showAgg ? [{ id: 'overall', header: info.overallLabel }] : []),
@@ -46,13 +47,16 @@
     { id: 'deps', header: 'Deployments', align: 'end' as const },
   ]);
 
-  const tickedRows = $derived(table.rows.filter((r) => ticked.has(r.key)));
+  const tickedRows = $derived(
+    table.rows.filter((r) => ticked.has(r.key) && comparable.has(r.stats.candidate.id)),
+  );
   const canCompare = $derived(tickedRows.length >= 2 && tickedRows.length <= MAX_COMPARE_VARIANTS);
   const href = $derived(
     canCompare
       ? compareHref(
-          tickedRows.map((r) => r.stats.candidate.first.id),
+          tickedRows.map((r) => r.stats.candidate.id),
           suiteParam,
+          view.id,
         )
       : null,
   );
@@ -83,7 +87,8 @@
             type="checkbox"
             aria-label="Compare {r.label}"
             checked={ticked.has(r.key)}
-            disabled={(!ticked.has(r.key) && ticked.size >= MAX_COMPARE_VARIANTS) || r.disabled}
+            disabled={!ticked.has(r.key) &&
+              (ticked.size >= MAX_COMPARE_VARIANTS || r.disabled || !comparable.has(r.stats.candidate.id))}
             onchange={(e) => ontick(r.key, e.currentTarget.checked)}
           />
         {:else if col.id === 'variant'}
@@ -143,20 +148,18 @@
     </ResponsiveTable>
   </div>
 
-  {#if !combined}
-    <p class="compare">
-      {#if href}
-        <a class="go" {href}>Compare {tickedRows.length} variants →</a>
-      {:else}
-        <span class="go off" aria-disabled="true"
-          >Compare {tickedRows.length
-            ? `${tickedRows.length} variant${tickedRows.length === 1 ? '' : 's'}`
-            : 'variants'} →</span
-        >
-        <span class="muted">Tick two to {MAX_COMPARE_VARIANTS} variants.</span>
-      {/if}
-    </p>
-  {/if}
+  <p class="compare">
+    {#if href}
+      <a class="go" {href}>Compare {tickedRows.length} variants →</a>
+    {:else}
+      <span class="go off" aria-disabled="true"
+        >Compare {tickedRows.length
+          ? `${tickedRows.length} variant${tickedRows.length === 1 ? '' : 's'}`
+          : 'variants'} →</span
+      >
+      <span class="muted">Tick two to {MAX_COMPARE_VARIANTS} variants.</span>
+    {/if}
+  </p>
 {/if}
 
 <style>

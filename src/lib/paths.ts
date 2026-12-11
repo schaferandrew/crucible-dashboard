@@ -20,4 +20,5 @@ export const runsHref = (
   suite?: string,
   scope?: Partial<Pick<Params, 'setup' | 'model' | 'deployment' | 'mode' | 'task'>>,
 ) => link(runsPath(), { suite, ...scope });
-export const compareHref = (setups: string[], suite?: string) => link('/compare/', { s: setups, suite });
+export const compareHref = (setups: string[], suite?: string, mode?: string) =>
+  link('/compare/', { s: setups, suite, mode });

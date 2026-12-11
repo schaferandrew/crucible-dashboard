@@ -15,7 +15,8 @@
   import NotShown from '$lib/ui/feedback/NotShown.svelte';
   import PageHeader from '$lib/ui/layout/PageHeader.svelte';
   import { describeNotShown } from '$lib/ui/feedback/notShown';
-  import { runHref, runsHref, taskHref } from '$lib/paths';
+  import { compareHref, runHref, runsHref, taskHref } from '$lib/paths';
+  import { comparisonCandidates } from '$lib/pages/compare/resolve';
   import { fmtSeconds, fmtScore } from '$lib/core/format';
   import AbBlock from './AbBlock.svelte';
   import AreaBars from './AreaBars.svelte';
@@ -120,6 +121,7 @@
   const { all, sc } = $derived(scopesOf(index, ctx, pickedVariant));
   const best = $derived(headline(sc));
   const view = $derived(sc.view);
+  const comparable = $derived(new Set(comparisonCandidates(index, view).map((candidate) => candidate.id)));
   const states = $derived(countedStates(ctx));
   const vt = $derived(variantTable(index, all, sc, ctx, pickedVariant));
   const dt = $derived(deploymentTable(index, all, sc, ctx, runList, pickedVariant));
@@ -197,6 +199,9 @@
     {#if packaged}<span>Packaged by {packaged}</span>{/if}
     {#if sectionNames.length}<span>{listPhrase(sectionNames)}</span>{/if}
   </p>
+  {#if best && comparable.has(best.candidate.id)}
+    <a class="compare-link" href={compareHref([best.candidate.id], sq, view.id)}>Compare this setup →</a>
+  {/if}
 </PageHeader>
 
 {#if cs.failure}<p class="banner bad" role="alert">{cs.failure}</p>{/if}
@@ -305,13 +310,8 @@
     <section aria-labelledby="h-vars">
       <h2 id="h-vars">Every variant</h2>
       <p class="note muted">
-        {#if view.kind === 'combined'}
-          Select a row to show its variant in each section. Select it again to clear. Comparing is per
-          section.
-        {:else}
-          Each variant is shown by its best setup in scope. Select a row to show its task results. Select it
-          again to clear. Tick two to four to compare them.
-        {/if}
+        Each variant shows its best setup in scope. Select a row to see its task results, or tick two to four
+        variants to compare them.
       </p>
       <ErrorBoundary what="the variants">
         <VariantsTable
@@ -320,6 +320,7 @@
           exclude={ctx.exclude}
           onpick={pickVariant}
           {ticked}
+          {comparable}
           ontick={tick}
           suiteParam={sq}
         />
@@ -374,6 +375,11 @@
     gap: var(--space-1) var(--space-4);
     margin: 0;
     color: var(--muted);
+  }
+  .compare-link {
+    display: inline-block;
+    margin-top: var(--space-2);
+    font-weight: 600;
   }
   .note {
     max-width: 60rem;

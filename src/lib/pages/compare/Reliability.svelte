@@ -50,7 +50,7 @@
   let openMissing = $state<Record<string, boolean>>({});
 </script>
 
-<h2>Reliability</h2>
+<h2 id="compare-reliability">Reliability</h2>
 <ErrorBoundary what="reliability">
   {#if !nShared}
     <p class="sub">No shared tasks yet, so there is no reliability comparison.</p>
